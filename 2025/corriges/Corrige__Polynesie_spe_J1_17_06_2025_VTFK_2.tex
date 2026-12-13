@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{xspace}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Valérie Tamboise et François Kriegk
+%Relecture : François Hache
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add,tkz-tab}
+\usepackage{tikz}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.4cm, top=3cm, bottom=3cm]{geometry}
+\headheight15 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{\,e}}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Polynésie, Sujet 1, 17 juin 2025},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage{babel}
+\DecimalMathComma
+\usepackage[np]{numprint}
+%\renewcommand\arraystretch{1.3}
+%\frenchsetup{StandardLists=true}
+\begin{document}
+\pagestyle{fancy}
+\thispagestyle{empty}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Polynésie}}
+\rfoot{\small{17 juin 2025}}
+
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du Baccalauréat Polynésie 17 juin 2025~\decofourright\\[7pt] Sujet 1\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+
+\medskip
+\section*{Exercice 1 \hfill 5 points}
+
+\medskip
+
+\textbf{Partie A.}
+
+\medskip
+
+
+
+\begin{enumerate}
+	\item Un arbre de probabilité représentant la situation est :
+
+	\hfill~
+	\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+		\tikzstyle{fleche}=[->,>=latex,thick]
+		\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+		\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+		\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+		\def\DistanceInterNiveaux{3}
+		\def\DistanceInterFeuilles{0.9}
+		\def\NiveauA{(0)*\DistanceInterNiveaux}
+		\def\NiveauB{(1)*\DistanceInterNiveaux}
+		\def\NiveauC{(2)*\DistanceInterNiveaux}
+		\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+		% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+		\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+		\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R$};
+		\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$A$};
+		\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{A}$};
+		\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R}$};
+		\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$A$};
+		\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{A}$};
+		% Arcs (MODIFIABLES : Styles)
+		\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$0,17$};
+		\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,062$};
+		\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,938$};
+		\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$0,83$};
+		\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$\ldots$};
+		\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$\ldots$};
+	\end{tikzpicture} \hfill~
+
+
+\item
+	\begin{enumerate}
+		\item $P(R\cap A) = P(R)\times P_R(A)= 0,17\times 0,062= \np{0,01054}$
+
+La probabilité que l'enfant interrogé habite en zone rurale et soit atteint d'allergie alimentaire vaut $ \np{0,01054}$.
+
+		\item Les évènements $R$ et $\overline{R}$ forment une partition de l'univers, donc, d'après la formule des probabilités totales : \quad $P(A) = P\big(\,R\cap A\big) + P\big(\,\overline{R}\cap A\big) $
+
+On a donc : \quad $0,09 = 0,01054 +P\big(\,\overline{R}\cap A\big) $
+
+D'où  $P\big(\,\overline{R}\cap A\big) = 0,09-\np{0,01054}=\np{0,07946}$
+
+La probabilité que l'enfant interrogé habite en zone urbaine et soit atteint d'allergie alimentaire vaut $\np{0,07946}$.
+
+		\item $P_{\overline{R}}(A)=\dfrac{P\big(\,\overline{R}\cap A\big)}{P\left(\overline{R}\right)}= \dfrac{\np{0,07946}}{0,83}= \dfrac{\np{3973}}{\np{41500}}\approx \np{0,09573}$.
+
+La probabilité qu'un enfant  soit atteint d'allergie alimentaire sachant qu'il habite en zone urbaine vaut $\np{0,0957}$ arrondi à $10^{-4}$.
+	\end{enumerate}
+\end{enumerate}
+
+\smallskip
+
+\textbf{Partie B.}
+
+\medskip
+
+\begin{enumerate}
+\item On répète 100 fois de manière identique et indépendante une expérience aléatoire à deux issues dont le succès \og L'enfant est atteint d'une allergie alimentaire \fg{}  a une probabilité $p = 0,09$.
+
+La variable aléatoire $X$ compte le nombre de succès.
+
+Donc $X$ suit une loi binomiale de paramètres $n=100$ et $p = 0,09$.
+\item À l'aide de la calculatrice : $P(X \geqslant 10)\approx \np{0,41249}$
+
+La probabilité qu'au moins 10 enfants parmi les 100 interrogés soient atteints d'allergie alimentaire vaut $\np{0,4125}$ arrondi à $10^{-4}$.
+\end{enumerate}
+
+\smallskip
+
+\textbf{Partie C.}
+
+\medskip
+
+\begin{enumerate}
+	\item Dans le contexte de l'exercice, la variable aléatoire $M_{20}$ représente l'âge moyen d'apparition des premiers symptômes pour les 20 enfants.
+	\item  $M_{20}$ est la moyenne d'un échantillon de taille $n$ d'une variable aléatoire $A$ telle que $E(A)=4$ et $V(A)=2,25$ d'où :
+
+$E\left(M_{20}\right) = E(A)= 4$
+
+
+$V\left(M_{20}\right) = \dfrac{V(A)}{20}=\dfrac{2,25}{20} = \np{0,1125}$
+
+	\item L'évènement \og $2<M_{20}< 6$ \fg{} revient à 
+	
+$\big|M_{20} - 4 \big| < 2$ et $P\Big(\big|M_{20} - 4 \big| < 2\Big) = 1 - P\Big(\big|M_{20} - 4 \big| \geqslant 2\Big)$.
+
+Or, d'après l'inégalité de concentration, pour tout réel $t > 0$ : 
+
+$P\Big(\big|M_n - E(A)\big| \geqslant t \Big) \leqslant \dfrac{V(A)}{nt^2}$.
+
+Soit ici, avec $n=20$ et $t =2$ : $P\Big(\big|M_{20} - 4 \big| \geqslant 2\Big) \leqslant \dfrac{2,25}{20 \times 2^2}$,
+
+d'où 
+$\begin{aligned}[t] 
+P\Big(\big|M_{20} - 4 \big|
+P\Big(\big|M_{20} - 4 \big| < 2\Big) &\geqslant 1 - \dfrac{2,25}{80}
+P\Big(\big|M_{20} - 4 \big| < 2\Big)  &\geqslant \dfrac{311}{320}
+\end{aligned}$
+
+Or $\dfrac{311}{320}\approx \np{0,9719}$,
+
+donc : $ P(2 < M_{20} < 6) > 0,97.$
+
+Dans le contexte de l'exercice cela signifie que dans plus de 97\,\% des cas, les premiers symptômes apparaissent entre 2 et 6 ans.
+\end{enumerate}
+
+\medskip
+
+\section*{Exercice 2 \hfill 5 points}
+
+\begin{enumerate}
+\item Le sol est le plan $P_{0}$ d'équation $z=0$ donc l'avion touchera le sol lorsque $z=0$, c'est à dire $11-4t=0$ soit $t=\dfrac{11}{4}$.
+
+Les coordonnées du point S sont donc : $\begin{cases} x = -11 + 5\times\dfrac{11}{4} = \dfrac{11}{4}  \\ y = -5 + \dfrac{11}{4} =-\dfrac{9}{4}\\ z = 0 \end{cases}$
+
+S'il ne dévie pas de sa trajectoire,  les coordonnées du point S en lequel l'avion Bêta touchera le sol sont : $\left(\dfrac{11}{4};-\dfrac{9}{4};0\right)$.
+\item
+	\begin{enumerate}
+		\item  L'avion Alpha transmet à la tour sa position en A$(-7; 1; 7)$ et sa trajectoire est dirigée par le vecteur $\vect{u}\begin{pmatrix}2\\-1\\-3\end{pmatrix}$.
+
+Une représentation paramétrique de la droite $d_{\mathrm{A}}$ caractérisant la trajectoire de l'avion Alpha est donc :
+$\begin{cases} x = -7 + 2s \\ y = 1 -s \\ z = 7 - 3s \end{cases}~\text{ où } s \text{ décrit } \R.$
+
+		\item Les deux avions entreront  en collision si leur deux trajectoires se coupent, c'est à dire si les droites $d_{\mathrm{A}}$ et $d_{\mathrm{B}}$ sont sécantes.
+
+Cherchons s'il existe un couple $(t~;~s)$ tel que le point de paramètre $t$ sur $d_{\mathrm{B}}$ soit confondu avec le point de paramètre $s$ sur $d_{\mathrm{A}}$, pour cela, résolvons :
+
+\[
+\begin{aligned}
+	\begin{cases}
+	-11+5t=-7+2s \\
+	-5+t=1-s \\
+	11-4t=7-3 s
+	\end{cases}
+	&
+	\iff \begin{cases}
+	-11+5 (6-s)=-7+2s \\
+	t=6-s \\
+	11-4(6-s)=7-3 s
+	\end{cases}\\
+	&
+	\iff \begin{cases}
+	-11+30-5s=-7+2s \\
+	t=6-s \\
+	11-24+4s=7-3 s
+	\end{cases}\\
+	&
+	\iff \begin{cases}
+	26=7s \\
+	t=6-s \\
+	7s=20
+	\end{cases}\\
+	&
+	\iff \begin{cases}
+	s=\dfrac{26}{7}\\
+	t=6-s \\
+	s=\dfrac{20}{7}
+	\end{cases}
+	\end{aligned}
+	\]
+
+Le système n'a pas de  solution, donc les deux avions ne peuvent pas rentrer en collision.
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item L'avion Alpha passe par la position E$(-3~;~-1~;~1)$  s'il existe un réel $s$  tel que le point de paramètre $s$ sur $d_{\mathrm{A}}$ ait pour coordonnées $(-3~;~-1~;~1)$, pour cela, résolvons :
+
+\[
+%\begin{aligned}
+\begin{cases}
+-3=-7+2s \\
+-1=1-s \\
+1=7-3 s
+\end{cases}
+	\iff \begin{cases}
+4=2s \\
+-2=-s \\
+-6=-3 s
+\end{cases}
+	\iff \begin{cases}
+s=2\\
+s=2 \\
+s=2
+	\end{cases}
+%\end{aligned}
+\]
+
+Le point E$(-3~;~-1~;~1)$  correspond au point de paramètre $s = 2$ donc l'avion Alpha passe par le point~E.
+		\item Le plan  $P_{\mathrm{E}}$ est perpendiculaire à la droite  $d_{\mathrm{A}}$ dirigée par le vecteur $\vect{u}\begin{pmatrix}2\\- 1\\- 3\end{pmatrix}$, donc $\vect{u}$ est un vecteur normal au plan $P_{\mathrm{E}}$.
+
+Une équation cartésienne du plan $P_{\mathrm{E}}$ est donc de la forme : $2x - y - 3z + d = 0$ avec $d\in \R$.
+
+De plus, le point E appartient au plan  $P_{\mathrm{E}}$ donc les coordonnées du point E vérifient l'équation du plan $P_{\mathrm{E}}$,
+		d'où : $2 x_{\text{E}}-y_{\text{E}}-3z_{\text{E}}+ d = 0$ soit $2\times (-3)-(-1)-3\times 1+d = 0$;
+
+on a donc $-6+1-3+d=0 \iff d = 8$
+
+Conclusion : une équation cartésienne du plan  $P_{\mathrm{E}}$ est bien : $2x - y - 3z + 8 = 0.$
+		\item Déterminons les coordonnées du point F,  intersection du plan $P_{\mathrm{E}}$ et de la droite $d_{\mathrm{B}}$.
+
+Les coordonnées des points d'intersection sont solutions du système
+
+$\begin{cases}
+x=-11+5t\\ y=-5+t \\ z=11-4t \\ 2x-y-3z+8 = 0
+\end{cases}$
+
+On cherche donc $t$ qui vérifie $2(-11 + 5t)- (-5 + t)-3(11 - 4t) + 8 = 0$ c'est-à-dire : 
+
+$-22+10t +5-t -33 +12t+8=0 \iff 21t= 42 \iff t=\dfrac{42}{21} = 2$.
+
+\smallskip
+
+On en déduit
+$\begin{cases}
+x=-11+5t=-11+5\times 2 =-1\\
+y= -5+t=-5+2=-3\\
+z=11-4t=11-4\times 2 =11-8=3\\
+\end{cases}$
+
+Le point d'intersection du plan  $P_{\mathrm{E}}$ et de la droite $d_{\mathrm{B}}$ est le point  F$(-1~;~-3~;~3)$.
+		\item Le repère est orthonormé on peut donc utiliser les coordonnées pour calculer les distances.
+
+$\begin{aligned} \mathrm{EF} & =\sqrt{\left(x_\mathrm{F}-x_\mathrm{E}\right)^2+\left(y_\mathrm{F}-y_\mathrm{E}\right)^2+\left(z_\mathrm{F}-z_\mathrm{E}\right)^2}\\
+\mathrm{EF} &=\sqrt{\left(-1-(-3)\right)^2+\left(-3-(-1)\right)^2+\left(3-1\right)^2}\\
+	\mathrm{EF}& =\sqrt{\left(2\right)^2+\left(-2\right)^2+\left(2\right)^2}\\
+	\mathrm{EF}&=\sqrt{4+4+4}\\
+	\mathrm{EF}&= \sqrt{12}=2\sqrt{3}
+\end{aligned}$
+
+d'où EF$\approx \np[km]{3,4641}$ soit EF$\approx \np[m]{3646}$ à 1~m près.
+	\end{enumerate}
+	\item Si les avions Alpha et Bêta sont respectivement en E et F au même instant, la distance les séparant est de $\np[m]{3646}$ soit environ $\dfrac{\np{3646}}{\np{1852}} \approx 1,97$ mille nautique.
+	
+Or $1,97 < 3$ donc leur distance de sécurité n'est pas respectée.
+\end{enumerate}
+
+\section*{Exercice 3 \hfill 5 points}
+
+\medskip
+
+\subsection*{Partie A : Étude des fonctions \boldmath$f_n$\unboldmath{} pour \boldmath$n \geqslant 1$\unboldmath}
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item On dérive un produit de deux fonctions dérivables sur $[0 ; +\infty[$. Soit $x$ un réel positif :
+
+$\begin{aligned}
+f_n'(x) &= nx^{n-1} \times \e^{-x} + x^{n} \times \big(-\e^{-x}\big) = \big(nx^{n-1} - x^{n}\big)\e^{-x} \\
+			&= \big(n \times x^{n-1} - x \times x^{n-1}\big)\e^{-x} = \big(n - x\big)x^{n-1}\e^{-x}
+		\end{aligned}$.
+
+	\item La fonction exponentielle est à valeurs strictement positives sur $\R$, donc
+
+$\forall x \in [0 ; +\infty[,\quad \e^{-x} > 0$;
+
+Sur $[0~;~+\infty[$, $x$ est donc positif, et donc $x^{n-1}$ est positif aussi;
+
+Ainsi, $f_n'(x)$ est du signe du facteur $(n- x)$.
+
+On a \quad $n - x > 0\iff n > x$,\quad donc c'est pour cela que l'on a bien $f_n'(x) > 0$ sur $[0~;~n[$, de façon immédiate, $f'_n(n) = 0$ et, par élimination, $f_n'(x) < 0$ sur $]n ~;~+\infty[$.
+
+Le signe de $f_n'(x)$ est donc justifié.
+
+Par conséquent, on en déduit les variations de $f_n$ : sur $[0~;~n]$, $f_n'$ est à valeurs positives, ne s'annulant que de façon isolée (pour $x=n$), donc $f_n$ est strictement croissante sur $[0~;~n]$.
+
+Sur $[n~;~+\infty[$, $f_n'$ est à valeurs négatives, ne s'annulant que de façon isolée (pour $x = n$), donc $f_n$ est strictement décroissante sur $[n~;~+\infty[$.
+
+On calcule les images de $0$ et $n$ par $f_n$ :
+
+$\bullet~$ $f_n(0) = 0^{n}\times \e^{-0} = 0 \times 1 = 0$ ;
+
+$\bullet~$ $f_n(n) = n^{n}\times \e^{-n} = n^n \times \dfrac{1}{\e^n} = \left(\dfrac{n}{\e}\right)^n $;
+
+Enfin, calculons la limite de $f_n$ quand $x$ tend vers $+\infty$ :
+
+$\forall x \in ]0~;~+\infty[,\quad f_n(x) = x^{n}\e^{-x} = \dfrac{x^{n}}{\e^{x}} = \dfrac{1}{~\dfrac{\e^{x}}{x^{n}}}$
+
+La propriété des croissances comparées dit que, pour tout $n$ naturel non nul :\quad $\lim\limits_{x \to +\infty} \dfrac{\e^{x}}{x^n} = +\infty$;
+
+Par limite du quotient, on en déduit :\quad $ \lim\limits_{x \to +\infty} f_n(x) = \lim\limits_{x \to+\infty} \dfrac{1}{~\dfrac{\e^{x}}{x^{n}}~} = 0$.
+
+La courbe $\mathcal{C}_n$ admet donc une asymptote horizontale d'équation $y = 0$ au voisinage de $+\infty$.
+
+On a ainsi justifié tous les éléments de ce tableau de variations.
+	\end{enumerate}
+
+\item Pour $n$ entier naturel non nul, on a : \quad $f_n(1) = 1^{n}\times \e^{-1} = 1\times \e^{-1} = \e^{-1}$.
+
+Cela confirme que la courbe $\mathcal{C}_n$ contient bien le point A$\left(1~;~\e^{-1}\right)$.
+\end{enumerate}
+
+\subsection*{Partie B : Étude des intégrales \quad \boldmath$\displaystyle \int_{0}^{1}f_n(x) ~\mathrm{d}x$\unboldmath \quad pour  \boldmath$n \geqslant 0$\unboldmath}
+
+\begin{enumerate}
+	\item \begin{enumerate}
+		\item La fonction $f_0$ est à valeurs positives sur $[0 ; 1]$, donc $I_0$ correspond à l'aire, exprimée en unités d'aire, de la surface délimitée par : la courbe $\mathcal{C}_0$, l'axe des abscisses, et les deux droites verticales d'équation $x = 0$ et $x = 1$.
+
+		\item De la même façon, chaque intégrale $I_n$ est la surface délimitée par la courbe $\mathcal{C}_n$, l'axe des abscisses, et les deux droites verticales d'équation $x = 0$ et $x = 1$.
+
+		Graphiquement, on conjecture que chacune de ces surface est incluse dans celles correspondant à un entier $n$ plus petit, donc les aires sont de plus en plus petites, et la suite $(I_n)$ semble décroître, en étant minorée par 0, la suite serait convergente, vers une limite positive, proche de 0, ou vers 0, en effet, l'aire sous la courbe $\mathcal{C}_{100}$ est déjà très faible.
+	\end{enumerate}
+
+	\item On a : \quad
+	$\displaystyle \begin{aligned}[t]
+		I_0
+		& = \int_{0}^{1} \e^{-x} ~\mathrm{d}x
+		= \Big[-\e^{-x}\Big]_0^1\\
+		& = \big(-\e^{-1}\big) - \big(-\e^{-0}\big)
+		= -\e^{-1} + \e^{0}\\
+		& = 1 - \e^{-1}
+	\end{aligned}$
+
+	\item
+	\begin{enumerate}
+		\item Soit $n$ un entier naturel.
+
+		$\begin{aligned}
+			x \in [0~;~1] &\implies 0 \leqslant x \leqslant 1\\
+			&\implies 0\times x^n \leqslant x \times x^n \leqslant 1 \times x^n,\quad \text{ car } x^n \geqslant 0\\
+			&\implies 0 \leqslant x^{n+1} \leqslant x^n
+		\end{aligned}$
+
+		On arrive bien à l'inégalité demandée.
+
+		\item Soient $n$ un entier naturel et $x$ un réel de $[0~;~1]$. En multipliant l'inégalité précédente par $\e^{-x}$, qui est un nombre réel supérieur à zéro, il vient : \\
+		  $0 \leqslant x^{n+1} \e^{-x} \leqslant x^n \e^{-x}$\quad soit \quad$0 \leqslant f_{n+1}(x) \leqslant f_n(x)$.
+
+Comme on intègre entre 0 et 1, avec $0 < 1$, par positivité de l'intégrale, on en déduit :
+
+$\displaystyle \int_{0}^{1} 0 ~\mathrm{d}x \leqslant \int_{0}^{1} f_{n+1}(x)~\mathrm{d}x \leqslant \int_{0}^{1}f_n(x)~\mathrm{d}x$\quad soit \quad $0 \leqslant I_{n+1} \leqslant I_n$.
+	\end{enumerate}
+
+	\item D'après la question précédente, on a, pour tout entier naturel $n$, simultanément :
+	\begin{itemize}
+		\item $0 \leqslant I_n$, \quad donc la suite $(I_n)$ est minorée par 0;
+		\item $I_{n+1} \leqslant I_n$, \quad donc la suite $(I_n)$ est décroissante;
+	\end{itemize}
+
+La suite étant décroissante et minorée par 0, elle est donc convergente, vers une limite $\ell$ supérieure ou égale à 0.
+
+	\item Soit $n$ un entier naturel $n$.
+
+On pose : \quad $\begin{cases}
+u(x) = x^{n+1} \\
+v(x) = -\e^{-x}
+\end{cases}$\quad et \quad $\begin{cases}
+u'(x) = (n+1) x^{n} \\
+v'(x) = \e^{-x}
+\end{cases}$
+
+Toutes ces fonctions étant continues car dérivables sur [0~;~1], on a :
+
+$\begin{aligned}[t] \displaystyle
+I_{n+1} &= \int_{0}^{1} f_{n+1}(x) ~\mathrm{d}x
+		= \int_{0}^{1} x^{n+1}\e^{-x} ~\mathrm{d}x
+		= \int_{0}^{1} u(x)\times v'(x) ~\mathrm{d}x\\
+		&= \Big[u(x) \times v(x) \Big]_0^1 - \int_{0}^{1} u'(x)\times v(x) ~\mathrm{d}x\quad \text{formule d'intégration par parties}\\
+		&= \Big[x^{n+1} \times \big(-\e^{-x}\big)\Big]_0^1 - \int_{0}^{1} (n+1)x^{n} \times \big(-\e^{-x}\big)~\mathrm{d}x	\\
+		&=\big(-1^{n+1}\times \e^{-1}\big) - \big(-0^{n+1}\times \e^{-0}\big) +(n+1)\int_{0}^{1} x^{n} \e^{-x}~\mathrm{d}x\quad\text{ par linéarité}\\
+		&=(n+1)I_n - \dfrac{1}{\e}
+\end{aligned}$
+
+On arrive bien à la relation de récurrence annoncée.
+
+\item 
+	\begin{enumerate}
+		\item Supposons que la limite $\ell$ est supérieure à zéro.
+
+Alors, par limite du produit, on a :\quad $\lim\limits_{n \to +\infty} (n+1)I_n = +\infty$
+
+		Puis par limite de la somme :\quad $\lim\limits_{n \to +\infty} (n+1)I_n - \dfrac{1}{\e}= +\infty$.
+
+Soit \quad $\lim\limits_{n \to +\infty} I_{n + 1} =+\infty$, \quad autrement dit, la suite de terme général $I_{n+1}$ \textbf{diverge} vers $+\infty$.
+
+Or la suite de terme général $I_{n+1}$ a la même limite que la suite de terme général $I_n$, qui elle \textbf{converge} vers un réel positif $\ell$ (dont on peut dire qu'il est inférieur à $I_0 = 1 - \e^{-1}$).
+
+L'unicité de la limite est donc en contradiction avec ces résultats.
+
+		\item Dans la question précédente, on a fait une supposition non étayée : on a supposé $\ell > 0$. Cette supposition conduisant à une contradiction, cela démontre, par l'absurde que l'on a $\ell \leqslant 0$.
+
+Comme on savait, depuis la question \textbf{4.}, que $\ell$ est un réel positif, on peut donc en déduire que l'on a :\quad$\ell = 0$.
+
+La suite $(I_n)$ converge donc vers 0.
+	\end{enumerate}
+	\item Ici, l'appel \texttt{mystère(100)} renvoie une liste (stockée dans la variable \texttt{L}) contenant les valeurs (approchées) des 101 premiers termes de la suite, de $I_0$ à $I_{100}$.
+
+En effet, \text{I} est initialisée (ligne 2) à la valeur $I_0$, puis \text{L} est initialisée (ligne 3) en tant que liste contenant la valeur $I_0$.
+
+Ensuite, on rentre dans un boucle à $\texttt{n} = 100$ répétitions (pour \texttt{i} allant de 0 à 99), et dans chaque exécution, la variable \texttt{I} est mise à jour (ligne 5) en utilisant la relation de récurrence de la suite $(I_n)$, donc passe de la valeur d'un terme à la valeur du terme suivant dans la suite $(I_n)$. Cette nouvelle valeur est ensuite ajoutée à la fin de la liste \texttt{L} (ligne 7).
+
+En sortie de boucle, on a donc appliqué 100 fois la relation de récurrence, donc la variable \texttt{I} contient bien la valeur (approchée de) $I_{0 + 100} = I_{100}$, qui a été la dernière ajoutée à la liste \texttt{L}.
+
+\textbf{Remarque {\red \danger}}
+
+\begin{tabular}{@{\hspace*{0.05\linewidth}} | m{0.92\linewidth}}
+Si on fait effectivement tourner le script Python donné dans l'énoncé, les résultats sont manifestement faux à partir de $n=18$ puisque les valeurs trouvées deviennent négatives!
+
+Les calculs se font avec une valeur approchée de $\e$ et les erreurs se cumulent assez rapidement.
+
+Les calculs effectués sur tableur ne donnent pas de meilleurs résultats.
+
+En revanche, si on calcule les aires sous la courbe avec GeoGebra, les résultats semblent corrects, et la suite des intégrales tend effectivement vers 0.
+\end{tabular}
+
+\end{enumerate}
+
+\medskip
+
+\section*{Exercice 4 \hfill 5 points}
+
+\medskip
+
+\begin{enumerate}
+	\item \textbf{Affirmation 1 : Vraie.}
+
+	%	Deux approches :
+	%
+	%	\textbf{Méthode 1 :} On explicite l'application du cours.
+
+	On reconnaît une forme présente dans le cours : les équations différentielles de la forme $y' = ay + b$, avec $a$ et $b$ réels non nuls ont pour solution les fonctions de la forme : \quad $x \longmapsto k\e^{ax} - \dfrac{b}{a}$,\quad où $k$ est un réel quelconque.
+
+	Ici, on applique cette propriété avec $a = \dfrac{1}{2}$ et $b = 4$, ce qui donne bien l'équation différentielle $y' = \dfrac{1}{2}y + 4$, ayant pour solution les fonction de la forme :\quad$x \longmapsto k\e^{\frac{1}{2}x} - \dfrac{4}{\frac{1}{2}}$ soit $x \longmapsto k\e^{\frac{1}{2}x} - 8$, avec $k\in \R$.
+
+	%	\textbf{Méthode 2 :} on redémontre la propriété du cours.
+	%	\begin{itemize}
+		%		\item Soit $f$ une fonction de la forme :\quad $x \longmapsto k\e^{\frac{1}{2}x}- 8$,\quad où $k\in \R$
+		%
+		%		$f$ est dérivable sur $\R$, et on a :\quad $f'(x) = \dfrac{1}{2}k\e^{\frac12 x}$
+		%
+		%		On constate que, pour tout $x$ réel,
+		%		\quad
+		%		$\begin{aligned}[t]
+			%			\dfrac{1}{2}f(x) + 4
+			%			&= \dfrac{1}{2}\left(k\e^{\frac{1}{2}x}- 8\right) + 4\\
+			%			&= \dfrac{1}{2}k\e^{\frac12 x} - \dfrac{1}{2}\times 8 + 4\\
+			%			&= \dfrac{1}{2}k\e^{\frac12 x}\\
+			%			&=f'(x)\\
+			%		\end{aligned}$
+		%
+		%		Et donc $f$ est bien une solution de l'équation différentielle.
+		%		\item Soit $g$ une fonction solution de l'équation différent
+		%	\end{itemize}
+
+	\item \textbf{Affirmation 2 : Vraie.}
+
+	Une équipe de volley-ball telle que décrite est constituée d'un couple de deux éléments. Le premier élément de ce couple est un ensemble de 3 élèves filles distinctes (donc pas de répétition), qui n'ont pas de rôle particulier, donc on parle d'un ensemble, et pas d'une liste ou d'un triplet (donc pas de notion d'ordre) : on va utiliser des combinaisons.
+
+	3 filles choisies parmi les 18 de la classe : il y a $\displaystyle \binom{18}{3} = 816$ façons de choisir les trois filles qui constitueront ce premier ensemble.
+
+	Le deuxième élément du couple sera un ensemble de trois élèves garçons, choisis avec les même principes.
+
+	3 garçons choisis parmi les 14 de la classe : il y a $\displaystyle \binom{14}{3} = 364$ façons de choisir les trois garçons qui constitueront ce second ensemble.
+
+	Finalement, par principe multiplicatif, une équipe est un ensemble de trois filles choisi parmi les 816 ensembles possibles, associé à un ensemble de garçons parmi les 364 ensembles possibles : il y a donc $\quad816 \times 364 = \np{297024}$ équipes différentes possibles.
+
+	\item \textbf{Affirmation 3 : Vraie.}
+
+Pour tout $n$ entier naturel, on a :
+
+$\begin{aligned}[t]
+	-1 \leqslant \cos(n) \leqslant 1 &\implies 1\leqslant 2 + \cos(n) \leqslant 3\\
+	&\implies \dfrac{1}{3} \leqslant \dfrac{1}{2+\cos(n)} \leqslant \dfrac{1}{1}\quad\text{fonction inverse est décroissante sur } \R_{+}^{*}\\
+	&\implies \dfrac{n}{3} \leqslant \dfrac{n}{2 + \cos(n)}\quad \text{car } n\geqslant 0\\
+	&\implies \dfrac{n}{3} \leqslant v_n
+	\end{aligned}$
+
+Par limite du quotient, on a immédiatement : \quad$\lim\limits_{n \to +\infty} \dfrac{n}{3} = +\infty$,
+
+donc, par comparaison, \quad $\lim\limits_{n \to +\infty} v_n = +\infty$,\quad ce qui est l'affirmation 3.
+
+	\item \textbf{Affirmation 4 : Fausse.}
+
+On a : $\vect{\mathrm{AB}}\begin{pmatrix}4\\-2\\6\end{pmatrix}$ et $\vect{\mathrm{AC}}\begin{pmatrix}1\\0\\1\end{pmatrix}$, 
+donc, comme le repère est orthonormé, on a :
+
+$\vect{\mathrm{AB}}\cdot\vect{\mathrm{AC}} = 4\times 1 + (-2)\times 0 + 6 \times 1 = 10$,\quad la première partie de l'affirmation est donc vraie.
+
+Cependant, on peut aussi calculer les normes et en déduire le cosinus de l'angle $\widehat{\mathrm{BAC}}$, défini par les deux vecteurs.
+
+$\mathrm{AB} = \sqrt{4^2 + (-2)^2 + 6^2} = \sqrt{16 + 4 + 36} = \sqrt{56} = \sqrt{4 \times 14} = 2\sqrt{14}$.
+
+$\mathrm{AC} = \sqrt{1^2 + 0^2 + 1^2} = \sqrt{1 + 0 + 1} = \sqrt{2}$.
+
+On a donc, avec la définition trigonométrique du produit scalaire :
+
+$ \vect{\mathrm{AB}}\cdot\vect{\mathrm{AC}} = \mathrm{AB}\times \mathrm{AC}\times \cos\left(\widehat{\mathrm{BAC}}\right) = 2\sqrt{14}\times \sqrt{2} \times \cos\left(\widehat{\mathrm{BAC}}\right) = 4\sqrt{7}\cos\left(\widehat{\mathrm{BAC}}\right)$
+
+En égalant ces deux expressions du produit scalaire, on déduit :
+
+$10 = 4\sqrt{7}\cos\left(\widehat{\mathrm{BAC}}\right)$\quad qui équivaut à :\quad $\cos\left(\widehat{\mathrm{BAC}}\right) = \dfrac{10}{4\sqrt{7}} = \dfrac{5\sqrt{7}}{14}$.
+
+Il se trouve que le cosinus de 30\degres{} est connu, il vaut $\dfrac{\sqrt{3}}{2}$ et est donc différent de celui trouvé ici : l'angle ne mesure dont pas 30\degres.
+
+\textbf{Remarque :} une valeur approchée d'une mesure de l'angle peut être obtenue à la calculatrice :
+
+$\widehat{\mathrm{BAC}} = \arccos\left(\dfrac{5\sqrt{7}}{14}\right)\approx 19$\degres.
+
+\item \textbf{Affirmation 5 : Vraie.}
+
+En effet, pour tout x réel strictement positif, on a :\quad $ h''(x) = x\ln(x) - 3x = x\big(\ln(x) - 3\big)$
+
+$x$ étant strictement positif, le signe de $h''(x)$ est donc le signe de $\ln(x)-3$.
+
+$\begin{aligned}
+	x \in \big[\e^{3}~;~+\infty\big[ &\implies \e^{3} \leqslant x\\
+	&\implies \ln\big(\e^{3}\big) \leqslant \ln(x)\quad\text{car ln est croissante sur }\R*+\\
+	&\implies 3\leqslant \ln(x)\\
+	&\implies 0 \leqslant \ln(x) - 3\\
+	&\implies 0\leqslant h''(x)
+\end{aligned}$
+
+Sur l'intervalle $\left[\e^{3}~;~+\infty\right[$, la dérivée seconde de $h$ est donc à valeurs positives, donc la dérivée première de $h$ est croissante, et donc $h$ elle-même est bien convexe sur cet intervalle.
+\end{enumerate}
+\end{document}

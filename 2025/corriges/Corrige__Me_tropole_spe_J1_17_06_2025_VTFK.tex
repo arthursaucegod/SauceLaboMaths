@@ -1,0 +1,655 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Valérie Tamboise et François Kriegk
+%Relecture : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add,tkz-tab}
+\usepackage{tikz}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3cm]{geometry}
+\headheight15 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Métropole, Antilles, Guyane, La Réunion, Sujet 1 17 juin 2025},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\renewcommand\arraystretch{1.3}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\pagestyle{fancy}
+\thispagestyle{empty}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Métropole, Antilles, Guyane, La Réunion}}
+\rfoot{\small{17 juin 2025}}
+
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du Baccalauréat Métropole 17 juin 2025~\decofourright\\[7pt] Sujet 1\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+
+\medskip
+
+\section*{Exercice 1 \hfill 5 points}
+
+\medskip
+
+Puisque l'on choisit une personne au hasard dans la population française, on est en situation d'équiprobabilité, et donc la loi uniforme permet d'assimiler les proportions à des probabilités.
+
+\begin{enumerate}
+	\item L'arbre représentant la situation est :
+
+	\hfill~
+	%:-+-+-+- Engendré par : http://math.et.info.free.fr/TikZ/Arbre/
+	% Racine à Gauche, développement vers la droite
+	\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+	% Styles (MODIFIABLES)
+	\tikzstyle{fleche}=[->,>=latex,thick]
+	\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+	\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+	\tikzstyle{etiquette}=[pos = 0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+	% Dimensions (MODIFIABLES)
+	\def\DistanceInterNiveaux{3}
+	\def\DistanceInterFeuilles{0.8}
+	% Dimensions calculées (NON MODIFIABLES)
+	\def\NiveauA{(0)*\DistanceInterNiveaux}
+	\def\NiveauB{(1)*\DistanceInterNiveaux}
+	\def\NiveauC{(2)*\DistanceInterNiveaux}
+	\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+	% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+	\node[noeud] (R) at ({\NiveauA},{(3.5)*\InterFeuilles}) {};
+	\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$A$};
+	\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$R$};
+	\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{R}$};
+	\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$B$};
+	\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$R$};
+	\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{R}$};
+	\node[noeud] (Rc) at ({\NiveauB},{(4.5)*\InterFeuilles}) {$AB$};
+	\node[feuille] (Rca) at ({\NiveauC},{(4)*\InterFeuilles}) {$R$};
+	\node[feuille] (Rcb) at ({\NiveauC},{(5)*\InterFeuilles}) {$\overline{R}$};
+	\node[noeud] (Rd) at ({\NiveauB},{(6.5)*\InterFeuilles}) {$O$};
+	\node[feuille] (Rda) at ({\NiveauC},{(6)*\InterFeuilles}) {$R$};
+	\node[feuille] (Rdb) at ({\NiveauC},{(7)*\InterFeuilles}) {$\overline{R}$};
+	% Arcs (MODIFIABLES : Styles)
+	\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$0,45$};
+	\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,85$};
+	\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,15$};
+	\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$0,10$};
+	\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$0,84$};
+	\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$0,16$};
+	\draw[fleche] (R.east)--(Rc.west) node[etiquette] {$0,03$};
+	\draw[fleche] (Rc.east)--(Rca.west) node[etiquette] {$0,82$};
+	\draw[fleche] (Rc.east)--(Rcb.west) node[etiquette] {$0,18$};
+	\draw[fleche] (R.east)--(Rd.west) node[etiquette] {$0,42$};
+	\draw[fleche] (Rd.east)--(Rda.west) node[etiquette,text=red] {$0,83$};
+	\draw[fleche] (Rd.east)--(Rdb.west) node[etiquette,text=red] {$0,17$};
+	\end{tikzpicture}
+	\hfill~
+
+\emph{Remarque :} les deux probabilités en rouge n'étaient pas attendues ici. On peut compléter ces deux branches après avoir répondu à la question \textbf{3.}
+
+\item  $P(B \cap R)=P(B) \times P_B(R)= 0,10 \times 0,84=0,084$.
+
+Dans le contexte de l'exercice, $8,4\%$ de la population est de groupe sanguin B et de rhésus positif.
+
+\item   Les évènements $A$, $B$, $AB$  et $O$ forment une partition de l'univers, donc, d'après la formule des probabilités totales :
+
+\quad $P(R) = P\big(\,A\cap R\big) + P\big(\,B\cap R\big) +  P\big(\,AB\cap R\big) +P\big(\,O\cap R\big) $
+
+D'où :\quad 
+$\begin{aligned}[t] P\big(\,O\cap R\big)&  = P(R)  -P\big(\,A\cap R\big) - P\big(\,B\cap R\big) -  P\big(\,AB\cap R\big) \\
+	&= \np{0,8397} - 0,45\times 0,85 - 0,084 - 0,03 \times 0,82\\
+	& = \np{0,3486}
+\end{aligned}$
+
+Or $P_O(R)=\dfrac{P(O\cap R) }{P(O)}= \dfrac{\np{0,3486}}{0,42}= 0,83$
+
+Ce qui est le résultat donné.
+
+\item Trouver  la probabilité qu'un individu choisi au hasard dans la population française soit donneur universel  revient à calculer la probabilité  $P\left( O\cap \overline{R} \right)$.
+
+$\begin{aligned} P\left( O\cap \overline{R} \right)& = P(O)\times P_{O}\left(\overline{R}\right)\\
+	&= P(O)\times \left(1- P_{O}(R)\right)\\
+	&= 0,42 \times (1 - 0,83)\\
+	&= 0,0714
+\end{aligned}$
+
+La probabilité d'être un donneur universel est bien  de $\np{0,0714}$.
+
+\item
+	\begin{enumerate}
+		\item  On répète 100 fois de manière identique et indépendante une expérience aléatoire à deux issues dont le succès \og la personne est un donneur universel\fg{}  a une probabilité $p=0,0714$.
+
+La variable aléatoire $X$ compte le nombre de succès.
+
+Donc $X$ suit une loi binomiale de paramètres $n=100$ et $p=\np{0,0714}$.
+		\item $P(X \leq 7 ) \approx \np{0,57714}$.
+
+À $10^{-3}$ près, la probabilité  qu'il y ait au plus 7 donneurs universels dans cet échantillon vaut $0,577$.
+		\item  $X$ suit une loi binomiale de paramètres $n=100$ et $p=\np{0,0714}$ donc :
+
+$\begin{aligned}[t] E(X)& =n \times p \\&= 100 \times 0,0714\\&=7,14\end{aligned}$
+	\hfill~
+$\begin{aligned}[t] V(X)& = n \times p \times (1-p)\\& = 100 \times 0,0714 \times (1- 0,714) \\& = \np{6,630204}\\
+	& 	\approx 6,63\quad\text{ à }10^{-2} \text{ près.}
+\end{aligned}$
+\hfill~
+	\end{enumerate}
+\item
+	%	Lors de la semaine nationale du don du sang, une collecte de sang est organisée dans $N$ villes françaises choisies au hasard numérotées $1,2,3, \ldots, N$ oú $N$ est un entier naturel non nul.
+	%
+	%	On considère la variable aléatoire $X_{1}$ qui à chaque échantillon de 100 personnes de la ville 1 associe le nombre de donneurs universels dans cet échantillon. On définit de la même manière les variables aléatoires $X_{2}$ pour la ville $2, \ldots, X_{N}$ pour la ville $N$.
+	%
+	%	On suppose que ces variables aléatoires sont indépendantes et qu'elles admettent la même espérance égale à 7,14 et la même variance égale à 6,63. On considère la variable aléatoire $M_{N}=\dfrac{X_{1}+X_{2}+\cdots+X_{N}}{N}$.
+	\begin{enumerate}
+		\item  La variable aléatoire $M_{N}$ dans le contexte de l'exercice représente le nombre moyen de donneurs universels sur les $N$ collectes de sang organisées.
+
+		\item  $M_N$ est la moyenne empirique de la variable aléatoire $X$ donc :
+		
+$E\left(M_{N}\right)=E(X) =7,14$.
+		\item
+
+$V\left(M_{N}\right)=\dfrac{V(X)}{N}= \dfrac{6,63}{N}$.
+		\item L'évènement \quad $\big\{ 7<M_{N}<7,28 \big\}$\quad revient à \quad $\big\{\big|M_{N} - 7,14\big| < 0,14\big\}$
+
+et \quad $P\Big(\big|M_N - 7,14 \big| < 0,14\Big) = 1 - P\Big(\big|M_{N} - 7,14 \big| \geqslant 0,14\Big)$.
+
+On veut que $1 - P\Big(\big|M_{N} - 7,14 \big| \geqslant 0,14\Big) \geqslant 0,95$
+
+On veut donc que $P\Big(\big|M_N - 7,14 \big| \geqslant 0,14\Big) \leqslant 0,05$
+
+Or, pour tout réel $t > 0$, d'après l'inégalité de Bienaymé-Tchebychev, on a :
+
+$P\Big(\big|M_N-E\big(\,M_N\big)\big| \geqslant t\Big) \leqslant \dfrac{V\big(\,M_N\big)}{t^2}$
+
+Pour $t = 0,14$ on obtient : $ P\Big(\big|M_N-7,14\big| \geqslant 0,14\Big)\leqslant \dfrac{6,63}{ N \times 0,14^2}$.
+
+On veut donc que :\quad $\begin{aligned}[t]
+	\dfrac{\np{16575}}{49 N} \leqslant 0,05 &\iff
+	\dfrac{\np{331500}}{49} \leqslant N \\
+	&\iff \np{6765}+\dfrac{15}{49}\leqslant N
+\end{aligned}$
+
+L'inégalité est donc vraie pour tout entier $N \geqslant \np{6766}$.
+
+La plus petite valeur de $N$ pour laquelle l'inégalité de Bienaymé-Tchebychev permet d'affirmer que $P\left(7<M_{N}<7,28\right) \geqslant 0,95$ est $\np{6766}$.
+
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 2 \hfill 6 points}
+
+\medskip
+
+\subsection*{Partie A: Lectures graphiques}
+
+
+\begin{enumerate}
+\item Le nombre dérivé $f'(1)$ est égal au coefficient directeur de la tangente à $C_{f}$ au point $\mathrm{A}(1 ~;~ 2)$.
+
+La tangente $T_{\mathrm{A}}$ passe par le point $\mathrm{C}(3 ~;~ 0)$ son coefficient directeur est donc égal à $\dfrac{0-2}{3-1}= \dfrac{-2}{2}=-1$.
+
+Donc $f'(1)= - 1$.
+\item  $f'(x)=0$ lorsque la tangente à la courbe est horizontale.
+
+L'équation $f'(x)=0$ admet donc 2 solutions dans l'intervalle $]0 ~;~ 3]$ ce qui correspond à deux extremums de la fonction.
+\item Graphiquement, sur l'intervalle $[0~;~0,5]$ le graphe de la fonction semble concave donc on en déduit :\quad $f''(0,2)~<~0$.
+\end{enumerate}
+
+\subsection*{ Partie B : Étude de la fonction \boldmath $f$\unboldmath}
+
+%On admet dans cette partie que la fonction $f$ est définie sur l'intervalle $]0 ~;~+\infty[$ par
+%
+%\[f(x)=x\left(2(\ln x)^{2}-3 \ln x+2\right)\]
+%
+%où ln désigne la fonction logarithme népérien.
+
+\begin{enumerate}
+\item $2X^{2}-3X + 2 = 0$ est une équation du second degré. Déterminons son discriminant~$\Delta$ :
+
+$\Delta = (-3)^2-4 \times 2 \times 2 = 9-16=-7<0$
+
+Le discriminant est négatif donc cette équation n'admet pas de solution sur $\R$.
+
+$C_{f}$ coupe l'axe des abscisses à l'abscisse $x$ est équivalent à $f(x)=0$ soit
+
+$x\left(2(\ln x)^{2}-3 \ln x+2\right)=~0$~.
+
+Or $x >0$ donc $f(x)=0 \iff 2(\ln x)^{2}-3 \ln x+2 =0$
+
+Posons pour $x > 0$, $X=\ln (x)$, l'équation devient : $2X^2-3X+2=0$  or on vient de démontrer que cette équation n'admet pas de solution sur $\R$ donc l'équation $f(x)=0$ n'admet pas de solution sur $\R$  donc  $C_{f}$ ne coupe pas l'axe des abscisses
+
+	\item
+	$f(x)=x\left(2(\ln x)^{2}-3 \ln x+2 \right)= x\left( \ln x\right)^2 \left( 2 - \dfrac{3}{\ln x}+\dfrac{2}{(\ln x)^2}\right)$.
+
+	On sait  que $\lim\limits_{x\to +\infty }\ln x =+\infty$ donc $\lim\limits_{x\to +\infty }(\ln x)^2 =+\infty$
+
+	d'où, d'une part : $\lim\limits_{x\to +\infty} x(\ln x)^2 = +\infty$
+
+	et, d'autre part  $\begin{cases}  \lim\limits_{x \to +\infty }\frac{3}{\ln x} =0\\
+		\lim\limits_{x\to +\infty } \frac{2}{(\ln x)^2}= 0\end{cases}$  donc, par somme $\lim\limits_{x \to +\infty } 2 - \dfrac{3}{\ln(x)}+\dfrac{2}{(\ln(x))^2} = 2$.
+
+	Et finalement, par produit $\lim\limits_{x \to +\infty } f(x) =+\infty$.
+
+\item
+\begin{enumerate}
+	\item $f'(x)=2(\ln x)^{2} + \ln x - 1$.
+	
+\emph{Non demandé} : $f$ est dérivable comme produit de sommes de fonctions de $x$ dérivables sur $]0~;~+ \infty[$ et sur cet intervalle :
+
+$f'(x) = 2(\ln x)^2 - 3\ln x + 2 + x(4\ln x \times \dfrac 1x - 3\dfrac 1x) =  2(\ln x)^2 - 3\ln x + 2 + 4\ln x - 3  = 2(\ln x)^2 + \ln x - 1$.
+
+On sait que $u$ étant une fonction de $x$ dérivable $\left(u^n\right)' = n u'u^{n-1}$
+
+Donc pour tout $x$ appartenant à $]0~;~ +\infty[$:
+
+$f''(x)= 2 \times 2 \ln x \times \dfrac{1}{x} + \dfrac{1}{x}-0 =\dfrac{1}{x}(4 \ln x + 1)$.
+
+	\item Pour déterminer la convexité de $f$, déterminons le signe de $f''(x)$.
+
+Sur $]0~;~+\infty[$, $\dfrac{1}{x} > 0$ donc $f''(x)$ est du signe de  $4 \ln x+1 $
+
+$\begin{aligned} 4 \ln x+1 =0&  \iff \ln x = -\dfrac{1}{4}\\
+	&\iff x = \e^{-\frac{1}{4}}
+\end{aligned}$
+
+$\begin{aligned} 4 \ln x+1 > 0& \iff \ln x > -\dfrac{1}{4}\\
+			&\iff x > \e^{-\frac{1}{4}}
+\end{aligned}$
+
+Donc $f''(x) \geqslant 0 \iff x \in \left[\e^{-\frac{1}{4}}~;~+ \infty\right[$ : la fonction $f$ est convexe sur cet intervalle.
+
+D'où :
+
+\hfill~\begin{tikzpicture}
+\tkzTabInit[lgt=3,espcl=3]{$x$/0.7,
+	signe de $f''(x)$/0.7}{$0$,$\e^{-\frac{1}{4}}$,$+\infty$}
+	\tkzTabLine{d,-,z,+,}
+\end{tikzpicture}\hfill~
+
+La fonction $f$ est concave sur  l'intervalle $\left]0~;~ \e^{-\frac{1}{4}}\right]$ et convexe sur l'intervalle $\left[ \e^{-\frac{1}{4}}~;~+\infty\right[$.
+
+La valeur exacte de l'abscisse du point d'inflexion est $\e^{-\frac{1}{4}} \approx 0,779$.
+
+		\item La fonction $f$ est convexe sur l'intervalle $\left[ \e^{-\frac{1}{4}}~;~+\infty\right[$
+or $\e^{-\frac{1}{4}} <1$
+
+donc la fonction $f$ est  convexe sur l'intervalle $[1~;~+\infty[$
+
+et donc sur cet intervalle, la courbe $C_{f}$ est au-dessus de toutes ses tangentes, en particulier $T_{\mathrm{B}}$.
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie C : Calcul d'aire}
+
+\begin{enumerate}
+\item L'équation réduite de la tangente  $T_{\mathrm{B}}$ au point d'abscisse $\e$ est : $y= f'(\e)(x-\e )+ f(\e)$
+
+$f'(\e)= 2(\ln \e)^{2} + \ln \e - 1 = 2 \times 1 + 1 - 1 = 2$ ;
+
+$f(\e) = \e \left(2(\ln \e)^{2}-3 \ln e+2 \right)= \e \left(2 \times 1^2- 3 + 2\right)=  \e\times 1= \e$. (Ceci est dans l'énoncé mais pas clairement !)
+
+La tangente $T_{\mathrm{B}}$ a donc pour équation réduite $y=2 x-\e$.
+
+	\item $x \longmapsto x \ln x$ est de la forme $u v'$ avec $\begin{cases}u(x)=\ln x \quad\text { et }  \quad u'(x)=\frac{1}{x} \\ v'(x)=x \quad\text { et } \quad v(x)=\frac{x^2}{2}\end{cases}$
+
+Les fonctions $u$ et $v$ sont continues car dérivables sur $\left[1~;~\e\right]$ et les fonctions $u'$ et $v'$ sont continues sur $\left[1~;~\e\right]$, donc, d'après la formule d'intégration par parties :
+
+$\displaystyle \int_{a}^{b} u(x)v'(x)\, \mathrm{d}x = \Big [u(x)v(x)\strut\Big]_{a}^{b} - \int_{a}^{b} u'(x)v(x) \, \mathrm{d}x$.
+
+d'où
+$\begin{aligned}[t]
+	\int_1^{\e}  x\ln x  \, \mathrm{d}x& =\Big[\ln x \times \dfrac{x^2}{2} \Big]_1^{\e}-\int_1^{\e} \left[\dfrac{1}{x} \times \dfrac{x^2}{2}\right] \, \mathrm{d}x\\
+	& = \left( \ln \e \times \dfrac{\e^2}{2} \right) -\left(\ln 1 \times \dfrac{1^2}{2}\right) - \int_1^{\e} \dfrac{x}{2} \, \mathrm{d}x\\
+	& = 1 \times \dfrac{\e^2}{2}- 0 - \Big[ \dfrac{x^2}{4} \Big]_1^{\e}\\
+	& = \dfrac{\e^2}{2} - \left(\dfrac{\e^2}{4}-\dfrac{1}{4} \right)\\
+	&= \dfrac{2\e^2}{4}- \dfrac{\e^2}{4}+\dfrac{1}{4} \\
+	&= \dfrac{\e^{2}+1}{4}
+\end{aligned}$
+
+	\item On note $\mathcal{A}$ l'aire du domaine hachuré sur la figure, délimité par la courbe $C_{f}$, la tangente $T_{\mathrm{B}}$, et les droites d'équation $x=1$ et $x=\e$.
+
+Sur l'intervalle  $[1~;~\e]$, la courbe $C_{f}$ est au-dessus de la tangente $T_{\mathrm{B}}$ donc  l'aire du domaine hachuré sur la figure, délimité par la courbe $C_{f}$, la tangente $T_{\mathrm{B}}$, et les droites d'équation $x=1$ et $x= \e$ est égale, en unité d'aires,  à $\displaystyle \int_{1}^{\e} [f(x)-2x+\e ]~\mathrm{d} x$.
+
+$\begin{aligned}  \mathcal{A} &= \int_{1}^{\e} [f(x)-2x+\e] ~\mathrm{d} x\\
+	&= \int_{1}^{\e} [2x(\ln x)^{2}-3x \ln x+2x -2x+\e] ~\mathrm{d} x\\
+	&= 2\int_{1}^{\e} x(\ln x)^{2} ~\mathrm{d} x-3 \int_{1}^{\e} x \ln x ~\mathrm{d} x+ \int_{1}^{\e} \e  ~\mathrm{d} x \quad \text {par linéarité de l'intégrale}\\
+	&= 2 \times \dfrac{\e^{2}-1}{4} - 3 \times \dfrac{\e^{2}+1}{4} + \Big[ \e x\Big]_1^{\e}\\
+	&= \dfrac{2\e^2-2-3\e^2-3}{4} + \e^2-\e \\
+	&= \dfrac{-\e^2-5}{4} +\dfrac{ 4\e^2-4\e}{4} \\
+		&= \dfrac{3\e^2-5-4\e}{4}.\\
+	\end{aligned}$.
+
+Soit une aire d'environ 1,57 unités d'aire.
+
+La valeur exacte de $\mathcal{A}$ est $\dfrac{3\e^2-4\e -5}{4} \,\rm{u.a.}$
+\end{enumerate}
+
+\medskip
+
+\section*{Exercice 3 \hfill 4 points}
+
+\medskip
+
+\begin{enumerate}
+	\item \textbf{Affirmation 1 : Vraie.}
+
+	La lecture de la représentation paramétrique donnée indique que la droite représentée :
+	\begin{itemize}
+		\item passe (pour le paramètre $t=0$) par le point de coordonnées $(3 ~;~ 2 ~;~ -1)$, autrement dit par B;
+		\item et qu'elle est dirigée par le vecteur $\vect{u} \begin{pmatrix}-2 \\-1 \\ 3\end{pmatrix}$.
+
+		Comme on a :\quad $\vect{\mathrm{AB}} \begin{pmatrix} 3 - (-1) \\ 2 - 0 \\ -1 - 5\end{pmatrix}$, soit $\vect{\mathrm{AB}} \begin{pmatrix} 4 \\ 2 \\ -6\end{pmatrix}$, on remarque que $\vect{\mathrm{AB}} = -2\vect{u}$, donc la droite dont on a la représentation paramétrique est dirigée par un vecteur colinéaire à $\vect{\mathrm{AB}}$.
+	\end{itemize}
+
+	Ainsi, la représentation paramétrique donnée est celle d'une droite passant par B et dirigée par $\vect{\mathrm{AB}}$ : c'est bien la droite (AB).
+
+	\medskip
+
+	\textbf{Affirmation 2 : Fausse.}
+
+	Comme O est l'origine du repère, on a $\vect{\mathrm{OA}}\begin{pmatrix} -1 \\ 0 \\ 5	\end{pmatrix}$ et $\vect{\mathrm{OB}}\begin{pmatrix} 3 \\ 2 \\ -1	\end{pmatrix}$.
+
+	Ces vecteurs sont clairement non colinéaires, et donc O, A et B définissent bien un plan. Le repère est orthonormal, donc on peut calculer des produits scalaires à l'aide des coordonnées :
+
+	On a bien :\quad $\vect{n} \cdot \vect{\mathrm{OA}} = 5 \times (-1) + (-2) \times 0 + 1 \times 5 = -5 + 0 + 5 = 0$ et $\vect{n}$ est donc bien orthogonal à $\vect{\mathrm{OA}}$,
+
+par contre, on a :\quad $\vect{n} \cdot \vect{\mathrm{OB}} = 5 \times 3 + (-2) \times 2 + 1 \times (-1) = 15 - 4 - 1 = 10 \neq 0$ et $\vect{n}$ n'est donc pas orthogonal à $\vect{\mathrm{OB}}$.
+
+Ainsi, $\vect{n}$ n'est pas orthogonal au plan (OAB), car il n'est pas orthogonal à deux vecteurs définissant une base de ce plan.
+
+	\item \textbf{Affirmation 3 : Fausse.}
+
+Par lecture des représentations paramétriques, les deux droites $d$ et $d'$ sont dirigées respectivement par $\vect{v} \begin{pmatrix} 1 \\-1\\2\end{pmatrix}$ et  $\vect{v'} \begin{pmatrix} 4 \\4\\-6\end{pmatrix}$.
+
+Ces vecteurs sont clairement non colinéaires, donc les droites ne sont pas parallèles (ni confondues, ni strictement parallèles). Elles peuvent donc être soit sécantes, soit non coplanaires.
+
+Cherchons s'il existe un coupe $(k~;~s)$ tel que le point de paramètre $k$ sur $d$ soit confondu avec le point de paramètre $s$ sur $d'$, pour cela, résolvons :
+
+	\[
+	\begin{aligned}
+		\begin{cases}
+			15+k=1+4 s \\
+			8-k=2+4 s \\
+			-6+2 k=1-6 s
+		\end{cases}
+		&\iff \begin{cases}
+			k=-14 + 4 s \\
+			8-(-14 + 4 s)=2+4 s \\
+			-6+2(- 14 + 4 s)=1-6 s
+		\end{cases}\\
+		&\iff \begin{cases}
+			k=-14+4 s \\
+			8+14-4 s=2+4 s \\
+			-6-28+8 s=1-6 s
+		\end{cases}\\
+		&\iff \begin{cases}
+			k=-14+4 s \\
+			8 s=20 \\
+			14 s=35
+		\end{cases}\\
+		&\iff \begin{cases}
+			k=-14+4 s \\
+			s=\frac{20}{8}=\frac{5}{2} \\
+			s=\frac{35}{14}=\frac{5}{2}
+		\end{cases}\\
+		&\iff \begin{cases}
+			s=2,5 \\
+			s=2,5 \\
+			k=-4
+		\end{cases}
+	\end{aligned}
+	\]
+
+Le système a une solution, donc les deux droites ont un point commun, le point qui a comme coordonnées $(11 ~;~ 12 ~;~ -14)$, c'est le point de paramètre $k = -4$ sur $d$ et c'est aussi le point de paramètre $s = 2,5$ sur $d'$.
+
+Elles sont donc sécantes en ce point, et donc sont coplanaires.
+
+\item \textbf{Affirmation 4 : Vraie.}
+
+Le repère est orthonormé, donc par lecture de l'équation de plan, $P$ admet comme vecteur normal $\vect{n'}$ de coordonnées : \quad$\vect{n'} \begin{pmatrix} 1\\-1\\1	\end{pmatrix}$.
+
+Ainsi, la droite $\Delta$, passant par C et orthogonale à $P$ aura pour représentation paramétrique : \quad $\begin{cases} x = 2 + l\\y = -1 - l\\ z= 2 + l\end{cases}\quad$ avec $l\in\R$.
+
+Si on appelle H le projeté orthogonal de C sur $P$, alors $\mathrm{H} = P \cap \Delta$. Donc H sera le point de $\Delta$ dont le paramètre fait que les coordonnées paramétriques vérifient l'équation de $P$.
+
+On résout donc :  \quad $\begin{aligned}[t]
+	(2 + l) - (-1 - l) + (2 + l) + 1 = 0 &\iff 3l + 6 = 0\\
+	&\iff 3l = -6\\
+	&\iff l = -2
+	\end{aligned}$
+
+H est donc le point de paramètre $l = -2$ sur $\Delta$, donc ses coordonnées sont :
+
+$\mathrm{H} (0 ~;~ 1 ~;~ 0)$.
+
+	La distance CH vaut donc : \quad $\begin{aligned}[t]
+		\mathrm{CH} &= \sqrt{(0 - 2)^2 + (1 - (-1))^2 + (0 - 2)^2}\\
+			&=\sqrt{4 + 4 + 4}\\
+			&=\sqrt{4\times 3}\\
+			&=\sqrt{4}\times \sqrt{3}\\
+			&=2\sqrt{3}
+	\end{aligned}$
+
+	La distance entre C et $P$, c'est-à-dire la distance de C à son projeté orthogonal sur $P$ est donc bien égale à $2\sqrt{3}$.
+\end{enumerate}
+
+\medskip
+
+\section*{Exercice 4 \hfill points}
+
+\medskip
+
+\subsection*{Partie A : étude d'un modèle discret}
+
+\begin{enumerate}
+\item Le premier juillet 2025 étant le premier juillet $2024 + 1$, on demande ici de calculer :
+$u_1 = u_{0 + 1} = -0,02u_0^2 + 1,3u_0 = -0,02\times 1^2 + 1,3 \times 1 = 1,3-0,02 = 1,28$.
+
+D'après ce modèle, au premier juillet 2025, la posidonie recouvrera une superficie de \np[ha]{1,28}.
+
+\item On remarque que la fonction $h$ introduite dans la question est la fonction de récurrence de la suite, c'est-à-dire que pour tout entier naturel $n$, on a : $h(u_n)= u_{n+1}$.
+
+Pour tout entier naturel $n$, on pose l'affirmation $P_n$ :\quad \og $1 \leqslant u_n \leqslant u_{n+1} \leqslant 20$.\fg{}
+
+\textbf{Initialisation : } pour $n = 0$, on a, d'après la définition de la suite $u_0 = 1$ et d'après la question précédente $u_1 = 1,28$.
+
+On constate donc que l'affirmation $P_0$ est vraie.
+
+\textbf{Hérédité :} On suppose que, pour un entier naturel $n$, l'affirmation $P_n$ est vraie.
+
+Par hypothèse, on a donc :
+
+$\begin{aligned}[t] 1 \leqslant u_n \leqslant u_{n+1} \leqslant 20
+	&\implies h(1) \leqslant h(u_n) \leqslant h(u_{n+1}) \leqslant h(20)\\
+	&\qquad \qquad \text{car $h$ est supposée croissante sur }[0~;~20]\\
+	&\implies 1,28 \leqslant u_{n+1} \leqslant u_{n+2} \leqslant 18 \quad \text{car } h(1) = 1,28 \text{~ et ~} h(20) = 18.\\
+	&\implies 1 \leqslant u_{n+1} \leqslant u_{n+2} \leqslant 20 \quad \text{car } 1 \leqslant 1,28 \text{~ et ~} 18 \leqslant 20.\\
+	\end{aligned}$
+
+Si $P_n$ est vraie, alors $P_{n+1}$ est donc vraie aussi.
+
+\textbf{Conclusion : } On a établi que la propriété était vraie au rang 0, et que, pour $n$ naturel $n$, \:$P_n$ est vraie alors $P_{n+1}$ l'est aussi, donc d'après le principe de récurrence, on en déduit :
+	\quad
+ $\forall n \in \N,\quad 1 \leqslant u_n \leqslant u_{n+1} \leqslant 20.$
+
+\item D'après la question précédente, on a :
+
+\begin{itemize}
+\item 	$\forall n \in \N,\quad 1\leqslant u_n \leqslant 20$ : \quad la suite est bornée par 1 et 20;
+\item 	$\forall n \in \N,\quad u_n \leqslant u_{n+1}$:\quad la suite est croissante;
+\end{itemize}
+	La suite est donc croissante et majorée, elle est donc convergente, vers une limite $L$.
+
+	Comme la suite est bornée par 1 et 20, on en déduit que la limite $L$ est donc un réel de l'intervalle $[1 ~;~20]$.
+
+	\item La suite $u$ est définie par récurrence, sa fonction de récurrence étant continue (la fonction $h$ est un polynôme de degré 2, donc continue sur son ensemble de définition); la suite est également convergente. D'après le théorème du point fixe, on en déduit que la limite de la suite $(u_n)$ doit être une solution à l'équation $h(x) = x$.
+
+	Résolvons cette équation : \quad
+	$\begin{aligned}[t]
+		h(x) = x
+			&\iff -0,02x^2 +1,3x = x\\
+			&\iff -0,02x^2 + 0,3 x = 0\\
+			&\iff -0,02x \left(x + \dfrac{0,3}{-0,02}\right ) = 0\\
+			&\iff -0,02x (x - 15) = 0\\
+			&\iff x = 0 \text{~ ou bien ~} x = 15\\
+	\end{aligned}$
+
+	L'équation a deux solutions, 0 et 15, et parmi ces deux solutions, seule 15 est dans l'intervalle $[1 ~;~ 20]$, dont on a établi qu'il contient la limite $L$.
+
+	La limite de la suite est donc bien $L = 15$.
+
+	\item \begin{enumerate}
+		\item Puisque la suite converge vers 15, tout intervalle ouvert contenant 15 doit contenir tous les termes de la suite, à partir d'un certain rang.
+
+		L'intervalle $]14 ~;~ +\infty[$ est un tel intervalle, donc il existe un rang $N_0$ à partir duquel les termes de la suite sont dans l'intervalle $]14 ~;~ +\infty[$, et sont donc supérieurs à 14.
+
+		Il existe donc une année à partir de laquelle la posidonie recouvrira une surface dépassant les \np[ha]{14}.
+
+		\item Il s'agit ici d'un algorithme de seuil classique, \texttt{n} et \texttt{u} sont initialisées à 0 et $u_0$ respectivement. Tant que le terme stocké dans la variable \texttt{u} restera inférieur ou égal à 14, alors on mettra à jour ces deux variables pour qu'elles contiennent respectivement l'indice suivant et le terme suivant dans la suite.
+
+		Cela donne :
+
+		\begin{verbatim}
+			def seuil():
+					n=0
+					u=1
+					while u < = 14 :
+							n= n+1
+							u= -0.02*u**2 + 1.3*u
+					return n
+		\end{verbatim}
+
+	\emph{Remarque :} Il y a une légère ambigüité sur l'interprétation de l'expression \og dépassera les 14 hectares\fg{}. On a choisi dans ce corrigé de le comprendre comme \og devenant strictement supérieur à 14 hectares \fg{}.
+
+	Si on interprète comme \og devenant supérieur ou égal à 14 hectares \fg{}, alors la quatrième ligne de l'algorithme devient : \quad \texttt{while u < 14 :}
+	Les deux versions renvoient le même résultat, de toutes façons, car aucun terme de la suite n'est égal à 14.
+
+	L'appel \texttt{seuil()} renvoie ici 18, car $u_{17} \approx 13,8$ et $u_{18} \approx 14,1$. Il faudra donc 18 ans pour que la posidonie recouvre une surface dépassant les 14 hectares.
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie B : étude d'un modèle continu}
+
+\begin{enumerate}
+\item Si on a, pour tout réel positif $t$, \quad$g = \dfrac{1}{f(t)}$, alors pour tout réel $t$ positif, on a :
+
+$g'(t) = \dfrac{-f'(t)}{f(t)^2}$
+
+On aura alors : \quad
+$\begin{aligned}[t]
+		-0,3g(t) + 0,02
+		&= \dfrac{-0,3}{f(t)} + 0,02 \\
+		&= \dfrac{-0,3 + 0,02f(t)}{f(t)}\\
+\end{aligned}$
+
+Et, par ailleurs : \quad
+$\begin{aligned}[t]
+		g'(t)
+		&= \dfrac{-f'(t)}{f(t)^2} \\
+		&= \dfrac{-\big[0,02f(t)(15 - f(t))\big]}{f(t)^2}\quad \text{ car $f$ est solution de }(E_1)\\
+		&= \dfrac{-\big[0,02(15 - f(t))\big]}{f(t)}\quad \text{en simplifiant par } f(t) \\
+		&\qquad\qquad \text{on rappelle que $f$ ne s'annule pas sur $[0~;~ +\infty[$}\\
+		&= \dfrac{- 0,3 + 0,02f(t)}{f(t)}\quad \text{en développant}\\
+		&=- 0,3g(t) + 0,02
+	\end{aligned}$
+
+On constate bien que $g$ est une solution de l'équation différentielle $(E_2)$.
+
+	\item Les solutions de l'équation $(E_2)$ sont, d'après une propriété du cours, les fonctions de la forme :
+	\quad
+	$t \longmapsto C \e^{-0,3t} + \dfrac{-0,02}{-0,3}$,\quad où $C \in \R$.
+
+	C'est-à-dire, les fonctions de la forme \quad
+	$t \longmapsto C \e^{-0,3t} + \dfrac{1}{15}$,\quad où $C \in \R$.
+
+\item Comme on sait que $f(0) = 1$, on en déduit $g(0) = \dfrac{1}{f(0)} = 1$.
+
+Donc \quad
+$\begin{aligned}[t]
+	g(0) = 1
+	&\iff C \e^{-0,3\times 0} + \dfrac{1}{15} = 1\\
+	&\iff C + \dfrac{1}{15} = 1\\
+	&\iff C = 1 - \dfrac{1}{15}\\
+	&\iff C = \dfrac{14}{15}\\
+\end{aligned}$
+
+	La seule fonction solution de $(E_2)$ vérifiant $g(0) = 1$ est donc
+
+	$g : t \longmapsto \dfrac{14}{15} \e^{-0,3t} + \dfrac{1}{15}$.
+
+	On en déduit donc que, pour tout $t$ réel positif, on a :\quad
+	$\begin{aligned}[t]
+		f(t) &=\dfrac{1}{g(t)}\\
+			&= \dfrac{1}{\dfrac{14}{15} \e^{-0,3t} + \dfrac{1}{15}}\\
+			&= \dfrac{15}{14 \e^{-0,3t} + 1}\\
+	\end{aligned} $
+
+	On arrive bien à l'expression annoncée.
+
+	\item On a : \quad $\lim\limits_{t \to +\infty} -0,3t = -\infty$,\quad donc par composition, $\lim\limits_{t \to +\infty} \e^{-0,3t} = \lim\limits_{y\to -\infty} \e^{y} = 0$
+
+Par limite du produit et de la somme, on a alors :\quad $\lim\limits_{t \to +\infty} 14\e^{-0,3t} + 1 =1$.
+
+Finalement, par limite du quotient : \quad $\lim\limits_{t \to +\infty} f(t) = \lim\limits_{t \to +\infty} \dfrac{15}{14\e^{-0,3t} + 1} =15$.
+
+La fonction $f$ tend vers 15 quand $t$ tend vers $+\infty$. Le modèle continu rejoint la conclusion du modèle discret : la posidonie tendra à occuper une surface de 15 hectares.
+
+\item Soit $t$ un réel positif. Résolvons :
+
+$\begin{aligned}
+	f(t) > 14
+		&\iff \dfrac{15}{14\e^{-0,3t} + 1} > 14\\
+		&\iff 15 > 14(14\e^{-0,3t} + 1) \quad \text{car } 14\e^{-0,3t} + 1 > 0\\
+		&\iff 15 > 196 \e^{-0,3t} + 14\\
+		&\iff 1 > 196 \e^{-0,3t}\\
+		&\iff \dfrac{1}{196} > \e^{-0,3t} \quad \text{car } 196 >0\\
+		&\iff \ln\left(\dfrac{1}{196}\right) > -0,3t \quad \text{car ln est strictement croissante sur } \R^+\\
+		&\iff -\ln\left(196\right) > -0,3t \quad \text{par proriété de la fonction ln}\\
+		&\iff \dfrac{\ln(196)}{0,3} < t \quad \text{ car } -0,3 < 0\\
+	\end{aligned}$
+
+L'ensemble des solutions de l'inéquation est donc l'intervalle $\left]\dfrac{\ln(196)}{0,3}~;~+\infty\right[ $.
+
+Comme $ \dfrac{\ln(196)}{0,3}\approx 17,6$, cela signifie qu'il faudra environ 17,6 années (soit 17 ans et un peu plus de 7 mois) pour que la posidonie occupe un espace strictement supérieur à 14 hectares. Là encore, le modèle continu a des conclusions cohérentes avec celles du modèle discret.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,563 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Sujet fourni par : Emmanuelle Acker
+%Tapuscrit : François Kriegk
+%Relecture :
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz,pgfplots,tkz-tab}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3.5cm]{geometry}
+\headheight5 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~~;~~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Amérique du Nord Sujet 2 de secours 22 mai 2025},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage[french]{babel}
+\usepackage[np]{numprint}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\renewcommand\arraystretch{1.}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Corrigé du Baccalauréat spécialité sujet 2 (secours)}
+\lfoot{\small{Amérique du Nord}}
+\rfoot{\small{22 mai 2025}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du baccalauréat Amérique du Nord ~\decofourright\\[7pt]Sujet 2 (secours) 22 mai 2025 \\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+
+\medskip
+
+\textbf{Partie A : Étude de la fonction $\boldsymbol{f}$}
+
+\begin{enumerate}
+\item
+\begin{itemize}
+\item Déterminons la limite quand $x$ tend vers $-\infty$:
+
+$\forall x \in \R$, \quad $f(x) = x\big(\e^{-x} + 2\big) - 1$.
+
+Avec $y = -x$, par composition, on a :\quad $\lim\limits_{x \to -\infty} \e^{-x}= \lim\limits_{y \to +\infty} \e^{y} = +\infty$.
+
+Donc, par limite de la somme : \quad $\lim\limits_{x \to -\infty} \e^{-x} + 2 = +\infty$.
+
+Par limite du produit, il vient : \quad $\lim\limits_{x \to -\infty} x\big(\e^{x} + 2\big) = -\infty$.
+
+Enfin, par limite de la somme : \quad $\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to -\infty} x\big(\e^{-x} + 2\big) - 1 = -\infty$.
+
+\item Déterminons la limite quand $x$ tend vers $+\infty$:
+
+D'après la propriété des croissances comparées : \quad$ \lim\limits_{x \to +\infty} \dfrac{\e^{x}}{x} = +\infty$.
+
+Par limite de l'inverse :\quad$\lim\limits_{x \to +\infty} \dfrac{x}{\e^{x}} = 0$\quad donc $\lim\limits_{x \to +\infty} x\e^{-x} = 0$.
+
+Par ailleurs, 2 étant positif : \quad $\lim\limits_{x \to +\infty}2x-1 = +\infty$.
+
+Par limite de la somme on en déduit :\quad $\lim\limits_{x \to +\infty} f(x) = \lim\limits_{x \to +\infty} x\e^{-x} + 2 x-1 = +\infty$.
+\end{itemize}
+
+\item On a admis que la fonction est dérivable sur $\R$. $f$ est la somme d'une fonction affine et d'un produit de deux fonctions dérivables sur $\R$.
+
+Pour tout réel $x$, on a :
+
+$f'(x) = 1 \times \e^{-x} + x \times \big(-\e^{-x}\big) + 2 = (1 - x)\e^{-x} + 2$.
+
+\item On a admis que $f'$ est dérivable :
+
+Pour tout réel $x$, on a :
+
+$f''(x)=-1 \times \e^{-x} + (1-x) \times \big(- \e^{-x}\big) + 0 = \big(-1 - (1-x)\big)\e^{-x} = (x - 2)\e^{-x}$.
+
+On arrive bien à l'expression annoncée.
+
+\item La fonction exponentielle est à valeurs strictement positives sur $\R$, donc $f''(x)$ est du signe de $(x - 2)$.
+
+\begin{itemize}
+\item Sur l'intervalle $]-\infty ~;~ 2]$, $(x - 2) \leqslant 0$, donc $f''$ est à valeurs négatives et donc $f$ est \textbf{concave} sur $]-\infty ~;~ 2]$.
+\item Sur l'intervalle $[2 ~;~ +\infty[$, $(x - 2) \geqslant 0$, donc $f''$ est à valeurs positives et donc $f$ est \textbf{convexe} sur $[2 ~;~ +\infty[$.
+\end{itemize}
+
+\item 
+\begin{itemize}
+\item Sur l'intervalle $]-\infty ~;~ 2]$, $f$ est concave, donc $f'$ est décroissante.
+\item Sur l'intervalle $[2 ~;~ +\infty[$, $f$ est convexe, donc $f'$ est croissante.
+\end{itemize}
+
+$f'$ atteindra donc un minimum pour $x = 2$. On a :
+
+$f'(2) = (1 - 2)\e^{-2} + 2 = 2 - \e^{-2}$
+
+On peut donc établir le tableau de variations (sans limites, car non attendues ici) de $f'$.
+
+\newpage
+
+\begin{tikzpicture}
+	\tkzTabInit[lgt=4]{$x$/0.7, signe de $f''(x)$/0.7, variations de $f'$/2}
+	{$-\infty$, 2 ,$+\infty$ }
+	\tkzTabLine{,-,z,+,}
+	\tkzTabVar{+/~,-/$2-\e^{-2}$,+/~}
+	\end{tikzpicture}
+
+
+		\item Comme on a $-2< 0$, on en déduit, par croissance de la fonction exponentielle : \quad $\e^{-2} \leqslant \e^{0}$.
+
+$\begin{aligned}
+\e^{-2} \leqslant \e^{0}
+&\implies \e^{-2} \leqslant 1\\
+&\implies -\e^{-2} \geqslant -1\quad \text{car }-1 < 0\\
+&\implies 2-\e^{-2} \geqslant 2-1\\
+&\implies 2-\e^{-2} \geqslant 1\\
+\end{aligned}$
+
+Le minimum de $f'$ est donc un réel supérieur à 1, donc strictement positif.
+
+On en déduit que $f'$ est donc une fonction à valeurs strictement positives sur $\R$, en conséquence, $f$ est effectivement une fonction strictement croissante sur $\R$.
+
+\item $f$ est une fonction \textbf{continue} (car dérivable) et \textbf{strictement croissante} sur $\R$. De plus 0 est une \textbf{valeur intermédiaire} entre $\lim\limits_{-\infty} f = -\infty$ et $\lim\limits_{+\infty} f = +\infty$.
+
+En vertu du corollaire au théorème des valeurs intermédiaires appliqué aux fonctions strictement monotones, on en déduit qu'il existe un unique réel $\alpha$ tel que $f(\alpha)=0$.
+
+Par exploration à la calculatrice, on peut donner pour $\alpha$ l'encadrement au centième près suivant :\quad $0,37 < \alpha < 0,38$.
+
+\item Pour tout $x$ réel, on a :
+
+$f(x) - (2x-1) = x\e^{-x}$.
+
+Comme la fonction exponentielle est  à valeurs strictement positives sur $\R$, on en déduit que cette différence entre l'ordonnée $f(x)$ d'un point sur $C_f$ et celle $2x - 1$ du point partageant la même abscisse sur $\Delta$ est du signe de $x$.
+
+Sur $\R^-$, la différence est donc négative, et on en déduit que la courbe $C_f$ est \textbf{au-dessous} de la droite $\Delta$.
+
+Sur $\R^+$, au contraire, la différence est positive, et donc la courbe $C_f$ est \textbf{au-dessus} de la droite $\Delta$.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B : Calcul d'aire}
+
+\medskip
+
+\begin{enumerate}
+\item Pour tout $x$ réel, on pose : \quad $u'(x) = \e^{-x}$\quad et \quad$v(x) = x$.
+
+On a donc, pour tout $x$ réel :\quad $v'(x) = 1$ \quad et, par exemple : \quad$u(x) = -\e^{-x}$.
+
+$\begin{aligned} \displaystyle
+I_{n}&= \int_{1}^{n} x\e^{x} ~\mathrm{d} x   \\
+	&=\int_{1}^{n} v(x)\times u'(x)  ~\mathrm{d} x\\
+	&= \Big[u(x) \times v(x)\Big]_1^n - \int_{1}^{n} v'(x)\times u(x) ~\mathrm{d} x\quad \text{c'est la formule d'intégration par parties}\\
+	&= \Big[-\e^{-x} \times x\Big]_1^n - \int_{1}^{n} 1\times \big(-\e^{-x}\big) ~\mathrm{d} x\\
+	&= \Big(-n\e^{-n}\Big)-\Big(-\e^{-1}\Big) + \int_{1}^{n} \e^{-x} ~\mathrm{d} x\quad \text{par linéarité de l'intégrale.}\\
+	&= \e^{-1} -n\e^{-n} + \Big[-\e^{-x}\Big]_1^n\\
+	&= \e^{-1} -n\e^{-n} + \Big(-\e^{-n} - \big(-\e^{-1}\big)\Big)\\
+	&= 2\e^{-1} - (n+1)\e^{-n}
+\end{aligned}$
+
+On arrive donc à l'expression : \quad $I_n = 2\e^{-1} - (n+1)\e^{-n}$.
+\item 
+	\begin{enumerate}
+		\item Le domaine décrit est donc situé entre la courbe $C_f$ et la droite $\Delta$, pour les abscisses comprises entre 1 et $n$. Le nombre $n$ étant choisi entier naturel non nul, l'ensemble des abscisses concernées est donc inclus dans $\R^{+}$, où la courbe $C_f$ est au-dessus de la droite $\Delta$, d'après la question \textbf{A. 8.}, c'est-à-dire que :
+
+$\forall x \in [1 ~;~n], \quad 2x - 1 \leqslant f(x)$.
+
+Pour obtenir l'aire de $D_n$, il faut donc intégrer la différence $f(x) - (2x - 1)$, entre $1$ et $n$ (car $1 \leqslant n$).
+
+Comme, pour tout $x$ réel, on a :\quad $f(x) - (2x-1) = x\e^{-x}$, \quad l'aire de $D_n$ (exprimée en unité d'aire) est donc bien égale à $I_n$.
+
+		\item On a, pour tout $n$ entier naturel :\quad $I_n = 2\e^{-1} - (n+1)\e^{-n} = 2\e^{-1} - n\e^{-n} -\e^{-n}$.
+
+Avec le même raisonnement que celui tenu à la question \textbf{A. 1.}, on a :
+
+$\lim\limits_{n\to +\infty} n\e^{-n} = 0$.
+
+On a également :\quad $\lim\limits_{n\to +\infty} \e^{-n} = \lim\limits_{n\to +\infty} \dfrac{1}{\e^{n}} = 0$.
+
+On a donc, par limite de la somme : \quad $\lim\limits_{n \to +\infty} I_n = 2\e^{-1}$.
+
+On est donc dans la situation d'un domaine dont le périmètre tend vers $+\infty$, puisqu'il s'étend sur une amplitude en abscisse qui tend vers $+\infty$, mais dont la surface reste majorée.
+		\end{enumerate}
+	\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 2} \hfill 5 points}
+
+\medskip
+
+\begin{enumerate}
+\item \textbf{Affirmation : Vraie}
+
+Par simple lecture des systèmes de représentation paramétrique, on peut dire que D est dirigée par $\vect{u}\begin{pmatrix}-1\\3\\4\end{pmatrix}$ et D$'$ par $\vect{u'}\begin{pmatrix} 2\\-6\\-8	\end{pmatrix}$.
+
+On remarque que :\quad $\vect{u'} = -2\vect{u}$\quad donc les vecteurs directeurs sont colinéaires, et donc les deux droites sont parallèles entre elles.
+
+\item \textbf{Affirmation : Fausse}
+
+De façon générale, si A, B et C définissent un plan, alors D sera orthogonale au plan (ABC) si et seulement si son vecteur directeur $\vect{u}$ est orthogonal à deux vecteurs non colinéaires du plan, classiquement $\vect{\mathrm{AB}}$ et $\vect{\mathrm{AC}}$.
+
+La \textbf{méthode classique} serait donc de déterminer les coordonnées de ces vecteurs, et d'en faire le produit scalaires avec $\vect{u}$.
+
+Cela donne : \quad $\vect{\mathrm{AB}} \begin{pmatrix}1 - (-2)\\3 - 3\\-4 - 1\end{pmatrix}$ donc $\vect{\mathrm{AB}} \begin{pmatrix}3\\0\\-5\end{pmatrix}$.
+
+On a (avec les coordonnées de $\vect{u}$ déterminées à la question \textbf{1.}) le produit scalaire qui se calcule au moyen des coordonnées (on suppose que le repère est orthonormé).
+
+$\vect{\mathrm{AB}}\cdot\vect{u} = 3\times (-1) + 0 \times 3 + (-5) \times 4 = -23 \neq 0$.
+
+Comme ce produit scalaire n'est pas nul, pas besoin de calculer le second : on peut affirmer que D n'est pas orthogonale à (ABC), car elle n'est pas orthogonale à (AB) qui est une droite du plan (ABC).
+
+Ici, on peut cependant adopter une \textbf{méthode différente} : on repère que les trois points A, B et C partagent la même ordonnée : 3, et sont réputés non alignés, donc le plan ABC est le plan d'équation $y = 3$, et un vecteur normal à (ABC) est le vecteur $\vect{j}$. Comme $\vect{j}$ est clairement non colinéaire à $\vect{u}$, alors on peut en déduire que D n'est pas orthogonale à (ABC).
+\item \textbf{Affirmation : Fausse}
+
+D est dirigée par $\vect{u}\begin{pmatrix}-1\\3\\4\end{pmatrix}$ et $\Delta$ est dirigée par $\vect{u''} \begin{pmatrix}2\\-3\\1\end{pmatrix}$, qui est clairement non colinéaire à $\vect{u}$: les droites ne sont donc pas parallèles. Elles peuvent être soit sécantes, soit non coplanaires.
+
+Pour trancher, cherchons s'il existe un couple de paramètres $(t~;~t')$ tel que le point de paramètre $t$ sur D serait confondu avec le point de paramètre $t'$ sur $\Delta$, autrement dit : s'il existe un point commun aux deux droites.
+
+On résout le système :
+
+$\begin{aligned}
+\begin{cases}
+3-t = -4+2t'\\
+-2+3t = 1 - 3t'\\
+1+4t = 2+t'
+\end{cases} &\iff
+\begin{cases}
+-t = -7+2t'\\
+-3+3t+3t' = 0\\
+-1+4t-t' = 0
+\end{cases}
+\end{aligned}$
+
+$\begin{aligned}
+\begin{cases}
+t = 7-2t'\\
+-3+3(7-2t')+3t' = 0\\
+-1+4(7-2t')-t' = 0
+\end{cases}
+ &\iff
+\begin{cases}
+t = 7-2t'\\
+-3 + 21 - 6t'+3t'=0\\
+-1+28-8t'-t' = 0
+\end{cases}\\
+\end{aligned}$
+
+$\begin{aligned}
+\begin{cases}
+t = 7-2t'\\
+3t' = 18\\
+9t' = 27
+\end{cases}
+&\iff
+\begin{cases}
+t = 7-2t'\\
+t' = 6\\
+t' = 3
+\end{cases}\\
+\end{aligned}$
+
+Les équations du système sont incompatibles, donc le système n'a pas de solution, et les droites D et $\Delta$ n'ont aucun point commun : elle ne sont donc pas sécantes.
+
+\item \textbf{Affirmation : Vraie}
+
+Le point F$(-3 ;-3 ; 3)$ appartient au plan P car ses coordonnées vérifient l'équation du plan, en effet :
+
+$2x_{\mathrm{F}} -3y_{\mathrm{F}}+z_{\mathrm{F}}-6 = 2\times (-3) - 3\times (-3) + 3 - 6 = -6 + 9 + 3 - 6 = 0$.
+
+De plus, $\vect{\mathrm{EF}}$ a pour coordonnées $\begin{pmatrix}-3 - (-5) \\ -3 - 0\\3 - 2\end{pmatrix} = \begin{pmatrix}2\\-3\\1\end{pmatrix}$. Ce vecteur a les même coordonnées que le vecteur normal du plan que l'on peut obtenir par lecture de l'équation de $P$.
+
+Ainsi, la droite (EF) est une droite orthogonale au plan $P$, telle que $\mathrm{F} \in P$, donc F est bien le projeté orthogonal du point E$(-5 ; 0 ; 2)$ sur le plan $P$.
+
+\item \textbf{Affirmation : Fausse}
+
+Par lecture de l'équation de $P'$, celui-ci admet comme vecteur normal le vecteur $\vect{n}\begin{pmatrix}-3\\1\\-a^2\end{pmatrix}$. La droite D est toujours dirigée par $\vect{u}\begin{pmatrix}-1\\3\\4\end{pmatrix}$.
+
+Le produit scalaire $\vect{n}\cdot\vect{u}$ vaut :\quad $\vect{n}\cdot\vect{u} = -3\times (-1) + 1 \times 3 + (-a^2 )\times 4 = 6-4a^2$.
+
+D est parallèle à $P'$ si et seulement si le vecteur directeur de D est un vecteur directeur de $P'$, c'est-à-dire si et seulement si le vecteur directeur de D est orthogonal à un vecteur normal à $P'$.
+
+Autrement dit, D est parallèle à $P'$ si et seulement si $\vect{n}\cdot\vect{u} = 0$ donc si et seulement si $ 6-4a^2 = 0$ c'est à dire $a^2=\dfrac{6}{4}$ soit $ a= \dfrac{\sqrt{6}}{2}$ ou $a=-\dfrac{\sqrt{6}}{2}$
+
+Il  existe donc deux valeurs du paramètre réel $a$ telle que le plan $P'$ d'équation $-3 x+y-a^{2} z+3=0$ soit parallèle à la droite D.
+		\end{enumerate}
+
+
+\medskip
+
+\textbf{\textsc{Exercice 3} \hfill 5 points}
+
+\medskip
+
+\begin{enumerate}
+\item Ici, on interroge une personne au hasard, donc toutes les personnes qui constituent la population du pays ont la même probabilité d'être choisis : c'est une situation d'équiprobabilité et donc les proportions sont assimilables à des probabilités.
+
+On a donc :
+\begin{itemize}
+\item $P(C) = 0,02$, car 2~\% de la population du pays a été contaminée;
+\item $P(V) = 0,9$, car 90~\% de la population a été vaccinée;
+\item $P_C(V) = 0,62$, car 62~\% des personnes contaminées ont été vaccinées.
+\end{itemize}
+
+\item 
+	\begin{enumerate}
+		\item On a :\quad $P(C \cap V) = P(C) \times P_C(V) = 0,02 \times 0,62 = 0,0124$.
+		\item Les évènements $C$ et $\overline{C}$ partitionnent l'univers, donc, d'après la formule des probabilités totales :
+
+$P(V) = P(C \cap V) + P\big(\,\overline{C}\cap V\big) \iff P\big(\,\overline{C} \cap V\big) = P(V) -
+ P(C \cap V)$
+
+On a donc : \quad $P\big(\,\overline{C} \cap V\big) = P(V) - P(C \cap V) = 0,9 - 0,0124 = \np{0,8876}$
+	\end{enumerate}
+\item Pour compléter l'arbre de probabilité, il nous faut $P_{\overline{C}}(V)$.
+
+Par définition :\quad $P_{\overline{C}}(V) = \dfrac{P\big(\,\overline{C} \cap V\big)}{P\big(\,\overline{C}\,\big)} = \dfrac{0,8876}{1 - P(C)}=\dfrac{0,8876}{0,98} \approx 0,9057$ au dix-millième près.
+
+Et donc : \hfill~
+\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+% Styles (MODIFIABLES)
+\tikzstyle{fleche}=[->,>=latex,thick]
+\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+% Dimensions (MODIFIABLES)
+\def\DistanceInterNiveaux{4.5}
+\def\DistanceInterFeuilles{0.9}
+% Dimensions calculées (NON MODIFIABLES)
+\def\NiveauA{(0)*\DistanceInterNiveaux}
+\def\NiveauB{(1)*\DistanceInterNiveaux}
+\def\NiveauC{(2)*\DistanceInterNiveaux}
+\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$C$};
+\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$V$};
+\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{V}$};
+\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{C}$};
+\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$V$};
+\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{V}$};
+% Arcs (MODIFIABLES : Styles)
+\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$0,02$};
+\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,62$};
+\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,38$};
+\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$0,98$};
+\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$0,9057$};
+\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$0,0943$};
+\end{tikzpicture}
+\hfill~
+
+\item Par définition :\quad $P_V(C) = \dfrac{P(V \cap C)}{P(V)} = \dfrac{0,0124}{0,9} \approx 0,0138$.
+
+Dans le contexte de l'exercice, cela signifie qu'environ 1,38~\% des personnes vaccinées ont été contaminées par le virus.
+
+\item
+	\begin{enumerate}
+		\item \og Parmi les personnes non contaminées, il y a dix fois plus de personnes vaccinées que de personnes non vaccinées.\fg{}.
+
+Cette affirmation est \textbf{fausse}, car un peu exagérée, parmi les personnes non contaminées, environ 90,57~\% d'entre elles sont vaccinées, quand 9,43~\% d'entre elles ne le sont pas, mais le décuple de 9,43~\% est 94,3~\%, qui est donc supérieur à 90,57~\%.
+
+Il y a $\dfrac{90,57}{9,43}\approx 9,6$ fois plus de personnes vaccinées que non vaccinées parmi les personnes non contaminées.
+
+		\item \og Plus de 98~\% de la population vaccinée n'a pas été contaminée.\fg{}
+
+Cette affirmation est \textbf{vraie}, car on a calculé qu'environ 1,38~\% des personnes vaccinées ont été contaminées par le virus, donc, par complémentaire, cela implique qu'environ 98,62~\% des personnes vaccinées n'ont pas été contaminées. Il est donc correct de dire que c'est plus de 98~\%.
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item 
+\begin{itemize}
+\item On a une épreuve aléatoire à deux issues. On qualifie de succès l'évènement $C$, de probabilité $p = 0,02$;
+\item Cette épreuve est répétée $n =20$ fois pour constituer l'échantillon de 20 personnes. La répétition étant assimilable à des tirages successifs avec remise, on peut dire que les répétitions sont identiques et indépendantes;
+\item La variable aléatoire $X$ compte le nombres de personnes contaminées, donc le nombre de succès, dans l'échantillon.
+\end{itemize}
+
+Ces trois éléments garantissent que $X$ suit la loi binomiale, de paramètres $n = 20$ et $p = 0,02$.
+
+		\item La probabilité que 4 personnes exactement soient contaminées dans ce groupe de 20 personnes est :
+
+			$P(X = 4) = \displaystyle \binom{20}{4}\times 0,02^4 \times 0,98^{20 - 4} = \np{4845}\times 0,02^4 \times 0,98^{16} \approx 5,6\times 10^{-4}$
+
+Finalement, avec les consignes d'arrondi : \quad $P(X = 4) \approx 0,0006$
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 4} \hfill 5 points}
+
+\medskip
+
+L'objectif de cet exercice est d'étudier la suite $\left(u_{n}\right)$ définie pour tout entier naturel $n$ par :
+
+\[\left\{\begin{array}{l}
+u_{0}=0 \\
+u_{1}=\dfrac{1}{2} \\
+u_{n+2}=u_{n+1}-\dfrac{1}{4} u_{n}
+\end{array}\right.\]
+
+\medskip
+
+\textbf{Partie A : Conjecture}
+
+\medskip
+
+\begin{enumerate}
+\item Voici le tableau complété (on peut calculer rapidement les termes à la main, puis vérifier à la calculatrice) :
+
+\begin{center}
+\begin{tabularx}{0.8\linewidth}{*{7}{|>{\centering\arraybackslash}X}|}\hline
+		$n$ & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+		$u_{n}$ \rule{0pt}{18pt}& 0 & $\dfrac{1}{2}$ & $\dfrac{1}{2}$ & $\dfrac{3}{8}$ & $\dfrac{1}{4}$ & $\dfrac{5}{32}$ \\ [7pt]\hline
+\end{tabularx}
+\end{center}
+
+\item Par exploration à la calculatrice, les termes de la suite semblent décroitrent, tout en restant strictement positifs, on a $u_{100}\approx8\times 10^{-29}$, et $u_{1000}\approx9\times 10^{-299}$.
+
+On suppose que la suite converge vers 0.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B : Étude d'une suite auxiliaire}
+
+\medskip
+
+\begin{enumerate}
+\item On a : \quad$w_{0} = u_1 - \dfrac{1}{2}u_0 = \dfrac{1}{2} - \dfrac{1}{2}\times 0 = \dfrac{1}{2}$.
+\item On va établir la relation de récurrence de $(w_n)$. Soit $n$ un entier naturel.
+
+$\begin{aligned}
+	w_{n+1} &= u_{(n+1) + 1} - \dfrac{1}{2} u_{(n+1)} \quad \text{en appliquant la définition de $w$ au rang }(n+1)\\
+	&= u_{n+2} - \dfrac{1}{2}u_{n+1}\\
+	&=\left(u_{n+1} - \dfrac{1}{4}u_n\right)	- \dfrac{1}{2}u_{n+1}\quad\text{en appliquant la relation de récurrence de }u. \\
+	&=\dfrac{1}{2}u_{n+1} - \dfrac{1}{4}u_n\\
+	&=\dfrac{1}{2}\left(u_{n+1} - \dfrac{1}{2}u_n\right) \\
+	&=\dfrac{1}{2}w_n\quad \text{en appliquant la définition de $w$ au rang }n\\
+\end{aligned}$
+
+Ainsi, on a : \quad $\forall n \in \N,\quad w_{n+1} = \dfrac{1}{2}w_n$.
+
+Cette relation de récurrence établit que $(w_n)$ est une suite géométrique, de raison $q = \dfrac{1}{2}$, et de premier terme $w_0 = \dfrac{1}{2}$.
+
+\item Puisque la suite est géométrique, on a la propriété classique :
+
+$\forall n \in \N,\quad w_n = w_0 \times q^n = \dfrac{1}{2} \times \left(\dfrac{1}{2}\right)^n = \left(\dfrac{1}{2}\right)^{n+1}$.
+\item Soit $n$ un entier naturel. On reprend la définition de $(w_n)$ :
+
+$\begin{aligned}
+	w_n = u_{n+1} - \dfrac{1}{2}u_n&\iff
+	\left(\dfrac{1}{2}\right)^{n+1} = u_{n+1} - \dfrac{1}{2}u_n\quad \text{d'après l'expression explicite de }w_n\\
+	&\iff u_{n+1}=\left(\dfrac{1}{2}\right)^{n+1}+\dfrac{1}{2} u_{n}
+\end{aligned}$
+
+On arrive bien à la relation de récurrence demandée.
+
+\item Pour tout $n$ entier naturel, on pose : $P_n$ l'affirmation : \og $u_n = n\left(\dfrac{1}{2}\right)^{n}$\fg{}.
+
+\textbf{Initialisation :} On a d'une part $u_0 = 0$ et, d'autre part : $0\times\left(\dfrac{1}{2}\right)^0 = 0\times 1 = 0 $.
+
+L'affirmation est donc vraie au rang 0.
+
+\textbf{Hérédité :} Pour un entier naturel $n$ donné, on suppose que la propriété $P_n$ est vraie, c'est-à-dire : $u_n = n\left(\dfrac{1}{2}\right)^n$.
+
+On a : \quad
+$\begin{aligned}[t]
+u_{n+1} &= \left(\dfrac{1}{2}\right)^{n+1} + \dfrac{1}{2}u_n \quad \text{d'après la relation de récurrence de la question \textbf{B. 4}}\\
+	& = \left(\dfrac{1}{2}\right)^{n+1} + \dfrac{1}{2}\times n\left(\dfrac{1}{2}\right)^{n}\quad\text{par hypothèse de récurrence}\\
+	& = \left(\dfrac{1}{2}\right)^{n+1} + n\left(\dfrac{1}{2}\right)^{n+1}\\
+	& = \left(\dfrac{1}{2}\right)^{n+1}\times\big(1 +n\big)\\
+	u_{n+1}&=(n+1)\left(\dfrac{1}{2}\right)^{n+1} \quad \text{c'est l'affirmation }P_{n+1}
+\end{aligned}$
+
+\textbf{Conclusion :} L'affirmation $P_0$ est vraie, et, pour tout entier naturel $n$, la véracité de l'affirmation $P_n$ est héréditaire, donc, par principe de récurrence :
+
+$\forall n \in \N,\quad u_n = n\left(\dfrac{1}{2}\right) ^{n}$.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie C : Étude de la suite \boldmath$(u_{n})$\unboldmath}
+
+\medskip
+
+\begin{enumerate}
+\item Soit $n$ un entier naturel non nul, donc supérieur ou égal à 1 :
+
+$\begin{aligned}
+			u_{n+1} - u_n &= (n+1)\left(\dfrac{1}{2}\right)^{n+1} - n\left(\dfrac{1}{2}\right)^{n}\quad \text{d'après la question \textbf{B. 5.}}\\
+	&= (n+1)\left(\dfrac{1}{2}\right)^{n+1} - n\left(\dfrac{1}{2}\right)^{n+1} \times 2\\
+	&= \left(\dfrac{1}{2}\right)^{n+1} \times\big((n+1) -2n \big) \\
+	&= \left(\dfrac{1}{2}\right)^{n+1} \times\big(1-n\big) \\
+\end{aligned}$
+
+La différence $u_{n+1} - u_n$ est égale au produit de deux nombres de signe contraire, car, pour $n$ entier naturel supérieur ou égal à 1 :
+\begin{itemize}
+			\item $\left(\dfrac{1}{2}\right)^{n+1}$ est positif strictement;
+			\item $(1 - n)$ est négatif ou nul
+\end{itemize}
+
+La différence $u_{n+1} - u_n$ est donc négative ou nulle pour tout $n$ supérieur ou égal à 1, on en déduit donc que la suite $(u_{n})$ est décroissante à partir du rang $n=1$.
+
+\item L'expression du terme général de la suite $(u_n)$ permet d'affirmer que la suite est minorée par 0, car chaque terme est le produit de $n$, entier naturel, donc positif et de $\left(\dfrac{1}{2}\right)^{n}$, strictement positif, car $\dfrac{1}{2}$ est strictement positif.
+
+De plus, la suite est décroissante, à partir du rang $n= 1$.
+
+La suite est donc décroissante (à partir du rang $n=1$) et minorée par 0 : on en déduit qu'elle converge, vers une limite $\ell$ dont on sait que $\ell \geqslant0$.
+
+\item On admet que la limite de la suite $\left(u_{n}\right)$ est solution de l'équation : $\ell=\ell-\dfrac{1}{4} \ell$.
+
+Résolvons cette équation :\quad 
+$\begin{aligned}[t]
+	\ell=\ell-\dfrac{1}{4} \ell
+	&\iff \ell = \dfrac{3}{4}\ell\\
+	&\iff \ell - \dfrac{3}{4}\ell = 0\\
+	&\iff \dfrac{1}{4}\ell = 0\\
+	&\iff \ell = 0\quad \text{car } \dfrac{1}{4}\neq 0\\
+\end{aligned}$
+
+L'équation ayant une unique solution, puisque la limite doit être une solution de l'équation, on a donc la limite de la suite $\left(u_{n}\right)$ qui est 0, l'unique solution de l'équation.
+
+Cela vient confirmer notre conjecture de la \textbf{partie A}.
+	\end{enumerate}
+\end{document}

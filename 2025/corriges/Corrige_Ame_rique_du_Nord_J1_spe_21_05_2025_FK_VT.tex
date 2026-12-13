@@ -1,0 +1,708 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[french]{babel}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Corrigé : Valérie Tamboise et François Kriegk
+%Relecture : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz,pgfplots}
+\usepackage{tkz-tab}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight5 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~~;~~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Amérique du Nord Sujet 1 21 mai 2025},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\renewcommand\arraystretch{1.}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Amérique du Nord}}
+\rfoot{\small{21 mai 2025}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Amérique du Nord 21 mai 2025~\decofourright\\[7pt]  Sujet 1\\[7pt] CORRIGÉ DE L'ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\textbf{\textsc{Exercice 1} \hfill 6 points}
+
+\medskip
+
+\textbf{Partie A}
+
+	\medskip
+
+	\begin{enumerate}
+		\item Puisqu'on s'intéresse à une connexion au hasard, on est en situation d'équiprobabilité, et les proportions annoncées dans l'énoncé sont assimilables à des probabilités.
+
+Cela donne l'arbre pondéré ci-dessous :
+
+	%:-+-+-+- Engendré par : http://math.et.info.free.fr/TikZ/Arbre/
+	\begin{center}
+	% Racine à Gauche, développement vers la droite
+	\begin{tikzpicture}[xscale=1,yscale=1]
+% Styles (MODIFIABLES)
+\tikzstyle{fleche}=[->,>=latex,thick]
+\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+% Dimensions (MODIFIABLES)
+\def\DistanceInterNiveaux{3}
+\def\DistanceInterFeuilles{0.75}
+% Dimensions calculées (NON MODIFIABLES)
+\def\NiveauA{(0)*\DistanceInterNiveaux}
+\def\NiveauB{(1)*\DistanceInterNiveaux}
+\def\NiveauC{(2)*\DistanceInterNiveaux}
+\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+
+\node[noeud] (R) at ({\NiveauA},{(2.5)*\InterFeuilles}) {};
+\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$A$};
+\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$S$};
+\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{S}$};
+\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$B$};
+\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$S$};
+\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{S}$};
+\node[noeud] (Rc) at ({\NiveauB},{(4.5)*\InterFeuilles}) {$C$};
+\node[feuille] (Rca) at ({\NiveauC},{(4)*\InterFeuilles}) {$S$};
+\node[feuille] (Rcb) at ({\NiveauC},{(5)*\InterFeuilles}) {$\overline{S}$};
+% Arcs (MODIFIABLES : Styles)
+\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$0,25$};
+\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,9$};
+\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,1$};
+\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$0,15$};
+\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$0,8$};
+\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$0,2$};
+\draw[fleche] (R.east)--(Rc.west) node[etiquette] {$0,6$};
+\draw[fleche] (Rc.east)--(Rca.west) node[etiquette] {$0,85$};
+\draw[fleche] (Rc.east)--(Rcb.west) node[etiquette] {$0,15$};
+\end{tikzpicture}
+\end{center}
+%:-+-+-+-+- Fin
+
+-%Version pstree : imparfaite
+%\psset{treemode=R, levelsep=3cm, treesep=0.65cm, arrows=->}
+%
+%		\newpsobject{fleche}{arrows}{->,arrowsize=0.15,linewidth=0.8pt}
+%		\newpsobject{etiquette}{nodeputpos}{pos=0.5,fillstyle=solid,fillcolor=white,framesep=3pt}
+%
+%		\pstree{\Tcircle[fillstyle=none]{}}{
+%			\pstree{\Tcircle[fillstyle=none]{$A$}~[etiquette]{$\dots$}}
+%				{\Tcircle[fillstyle=none]{$S$}~[etiquette]{$\dots$}
+%				\Tcircle[fillstyle=none]{$\overline{S}$}~[etiquette]{$\dots$}}
+%			\pstree{\Tcircle[fillstyle=none]{$B$}~[etiquette]{$\dots$}}
+%				{\Tcircle[fillstyle=none]{$S$}~[etiquette]{$\dots$}
+%				\Tcircle[fillstyle=none]{$\overline{S}$}~[etiquette]{$\dots$}}
+%			\pstree{\Tcircle[fillstyle=none]{$C$}~[etiquette]{$\dots$}}
+%				{\Tcircle[fillstyle=none]{$S$}~[etiquette]{$\dots$}
+%				\Tcircle[fillstyle=none]{$\overline{S}$}~[etiquette]{$\dots$}}
+%		}
+
+\item La probabilité que la connexion soit stable et passe par le serveur B est $P(S \cap B)$.
+
+$P(S \cap B) = P(B) \times P_B(S) = 0,15 \times 0,8 = 0,12$.
+
+\item De même :
+
+$P\left(C \cap \overline{S}\right) = P(C) \times P_C\left(\overline{S}\right) = 0,6 \times 0,15 = 0,09$.
+
+Cela signifie que 9~\% des connexions à distance de l'entreprise sont des connexions transitant via le serveur C et qui sont instables.
+
+\item Les évènements $A$, $B$ et $C$ forment une partition de l'univers, donc, d'après la formule des probabilités totales, on a :
+
+$\begin{aligned}
+P(S) &= P(A) \times P_A(S)+ P(B) \times P_B(S) + P(C) \times P_C(S)\\
+&= 0,25 \times 0,9 + 0,15 \times 0,8 + 0,6 \times 0,85 \\
+&= 0,225 + 0,12 + 0,51\\
+&= 0,855
+\end{aligned}$
+
+La probabilité de l'évènement $S$ est donc bien $P(S)=0,855$.
+
+\item La probabilité demandée est $P_S(B)$.
+Par définition, on a :
+
+$P_S(B) = \dfrac{P(S\cap B)}{P(S)} = \dfrac{0,12}{0,855} = \dfrac{8}{57}\approx \np{0,1403}$.
+
+La probabilité que la connexion ait transité par le serveur B, sachant qu'elle est stable est d'environ 0,140, au millième près.
+\end{enumerate}
+
+\newpage
+
+\textbf{Partie B}
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Les éléments suivants ne sont pas nécessaires, puisqu'on admet que $X$ suit une loi binomiale :
+
+\begin{itemize}
+\item Chaque connexion est vue comme une expérience aléatoire à deux issues : le succès \og la connexion est instable \fg{}, de probabilité $p$
+
+$p = P\left(\overline{S}\right) = 1-0,855 = 0,145$;
+\item cette épreuve est répétée $n = 50$ fois, de façon supposée identique et indépendante, puisque la constitution de l'échantillon est réputée assimilable à un tirage avec remise;
+\item $X$ est la variable aléatoire qui compte le nombre de succès, c'est-à-dire le nombre de connexions instables, sur ces 50 répétitions.
+\end{itemize}
+
+Donc $X$ suit la loi binomiale de paramètres $n = 50$ et $p = 0,145$.
+
+		\item La probabilité qu'au plus huit connexions soient instables est $P(X \leqslant 8)$.
+
+Avec la calculatrice, on a : $P(X \leqslant 8) \approx \np{0,7044}$,
+donc la probabilité qu'au plus huit connexions soient instables est $0,704$ arrondie au millième.
+	\end{enumerate}
+
+\item
+	\begin{enumerate}
+		\item Puisque $X_n$ suit la loi binomiale de paramètres $n=50$ et $p = 0,145$, pour tout entier naturel $k$ inférieur ou égal à $n$, on aura :
+
+$P(X_n = k) = \displaystyle \binom{n}{k} \times 0,145^k \times 0,855^{n-k}$.
+
+L'évènement \og au moins une connexion de cet échantillon est instable\fg{} est l'évènement contraire de \og aucune connexion de cet échantillon n'est instable\fg{}, autrement dit $\left\{X = 0\strut \right\}$.
+
+Ainsi : $p_n = 1 - P(X_n = 0) = 1 - \displaystyle \binom{n}{0} \times 0,145^0 \times 0,855^{n-0} = 1 - 0,855^n$.
+
+\item Résolvons, pour $n$ entier naturel :
+
+$\begin{aligned}
+p_n \geqslant 0,99
+&\iff 1 - 0,855^{n} \geqslant 0,99\\
+&\iff  - 0,855^{n} \geqslant -0,01\\
+&\iff 0,855^{n} \leqslant 0,01\quad \text{car } -1<0\\
+&\iff \ln\left(0,855^{n}\right) \leqslant \ln(0,01) \quad \text{car ln est croissante sur }\R^{*+}\\
+	&\iff n\ln\left(0,855\right) \leqslant \ln(0,01)\\
+	&\iff n \geqslant \dfrac{\ln(0,01)}{\ln\left(0,855\right)} \quad \text{car } 0,855 <1 \text{ donc }\ln\left(0,855\right) < 0\\
+\end{aligned}$
+
+Or $\dfrac{\ln(0,01)}{\ln\left(0,855\right)} \approx 29,4$, donc c'est à partir de $n = 30$ que l'on a une probabilité $p_n$ supérieure ou égale à 0,99.
+\end{enumerate}
+
+\item 
+	\begin{enumerate}
+		\item Puisque $X_n$ suit la loi binomiale de paramètres $n$ et $0,145$, alors l'espérance de $X_n$ est, par propriété : $E(X_n) = np = 0,145n$.
+
+On a ensuite $F_n = \dfrac{1}{n} \times X_n$,
+
+donc, par linéarité de l'espérance : $E(F_n) = \dfrac{1}{n} E(X_n) = \dfrac{1}{n}\times 0,145n = 0,145$.
+
+On admet que $V\left(F_{n}\right)=\dfrac{\np{0,123975}}{n}$.
+
+		\item Écrivons l'inégalité de Bienaymé-Tchebychev pour la moyenne empirique $F_n$, avec une précision $t = 0,1$ :
+
+$\begin{aligned}
+P\left(\left|F_{n}-E(F_n)\right| \geqslant t\right) \leqslant \dfrac{V(F_n)}{t^2}
+	&\implies P\left(\left|F_{n}- 0,145\right| \geqslant 0,1\right) \leqslant \dfrac{~\dfrac{\np{0,123975}}{n}~}{0,1^2}\\
+	&\implies P\left(\left|F_{n}-0,145\right| \geqslant 0,1\right) \leqslant \dfrac{\np{0,123975}}{n}\times \dfrac{1}{0,01}\\
+	&\implies P\left(\left|F_{n}-0,145\right| \geqslant 0,1\right) \leqslant \dfrac{12,3975}{n}\\
+				&\implies P\left(\left|F_{n}-0,145\right| \geqslant 0,1\right) \leqslant \dfrac{12,5}{n}\\
+	& \qquad \text{car } \np{12,3975} < 12,5
+\end{aligned}$
+
+On a donc bien l'inégalité annoncée.
+
+		\item Si on étudie un échantillon de \np{1000} connexions et que l'on constate que pour cet échantillon $F_{\np{1000}}=0,3$, alors on a $0,3 - 0,145 = 0,155$ : cette conduite de l'expérience réalise l'évènement $\Big\{ \left|F_{\np{1000}} - 0,145\strut \right| \geqslant 0,1\Big\}$.
+
+D'après la question précédente, la probabilité de cet évènement est inférieure ou égale à $\dfrac{12,5}{\np{1000}} = \np{0,0125}$, il est donc hautement probable que les serveurs dysfonctionnent, car si la modélisation (basée sur un fonctionnement normal des serveurs) est fiable, une telle fréquence est très peu probable.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 2} \hfill 5 points}
+
+\medskip
+
+Pour cet exercice, on admet que les deux suites $\left(a_n\right)$ et $\left(u_n\right)$ sont bien définies, ce qui équivaut à admettre que les termes de la suite $(u_n)$ sont tous différents de $-2$ (pour que la suite $\left(u_n\right)$ soit bien définie) et de $1$ (pour que $\left(a_n\right)$ soit bien définie).
+
+\begin{enumerate}
+\item On a : $u_{1} = \dfrac{2u_0 + 1}{ u_0 + 2} = \dfrac{2\times 2 + 1}{2 + 2 } = \dfrac{5}{4} = 1,25$.
+\item 
+	\begin{enumerate}
+		\item On a : $a_{0} = \dfrac{u_0}{u_0 -1} = \dfrac{2}{2 - 1} = 2$
+
+et $a_{1} = \dfrac{u_1}{u_1 - 1} = \dfrac{1,25}{1,25-1} = \dfrac{1,25}{0,25} = 5$.
+		\item Soit $n$ un entier naturel.
+
+On a, d'une part :\quad
+	$\begin{aligned}[t]
+a_{n+1} &= \dfrac{u_{n+1}}{u_{n+1}-1} = \dfrac{\dfrac{2u_n + 1}{u_n + 2}}{\dfrac{2u_n + 1}{u_n + 2} - 1} = \dfrac{\dfrac{2u_n + 1}{u_n + 2}}{\dfrac{2u_n + 1}{u_n + 2} - \dfrac{u_n + 2}{u_n + 2}}\\
+	&=\dfrac{\dfrac{2u_n + 1}{u_n + 2}}{\dfrac{2u_n + 1- u_n - 2}{u_n + 2}} = \dfrac{2u_n + 1}{u_n + 2} \times \dfrac{u_n+2}{u_n -1}\\
+	&=\dfrac{2u_n + 1}{u_n-1}
+	\end{aligned}$
+
+et, d'autre part :\quad
+	$\begin{aligned}[t]
+	3a_{n}-1 &= 3\times \dfrac{u_n}{u_n-1} - 1 = \dfrac{3 u_n}{u_n-1} - \dfrac{u_n-1}{u_n-1} = \dfrac{3u_n - (u_n - 1)}{u_n-1}\\
+	&=\dfrac{2u_n + 1}{u_n-1}
+	\end{aligned}$
+
+On constate donc bien que, pour tout entier naturel $n$, $a_{n+1}=3 a_{n}-1$.
+
+\textbf{Autre méthode :}
+
+Soit $n$ un entier naturel.
+
+$\begin{aligned}[t]
+a_{n+1} & = \dfrac{u_{n+1}}{u_{n+1}-1}  =  \dfrac{u_{n+1}-1+1}{u_{n+1}-1}
+= 1+ \dfrac{1}{u_{n+1}-1}\\
+& = 1 + \dfrac{1}{\dfrac{2u_n + 1}{u_n + 2} - \dfrac{u_n + 2}{u_n + 2}} 
+= 1 + \dfrac{1}{\dfrac{2u_n + 1}{u_n + 2}}\\
+	& = 2+ \dfrac{u_n+2}{u_n -1} -1 \\
+	& = \dfrac{2 ( u_n-1) + u_n+2}{u_n -1} -1 
+	= \dfrac{2 u_n-2 + u_n+2}{u_n -1} -1\\
+	& = \dfrac{3u_n}{u_n-1} - 1\\
+	& = 3a_{n}-1
+\end{aligned}$
+
+\item Posons, pour tout entier naturel $n$ supérieur ou égal à 1, l'affirmation $P_n$ :
+
+\hfill~\og $a_{n} \geqslant 3n - 1$\fg{}.\hfill
+
+\emph{Initialisation :} On a calculé $a_1 = 5$ et donc on a bien $5 \geqslant 3\times 1 - 1 = 2$.
+
+L'affirmation $P_1$ est donc vraie.
+
+\emph{Hérédité :} Soit $n$ un entier naturel non nul. On suppose que l'affirmation $P_n$ est vraie, c'est-à-dire que $a_n \geqslant 3n-1$.
+
+Par hypothèse de récurrence, on a :
+
+$ \begin{aligned}[t]
+a_n \geqslant 3n-1
+	&\implies 3a_n \geqslant 3(3n-1) \quad \text{car } 3 > 0 \\
+	&\implies 3a_n -1 \geqslant 9n - 3 - 1\\
+	&\implies a_{n+1} \geqslant 9n-4 \quad \text{ d'après la question \textbf{2. b.} } 3an -1 = a_{n+1}\\
+	&\implies a_{n+1} \geqslant 3 n + 6n + 3 - 7\\
+	&\implies a_{n+1} \geqslant 3 (n+1) + 6k - 7\\
+	&\implies a_{n+1} \geqslant 3 (n+1) - 1 + 6n - 6\\
+	&\implies a_{n+1} \geqslant 3 (n+1) - 1 + 6(n-1)\\
+	&\implies a_{n+1} \geqslant 3 (n+1) - 1 \quad \text{car } 6(n-1)\geqslant0\\
+\end{aligned}$
+
+Si, pour un entier $n$ naturel non nul (ce qui garantit $(n-1) \geqslant 0$), $P_n$ est vraie, alors $P_{n+1}$ est vraie également.
+
+\emph{Conclusion :} L'affirmation $P_1$ est vraie, et, pour tout entier naturel non nul $n$, la véracité de l'affirmation est héréditaire : d'après le principe de récurrence, on en déduit que pour tout entier naturel non nul $n$, on a : $a_n \geqslant 3n - 1$.
+
+\item Comme $3>0$, on a : $\lim\limits_{n \to +\infty} 3n - 1 = +\infty$.
+
+Par comparaison, puisque pour tout $n$ non nul, on a $a_n \geqslant 3n-1$, on en déduit que la suite $(a_n)$ diverge vers $+\infty$.
+\end{enumerate}
+
+\item 
+	\begin{enumerate}
+		\item Soit $n$ un entier naturel.
+
+$\begin{aligned}
+a_n = \dfrac{u_n}{u_n - 1}
+&\iff a_n \times (u_n - 1) = u_n \quad \text{car } u_n - 1 \neq 0 \\
+&\iff a_n \times u_n - a_n - u_n = 0\\
+&\iff (a_n - 1) \times u_n - a_n = 0\\
+&\iff (a_n - 1) \times u_n = a_n\\
+&\iff u_{n}=\dfrac{a_{n}}{a_{n}-1}
+\end{aligned}$
+
+Pour la dernière étape, la division par $a_n - 1$ est légitime, puisque $a_n$ est un quotient de deux nombres différents, car le dénominateur est égal au numérateur moins 1, donc $a_n$ ne peut pas être égal à 1, donc $a_n - 1$ est non nul.
+
+Ainsi, on a bien exprimé $u_n$ en fonction de $a_n$ avec la relation annoncée dans le question.
+
+		\item Avec les questions \textbf{2. a.} on a $a_0 = 2$ et avec \textbf{2. c.}, pour $n$ naturel non nul, on a $a_n \geqslant 3n - 1 > 0$.
+
+Ainsi, pour tout entier naturel $n$, $a_n$ est non nul.
+
+On déduit donc de la question précédente que, pour tout $n$ naturel, on a : $u_n = \dfrac{a_n}{a_n -1} = \dfrac{1}{1 - \dfrac{1}{a_n}}$.
+
+Enfin, puisque $(a_n)$ diverge vers $+\infty$, par limite du quotient, on a : $\lim\limits_{n \to +\infty}~\dfrac{1}{a_n}~=~0$,
+
+puis, par limite de la somme $\lim\limits_{n \to +\infty} 1 - \dfrac{1}{a_n} = 1$,
+
+enfin, par limite du quotient : $\lim\limits_{n\to +\infty} u_n = \lim\limits_{n\to +\infty}\dfrac{1}{1-\dfrac{1}{a_n}} = 1$.
+
+La suite $\left(u_{n}\right)$ converge donc vers 1.
+	\end{enumerate}
+\item Puisqu'on admet que la suite $\left(u_{n}\right)$ est décroissante, cela signifie que la suite est minorée par sa limite et donc que pour tout entier naturel $n$, on a $u_n \geqslant 1$ donc $u_n - 1 \geqslant 0$.
+	\begin{enumerate}
+		\item Cette fonction python initialise la variable \texttt{u} à 2, ce qui est la valeur de $u_0$ et la variable \texttt{n} à 0, ce qui est l'indice correspondant.
+
+Puis, à chaque exécution de la boucle \texttt{while}, \texttt{u} se voit affecter le terme suivant dans la suite $(u_n)$ et \texttt{n} se voit affecter l'entier suivant, donc l'indice correspondant au terme dont la valeur est stockée dans la variable \texttt{u}.
+
+Cette boucle \texttt{while} tourne tant que l'écart entre le terme stocké dans la variable \texttt{u} et la limite 1 est strictement supérieur à la valeur \texttt{p}, qui est l'argument choisi pour invoquer la fonction.
+
+Les valeurs \texttt{n} et \texttt{u} renvoyées par l'appel de la fonction \texttt{algo(p)} correspondent donc respectivement à l'indice et à la valeur du premier terme de la suite pour lequel l'écart entre le terme et la limite de la suite est inférieur ou égal à la valeur \texttt{p} choisie.
+
+		\item On parcourt la suite à la calculatrice, et on constate que $u_5 \approx \np{1,0027}$, donc $u_5 - 1 > 0,001$ et $u_6 \approx \np{1,0009}$, donc $u_6 - 1 \leqslant 0,001$.
+
+La valeur de $n$ pour $p=0,001$ est donc 6 (et la valeur renvoyée pour \texttt{u} est donc une valeur approchée de $u_6$).
+
+On peut aussi programmer la fonction python sur la calculatrice et faire l'appel \texttt{algo(0.001)}, qui renvoie \texttt{(6, \np{1.000914913083257})}
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 3} \hfill 4 points}
+
+\medskip
+
+\textbf{Affirmation 1 : Vraie}
+
+$(d)$ est dirigée par le vecteur $\vect{u}\begin{pmatrix}-2\\0\\-6\end{pmatrix}$ et l'axe des ordonnées par $\vect{\jmath}$ de coordonnées $\begin{pmatrix} 0\\1\\0\end{pmatrix}$.
+
+Les deux droites ont des vecteurs directeurs non colinéaires (ils sont même orthogonaux) donc les droites ne sont ni parallèles, ni confondues.
+
+L'axe des ordonnées passe par l'origine du repère, de coordonnées $(0~;~0~;~0)$ et est dirigé par $\vect{\jmath}$ donc une représentation paramétrique de l'axe des ordonnées est :
+\[\left\{\begin{array}{l c l}
+x&=&0 \\
+y&=&0 + s \\
+z&=&0
+\end{array} \quad, \text { où } s \in \R\right.\]
+
+$(d)$ et l'axe des ordonnées seront donc coplanaires si et seulement si ces deux droites sont sécantes, c'est-à-dire si et seulement si le système suivant a une solution :
+
+$\begin{aligned}
+\left\{\begin{array}{lcl}
+3-2t&=&0 \\
+-1&=&s\\
+2-6t&=&0
+\end{array}\right.
+	&\iff
+\left\{\begin{array}{lcl}
+2t&=&3 \\
+6t&=&2
+\end{array}\right.
+	&\iff
+\left\{\begin{array}{lcl}
+t&=&1,5 \\
+s&=&-1\\
+t&=&\dfrac{1}{3}
+\end{array}\right.
+\end{aligned}$
+
+Le système n'admet pas de solution, donc les droites n'ont pas de point commun.
+
+Les droites ne sont ni parallèles, ni confondues, ni sécantes, par élimination, elles sont donc non coplanaires.
+
+\bigskip
+
+\textbf{Affirmation 2 : Vraie}
+
+Soit $\mathcal{Q}$  plan passant par A et orthogonal à la droite $(d)$.
+
+$(d)$ est dirigée par le vecteur $\vect{u}\begin{pmatrix}-2\\0\\-6\end{pmatrix}$
+
+$\vect{u}\begin{pmatrix}-2\\0\\-6\end{pmatrix}$ est donc un vecteur normal au plan $\mathcal{Q}$  et donc aussi $\vect{n} \begin{pmatrix} 1\\0\\3 \end{pmatrix}$ car $\vect{u}$ et $\vect{n}$ sont colinéaires et non nuls.
+
+Le plan $\mathcal{Q}$ admet donc une équation de la forme $x+ 0y + 3z + d = 0$ avec $d \in \R$. 
+
+De plus, le point A appartient au plan $\mathcal{Q}$ donc $x_{\mathrm{A}}+3z_{\mathrm{A}}+d=0$ soit $3 +3\times (-2) +d=0$.
+
+On a donc $d = -3 + 6 = 3$.
+
+Une équation cartésienne du plan passant par A et orthogonal à la droite $(d)$  est donc : $x+3 z+3=0$.
+
+\bigskip
+
+\textbf{Affirmation 3 : Fausse}
+
+Afin de déterminer l'angle $\widehat{\mathrm{BAC}}$ nous allons déterminer le produit scalaire $\vect {\mathrm{AB}} \cdot \vect {\mathrm{AC}}$
+
+Déterminons tout d'abord les coordonnées du point C :
+
+C est un point de $(d)$, il existe donc un réel $t$ tel que  : $\left\{\begin{array}{l}
+x_{\mathrm{C}}=3-2t \\
+y_{\mathrm{C}}=-1 \\
+z_{\mathrm{C}}=2-6t
+\end{array} \right.$
+
+Or C est le point d'abscisse 2, on  a donc $x_{\mathrm{C}}=2$ d'où  $\begin{aligned}[t] 3-2t=2 & \iff 1= 2t \\ & \iff t=\dfrac12\end{aligned}$.
+
+On a donc $z_{\mathrm{C}}=2- 6\times \dfrac{1}{2}= 2-3=-1$
+
+Les coordonnées du point C sont donc $(2~;~-1~;~-1)$.
+
+On peut donc calculer les coordonnées des vecteurs $\vect{\mathrm{AB}}$ et $\vect{\mathrm{AC}}$ : 
+
+$\vect{\mathrm{AB}}\begin{pmatrix}x_\mathrm{B} -x_\mathrm{A} \\ y_\mathrm{B}-y_\mathrm{A}\\z_\mathrm{B}-z_\mathrm{A}\end{pmatrix}$ c'est-à-dire $\vect{\mathrm{AB}}\begin{pmatrix}2 \\ -1\\1\end{pmatrix}$ 
+\quad de même : $\vect{\mathrm{AC}}\begin{pmatrix}-1 \\ 2\\1\end{pmatrix}$
+
+Nous sommes dans un repère orthonormé, nous avons donc :
+
+$\vect {\mathrm{AB}} \cdot \vect {\mathrm{AC}}= 2 \times (-1) + (-1) \times 2 + 1 \times 1 = -3$ 
+
+Calculons les normes des vecteurs $\vect{\mathrm{AB}}$ et $\vect{\mathrm{AC}}$ :
+
+$\left\|\vect {\mathrm{AB}}\right\|^2=2^2+(-1)^2+1^2=6$, donc, comme une norme est positive $\left\|\vect {\mathrm{AB}}\right\|=\sqrt{6}$.
+
+$\left\|\vect {\mathrm{AC}}\right\|^2=(-1)^2+2^2+1^2=6$, donc, de même :
+$\left\|\vect {\mathrm{AC}}\right\|=\sqrt{6}$.
+
+Or $\vect {\mathrm{AB}} \cdot \vect {\mathrm{AC}}=\mathrm{AB} \times \mathrm{AC} \times \cos\left(\widehat{\mathrm{BAC}}\right)$
+
+on en déduit donc que :\quad $- 3 =\sqrt{6} \times \sqrt{6} \times \cos \left(\widehat{\mathrm{BAC}}\right)$,
+
+soit \quad$\cos \left(\widehat{\mathrm{BAC}}\right)=\dfrac{-3}{\sqrt{6}\sqrt{6}}= -\dfrac{3}{6}= -\dfrac{1}{2}$
+
+et donc une mesure, exprimée en radian, de l'angle géométrique
+$\widehat{\mathrm{BAC}}$ est $\dfrac{2\pi}{3}$.
+
+\bigskip
+
+\textbf{Affirmation 4 : Vraie}
+
+Déterminons les coordonnées du point H.
+
+H est le projeté orthogonal du point B sur la plan $\mathcal{P}$, c'est donc l'intersection du plan $\mathcal{P}$ et de la droite $\Delta$ orthogonal au plan $\mathcal{P}$ passant par le point B.
+
+Le vecteur $\vect{u'}\begin{pmatrix}1\\0\\3\end{pmatrix}$ est un vecteur normal au plan $\mathcal{P}$, c'est donc un vecteur directeur de la droite $\Delta$.
+
+De plus le point B$(5~;~-4~;~-1)$ appartient à la droite $\Delta$, une représentation paramétrique de la droite $\Delta$ est donc :
+\[\left\{\begin{array}{lcr}
+x&=&\phantom{-}5+t \\
+y&=&-4 + 0t \\
+z&=&-1+3t
+\end{array} \quad, \text { où } t \in \R\right.\]
+
+L'intersection entre la droite $\Delta$ et le plan $\mathcal{P}$ donne l'équation en la variable $t$ :
+
+$\begin{aligned} (5+t)+3(-1+3t)-7=0 &\iff 5 + t- 3 + 9t - 7 = 0\\
+	& \iff 10t=5\\
+	& \iff t=\dfrac{1}{2}
+\end{aligned}$
+
+Le point H d'intersection entre la droite $\Delta$ et $\mathcal{P}$ est le point de paramètre  $ t=\dfrac{1}{2}$ dans la représentation paramétrique de la droite $\Delta$.
+
+Il a comme coordonnées :\quad$\mathrm{H}\left(5 + \dfrac{1}{2}~;~-4~;~-1 + 3 \times\dfrac{1}{2}\right)$ soit $\mathrm{H}\left(\dfrac{11}{2}~;~-4~;~\dfrac{1}{2}\right)$.
+
+On a donc : $\vect{\mathrm{BH}}\begin{pmatrix}\frac{1}{2}\\0\\\frac{3}{2}\end{pmatrix}$
+
+d'où : $\left\|\vect {\mathrm{BH}}\right\|^2=\left(\dfrac{1}{2}\right)^2+0^2+\left(\dfrac{3}{2}\right)^2=\dfrac{1}{4}+\dfrac{9}{4}=\dfrac{10}{4}$, donc $\left\|\vect {\mathrm{BH}}\right\|=\sqrt{\dfrac{10}{4}}=\dfrac{\sqrt{10}}{2}$.
+
+La distance BH est égale à $\dfrac{\sqrt{10}}{2}$.
+
+\textbf{\textsc{Exercice 4} \hfill 5 points}
+
+%\medskip
+%
+%La \textbf{partie C} est indépendante des parties \textbf{A} et \textbf{B}.
+%
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+%	On donne ci-dessous, dans un repère orthogonal, les courbes $\mathcal{C}_{1}$ et $\mathcal{C}_{2}$, représentations graphiques de deux fonctions définies et dérivables sur $\R$. L'une des deux fonctions représentées est la fonction dérivée de l'autre. On les notera $g$ et $g’$.
+
+\begin{enumerate}
+\item  La fonction dont la courbe représentative est la courbe $\mathcal{C}_{1}$ est décroissante sur $]-\infty~;~-2]$ et sur $[1~;~+\infty[$, et croissante sur $[-2~;~1]$.
+
+La fonction dont la courbe représentative est la courbe $\mathcal{C}_{2}$ est négative sur
+
+{$]-\infty~;~-2]$} et sur $[1~;~+\infty[$, et positive sur $[-2~;~1]$.
+
+Les variations d'une fonction étant déterminées par le signe de sa dérivée, on peut en déduire que la courbe $\mathcal{C}_{1}$ est la courbe représentative de la fonction $g$ et la courbe $\mathcal{C}_{2}$ est la courbe représentative de la fonction $g'$.
+
+
+\item L'équation réduite de la tangente à la 
+courbe représentative de la fonction $g$ au point d'abscisse 0 est : $y = g'(0)(x - 0)+ g(0)=g'(0)x+g(0)$.
+
+La courbe $\mathcal{C}_{1}$ coupe l'axe des ordonnées au point de coordonnées $(0~;~1)$ donc $g(0)~=~1$.
+
+La courbe $\mathcal{C}_{2}$ coupe l'axe des ordonnées au point de coordonnées $(0~;~2)$ donc $g'(0)~=~2$.
+
+L'équation réduite de la tangente à la courbe représentative de la fonction $g$ au point d'abscisse 0 est donc $y = 2x + 1$.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+%	On considère $(E)$ l'équation différentielle $y+y’=(2 x+3) \e^{-x}$, où $y$ est une fonction de la variable réelle $x$.
+
+\begin{enumerate}
+\item $f_{0}$ est dérivable sur $\R$ comme produit de fonctions dérivables sur $\R$. 
+
+Pour tout réel $x$ :\quad
+$\begin{aligned}[t] f_0'(x) & = \left(2x+3\right) \times \e^{-x}+ \left(x^2+3x\right)\times (-\e^{-x})\\
+	& = \left(2x+3-x^2-3x\right)\e^{-x}\\
+	& =\left(-x^2-x+3\right)\e^{-x}
+\end{aligned}$.
+
+Pour tout réel $x$ on a donc :
+
+$\begin{aligned} f_0(x)+f_0'(x)& = \left(x^{2}+3 x\right) \e^{-x}+\left(-x^2-x+3\right)\e^{-x}\\
+	& = \left(x^{2}+3 x-x^2-x+3\right)\e^{-x}\\
+	&=\left(2 x+3\right)\e^{-x}
+\end{aligned}$ 
+
+La fonction $f_{0}$  est une solution particulière de l'équation différentielle $(E)$.
+
+	\item  $\left(E_{0}\right): y+y’=0 \iff y'=- y$
+
+Les solutions sont donc les fonctions de la forme $x \longmapsto C\e^{-x}$, $C\in R$
+
+	\item $(E)$ est une équation différentielle de la forme $y'=ay+f$, avec $f_0$ une solution particulière, les solutions sont donc les fonctions : \quad $x\longmapsto C\e^{-x } + f_0(x)$ avec $C\in\R$. (c'est à dire les fonctions $x\longmapsto  \left(x^{2}+3 x+C\right) \e^{-x} $  avec $C\in\R$.)
+	\item La fonction $g$ décrite dans la \textbf{partie A} est une solution de l'équation différentielle $(E)$, il existe donc un réel $C$ tel que 
+pour tout réel $x$, $g(x)= \left(x^{2}+3 x+C\right) \e^{-x} $.
+
+Or $g(0)=1$ donc $1=(0+0+C)\e^0=C$
+
+L'expression de la fonction $g$ est donc : $g(x)= \left(x^{2}+3 x+1\right) \e^{-x} $.
+	\item La courbe admet exactement deux points d'inflexion si et seulement si la dérivée seconde de la fonction s'annule exactement deux fois en changeant de signe.
+
+Soit $f$ une solution de l'équation différentielle $(E)$.
+
+Il existe un réel $C$ tel que pour tout réel $x$, $f(x)= \left(x^{2}+3 x+C\right) \e^{-x}$. 
+
+Déterminons la dérivée $f'$ et la dérivée seconde $f''$ de $f$. 
+
+$\begin{aligned}
+f'(x) & = \left(2x+3\right) \times \e^{-x}+ \left(x^2+3x+C\right)\times (-\e^{-x})\\
+	& = \left(2x+3-x^2-3x-C\right)\e^{-x}\\
+	& =\left(-x^2-x+3-C\right)\e^{-x}
+\end{aligned}$.
+
+et
+
+$\begin{aligned}
+f''(x) & = \left(-2x-1\right) \times \e^{-x}+ \left(-x^2-x+3-C\right)\times (-\e^{-x})\\
+	& = \left(-2x-1+x^2+x-3+C\right)\e^{-x}\\
+	& =\left(x^2-x-4+C\right)\e^{-x}
+	\end{aligned}$.
+
+Une fonction exponentielle est strictement positive sur $\R$ donc $f''(x)$ est du signe de $x^2-x-4-C$.
+
+Un polynôme du second degré s'annule deux fois en changeant de signe  si et seulement si son discriminant est strictement positif.
+
+Calculons le discriminant:
+
+$\Delta = (-1)^2 -4 \times 1 \times (-4+C) = 1+16- 4C = 17 - 4C$
+
+La courbe admettra donc exactement deux points d'inflexion si $17- 4C > 0$ c'est à dire $C < \dfrac{17}{4}$.
+
+Les solutions de l'équation différentielle $(E)$ dont la courbe admet exactement deux points d'inflexion sont donc les fonctions de la forme :
+
+$x\longmapsto \left(x^{2}+3 x+C\right) \e^{-x} $ avec $C < \dfrac{17}{4}$.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie C}
+
+\medskip
+
+%	On considère la fonction $f$ définie pour tout nombre réel $x$ par :
+%
+%	$$
+%	f(x)=\left(x^{2}+3 x+2\right) \e^{-x}
+%	$$
+
+\begin{enumerate}
+\item $f(x)=\left(x^{2}+3 x+2\right) \e^{-x} = \dfrac{x^2}{\e^x}+3 \dfrac{x}{\e^x} + \dfrac{2}{\e^x}$
+
+$\lim\lim\limits_{x\to +\infty }\e^x= +\infty$ donc, par inverse, $\lim\limits_{x\to +\infty }\dfrac{1}{\e^x}=0$
+
+Par croissances comparées : pour tout entier $n$ non nul, $\lim\limits_{x\to +\infty} \dfrac{x^n}{\e^x}= 0$
+		
+Donc par produit et par somme, $\lim\limits_{x \to +\infty} \dfrac{x^2}{\e^x}+3 \dfrac{x}{\e^x} + \dfrac{2}{\e^x} = 0$
+\item 
+	\begin{enumerate}
+		\item Pour tout nombre réel $x$, 
+$\begin{aligned}[t] f’(x)& =\left(2x+3\right) \e^{-x} + \left(x^2+3x+2\right)\left(-\e^{-x}\right)\\
+	& = \left( 2x+3-x^2-3x-2\right)\e^{-x}\\
+	& = \left(-x^2-x+1\right)\e^{-x}
+\end{aligned}$.
+\item Une fonction exponentielle est strictement positive sur $\R$ donc $f'(x)$ est du signe du polynôme du second degré $-x^2-x-1$. 
+
+$\Delta=(-1)^2-4 \times (-1)\times 1= 1+4=5>0$
+
+Le polynôme admet donc deux racines : 
+
+$x_1= \dfrac{1+\sqrt{5}}{-2}= \dfrac{-1-\sqrt{5}}{2}$ \quad et \quad $x_2= \dfrac{1-\sqrt{5}}{-2}= \dfrac{-1+\sqrt{5}}{2}$
+
+Le coefficient dominant est positif on en déduit donc :
+
+%$f'(x)$ est négative sur $\left] -\infty ; \dfrac{-1-\sqrt{5}}{2}\right[$ et sur $\left] \dfrac{-1+\sqrt{5}}{2}; +\infty \right[$. Elle est positive  sur $\left] \dfrac{-1-\sqrt{5}}{2}; \dfrac{-1+\sqrt{5}}{2} \right[$.
+
+%\hfill~
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.2,espcl=3]{$x$/0.7,
+signe de $f'(x)$/0.7,
+variations de $f$/2}{$-\infty$,$x_1$,$x_2$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,}
+\tkzTabVar{+/$+\infty$,-/$f(x_1)$,+/$f(x_2)$,-/$0$}
+\end{tikzpicture}\hfill~
+
+La fonction $f$ est décroissante sur $\left] -\infty~;~\dfrac{-1-\sqrt{5}}{2}\right[$ et sur $\left] \dfrac{-1+\sqrt{5}}{2}~;~ +\infty \right[$.
+
+Elle est croissante sur $\left]\dfrac{-1-\sqrt{5}}{2}~;~\dfrac{-1+\sqrt{5}}{2}\right[$.
+	\end{enumerate}
+\item Une fonction exponentielle est strictement positive sur $\R$ donc $f(x)$ est du signe du polynôme du second degré $x^2 + 3x + 2$.
+
+Pour tout réel $x$ : $x^2+3x+2 =(x + 2)(x + 1)$
+
+Les racines sont donc $-2$ et $- 1$.
+
+De plus le coefficient dominant est positif donc $x^2+3x+2$ est positif, entre autre, sur l'intervalle $]-1~;~ +\infty[$ et donc sur l'intervalle $[0~;~+\infty[$.
+
+La fonction $f$ est donc positive sur l'intervalle $[0~;~+\infty[$.
+
+\item La fonction $f$ est positive sur l'intervalle $[0~;~+\infty[$ donc sur $[0~;~\alpha]$ donc l'aire $\mathcal{A}(\alpha)$, exprimée en unité d'aire, du domaine du plan délimité par l'axe des abscisses, la courbe $\mathcal{C}_{f}$ et les droites d'équation $x=0$ et $x=\alpha$ est égale à $\displaystyle  \int_0^{\alpha}f(x) \,\rm{d} x$.
+
+$\begin{aligned} \mathcal{A}(\alpha) & = \displaystyle  \int_0^{\alpha}f(x) \,\rm{d} x\\
+	& = {\left[ F(x) \right]}_0^{\alpha}\\
+	& = F(\alpha)-F(0)\\
+	&= \left( -\alpha^2-5\alpha-7\right)\e^{-\alpha}+ 7
+\end{aligned}$
+
+L'aire cherchée est égale à $ \left( -\alpha^2-5\alpha-7\right)\e^{-\alpha}+7$ unités d'aire.
+
+\end{enumerate}
+\end{document}

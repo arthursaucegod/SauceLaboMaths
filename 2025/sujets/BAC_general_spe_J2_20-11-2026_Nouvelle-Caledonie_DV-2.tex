@@ -1,0 +1,460 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : Sébastien Dibos
+% relecture : Denis Vergès
+% figures TikZ :
+% figures pstricks :
+% modifications :
+% Remerciements :
+% version 0 : 2026-11-15
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécessite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Terminale, Série spécialité J2},
+    pdftitle = {Baccalauréat épreuve de spécialité (terminale)  -- Voie générale -- Session 2026},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  tabsize=4
+}
+  % usage (exemple)
+  %\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}} 
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%---------------------------------------------------------
+% Réglage entête, pied de page
+%---------------------------------------------------------
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Sujet J2}
+\lfoot{\small{Nouvelle--Calédonie}}
+\rfoot{\small{20 novembre 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+%---------------------------------------------------------
+% Titre
+%---------------------------------------------------------
+\begin{center}
+{\Large \textbf{\decofourleft~ Baccalauréat épreuve de spécialité (terminale) ~\decofourright\\[8pt]  J2 -- Nouvelle--Calédonie -- 20 novembre 2026 }}
+\end{center}
+
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+
+%---------------------------------------------------------
+% code LaTeX de l'épreuve
+%---------------------------------------------------------
+
+\needspace{10\baselineskip}
+% saut de page si moins de 10 lignes disponibles
+
+\section*{Exercice 1 \hfill 5 points}
+
+\begin{center} \emph{Les trois parties peuvent être traitées de façon indépendante}\end{center}
+
+Une mission spatiale s'intéresse aux traces de vie microbienne sur la planète Mars.
+
+Pour cela, elle réalise des forages. Lorsqu'un forage permet de détecter une trace
+potentielle de vie microbienne, on dit que le forage est fructueux.
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+Pour réaliser les forages, la mission spatiale utilise parfois des instruments conçus
+par le CNES (Centre National d'Etudes Spatiales).
+
+On dispose des informations suivantes :
+
+\begin{itemize}[label=$\bullet~$]
+\item 60\,\% des forages utilisent des instruments conçus par le CNES, et parmi eux,
+18\,\% sont fructueux;
+\item sur l'ensemble de tous les forages, 12\,\% sont fructueux.
+\end{itemize}
+
+On choisit un forage au hasard et on considère les évènements suivants :
+
+\begin{description}
+\item[ ] $C$ : « le forage utilise un instrument conçu par le CNES » ;
+\item[ ] $F$: « le forage est fructueux ».
+\end{description}
+
+\medskip
+
+\begin{enumerate}
+\item L'arbre pondéré ci-dessous représente la situation.
+
+Recopier cet arbre et compléter les pointillés.
+
+\begin{center}
+
+{\psset{treemode=R, treesep=0.8cm, nodesep=2.5pt, levelsep=2.5cm, nrot=:U}
+\pstree{\Tp}{%
+    \pstree{\TR{$C$}\naput{$\dots$}}{%
+            \TR{$F$}\naput{$\dots$}
+            \TR{$\overline{F}$}\nbput{$\dots$}}
+     \pstree{\TR{$\overline{C}$}\nbput{$\dots$}}{%
+            \TR{$F$}
+            \TR{$\overline{F}$}}}}
+    \end{center}
+
+\item Déterminer la probabilité que le forage utilise un instrument conçu par le CNES
+et qu'il soit fructueux.
+\item Montrer que la probabilité $P\left(\overline{C} \cap F\right)$ est égale à $0,012$.
+\item Un ingénieur affirme que la probabilité qu'un forage soit fructueux est six fois
+plus importante lorsque le forage utilise un instrument conçu par le CNES
+que lorsque ce n'est pas le cas.
+
+Cette affirmation est-elle exacte ?
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+Les forages réalisés par la mission spatiale sont entreposés dans un laboratoire.
+
+Un étudiant choisit, au hasard, dans ce laboratoire, un échantillon de 20 forages.
+
+\smallskip
+
+On note $X$ la variable aléatoire qui compte le nombre de forages de cet échantillon
+qui sont fructueux.
+
+\smallskip
+
+On rappelle que, pour un forage donné, la probabilité qu'il soit fructueux est égale
+à $0,12$.
+
+\medskip
+
+\begin{enumerate}
+\item On admet que la variable aléatoire $X$ suit une loi binomiale.
+
+Donner ses paramètres.
+\item Déterminer la probabilité, arrondie au millième, qu'au moins 10\,\% des forages de
+cet échantillon soient fructueux.
+\item On note $n$ un entier naturel.
+
+On considère désormais un échantillon aléatoire de $n$ forages.
+
+Déterminer la valeur minimale de $n$ pour que la probabilité qu'il y ait au moins un
+forage fructueux au sein de l'échantillon soit supérieure ou égale à $0,999$.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie C}
+
+\medskip
+
+On considère deux forages : un forage \no 1 et un forage \no 2.
+
+On suppose que les coûts respectifs, en euros, de ces forages peuvent être
+modélisés par deux variables aléatoires indépendantes 
+$C_1$, et $C_2$ ayant la même espérance, notée $\mu$, et le même écart-type, noté $\sigma$.
+
+On donne $\mu = \np{1000}$ et $\sigma = \sqrt{\np{5000}}$.
+
+On note $C$ la variable aléatoire définie par $C = C_1 + C_2$.
+
+\medskip
+
+\begin{enumerate}
+\item Montrer que l'écart-type de la variable aléatoire $C$ est égal à $100$.
+\item En appliquant l'inégalité de Bienaymé-Tchebychev, montrer que la probabilité que
+la somme des coûts des deux forages soit comprise entre \np{1800} et \np{2200} (en euros) est
+supérieure ou égale à $0,75$.
+\end{enumerate}
+
+\newpage
+
+\section*{Exercice 2 \hfill 5 points}
+
+\begin{center} \emph{Les deux parties peuvent être traitées de façon indépendante}\end{center}
+
+Dans l'espace muni d'un repère orthonormé on considère les points
+
+\begin{center}A(1~;~0~;~1),\quad B(2~;~2; 3),\quad C( 1~;~0~;~2),\quad D(1~;~1~;~3)\quad et \quad E(3~;~2~;~1).\end{center}
+
+On considère la droite $\Delta$ de représentation paramétrique
+
+\[\left\{\begin{array}{l c r}
+x& = &4t - 3\\
+y&=&5t - 5 \\
+z& =& t + 1
+\end{array}\right. \quad (t \in \R).\]
+
+On note $\vect{u}$ le vecteur de coordonnées $\begin{pmatrix}2\\- 2\\1 \end{pmatrix}$
+
+\textbf{Partie A}
+
+\medskip
+
+\begin{enumerate}
+\item Vérifier que le point C appartient à la droite $\Delta$.
+\item On considère le plan $P$ ayant pour équation $x - 3 = 0$.
+
+Montrer que la droite $\Delta$ coupe le plan $P$ en un point F dont on déterminera les
+coordonnées.
+\item Montrer que le vecteur $\vect{u}$ est un vecteur normal au plan (ABD).
+
+En déduire une équation cartésienne du plan (ABD).
+\item Montrer que le point E appartient au plan (ABD).
+\item Les droites (AB) et (DE) sont-elles sécantes ?
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+On considère une sphère $S$ de centre $\Omega\left(\dfrac32~;~\dfrac32~;~\dfrac32\right)$ et de rayon $\dfrac{\sqrt 2}{2}$.
+
+On considère le point H de coordonnées $\left(\dfrac32~;~1~;~2\right)$.
+
+\medskip
+
+\begin{enumerate}
+\item Vérifier que le point H appartient à la droite (AB) et à la sphère $S$.
+\item Montrer que le point H est le seul point commun à la droite (AB) et à la sphère $S$ .
+\end{enumerate}
+
+\newpage
+
+\section*{Exercice 3 \hfill 5 points}
+
+Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse. Chaque
+réponse doit être justifiée. Une réponse non justifiée ne rapporte aucun point.
+
+\begin{center}Les quatre questions sont indépendantes\end{center}
+
+\begin{enumerate}
+\item On s'intéresse au nombre $N$ de mots de six lettres (ayant un sens ou non)
+que l'on peut écrire avec les lettres A, B, C, D, E, en utilisant exactement deux fois
+la lettre A, et exactement une fois chacune des autres lettres.
+
+Exemples : AABCDE ; BACADE ; CDBAEA.
+\smallskip
+
+\textbf{Affirmation 1 }: $N = 120$.
+\item On considère l'équation différentielle $(E)\quad  y' + 0,2y - 4 = 0$.
+
+\smallskip
+\textbf{Affirmation 2 }: La solution de l'équation différentielle $(E)$ qui s'annule en 0 est la fonction $f$ définie sur $\R$ par 
+
+\[f(t) = 20 \left(1 - \e^{-0,2t}\right).\]
+
+\item On considère la suite $(u_n)$ définie pour tout entier naturel $n$ par :
+
+\[\left\{\begin{array}{l c r}
+u_0& = &0\\
+u_{n+1}&=&0,75u_n + 2 
+\end{array}\right.\]
+
+\smallskip
+\textbf{Affirmation 3} : Pour tout entier naturel $n$, on a 
+
+\[0 \leqslant  u_n < u_{n+1} \leqslant 10.\]
+
+\smallskip
+\textbf{Affirmation 4}  La suite $(u_n)$ converge vers 8.
+
+\item On considère un réel $u$. On note $I(u)$ l'intégrale définie par
+
+\[I(u) = \displaystyle\int_{-u}^{u} x \cos (x)\:\text{d}x.\]
+
+\textbf{Affirmation 5 }: $I(u) = 0$.
+\end{enumerate}
+
+\newpage
+
+\section*{Exercice 4 \hfill 5 points}
+
+On considère la fonction $f$ définie sur $\R$ par
+
+\[f(x) = \ln \left(1 + \e^x \right).\]
+
+On note $\mathcal{C}$ la courbe représentative de la fonction $f$ dans un repère orthonormé.
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Déterminer la limite de la fonction $f$ en $+ \infty$.
+		\item Déterminer la limite de la fonction $f$ en $- \infty$.
+		
+Interpréter graphiquement le résultat.		
+	\end{enumerate}
+\item On admet que la fonction $f$ est dérivable sur $\R$ et on note $f'$ sa fonction dérivée.
+	\begin{enumerate}
+		\item Montrer que, pour tout réel $x$, on a
+
+\[f'(x) = \dfrac{\e^x}{\e^x + 1}\]
+
+		\item Étudier le sens de variation de la fonction $f$ sur $\R$.
+	\end{enumerate}		
+\item Déterminer les coordonnées des éventuels points d'intersection de la courbe $\mathcal{C}$ avec les axes du repère.
+\item On admet que la fonction $f$ est deux fois dérivable sur $\R$ et on note $f''$ sa fonction dérivée seconde. On admet que, pour tout réel $x$, on a
+
+\[f''(x) = \dfrac{\e^x}{\left(\e^x + 1\right)^2}\]
+
+Étudier la convexité de la fonction $f$ sur $\R$.
+\item Existe-t-il deux points distincts de la courbe $\mathcal{C}$ ayant des tangentes parallèles ?
+\item On considère le programme ci-dessous écrit en langage Python.
+
+\begin{center}
+%\begin{tabular}{l}
+\begin{lstlisting}[style=python,numbers=none,xleftmargin=5cm,xrightmargin=5cm]
+from math import exp
+from math import log
+def seuil() :
+		x=0
+		y=log(2)
+		while y>=0.01 :
+			x=x-0.1
+			y=log(1+exp(x))
+		return x
+\end{lstlisting}
+%\end{tabular}
+\end{center}
+
+On rappelle qu'en langage Python \texttt{log} désigne la fonction logarithme népérien et
+exp désigne la fonction exponentielle.
+
+Donner la valeur renvoyée par l'instruction \texttt{seuil} ()  et interpréter le résultat.
+\end{enumerate}
+\end{document}

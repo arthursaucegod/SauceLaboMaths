@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Valérie Tamboise
+%Relecture : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz,tkz-tab}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3.5cm]{geometry}
+\headheight5 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {Baccalauréat Spécialité},
+	pdftitle = {Centres étrangers Sujet 1 12 juin 2025},
+	allbordercolors = white,
+	pdfstartview=FitH}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\renewcommand\arraystretch{1.3}
+\frenchsetup{StandardLists=true}
+\begin{document}
+	\setlength\parindent{0mm}
+	\rhead{\textbf{A. P{}. M. E. P{}.}}
+	\lhead{\small Baccalauréat spécialité sujet 1}
+	\lfoot{\small{Centres étranger}}
+	\rfoot{\small{12 juin 2025}}
+	\pagestyle{fancy}
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+	\thispagestyle{empty}
+
+	\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Centres étrangers 12 juin 2025~\decofourright\\[7pt] Sujet 1\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+	\end{center}
+
+	\medskip
+
+	\textbf{\textsc{Exercice 1} \hfill 6 points}
+
+	\medskip
+
+\textbf{Partie A : }
+
+\
+\begin{enumerate}
+\item Un arbre pondéré représentant la situation est : 
+
+\hfill~
+\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+\tikzstyle{fleche}=[->,>=latex,thick]
+\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+\def\DistanceInterNiveaux{3}
+\def\DistanceInterFeuilles{0.9}
+\def\NiveauA{(0)*\DistanceInterNiveaux}
+\def\NiveauB{(1)*\DistanceInterNiveaux}
+\def\NiveauC{(2)*\DistanceInterNiveaux}
+\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$T$};
+\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$E$};
+\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{E}$};
+\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{T}$};
+\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$E$};
+\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{E}$};
+% Arcs (MODIFIABLES : Styles)
+\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$0,1$};
+\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,3$};
+\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,7$};
+\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$0,9$};
+\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$0,15$};
+\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$0,85$};
+\end{tikzpicture} \hfill~
+
+$P\left(\overline{T} \cap E\right) = P\left(\overline{T} \right)\times P_{\overline{T}}(E)= 0,9 \times 0,15 = 0,135$.
+\item Les évènements $T$ et $\overline{T}$ forment une partition de l'univers, donc, d'après la formule des probabilités totales : \quad $P(E) = P\big(\,T\cap E\big) + P\big(\,\overline{T}\cap E\big) $
+
+On a donc : \quad $P(E) = 0,1 \times 0,3 + 0,135 = 0,165$.
+
+La probabilité qu'une erreur soit détectée lors du contrôle est égale à $0,165$.
+
+\item $P_{E}(T)= \dfrac{P(T\cap E)}{P(E)} = \dfrac{0,1 \times 0,3}{0,165}\approx \np{0,1818}$.
+
+La probabilité qu'un contrôle total ait été effectué, sachant qu'une erreur a été détectée vaut  environ $0,18$, arrondie au centième.
+\end{enumerate}
+
+\textbf{Partie B :}
+Sur une journée donnée, une caisse automatique déclenche 15 contrôles. La probabilité qu'un contrôle mette en évidence une erreur est $p=0,165$. La détection d'une erreur lors d'un contrôle est indépendante des autres contrôles.
+
+On note $X$ la variable aléatoire égale au nombre d'erreurs détectées lors des contrôles de cette journée.
+
+\begin{enumerate}
+\item Sur une journée donnée, une caisse automatique déclenche 15 contrôles. La probabilité qu'un contrôle mette en évidence une erreur est $p=0,165$ donc $X$ suit une loi binomiale de paramètres $n=15$ et $p=0,165$. 
+\item $\begin{aligned}[t] P\left(X=5\right)
+& = \displaystyle \binom{15}{5}\times 0,165^{5}\times 0,835^{15 - 5}\\
+& = \np{3003}\times 0,165^{5} \times 0,835^{10} \\
+& \approx \np{0,0605}
+\end{aligned}$.
+
+Finalement, avec les consignes d'arrondi : \quad $P\left(X=5\right) \approx 0,06$
+
+La probabilité qu'exactement 5 erreurs soient détectées vaut $0,06$.
+
+\item  $P(X\geqslant 1)=1-P(X=0)= 1- 0,835^
+{15} \approx \np{0,9331}$.
+
+La probabilité qu'au moins une erreur soit détectée vaut $0,93$.
+
+\item Soit $n$ le nombre de contrôles effectués chaque jour.
+
+Soit $Y$ la variable aléatoire égale au nombre d'erreurs détectées lors des contrôles de cette journée.
+
+$Y$ suit une loi binomiale de paramètres $n$ et $p=0,165$.
+
+$P(Y\geqslant 1)=1-P(Y=0)= 1- 0,835^n$
+
+On souhaite que la probabilité qu'au moins une erreur soit détectée chaque jour soit supérieure à 99 \%.
+
+On veut donc que $1- 0,835^n \geqslant 0,99$.
+
+$\begin{aligned} 1- 0,835^n \geqslant 0,99 & \iff 0,01 \geqslant 0,835^n\\
+& \iff \ln(0,01)\geqslant \ln \left(0,835^n\right) \, \text{car la fonction logarithme est strictement}\\
+& \qquad \text{croissante sur } ]0~;~+\infty[\\
+ &\iff \ln (0,01)\geqslant n \ln \left(0,835\right)\\
+& \iff \dfrac{\ln(0,01)}{\ln(0,835)} \leqslant n \text{ car } \ln(0,835)<0\, \text{donc son inverse aussi}\\
+\end{aligned}$
+
+or $ \dfrac{\ln(0,01)}{\ln(0,835)} \approx 25,5$
+
+Il faut déclencher 26 contrôles chaque jour.
+\end{enumerate}
+
+\textbf{Partie C : }
+
+Le magasin comporte trois caisses automatiques identiques qui, lors d'une journée, ont chacune déclenché 20 contrôles. On note $X_{1}, X_{2}$ et $X_{3}$ les variables aléatoires associant à chacune des caisses le nombre d'erreurs détectées lors de cette journée.
+
+On admet que les variables aléatoires $X_{1}, X_{2}$ et $X_{3}$ sont indépendantes entre elles et suivent chacune une loi binomiale $\mathcal{B}(20~;~0,165)$.
+
+\begin{enumerate}
+\item  $X_1$ suit une loi binomiale de paramètres $n=20$ et $p=0,175$. 
+
+Donc $E\left( X_1\right) = n\times p = 20 \times 0,165 = 3,3$ 
+
+et $V\left( X_1\right) = n\times p \times (1-p) = 20 \times 0,165 \times 0,835 = \np{2,7555}$ 
+
+\item $E(S)=E\left(X_{1}+X_{2}+X_{3}\right) = E\left( X_1\right) +E\left( X_2\right)+E\left( X_3\right) = 3 \times E\left( X_1\right) = 3 \times 3,3 = 9,9$ 
+
+Les variables $X_{1}, X_{2}$ et $X_{3}$ sont indépendantes donc : 
+
+$V(S)=V\left(X_{1}+X_{2}+X_{3}\right) = V\left( X_1\right) +V\left( X_2\right)+V\left( X_3\right) = 3 \times V\left( X_1\right) = 3 \times 2,7555 =\np{8,2665}$.
+\item L'évènement \og $6 <S< 14$ \fg{} revient à $\big|S - 10\big| < 4$ et
+
+$P\Big(\big|S- 10 \big| < 4\Big) = 1 - P\Big(\big|S - 10 \big| \geqslant 4\Big)$.
+
+Or, pour tout réel $t>0$, d'après l'inégalité de Bienaymé-Tchebychev, on a :
+
+$P\Big(\big|S-E\big(\,S\big)\big| \geqslant t\Big) \leqslant \dfrac{V\big(\,S\big)}{t^2}$
+
+Pour $t = 4$ on obtient : $P\Big(\big|S-10\big| \geqslant 4\Big)\leqslant \dfrac{8,2665}{4^2}$.
+
+D'où $P\Big(\big|S- 10 \big| < 4\Big) = 1 - P\Big(\big|S - 10 \big| \geqslant 4\Big) \geqslant 1- \dfrac{8,2665}{16}$.
+
+Or $1 - \dfrac{8,2665}{16} \approx \np{0,4833}$
+
+donc la probabilité que le nombre total d'erreurs sur la journée soit strictement compris entre 6 et 14 est bien supérieure à $0,48$.
+\end{enumerate}
+\medskip
+
+\textbf{\textsc{Exercice 2} \hfill 4 points}
+
+\medskip
+
+\begin{enumerate}
+\item \textbf{Les droites (AB) et $(d)$ sont: sécantes non perpendiculaires.}
+
+\medskip 
+
+Un vecteur directeur de la droite (AB) est  le vecteur $\vect{\mathrm{AB}} \begin{pmatrix}  4\\4\\-2
+\end{pmatrix}$.  Le vecteur $\vect{u} \begin{pmatrix}  2\\2\\-1
+\end{pmatrix}$  est donc aussi un vecteur directeur de la droite (AB).
+
+Un vecteur directeur de la droite $(d)$ est $\vect{u'} \begin{pmatrix}
+3\\0\\- 5
+\end{pmatrix}$.
+
+Les vecteurs $\vect{u}$ et $\vect{u'}$ ne sont pas colinéaires donc les droites (AB) et $(d)$ ne sont pas parallèles.
+
+Le repère est orthonormé, on peut donc utiliser les coordonnées des vecteurs pour calculer le produit scalaire.
+
+ $\vect{u} \cdot \vect{u'} =2 \times 3 + 0 \times 2 - 1 \times (-5) = 11 \neq 0$
+
+donc  les droites (AB) et $(d)$ ne sont pas perpendiculaires.
+
+Une équation paramétrique de la droite (AB) de vecteur directeur $\vect{u}$ et passant par le point A$(-3;1;4)$ est :
+
+$\begin{cases}x=-3+2 s\\ y=1 +2s \\ z=4-s\end{cases} \quad \text{ où } s \in \R$.
+
+Les deux droites sont sécantes si et seulement si le système suivant admet une unique solution :
+
+$\begin{aligned} \begin{cases}- 3 + 2 s=-6+3t\\ 1 + 2s=1 \\ 4-s =9-5t\end{cases} & \iff \begin{cases}2 s -3t =-3\\ s=0 \\ s-5t=-5\end{cases} &
+& \iff \begin{cases}-3t =-3\\ s=0 \\ -5t=-5\end{cases}
+& \iff\begin{cases}t =1\\ s=0 \\ t=1\end{cases}\\
+\end{aligned}$
+
+Le système admet une unique solution donc les droites sont sécantes. 
+
+\item \textbf{La droite(AB) est orthogonale au plan $\mathcal{P}$.}
+
+Un vecteur normal au plan $\mathcal{P}$ est $\vect{n}\begin{pmatrix}4\\4\\-2\end{pmatrix}$ soit le vecteur $\vect{AB}$.
+
+La droite (AB) est donc orthogonal au plan $\mathcal{P}$.
+
+\item \textbf{Les plans $\mathcal{P}$ et $\mathcal{P}'$ sont perpendiculaires.}
+
+Un vecteur normal au plan $\mathcal{P'}$ est $\vect{n'}\begin{pmatrix}
+2\\1\\6
+\end{pmatrix}$.
+
+Les vecteurs $\vect{n}$ et $\vect{n'}$ ne sont pas colinéaires donc les plans ne sont pas parallèles.
+
+On est dans un repère orthonormé, on peut donc utiliser les coordonnées pour calculer le produit scalaire.
+
+$\vect{n} \cdot \vect{n'} = 4  \times 2+ 4\times 1-2 \times (-6) = 8+4-12=0$
+
+Les vecteurs normaux sont orthogonaux donc les plans sont perpendiculaires.
+\item  \textbf{La valeur de l'angle $\widehat{\mathrm{B A C}}$ arrondie au degré est  $51\degres$.}
+
+On a : $\vect{\mathrm{AC}} \begin{pmatrix}
+	3 \\ 0 \\ -5
+\end{pmatrix}$ et $\vect{\mathrm{AB}} \begin{pmatrix}  4\\4\\-2
+\end{pmatrix}$.
+
+On est dans un repère orthonormé donc on peut utiliser les coordonnées pour calculer les longueurs et le produit scalaire.
+
+Calculons le produit scalaire de ces deux vecteurs de deux manières différentes :
+
+d'une part : $\vect{\mathrm{AC}}\cdot \vect{\mathrm{AB}} = 3\times4 + 0 \times 4 -5 \times (-2)= 22$
+
+d'autre part :
+
+AC$=\sqrt{(-3)^2+0^2+ (-5)^2}=\sqrt{34}$ et AB$=\sqrt{4^2+4^2+(-2)^2} =\sqrt{36} = 6$
+
+On a donc  $\vect{\mathrm{AC}}\cdot \vect{\mathrm{AB} }= \text{AB} \times \text{AC} \times \cos \left(\widehat{\text{BAC}} \right)= 6\sqrt{34} \cos \left(\widehat{\text{BAC}} \right)$
+
+D'où : $ 22 = 6\sqrt{34} \cos \left(\widehat{\text{BAC}}\right)$, 
+donc $ \cos \left(\widehat{\text{BAC}} \right) =\dfrac{22}{6\sqrt{34}} $
+
+D'où $ \widehat{\text{BAC}} \approx 51\degres$
+\end{enumerate}
+\medskip
+
+\textbf{\textsc{Exercice 3} \hfill 6 points}
+
+\medskip
+
+\textbf{Partie A : }
+
+\begin{enumerate}
+\item D'une part :  $\begin{cases}
+\lim\limits_{x \to -1^+} x+1 = 0^+ \\
+\lim\limits_{X \to 0} \ln X = -\infty
+\end{cases}$ donc par composition $\lim\limits_{x \to -1} 4\ln (x+1) =-\infty$ 
+
+D'autre part, $\lim\limits_{x \to -1}\dfrac{-x^2}{25}= -\dfrac{1}{25}$ 
+
+donc par somme $\lim\limits_{x \to -1}f(x) = -\infty$
+
+
+
+\item $f$ est dérivable sur $]-1~;~+\infty[$.
+
+$f$ est de la forme $4\ln(u) - v$ avec $u(x) = x + 1$ et $v(x) = \dfrac {x^2}{25}$.
+
+On a  $u'(x) =1$ et $v'(x)= \dfrac{2x}{25}$
+
+Or $f'= 4 \dfrac{u'}{u}-v'$ donc :
+
+Pour tout $x$ appartenant à l'intervalle $]-1 ;+\infty[$, on a :
+
+$f'(x) = 4 \dfrac{1}{x+1}- \dfrac{2x}{25}= \dfrac{4 \times 25 -(x+1)2x}{25(x+1)}= \dfrac{100-2 x-2 x^{2}}{25(x+1)}
+$
+\item Pour tout $x$ appartenant à l'intervalle $]-1 ;+\infty[$, on a :
+
+$f'(x) = \dfrac{100-2 x-2 x^{2}}{25(x+1)}$ 
+
+$25(x+1)>0$ donc $f'(x)$ est du signe de $100 - 2x - 2x^2$, fonction polynôme du second degré donc le coefficient dominant ($-2$) est négatif.
+
+$\Delta = (-2)^2-4 \times 100 \times (-2)= 804 > 0$
+
+$100-2x-2x^2=0$ admet donc deux racines :
+
+$x_1 = \dfrac{2-\sqrt{804}}{2(-2)}= \dfrac{-1+\sqrt{201}}{2} \approx 6,6$
+
+et $x_2 = \dfrac{2+\sqrt{804}}{2(-2)}= \dfrac{-1-\sqrt{201}}{2} \approx -7,6 <-1$
+
+On obtient donc le tableau de variations suivant :
+
+\hfill~	\begin{tikzpicture}
+\tkzTab[lgt=3,deltacl=0.6]{$x$ / 0.7 , signe de $f'(x)$ / 0.7, variations de $f$ / 1.5}{$-1$, $x_1$, $+\infty$}
+{d, +, z, -, }
+{D- / $-\infty$, +/ $f(x_1)$, -/}
+\end{tikzpicture}~\hfill~
+
+$[2~;~6,5] \subset ]-1~;~x_1[$ donc $f$ est strictement croissante sur $[2~;~6,5]$.
+
+\item $h(2) =f(2) - 2 = 4 \ln (2+1)-\dfrac{2^{2}}{25}-2 \approx 2,23$.
+
+Sur l'intervalle $[2~;~m]$ la fonction $h$ est strictement croissante, or $h(2)>0$ donc sur $[2~;~m]$, $h(x)>0$ et l'équation $h(x)=0$ n'admet pas de solution sur cet intervalle.
+
+Sur l'intervalle $[m~;~6,5]$, la fonction $h$ est strictement décroissante et continue.
+
+$h(m) = M \approx 2,265 > 0$
+
+et $h(6,5)=4 \ln (6,5+1)-\dfrac{6,5^{2}}{25} -6,5 \approx -0,13 <0$
+
+0 est donc une valeur intermédiaire entre $h(m)$ et $h(6,5)$, 
+d'après le théorème des valeurs intermédiaires appliqué aux fonctions strictement monotone, l'équation $h(x)=0$ admet une unique solution $\alpha$  sur l'intervalle $[m~;~6,5]$.
+
+Finalement, l'équation $h(x)=0$ admet une unique solution $\alpha$ sur l'intervalle $[2~;~6,5]$.
+\item
+	\begin{enumerate}
+		\item Avec la calculatrice on trouve que les valeurs renvoyées par la commande bornes (2) sont : (6.36, 6.37)
+		\item Dans le contexte de l'exercice, un encadrement de $\alpha$ est $6,36 < \alpha < 6,37$.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B :}
+
+\medskip
+
+\begin{enumerate}
+\item Pour tout entier naturel  $n$, on pose $P_n$, l'affirmation : \og $2 \leqslant u_{n} \leqslant u_{n+1} \leqslant 6,5$. \fg{}.
+
+\textbf{Initialisation :} On a, d'une part : $u_0 =2 $,
+
+Et, d'autre part : $u_1=f(u_0)=f(2)\approx 4,23$
+
+Donc $2 \leqslant u_0 \leqslant u_1 \leqslant 6,5$
+
+Pour $n = 0$, l'affirmation $P_0$ est vraie.
+
+\textbf{Hérédité :} Soit $n$ naturel , tel que  l'affirmation $P_n$  est vraie, c'est-à-dire :
+
+ \og $2 \leqslant u_{n} \leqslant u_{n+1} \leqslant 6,5$ \fg{}.
+
+On veut montrer que cela implique que l'affirmation $ P_{n+1} $ est vraie.
+
+Par hypothèse de récurrence $2 \leqslant u_{n} \leqslant u_{n+1} \leqslant 6,5$ 
+
+Or la fonction $f$ est strictement croissante sur l'intervalle $[2~;~6,5]$ donc :
+
+$f(2) \leqslant f\left( u_{n} \right) \leqslant f\left( u_{n+1} \right) \leqslant f(6,5)$ 
+
+or $f(2) \approx 4,23 >2$ et $f(6,5) \approx 6,37 < 6,5$
+
+donc, par définition de la suite $u$, $  2 \leqslant u_{n+1} \leqslant u_{n+2} \leqslant 6,5$
+
+c'est l'inégalité  $P_{n+1}$
+
+\textbf{Conclusion :} L'affirmation est vraie au rang 0, et, pour tout rang naturel non nul, sa véracité est héréditaire, donc, en vertu du principe de démonstration par récurrence, on peut vérifier l'inégalité $ P_n $ pour tout entier naturel $n$.
+\item Pour tout entier $n$ , $u_n \leqslant u_{n+1}$ donc la suite $u$ est croissante, 
+
+de plus pour tout entier $n$, $u_n \leqslant 6,5$ donc la suite $u$ est majorée, 
+
+or tout suite croissante et majorée est convergente, donc la suite $\left(u_{n}\right)$ converge vers une limite $\ell$ telle que $\ell \leqslant 6,5$.
+\item La suite $u$ est une suite convergente vers une limite $\ell$ de la forme $u_{n+1}=f\left(u_{n}\right)$ avec $f$ fonction continue. 
+D'après le théorème du point fixe, la limite $\ell$ est solution de l'équation $f(x)=x$ ou $h(x)=0$ 
+
+On sait de plus que cette limite appartient à l'intervalle $[2~;~6,5]$ et que sur cette intervalle l'équation $h(x) = 0$ admet une unique solution $\alpha$ on a donc $\ell =\alpha$.
+
+On rappelle que le réel $\alpha$, défini dans la partie $\mathbf{A}$, est la solution de l'équation 
+$h(x)=0$ sur l'intervalle $[2~;~6,5]$.\\
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 4} \hfill 4 points}
+
+\medskip
+
+\textbf{Partie A : }
+\medskip
+
+On considère l'équation différentielle $\left(E_{1}\right): y'+0,48 y=\dfrac{1}{250}$ où $y$ est une fonction de la variable $t$ définie sur l'intervalle $[0 ;+\infty[$.
+
+\begin{enumerate}
+\item La fonction $h$ est dérivable  sur $[0 ;+\infty[$ et pour  tout réel positif $t$, $h'(t)=0$. 
+On a dont $h'(t) +0,48 h(t) =0 + 0,48 \times \dfrac{1}{120}= \dfrac{1}{250}$ 
+
+Donc  la fonction $h$ est solution de l'équation différentielle $\left(E_{1}\right)$.
+\item Les solutions de l'équation différentielle $y'+0,48 y=0$ sont les fonctions de la forme $f(t) =C \e^{-0,48t}$ avec $C \in \R$.
+\item Les solutions de l'équation différentielle $\left(E_{1}\right)$ sont donc les fonctions de la forme $f(t) =C \e^{-0,48t} + \dfrac{1}{120}$ avec $C \in \R$.
+\end{enumerate}
+\medskip
+
+\textbf{Partie B :}
+
+\medskip
+
+\begin{enumerate}
+\item Supposons que $p$ est solution de l'équation différentielle ($E_{2}$),
+
+On a donc $p'=\dfrac{1}{250} p \times(120-p)$
+
+Or $p=\dfrac{1}{y}$ et $p'= \dfrac{-y'}{y^2}$
+
+D'où $\begin{aligned} \dfrac{-y'}{y^2}= \dfrac{1}{250} \dfrac{1}{y} \times\left( 120-\dfrac{1}{y}\right)& \Longrightarrow -y'=y^2 \times \dfrac{1}{250y }\times \dfrac{120y-1}{y}\\
+&\Longleftrightarrow -y' = \dfrac{1}{250} \times (120y-1)\\
+&\Longleftrightarrow -y'= 0,48 y -\dfrac{1}{250}\\
+&\Longleftrightarrow y'+0,48 y=\dfrac{1}{250}
+\end{aligned}$.
+
+Donc $y$ est solution de l'équation différentielle $\left(E_{1}\right): y'+0,48 y=\dfrac{1}{250}$.
+
+\item $y$ est de la forme $y(t)=C \e^{-0,48t} + \dfrac{1}{120}$ avec $C \in \R$.
+
+on a donc $\begin{aligned}[t] p(t)& = \dfrac{1}{y(t)}\\
+&= \dfrac{1}{C \e^{-0,48t} + \frac{1}{120}} \, \text{ avec } C \in \R\\
+&= \dfrac{120}{120 C \e^{-0,48t} +1 } \, \text{ avec } C \in \R\\
+&= \dfrac{120}{K \e^{-0,48t} +1 } \, \text{ avec } K \in \R \text { en posant } K=120C\\
+\end{aligned}$
+
+\item On sait que  $p(0)=30$ donc $\dfrac{120}{K \e^{0} +1 } = 30$,
+
+donc $\dfrac{120}{30}= K+1$ d'où $K =\dfrac{120}{30}-1 = 3$.
+
+\item On sait que : $\begin{cases}
+\lim\limits_{t \to +\infty }-0,48t= -\infty\\
+\lim\limits_{X\to -\infty} \e^X = 0
+\end{cases}$ donc, par composition, $\lim\limits_{t\to +\infty }\e^{-0,48t}=0$.
+
+Donc, par produit et somme, $\lim\limits_{t \to +\infty}1+3\e^{-0,48t}=1$
+
+et finalement par quotient, $\lim\limits_{t \to +\infty}p(t) =120$.
+
+Dans le contexte de l'exercice la population de la bactérie  se stabilisera vers $\np{120000}$.
+
+\item $\begin{aligned}[t] p(t)=60 & \iff \dfrac{120}{3 \e^{-0,48t} +1 }=60 \\
+	& \iff 120 = 60 \times \left(3 \e^{-0,48t} +1\right)\\
+	& \iff 2 = 3 \e^{-0,48t} + 1\\
+	& \iff \dfrac{1}{3}= \e^{-0,48t}\\
+	& \iff -0,48 t = \ln\left(\dfrac{1}{3}\right)=-\ln(3)\\
+	& \iff t = \dfrac{\ln(3)}{0,48}\approx 2,289
+	\end{aligned}$
+	
+Le temps nécessaire pour que la population de bactéries dépasse $\np{60000}$ individus est de $2,289$ heures soit 2 heures et 17 minutes.
+\end{enumerate}
+\end{document}
