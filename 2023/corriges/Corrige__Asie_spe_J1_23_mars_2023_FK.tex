@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit sujet : Denis Vergès
+%Tapuscrit corrigé : François Kriegk
+%Relecture : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz}
+\usepackage{tkz-tab}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=2.5cm, right=2.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight15 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Corrigé Asie Sujet 1 23 mars 2023},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\renewcommand\arraystretch{1.3}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Asie}}
+\rfoot{\small{23 mars 2023}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Asie 23 mars 2023~\decofourright\\[7pt]  Sujet 1\\[7pt] CORRIGÉ DE L'ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+
+	\medskip
+
+	\textbf{Partie A}
+
+	\medskip
+
+
+	\begin{enumerate}
+	\item \begin{enumerate}
+		\item Calculons : $u_1 = 0,9 \times u_0 + 60 = 0,9\times 400 + 60 = 420$
+
+		puis : $u_2= 0,9 \times u_1 + 60 = 0,9\times 420 + 60 = 438$.
+		\item Avec ces premiers termes calculés (et en regardant les termes suivants à la calculatrice), la suite $(u_n)_{n \in \N}$ semble être croissante.
+		\end{enumerate}
+	\item Pour tout entier naturel $n$, on nomme $I_n$ l'inégalité : \quad $0  \leqslant u_n  \leqslant u_{n+1} \leqslant  600$.
+
+	Démontrons par récurrence sa véracité :
+
+	\textbf{Initialisation :} pour $n = 0$, on a $u_0 = 400$ et $u_{0+1} = u_1 = 420$. À l'indice 0, on a donc effectivement : $0\leqslant u_0 \leqslant u_1 \leqslant 600 $ : l'inégalité $I_0$ est vraie.
+
+	\smallskip
+	\textbf{Hérédité :} Pour un entier naturel $n$ quelconque, on suppose que l'inégalité $I_n$ est vraie. On a :
+
+$\aligned I_n &\implies 0  \leqslant u_n  \leqslant u_{n+1} \leqslant  600\\
+		&\implies 0\times 0,9  \leqslant u_n \times 0,9 \leqslant u_{n+1}\times 0,9 \leqslant  600\times 0,9 \qquad \text{car }0,9>0\\
+		&\implies 0 + 60  \leqslant 0,9u_n + 60 \leqslant 0,9u_{n+1} + 60 \leqslant  540 + 60 \qquad \text{en ajoutant 60 à chaque membre}\\
+		&\implies 60 \leqslant u_{n + 1} \leqslant u_{n+2} \leqslant  600 \qquad \text{avec la relation de récurrence de la suite } (u_n)\\
+		&\implies 0 \leqslant u_{n + 1} \leqslant u_{n+2} \leqslant  600 \qquad \text{par transitivité, car } 0 \leqslant 60\\
+		&\implies I_{n+1} \\ \endaligned $
+
+La véracité de l'inégalité est donc héréditaire.
+
+\textbf{Conclusion :} L'inégalité est vraie à l'indice 0, et pour tout indice $n$ entier naturel, la véracité est héréditaire. En vertu du principe de récurrence, on peut donc conclure que, pour tout entier naturel $n$, on a : \quad $0  \leqslant u_n  \leqslant u_{n+1} \leqslant  600$.
+	\item
+		\begin{enumerate}
+			\item Tirons les conclusions de la question précédente pour la suite. On a :
+
+			\begin{itemize}
+				\item $\forall n \in \N, \quad u_n \leqslant u_{n+1}$. \quad Autrement dit : la suite est croissante.
+				\item $\forall n \in \N, \quad 0\leqslant u_n \leqslant 600$. \quad Autrement dit : la suite est bornée par 0 et 600.
+			\end{itemize}
+
+			La suite $(u_n)$ est donc croissante et majorée par 600, et donc, d'après le théorème de convergence monotone, elle est convergente, vers une limite $\ell$, qui vérifie ici : $0 \leqslant \ell \leqslant 600$.
+			\item Posons $f$, la fonction définie sur $\R$ par $f(x) = 0,9x + 60$.
+
+			La suite $(u_n)$ est donc définie par récurrence, et la fonction de récurrence est la fonction $f$, définie ci-dessus. Or, la suite est convergente (d'après la question précédente) et la fonction est continue sur $\R$ (c'est une fonction affine). En vertu du théorème du point fixe, la limite $\ell$ de la suite est une des solutions à l'équation $f(x) = x$.
+
+			Comme $f$ est une fonction affine, de coefficient directeur $0,9 \neq 1$, les droites d'équations $y = f(x)$ et $y=x$ sont donc sécantes, en un seul point, donc l'équation n'a qu'une seule solution, et on a déjà identifié une solution évidente : $f(600) = 600$, donc 600 est la seule solution de l'équation. Donc $\ell = 600$.
+
+			La suite $(u_n)$ converge vers 600.
+		\end{enumerate}
+	\item \emph{Remarque : }La justification ci-après est assez longue, elle vise à vous aider à comprendre la fonction "mystère". Autant de détail n'est pas attendu sur votre copie, rassurez-vous. Vous pouvez notamment programmer la fonction sur votre calculatrice et donner ce qu'elle renvoie.
+
+\medskip
+
+La fonction est ce que l'on appelle une fonction "seuil", c'est d'ailleurs le nom qui est donné à l'argument avec lequel on appelle la fonction.
+
+Le principe de cette fonction, c'est d'utiliser deux variables : n et u, qui contiennent respectivement un indice $n$ et la valeur du terme $u_n$ correspondant.
+
+Ainsi, dans la phase d'initialisation, on commence avec la variable n contenant l'indice 0, et la variable u contenant la valeur 400, c'est-à-dire $u_0$.
+
+Ensuite, dans la boucle \textbf{while}, à chaque exécution de cette boucle, pour la variable n, on passe d'un indice $n$ à l'indice suivant $n + 1$, et pour u, du terme $u_n$ à $0,9\times u_n + 60$, c'est-à-dire à $u_{n+1}$.
+
+Ceci va se poursuivre tant que le terme $u_n$ dont la valeur est stockée dans la variable u est inférieur ou égal au seuil. Autrement dit, on s'arrête dès que u contient un terme de la suite strictement supérieur au seuil.
+
+La fonction renvoie alors l'indice correspondant audit terme.
+
+Avec la commande mystere(500) dans la console Python, on a donc 7, car $u_6 \approx 494$ et $u_7 \approx 504$. (Ces valeurs sont obtenues à la calculatrice.)
+	\end{enumerate}
+
+	\medskip
+
+	\textbf{Partie B}
+
+	\medskip
+
+%	Un arboriculteur possède un verger dans lequel il a la place de cultiver au maximum $500$~arbres.
+
+Puisque, chaque année l'arboriculteur vend 10\,\% des arbres de son verger, il lui en reste donc 90\,\% et puis il replante $60$ nouveaux arbres. Si on appelle $(u_n)$ une suite donnant le nombre d'arbres dans son verger, la suite aura la relation de récurrence $u_{n+1} = 0,9u_n + 60$, comme la suite qui a été étudiée dans la partie A.
+
+Le verger compte $400$ arbres en 2023, donc si on précise que $u_n$ représente le nombre d'arbre plantés dans le verger en $(2023 + n)$, alors on a $u_0 = 400$ et la suite est effectivement exactement la suite étudiée dans la partie A.
+
+S'il conserve ce rythme de plantation, alors notre étude dit que le nombre d'arbres dans son verger va croître et se stabiliser aux alentours de 600 arbres, c'est donc problématique, car il est limité à 500 arbres.
+
+	Notamment, à ce rythme, la fonction Python mystère nous a appris que à l'indice 7 c'est-à-dire en 2023 + 7 = 2030, le nombre d'arbres dans le verger serait strictement supérieur à 500 (environ 504 arbres), donc il devra modifier son rythme de plantation à ce moment là.
+
+\bigskip
+
+\textbf{\textsc{Exercice 2} \hfill 5 points}
+
+\medskip
+
+\begin{enumerate}
+\item On a les coordonnées suivantes :
+\quad
+	$\vect{\text{MN}}\begin{pmatrix} x_\mathrm{N} - x_\mathrm{M}\\ y_\mathrm{N}-y_\mathrm{M} \\ z_\mathrm{N} - z_\mathrm{M} \end{pmatrix}=\begin{pmatrix} -1\\ -\frac12 \\ \frac14 \end{pmatrix}$ et $\vect{\text{MP}}\begin{pmatrix}0\\-1\\-2\end{pmatrix}$.
+
+\item On obtient la figure suivante :
+	%\psset{unit=1cm,arrowsize=2pt 3} figure en pstricks à compléter
+	%\begin{pspicture}(9.3,9)
+	%\pspolygon(0.5,1.3)(5.5,0.6)(5.5,6.3)(0.5,7)%ABFE
+	%\uput[dl](0.5,1.3){A} \uput[d](5.5,0.6){B} \uput[u](5.5,6.3){F} \uput[l](0.5,7){E}
+	%\psline(5.5,0.6)(8.2,1.7)(8.2,7.4)(5.5,6.3)%BCGF
+	%\uput[r](8.2,1.7){C} \uput[ur](8.2,7.4){G}
+	%\psline(8.2,7.4)(3.7,8.1)(0.5,7)%GHE
+	%\uput[u](3.7,8.1){H}
+	%\psline[linestyle=dashed](0.5,1.3)(3.7,2.4)(3.7,8.1)%ADH
+	%\psline[linestyle=dashed](3.7,2.4)(8.2,1.7)%DC
+	%\uput[d](3.7,2.4){D}
+	%\end{pspicture}
+
+\hfill~\begin{tikzpicture}[x={(50mm,-7mm)},y={(32mm,11mm)},z={(0mm,57mm)}]
+		\coordinate (A) at (0,0,0); \coordinate (E) at (0,0,1);
+		\coordinate (B) at (1,0,0); \coordinate (F) at (1,0,1);
+		\coordinate (C) at (1,1,0); \coordinate (G) at (1,1,1);
+		\coordinate (D) at (0,1,0); \coordinate (H) at (0,1,1);
+		\coordinate (M) at (1,1,0.75); \coordinate (N) at (0,0.5,1);
+		\coordinate (P) at (1,0,-1.25); %\coordinate () at (,,1);
+
+		\draw (A)node[below left]{A}--(B)node[below]{B}
+			--(C) node[right] {C} -- (G) node[above right]{G}
+			--(H) node[above] {H} -- (E) node[left]{E}--cycle
+			(B) -- (F) node[above]{F}--(E) (F)--(G)  ;
+		\draw [dash pattern= on 2mm off 1mm]
+		(A) -- (D) node[below]{D}--(H) (D)--(C)  ;
+		\draw (M)++(-2pt,-2pt)--++(4pt,4pt) ++(-4pt,0pt)--++(4pt,-4pt) node[right]{M};
+		\draw (N)++(-2pt,-2pt)--++(4pt,4pt) ++(0,-4pt)--++(-4pt,4pt) node[above]{N};
+		\draw (P)++(-2pt,-2pt)--++(4pt,4pt) ++(0,-4pt)--++(-4pt,4pt) node[left]{P};
+		\draw [dotted](B)--(P);
+	\end{tikzpicture}\hfill~
+
+\item Les vecteurs $\vect{\mathrm{MN}}$ et $\vect{\mathrm{MP}}$ sont clairement non colinéaires (l'abscisse de l'un est nulle sans que celle l'autre ne le soit), donc les trois points M, N et P sont non alignés, et définissent donc un plan.
+
+\item
+	\begin{enumerate}
+		\item Puisque le repère est orthonormé, on va calculer le produit scalaire avec les coordonnées :
+
+$\vect{\text{MN}} \cdot \vect{\text{MP}} = (-1)\times 0 + \left(\dfrac{-1}{2}\right) \times (-1) + \dfrac{1}{4}\times (-2) = 0 + \dfrac{1}{2} - \dfrac{1}{2} = 0 $.
+
+Les vecteurs sont donc orthogonaux et non nuls, donc l'angle qu'ils définissent est un angle droit. On en déduit que le triangle est rectangle en M.
+
+Calculons les longueurs MN et MP :
+
+$\mathrm{MN} = \sqrt{\left(-1\right)^2+\left(-\dfrac{1}{2}\right)^2+\left(\dfrac{1}{4}\right)^2 } = \dfrac{\sqrt{21}}{4}$.
+\qquad
+$\mathrm{MP} = \sqrt{\left(0\right)^2+\left(-1\right)^2+\left(-2\right)^2} = \sqrt{5}$
+
+Comme $\mathrm{MN} \neq \mathrm{MP}$, le triangle est seulement un triangle rectangle en M (il n'est pas isocèle).
+
+	\item L'aire du triangle MNP est la moitié du produit de la longueur d'une base par la longueur de la hauteur correspondante.
+
+Comme le triangle est rectangle en M, on choisit [MN] comme base et donc [MP] est donc la hauteur correspondante.
+
+L'aire du triangle est donc $\mathcal{A}_{\mathrm{MNP}} = \dfrac{\dfrac{\sqrt{21}}{4}\times \sqrt{5}}{2} = \dfrac{\sqrt{105}}{8}$
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item Avec $\vect{n}(5~;~-8~;~4)$ on a :
+
+$\vect{\mathrm{MN}}\cdot \vect{n} = (-1)\times 5 + \left(-\dfrac{1}{2}\right) \times (-8) + \dfrac{1}{4} \times 4 = -5 + 4 + 1 = 0$
+
+$\vect{\mathrm{MP}}\cdot \vect{n} = 0\times 5 + (-1) \times (-8) + (-2) \times 4 = 0 + 8 -8 = 0$
+
+Le vecteur non nul $\vect{n}$ est donc orthogonal à deux vecteurs non colinéaires du plan (MNP), il est donc orthogonal au plan.
+
+C'est donc un vecteur normal de (MNP).
+
+\item On en déduit que le plan (MNP) a une équation cartésienne de la forme $5x - 8y + 4z + d= 0$, où $d$ est un nombre réel.
+
+Comme $\mathrm{M} \in (\mathrm{MNP})$, $d$ est tel que :
+
+$\aligned 5x_\mathrm{M} - 8y_\mathrm{M} + 4z_\mathrm{M} + d= 0
+&\iff 5\times 1 - 8\times 1 + 4\times \dfrac{3}{4} + d =0\\
+&\iff 5 - 8 + 3 + d=0\\
+&\iff d = 0\\ \endaligned$
+
+Une équation cartésienne de (MNP) est donc bien $5x-8y+4z=0$.
+	\end{enumerate}
+\item Si une droite est orthogonale au plan (MNP), c'est donc qu'elle est dirigée par un vecteur normal à (MNP), donc $\vect{n}$, par exemple.
+
+Le point F a pour coordonnées F(1~;~0~;~1) et $\vect{n}$ a pour coordonnées $\vect{n}(5~;~-8~;~4)$ et donc la droite passant par F et dirigée par $\vect{n}$ admet pour représentation paramétrique le système : $\left\{\begin{array}{l} x=x_{\mathrm{F}} + tx_{\vect{n}}\\
+	y=y_{\mathrm{F}} + ty_{\vect{n}}\\
+	z=z_{\mathrm{F}} + tz_{\vect{n}} \end{array}\right.\quad t \in \R $,\qquad  soit, ici : $\left\{\begin{array}{l} x=1 + 5t\\
+	y=\phantom{1}-8t\\
+	z=1+4t \end{array}\right.\quad t \in \R $
+
+\item Si L le projeté orthogonal du point F sur le plan (MNP), alors, c'est que L est l'intersection du plan (MNP) avec la droite $d$, orthogonale à (MNP) et passant par F.
+
+Si on considère le point $L_t$, de paramètre $t$ sur la droite $d$, cherchons la valeur du paramètre $t$ pour que $L_t \in (\mathrm{MNP})$.
+
+$ \aligned L_t \in (\mathrm{MNP}) &\iff 5x_{L_t} - 8y_{L_t} + 4z_{L_t} = 0\\
+		&\iff 5(1 + 5t) - 8(-8t) + 4(1 + 4t) = 0\\
+		&\iff 5 + 25t +64t + 4 + 16 t = 0\\
+		&\iff 105t + 9 = 0\\
+		&\iff t = \dfrac{-9}{105} = \dfrac{-3}{35}	\\ \endaligned$
+
+Le point de paramètre $\dfrac{-3}{35}$ sur $d$ a pour coordonnées : $\left(1 + 5\times \dfrac{-3}{35}~;~-8\times \dfrac{-3}{35}~;~1 + 4\times \dfrac{-3}{35}\right) $, c'est donc bien le point L, de coordonnées  L$\left(\dfrac47~~;~~\dfrac{24}{35}~~;~~\dfrac{23}{35}\right)$.
+
+\item On a donc $\vect{\mathrm{FL}}\begin{pmatrix} \frac{-3}7\\ \frac{24}{35}\\ \frac{-12}{35}	\end{pmatrix}$ et donc FL $= \sqrt{\left(\dfrac{-3}{7}\right)^2 + \left(\dfrac{24}{35}\right)^2 + \left(\dfrac{-12}{35}\right)^2 } = \dfrac{3\sqrt{105}}{35}$.
+
+Pour calculer le volume du tétraèdre FMNP, on va considérer le triangle MNP comme étant la base, avec $\mathcal{A}_{\mathrm{MNP}} =\dfrac{\sqrt{105}}{8} $.
+
+La hauteur correspondante est donc la distance du quatrième sommet F au plan contenant la base, c'est-à-dire le plan (MNP). D'après la question \textbf{7.}, c'est donc la distance FL, que l'on vient de calculer.
+
+On a donc $ V_{\mathrm{FMNP}} = \dfrac{1}{3} \times \mathcal{A}_{\mathrm{MNP}} \times \mathrm{FL} = \dfrac{1}{3}\times \dfrac{\sqrt{105}}{8} \times \dfrac{3\sqrt{105}}{35} = \dfrac{105}{8\times 35} = \dfrac{3\times 35}{8\times 35 } = \dfrac{3}{8}$
+
+Le volume de FMNP est donc de $\dfrac{3}{8}$.
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 3} \hfill 5 points}
+
+\medskip
+
+
+\begin{enumerate}
+\item \textbf{Conjectures graphiques :}
+
+Le nombre de solutions de l'équation $\ln (x) = kx$ :
+\begin{itemize}
+\item pour $k = 1$, l'équation ne semble pas avoir de solution, car il semble que la droite d'équation $y = x$ ne coupe pas la courbe représentative de la fonction ln;
+\item pour $k = 0,2$, l'équation semble avoir deux solutions, car la droite d'équation $y=0,2x$ semble couper la courbe représentative de la fonction ln en deux endroits distincts.
+\end{itemize}
+
+\item Étude du cas $k = 1$ :
+	\begin{enumerate}
+		\item $f$ est dérivable sur $\R^{*+}$, en tant que différence de deux fonctions dérivables sur cet intervalle. Pour tout réel $x$ strictement positif, on a :
+
+$f'(x) = \ln'(x) - 1 = \dfrac{1}{x} - 1 = \dfrac{1 - x}{x}$.
+
+		\item On va donc étudier le signe de $f'(x)$ et en déduire les variations, au sein d'un tableau. Comme les limites aux bornes de l'intervalle de définition ne sont pas attendues, on ne va pas les déterminer.
+
+Sur $\R^{*+}$, $x$ est strictement positif, donc le signe de $f'(x)$ est le signe de $1 - x$.
+
+$1 - x > 0 \iff x < 1$. \quad $f(1) = \ln(1) - 1 = 0-1 = -1$.
+
+On a donc :
+\begin{center}
+%\begin{tikzpicture}
+%		\tkzTabInit[lgt=3]{$x$/0.7,$1-x$/0.7, $f'(x)$/0.7, variations de $f$/1.5 }{0,1,$+\infty$}
+%		\tkzTabLine{d,+,z,-,}
+%		\tkzTabLine{d,+,z,-,}
+%		\tkzTabVar{D-/,+/$-1$,-/}
+%\end{tikzpicture}
+\psset{unit=1cm,arrowsize=2pt 3}
+\begin{pspicture}(8.8,3.5)
+\psframe(8.8,3.5)\psline(2.8,0)(2.8,3.5)\psline(0,2)(8.8,2)\psline(0,2.5)(8.8,2.5)
+\psline(0,3)(8.8,3)\psline(2.9,0)(2.9,3)\psline(2.95,0)(2.95,3)
+\uput[u](1.4,2.9){$x$} \uput[u](2.925,2.9){$0$} \uput[u](5.8,2.9){$1$} \uput[u](8.3,2.9){$+\infty$}
+\rput(1.4,2.75){$1 - x$}\rput(1.4,2.25){$f'(x)$}\rput(1.4,1){variations de $f$}
+\uput[u](4.4,2.4){+}\uput[u](5.8,2.4){0}\uput[u](7.3,2.4){$-$}
+\uput[u](4.4,1.9){+}\uput[u](5.8,1.9){0}\uput[u](7.3,1.9){$-$}
+\uput[d](5.8,2){$-1$}
+\psline{->}(3,0.5)(5.3,1.5)\psline{->}(6.3,1.5)(8.3,0.5)
+\end{pspicture}
+\end{center}
+
+\item On en déduit que sur son ensemble de définition, $f$ atteint un maximum égal à $-1$ pour $x = 1$, donc $f$ est à valeurs strictement négatives sur $\R^{*+}$.
+
+Il n'y a donc aucune solution à l'équation $f(x) = 0$, or $f(x) = 0 \iff \ln(x) = x$, donc l'équation $\ln (x) = x$ n'admet aucune solution.
+	\end{enumerate}
+\item Étude du cas général :
+	\begin{enumerate}
+		\item Discutons du nombre de solutions :
+\begin{itemize}
+\item Si $g\left(\dfrac 1k\right)< 0$, alors la fonction $g$ a pour maximum un nombre réel strictement négatif, donc l'équation $g(x) = 0$ n'admet aucune solution.
+\item Si $g\left(\dfrac 1k\right)= 0$, alors l'équation admet clairement $\dfrac{1}{k}$ comme solution et cette solution est la seule, car : $g$ étant strictement croissante sur $\left]0~;~\dfrac{1}{k}\right]$, $x < \dfrac{1}{k} \implies g(x) < g\left(\dfrac{1}{k}\right) $ et donc $g(x) < 0$.
+
+Et $g$ étant strictement décroissante sur $\left[\dfrac{1}{k}~;~+\infty\right[$, $x > \dfrac{1}{k} \implies g(x) < g\left(\dfrac{1}{k}\right) $ et donc $g(x) < 0$.
+
+Ainsi, l'équation admet une unique solution dans ce cas.
+
+\item Si $g\left(\dfrac 1k\right)>0$, alors :
+
+$f$ est continue (car dérivable) et strictement croissante sur $\left]0~;~\dfrac{1}{k}\right]$, et $0$ est une valeur intermédiaire entre $\lim\limits_{x \to 0}g = -\infty$ et $g\left(\dfrac{1}{k}\right)>0$, donc d'après le théorème de la bijection, l'équation $g(x) = 0$ admet une unique solution $\alpha$ sur cet intervalle.
+
+Puis, de façon analogue, on applique le même théorème sur $\left]\dfrac{1}{k}~;~+\infty \right[$, où $g$ est continue et strictement décroissante pour faire émerger une seconde solution $\beta$, la seule sur $\left]\dfrac{1}{k}~~;~~+\infty \right[$.
+
+Ainsi, l'équation $g(x) = 0$ admet exactement deux solutions dans ce cas.
+\end{itemize}
+
+		\item On rappelle que $k$ est un réel strictement positif, donc $\dfrac{1}{k}$ l'est aussi, et donc $\dfrac{1}{k}$ est dans l'ensemble de définition de $g$. On a $g\left(\dfrac 1k\right) = \ln\left(\dfrac 1k\right) - k\times \dfrac{1}{k} = -\ln(k) - 1$.
+
+\item On a :
+$\aligned[t] g\left(\dfrac 1k\right) > 0 &\iff -\ln(k) - 1 > 0\\
+&\iff -\ln (k) >  1\\
+&\iff \ln(k) < -1 \\ \endaligned$.
+
+Nous parvenons bien à l'équivalence demandée.
+
+\item On remarque que $g(x) = 0 \iff \ln(x) = kx$.
+
+L'ensemble des valeurs de $k$ pour lesquelles l'équation $\ln (x) = kx$ possède exactement deux solutions est donc constitué des nombres $k$ vérifiant $\ln(k) < -1$, d'après la question précédente.
+
+$\ln(k) < -1 \iff k < \e^{-1}$.
+
+L'ensemble des valeurs $k$ cherché est donc $\left]0~;~\e^{-1}\right[ $
+	\item En synthèse des questions précédentes, on peut donc dire que  l'équation $\ln (x) = kx$ :
+			\begin{itemize}
+				\item admet exactement deux solutions pour $ k\in \left]0~;~\e^{-1}\right[$;
+				\item admet une unique solution pour $ k = \e^{-1}$;
+				\item n'admet aucune solution pour $ k\in \left]\e^{-1}~;~+\infty\right[$;
+			\end{itemize}
+		\emph{Remarque :} Ce résultat confirme nos conjectures du début de problème, dans la mesure où $0,2 \in \left]0~;~\e^{-1}\right[$ et $1\in \left]\e^{-1}~;~+\infty\right[$ (en effet $\e^{-1}\approx 0,4)$.
+		\end{enumerate}
+	\end{enumerate}
+
+	\medskip
+
+	\textbf{\textsc{Exercice 4} \hfill 5 points}
+
+	\medskip
+
+	Pour ce QCM, aucune justification n'est attendue, dans ce corrigé, on en donne quand même.
+
+	Pour ce problème il convient de bien visualiser la situation. Nous avons des billes prélevées au hasard dans l'urne, et les billes sont indiscernables au toucher, donc nous sommes dans une situation d'équiprobabilité : chaque bille a une probabilité égale à $\dfrac{1}{15}$ d'être choisie dans l'urne.
+
+	On peut donc avoir la visualisation suivante :
+
+	\begin{footnotesize}
+	\begin{tabularx}{\linewidth}{|l| *{15}{>{\centering \arraybackslash}X|}} \hline
+		n\up{o} bille&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline
+		couleur &$R$&$B$&$B$&$B$&$B$&$V$&$V$&$V$&$V$&$V$&$V$&$V$&$V$&$V$&$V$\\ \hline
+		$G=$&$-10$&$-4$&$-1$&2&5&$-4$&$-3$&$-2$&$-1$&0&1&2&3&4&5\\ \hline
+	\end{tabularx}
+	\end{footnotesize}
+
+
+	Chaque colonne de ce tableau a une probabilité de $\dfrac{1}{15}$.
+
+	\medskip
+
+	\textbf{Question 1 : réponse B}
+
+	\smallskip
+
+	Pour que la bille tirée soit bleue ou numérotée d'un nombre pair, il faut avoir choisi une bille dont le numéro est dans $\{2~;~3~;~4~;~5~;~6~;~8~;~10~;~12~;~14\}$, il y a donc 9 issues favorables, parmi 15 issues possibles, la probabilité est de $\dfrac{9}{15}$.
+
+	\medskip
+
+	\textbf{Question 2 : Réponse C}
+
+	\smallskip
+
+	Il y a une seule bille verte portant le numéro 7, et il y a dix billes vertes, donc la probabilité est $\dfrac{\frac1{15}}{\frac{10}{15} } = \dfrac{1}{10}$.
+
+	\medskip
+
+	\textbf{Question 3 : réponse B}
+
+	\smallskip
+
+	L'événement (G = 5) est réalisé par un choix de bille portant le numéro 5 (bille bleue donc on a : \linebreak$G = 3\times 5 - 10 = 5$) ou le numéro 15 (bille verte donc $G = 15 - 10 = 5$). Il y a donc deux issues favorables sur 15 issues possibles : la probabilité est de $\dfrac{2}{15}$.
+
+	\medskip
+
+	\textbf{Question 4 : Réponse A}
+
+	\smallskip
+
+	L'événement $(G=0)$ est réalisé uniquement par le choix de la bille numérotée 10.
+
+	Comme cette bille est verte, cela implique que l'événement $(G = 0) \cap R$ est impossible, donc sa probabilité est nulle et donc, en divisant ce 0 par $P(R)$, on obtient encore 0.
+
+	\medskip
+
+	\textbf{Question 5 : Réponse C}
+
+	L'événement $(G = - 4)$ est réalisé par les billes numérotées 2 et 6, la première est bleue et la seconde est verte, donc $P_{(G =-4)}(V) = \dfrac{\frac{1}{15}}{\frac{2}{15}} = \dfrac{1}{2}$.
+\end{document}

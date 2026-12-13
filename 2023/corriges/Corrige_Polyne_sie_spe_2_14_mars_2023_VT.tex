@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit du corrigé : Valérie Tamboise et François Kriegk
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz}
+%\usepackage{esvect}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=2.5cm, right=2.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight15 mm
+
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+%\usepackage[dvips]{hyperref}
+%\hypersetup{%
+%pdfauthor = {APMEP},
+%pdfsubject = {Corrigé du baccalauréat Spécialité},
+%pdftitle = {Polynésie Sujet 2 14 mars 2023},
+%allbordercolors = white,
+%pdfstartview=FitH}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\renewcommand\arraystretch{1.3}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 2}
+\lfoot{\small{Polynésie}}
+\rfoot{\small{14 mars 2023}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du baccalauréat Polynésie 14 mars 2023~\decofourright\\[7pt]  Sujet 2\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\bigskip
+
+\textbf{\textsc{Exercice 1} \quad 5 points}
+
+\bigskip
+
+\textbf{Partie A}
+ 
+ \begin{enumerate}
+\item  	%:-+-+-+- Engendré par : http://math.et.info.free.fr/TikZ/Arbre/
+
+	\hfill~
+			% Racine à Gauche, développement vers la droite
+			\begin{tikzpicture}[xscale=1,yscale=1,baseline=(R)]
+				% Styles (MODIFIABLES)
+				\tikzstyle{fleche}=[->,>=latex,thick]
+				\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{etiquette}=[midway,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+				% Dimensions (MODIFIABLES)
+				\def\DistanceInterNiveaux{3}
+				\def\DistanceInterFeuilles{0.8}
+				% Dimensions calculées (NON MODIFIABLES)
+				\def\NiveauA{(0)*\DistanceInterNiveaux}
+				\def\NiveauB{(1)*\DistanceInterNiveaux}
+				\def\NiveauC{(2)*\DistanceInterNiveaux}
+				\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+				% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+				\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+				\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R_n$};
+				\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$R_{n+1}$};
+				\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{R_{n+1}}$};
+				\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R_n}$};
+				\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$R_{n+1}$};
+				\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{R_{n+1}}$};
+				% Arcs (MODIFIABLES : Styles)
+				\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$p_n$};
+				\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,9$};
+				\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,1$};
+				\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$1 - p_n$};
+				\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$0,3$};
+				\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$0,7$};
+			\end{tikzpicture}
+	\hfill~
+		%:-+-+-+-+- Fin
+
+\item Les évènements $R_n$ et $\overline{R_n}$ partitionnent l'univers, la loi des probabilités totales donne :
+
+$p_{n+1} = P(R_{n+1}) = P\Big(R_n \cap R_{n+1}\Big) + P\Big(\overline{R_n} \cap R_{n+1} \Big) = p_n \times 0,9 + (1-p_n) \times 0,3 = 0,9p_n + 0,3 - 0,3p_n $
+
+Donc on a bien $p_{n+1} = 0,6p_n + 0,3$ : on a donc bien établi la relation de récurrence annoncée.
+
+\item
+\begin{enumerate}
+\item  Établissons la relation de récurrence de la suite $(u_n)$. Soit $n$ un entier naturel :
+
+$\aligned u_{n+1} &= p_{n+1} - 0,75 \quad \text{par définition de la suite } (u_n)\\
+				&= (0,6p_n + 0,3) - 0,75 \quad \text{par la relation de récurrence de la suite } (p_n)\\
+				&= 0,6p_n - 0,45\\
+				&= 0,6(u_n + 0,75)-0,45\quad \text{par définition de la suite } (u_n)\\
+				&=0,6u_n+0,45-0,45\\
+				&= 0,6u_n \\ \endaligned$
+
+				La relation de récurrence de la suite $(u_n)$ est donc bien celle d'une suite géométrique, de raison $q = 0,6$. Le premier terme de la suite est $u_0 = p_0 - 0,75 = 0,6 - 0,75 = - 0,15$.
+\item On peut donc donner la forme explicite du terme général de la suite géométrique :
+
+$\forall n \in \N, \quad u_n = u_0 \times q^n = -0,15\times 0,6^n$.
+
+On en déduit : $u_n = p_n - 0,75 \iff p_n = u_n + 0,75 = 0,75 - 0,15\times 0,6^n.$
+\[\red p_n = 0,75 - 0,15\times 0,6^n.\]
+\item La raison de la suite géométrique $u$ est comprise entre $-1$ et 1, strictement, donc la suite $u$ converge vers 0.
+
+Par limite de la somme, on en déduit que la suite $p$ converge vers $\ell=0,75$.
+\item En assimilant les probabilités à des proportions,  au bout d'un certain temps,  l'athlète franchira la barre  dans 75\,\% des cas.
+\end{enumerate}
+
+\end{enumerate}
+
+\textbf{Partie B}
+
+\begin{enumerate}
+\item Ici, nous avons :
+\begin{itemize}
+\item une expérience à deux issues  dont le succès est \og l'athlète  franchit la haie \fg{} a une probabilité $p = 0,75$;
+\item cette expérience est répétée dix fois (la course comporte 10 haies) d'une façon assimilable à une répétition identique et indépendante , donc $n=10$ répétitions;
+\item dans ce schéma de Bernoulli de paramètres $n=10$ et $p=0,75$, on note $X$ la variable aléatoire qui compte le nombre de succès (le nombre de haies franchies pendant la course).
+\end{itemize}
+Avec ces éléments, on peut dire que $X$ suit la loi binomiale $ \mathcal{B}\left(10 ~;~ 0,75\right) $.
+\item La probabilité demandée est $P(X = 10)$. Par propriété, on a :
+
+$\displaystyle P(X=10) = \binom{10}{10} \times 0,75^{10} \times 0,25^0 = 0,75^{10}\approx 0,056$.
+
+La probabilité que l'athlète franchisse les dix haies est donc d'environ  0,056.
+
+\item  La probabilité demandée est $P(X \geqslant 9)$.
+
+Selon le modèle de calculatrice, on peut obtenir une valeur approchée de ce résultat directement, ou alors on a recours à : $P(X \geqslant 9) = 1 - P(X <9) = 1 - P(X \leqslant 8)$.
+
+La calculatrice donne une valeur approchée au millième près qui est 0,244.
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 2} \quad 5 points}
+
+\bigskip
+
+\begin{enumerate}
+\item  Le plan $\mathcal{P}_1$ a pour équation $5x+2y+4z=17$,  un vecteur normal à $\mathcal{P}_1$ est donc $\vect{n_1}=\begin{pmatrix} 5\\2\\4 \end{pmatrix}$. 
+
+De même le plan $\mathcal{P}_2$ a pour équation $10x+14y+3z=19$,  un vecteur normal à $\mathcal{P}_2$ est  $\vect{n_2}=\begin{pmatrix} 10\\14\\3 \end{pmatrix}$. 
+
+Il n'existe pas de réel $\lambda$ tel que $\vect{n_2}=\lambda \vect{n_1} \quad \left(\dfrac{10}{5}\neq\dfrac{14}{2}\right)$  donc les vecteurs $\vect{n_1}$ et $\vect{n_2}$ ne sont pas colinéaires, d'où les plans $\mathcal{P}_1$ et $\mathcal{P}_2$ ne sont pas parallèles.
+
+\item Les plans $\mathcal{P}_1$ et $\mathcal{P}_2$ ne sont pas parallèles,  ils sont donc sécants.
+
+Vérifions que la droite $\mathcal{D}$ est l'intersection des plans  $\mathcal{P}_1$ et $\mathcal{P}_2$.
+
+Soit $t$ un réel quelconque et soit $M_t$ le point de paramètre $t$ de la droite $\mathcal{D}$.
+
+$5x_{M_t}+2y_{M_t}+4z_{M_t}=5 (1+2t)+2\times (-t) +4 (3 - 2t)= 5+10t-2t+12-8t=17$ donc $M_t$ est aussi un point du plan $\mathcal{P}_1$.
+
+$10x_{M_t}+ 14y_{M_t}+ 3z_{M_t}=10 (1 + 2t)+14\times (- t) +3 (3 - 2t)= 10+20t-14t+9-6t=19$ donc $M_t$ est aussi un point du plan $\mathcal{P}_2$.
+
+$M_t$ appartient donc l'intersection de $\mathcal{P}_1$ et $\mathcal{P}_2$,  la droite $\mathcal{D}$ est donc bien  l'intersection des plans  $\mathcal{P}_1$ et $\mathcal{P}_2$.
+
+\item
+\begin{enumerate}
+\item   $5x_{\mathrm{A}}+2y_{\mathrm{A}}+4z_{\mathrm{A}}=5 \times 1 +2\times (-1) +4 \times (-1)= 5-2-4=-1 \neq 17$ donc le points A n'appartient pas au plan $\mathcal{P}_1$.
+	\item  A appartient à la droite $\mathcal{D}$ si et seulement si il existe un réel $t$ tel que : 
+	
+$\left\{\begin{array}{@{}l} x_{\mathrm{A}}=1+2t\\y_{\mathrm{A}}=-t\\z_{\mathrm{A}}=3-2t\end{array}\right. 	
+\iff \left\{\begin{array}{@{}l} 1=1+2t\\-1=-t\\-1=3-2t\end{array}\right. 	  
+\iff \left\{\begin{array}{@{}l} 0=2t\\1=t\\2t=4\end{array}\right. 	  
+\iff \left\{\begin{array}{@{}l} t=0\\t=1\\t=2\end{array}\right. $
+
+Ce système n'admet pas de solution donc le point A n'appartient donc pas à la droite $\mathcal{D}$.
+\end{enumerate}
+
+\item
+	\begin{enumerate}
+		\item  Soit $t$ un réel :
+
+$f(t)=\mathrm{A}M^2= {(x_M - x_\mathrm{A})^2+(y_M - y_\mathrm{A})^2+(z_M - z_\mathrm{A})^2} ={ (1+2t-1)^2+ (-t+1)^2+(3-2t+1)^2    }$
+
+$f(t) ={ (2t)^2+ (-t+1)^2+(4-2t)^2  } 
+={ 4t^2+ t^2-2t+1+16-16t+4t^2    }= 9t^2-18t+17$ 
+
+	\item La distance A$M$ est minimale si et seulement si la distance A$M^2$ est minimale c'est à dire $f(t)$ est minimale.
+
+	$f$ est un polynôme du second degré avec un coefficient dominant (9)  positif.  $f$ admet donc un minimum pour $t=\dfrac{-(-18)}{2\times 9} = \dfrac{18}{18}=1$.
+	
+	Le point de $\mathcal{D}$ qui correspond au paramètre $t=1$ est le point $M$ de coordonnées $(1+2\times 1~;~-1~;~3-2\times 1)$ c'est à dire $M(3~;~-1~;~1)$, ce qui est ce qu'il fallait démontrer.
+
+	\end{enumerate}
+
+\item Un vecteur directeur de la droite (AH) est le vecteur $\vect{\mathrm{AH}} \begin{pmatrix} x_\mathrm{H}-x_\mathrm{A}\\y_\mathrm{H}-y_\mathrm{A}\\z_\mathrm{H}-z_\mathrm{A} \end{pmatrix} = \begin{pmatrix} 3-1\\-1+1\\1+1\end{pmatrix}= \begin{pmatrix} 2\\0\\2\end{pmatrix}$
+
+D'après la représentation paramétrique de la droite $\mathcal{D}$,  un vecteur directeur de la droite $\mathcal{D}$ est $\vect{u}\begin{pmatrix}2\\-1\\-2 \end{pmatrix}$ .
+
+Comme le repère est orthonormé,  on peut calculer les produits scalaires à l'aide des coordonnées :
+
+$ \vect{u}\cdot \vect{\mathrm{AH}} = 2\times 2 - 1 \times 0 + 2 \times (-2) = 4 + 0 - 4 = 0$ : $\vect{u}$ est orthogonal à $ \vect{\mathrm{AH}}$.
+
+Les droites (AH) et $\mathcal{D}$ sont donc orthogonales.
+
+De plus, d'après la question précédente, le point H appartient à la droite $\mathcal{D}$, il appartient aussi à la droite (AH), ces deux droites sont donc sécantes au point H, elles sont donc perpendiculaires.
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 3} \quad 5 points}
+
+\bigskip
+
+\textbf{Partie A}
+
+\begin{enumerate}
+
+\item La fonction dont la courbe représentative est la courbe $\mathcal{C}_2$ est strictement positive sur $\R$, si c'était la dérivée d'une fonction, cette fonction serait strictement croissante or aucune des deux autres fonctions n'est strictement croissante. Cette fonction ne peut pas être la dérivée d'une des deux autres,  c'est donc la fonction $f$.
+
+$f$ étant strictement croissante, sa dérivée est une fonction strictement positive sur $\R$, sa dérivée est donc la fonction dont la courbe représentative est la courbe $\mathcal{C}_3$
+
+Et par élimination, $\mathcal{C}_1$  est la courbe représentative de la fonction $f''$ 
+(On vérifie que $f'$ est croissante sur $]-\infty~;~ 4]$ et  décroissante sur $[4~;~+\infty[$ ce qui coïncide avec le signe de $f''(x)$ qui est positive sur $]-\infty~;~4]$ et négative sur $[4~;~+\infty[$.
+
+$\mathcal{C}_1$  est la courbe représentative de la fonction $f''$.
+
+$\mathcal{C}_2$ est la courbe représentative de la fonction $f$.
+
+$\mathcal{C}_3$ est la courbe représentative de la fonction $f'$.
+
+\item Le coefficient directeur de la  tangente à la courbe $\mathcal{C}_2$, courbe représentative de la fonction $f$, au point d'abscisse 4 est égal à $f'(4)$ soit 3 par lecture graphique.
+\item  Les abscisses des points d'inflexion de la courbe $\mathcal{C}_1$ sont  environ \, 3 \, , \, 4 \, et \, 5.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+\begin{enumerate}
+\item $\lim\limits_{x \to -\infty}{-kx}=+\infty$  car $k>0$ et $\lim\limits_{X\to +\infty}{\mathrm{e}^X}=+\infty$, donc, par composition, $\lim\limits_{x\to -\infty}{ \mathrm{e}^{-kx}}= +\infty$
+
+d'où, par somme, $\lim\limits_{x\to -\infty} 1+ \mathrm{e}^{-kx}=+\infty$
+
+et donc, par quotient $\lim\limits_{x\to -\infty}\dfrac{4}{1+\mathrm{e}^{-kx}}=0$ \hfill{donc  $\lim\limits_{x\to -\infty}g(x)=0$}
+
+
+$\lim\limits_{x \to +\infty}{-kx}=-\infty$  car $k>0$ et $\lim\limits_{X\to -\infty}{\mathrm{e}^X}=0$, donc, par composition, $\lim\limits_{x\to +\infty}{ \mathrm{e}^{-kx}}=0$
+
+	d'où, par somme, $\lim\limits_{x\to +\infty} 1+ \mathrm{e}^{-kx}=1$
+
+	et donc, par quotient $\lim\limits_{x\to +\infty}\dfrac{4}{1+\mathrm{e}^{-kx}}=4$ \hfill donc  $\lim\limits_{x\to +\infty}g(x)=4$
+
+
+\item  $g$ est dérivable sur $\R$ comme composée de fonctions dérivables sur ce même intervalle. 
+
+$g$ est de la forme$4\times \dfrac{1}{u}$ avec $u(x)=1+\mathrm{e}^{-kx}$. On a $u'(x)=-k \mathrm{e}^{-kx}$.
+
+$g'=4\times \dfrac{-u'}{u^2}$ donc, pour tout réel $x$,  $g'(x)=4\times \dfrac{k \mathrm{e}^{-kx}}{{\left(1+ \mathrm{e}^{-kx}\right)} ^2}$ 
+
+On a donc : $g'(0)=\dfrac{4k\mathrm{e} ^0}{{\left( 1+ \mathrm{e}^{-k0}\right)} ^2} =\dfrac{4k}{2^2}=k$ 
+
+\item  La courbe de $g$ admet un point d'inflexion au point d'abscisse $x$ si et seulement si $g''$ s'annule en changeant de signe en $x$.  Il faut donc étudier le signe de $g''(x)$. 
+
+Pour tout réel $x$,  $g''(x)=-4 \mathrm{e}^{kx} \left( \mathrm{e}^{kx} -1 \right) \dfrac{k^2}{ { \left( \mathrm{e}^{kx}+1 \right)}^3}$. 
+
+Une exponentielle est strictement positive  et $k$ est un réel strictement positif, donc, pour tout réel $x$,  $ 4\mathrm{e}^{kx} \dfrac{k^2}{ { \left( \mathrm{e}^{kx}+1 \right)}^3} >0$.
+
+Le signe de $g''(x)$ est donc le signe de $-\left( \mathrm{e}^{kx} -1 \right)= 1-\mathrm{e}^{kx}$
+
+$1-\mathrm{e}^{kx} > 0 \iff 1>\mathrm{e}^{kx} \iff 0>kx \iff 0>x$ car $k>0$.
+
+$g''(x)$ est donc  strictement positive sur $]-\infty~;~ 0[$, s'annule en 0 et strictement négative sur $]0~;~+\infty[$.
+
+$g$ admet donc un point d'inflexion au point d'abscisse 0.
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 4} \quad 5 points}
+
+\medskip
+
+\begin{enumerate}
+\item Affirmation 1 : Vraie
+
+Pour tout entier naturel $n$ : $n\geqslant 0 \Longrightarrow n+1 \geqslant 1 \Longrightarrow \dfrac{1}{n+1} \leqslant 1$  et  $-\dfrac{1}{n+1} \geqslant -1$.
+
+De plus,  pour tout entier naturel $n$, $-1 \leqslant (-1)^n \leqslant 1 $.
+
+D'où $ \dfrac{-1}{n+1} \leqslant \dfrac{(-1)^n}{n+1} \leqslant \dfrac{1}{n+1}$ car $n+1 >0$
+
+finalement on a : $-1 \leqslant \dfrac{-1}{n+1} \leqslant \dfrac{(-1)^n}{n+1} \leqslant \dfrac{1}{n+1}\leqslant 1$.
+
+La suite $u$ est bornée par -1 et 1.
+
+\item Affirmation 2 : Fausse
+
+Pour montrer qu'une affirmation est fausse, il suffit de donner un contre-exemple :
+
+Considérons la suite $u$ définie sur $\N$ par $u_n= (-1)^n$.
+
+Cette suite est bornée par $-1$ et 1 mais elle n'est pas convergente.
+
+\item Affirmation 3 : Fausse
+
+Pour montrer qu'une affirmation est fausse, il suffit de donner un contre-exemple :
+
+Considérons la suite $u$ définie sur $\N$ par $u_n=-\dfrac{1}{n}$.
+
+Cette suite est croissante et converge vers 0.
+
+\item Affirmation 4 : Fausse 
+
+Pour étudier la convexité d'une fonction,  il faut déterminer le signe de sa dérivée seconde. 
+
+$f$ est dérivable sur $\R$ comme composée de fonctions dérivables.
+
+$f$ est de la forme $\ln(u)$ avec $u(x)=x^2+2x+2$.  On a $u'(x)=2x+2$.
+
+$f'=\dfrac{u'}{u}$ donc, pour tout réel $x$, $f'(x)=\dfrac{2x+2}{x^2+2x+2}$.
+
+$f'$ est de la forme $\dfrac{v}{w}$ avec $v(x)=2x+2$ et $w(x)=x^2+2x+2$.
+
+On a $v'(x)=2$ et $w'(x)=2x+2$.
+
+$f''= \dfrac{v'\times w - w'\times v}{w^2}$  donc,  pour tout réel $x$,  $f''(x) =\dfrac { 2\times (x^2+2x+2)- (2x+2)\times(2x+2)    }{ {\left( x^2+2x+2 \right)}^2}$ 
+
+$f''(x)=\dfrac {  2x^2+4x+4-4x^2-8x-4  }{ {\left( x^2+2x+2 \right)}^2} =\dfrac {  -2x^2-4x  }{ {\left( x^2+2x+2 \right)}^2} =\dfrac{-2x(x+2)}{ {\left( x^2+2x+2 \right)}^2}$.
+
+Un carré est toujours strictement positif, $f''(x)$ est donc du signe de $-2x(x+2)$ qui est une fonction polynôme du second degré avec un coefficient dominant négatif (-2) et qui a pour racines 0 et -2.
+
+On a donc le tableau de signe suivant :
+
+%:-+-+-+-+- Engendré par : http://math.et.info.free.fr/TikZ/TableauxVariations/
+\begin{center}
+\begin{tikzpicture}[scale=0.875]
+% Styles 
+\tikzstyle{cadre}=[thin]
+\tikzstyle{fleche}=[->,>=latex,thin]
+\tikzstyle{nondefini}=[lightgray]
+% Dimensions Modifiables
+\def\Lrg{1.5}
+\def\HtX{1}
+\def\HtY{0.5}
+% Dimensions Calculées
+\def\lignex{-0.5*\HtX}
+\def\lignef{-1.5*\HtX}
+\def\separateur{-0.5*\Lrg}
+% Largeur du tableau
+\def\gauche{-1.5*\Lrg}
+\def\droite{6.5*\Lrg}
+% Hauteur du tableau
+\def\haut{0.5*\HtX}
+\def\bas{-2.5*\HtX-2*\HtY}
+% Ligne de l'abscisse : x
+\node at (-1*\Lrg,0) {$x$};
+\node at (0*\Lrg,0) {$-\infty$};
+\node at (2*\Lrg,0) {$-2$};
+\node at (4*\Lrg,0) {$0 $};
+\node at (6*\Lrg,0) {$+\infty$};
+% Ligne de la dérivée : f'(x)
+\node at (-1*\Lrg,-1*\HtX) {$f''(x)$};
+\node at (0*\Lrg,-1*\HtX) {$$};
+\node at (1*\Lrg,-1*\HtX) {$-$};
+\node at (2*\Lrg,-1*\HtX) {$0$};
+\node at (3*\Lrg,-1*\HtX) {$+$};
+\node at (4*\Lrg,-1*\HtX) {$0$};
+\node at (5*\Lrg,-1*\HtX) {$-$};
+\node at (6*\Lrg,-1*\HtX) {$$};
+% Ligne de la fonction : f(x)
+% Encadrement
+\draw[cadre] (\separateur,\haut) -- (\separateur, \lignef);
+\draw[cadre] (\gauche,\haut) rectangle  (\droite, \lignef);
+\draw[cadre] (\gauche,\lignex) -- (\droite,\lignex);
+\end{tikzpicture}
+\end{center}
+%:-+-+-+-+- Fin
+
+%:>>>>> code du tableau à ré-injecter
+%[
+%	["x", "f''(x)", "f(x)"],
+%	["-\\infty", "", "-", ""],
+%	["-2", "0", "+", ""],
+%	["0 ", "0", "-", ""],
+%	["+\\infty", "", "?", ""]
+%]
+
+On a déduit que $f$ est concave sur $]-\infty~;~-2]$ et sur $[0~;~+\infty[$,  et elle est convexe sur $[-2~;~0]$.
+
+Elle n'est donc pas convexe sur $[-3~;~1]$.
+
+\item  Affirmation 5 :  vraie
+
+On initialise $M$ avec le premier terme de la suite, puis l'algorithme  va comparer chaque terme de la liste à $M$,  si un terme est supérieur à $M$, il va remplacer $M$.
+
+Cet algorithme donne donc la valeur maximale des termes de la suite, soit 7 dans notre cas.
+\end{enumerate}
+\end{document}

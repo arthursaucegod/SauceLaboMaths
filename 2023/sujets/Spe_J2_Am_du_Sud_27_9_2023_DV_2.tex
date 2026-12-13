@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Merci pour le sujet à Rémi Darnaudet et Denis Le Fur
+%Tapuscrit : Denis Vergès
+%Relecture : François Hache
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl}
+\usepackage{pstricks-add}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3cm]{geometry}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat spécialité},
+pdftitle = {Amérique du Sud 27 septembre 2021},
+allbordercolors = white,
+pdfstartview=FitH} 
+\usepackage[french]{babel}
+\DecimalMathComma
+\usepackage[np]{numprint}
+\newcommand{\e}{\,\text{e\,}}
+\begin{document}
+\setlength\parindent{0mm}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité Jour 2}
+\lfoot{\small{Amérique du Sud}}
+\rfoot{\small{27 septembre 2023}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Amérique du Sud 27 septembre 2023~\decofourright\\[6pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ Jour 2}}
+\end{center}
+
+\vspace{0,25cm}
+
+\textbf{Exercice 1 \hfill 5 points}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+Un jeu proposé dans une fête foraine consiste à effectuer trois tirs successivement sur une cible mouvante.
+
+On a constaté que :
+\begin{itemize}
+\item[$\bullet~~$] Si le joueur atteint la cible lors d'un tir alors il ne l'atteint pas lors du tir suivant dans 65\,\% des cas ;
+\item[$\bullet~~$] Si le joueur n'atteint pas la cible lors d'un tir alors il l'atteint lors du tir suivant dans 50\,\% des cas.
+\end{itemize}
+
+La probabilité qu'un joueur atteigne la cible lors de son premier tir est de $0,6$.
+
+\emph{Pour tout évènement $A$, on note $p(A)$ sa probabilité et $\overline{A}$ l'évènement contraire de $A$.}
+
+On choisit au hasard un joueur à ce jeu de tirs.
+
+On considère les évènements suivants:
+\begin{itemize}
+\item[$\bullet~~$] $A_1$ : \og Le joueur atteint la cible lors du 1\up{er} tir \fg
+\item[$\bullet~~$] $A_2$ : \og Le joueur atteint la cible lors du 2\up{e} tir \fg
+\item[$\bullet~~$] $A_3$ : \og Le joueur atteint la cible lors du 3\up{e} tir \fg.
+\end{itemize}
+
+\medskip
+
+\begin{enumerate}
+\item Recopier et compléter, avec les probabilités correspondantes sur chaque branche, l'arbre pondéré ci-dessous modélisant la situation.
+
+\begin{center}
+\pstree[treemode=R,nodesepA=0pt,nodesepB=2.5pt,treesep = 0.75cm,levelsep=3cm]{\TR{}}
+{\pstree{\TR{$A_1$~~}\taput{$0,6$}}
+	{\pstree{\TR{$A_{2}$~~}}
+		{
+		\TR{$A_{3}~~$}
+		\TR{$\overline{A_{3}~~}$}
+		}
+	\pstree{\TR{$\overline{A_{2}~~}$}}
+		{
+		\TR{$A_{3}~~$}
+		\TR{$\overline{A_{3}~~}$}
+		}
+	}
+\pstree{\TR{$\overline{A_1}$~~}}
+	{\pstree{\TR{$A_{2}$~~}}
+		{
+		\TR{$A_{3}~~$}
+		\TR{$\overline{A_{3}~~}$}
+		}
+	\pstree{\TR{$\overline{A_{2}}$~~}}
+		{
+		\TR{$A_{3}$~~}
+		\TR{$\overline{A_{3}~~}$}
+		}
+	}
+}
+\end{center}
+
+Soit $X$ la variable aléatoire qui donne le nombre de fois où le joueur atteint sa cible au cours
+des trois tirs.
+\item Montrer que la probabilité que le joueur atteigne exactement deux fois la cible au cours des trois tirs est égale à \np{0,4015}.
+\item L'objectif de cette question est de calculer l'espérance de la variable aléatoire $X$, notée $E(X)$.
+	\begin{enumerate}
+		\item Recopier et compléter le tableau ci-dessous donnant la loi de probabilité de la variable aléatoire $X$.
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{5}{>{\centering \arraybackslash}X|}}\hline
+$X = x_i$				&0	&1	&2	&3\\ \hline
+$p\left(X = x_i\right)$	&0,1&	&	& \np{0,0735}\\ \hline
+\end{tabularx}
+\end{center}
+		\item Calculer $E(X)$.
+		\item Interpréter le résultat précédent dans le contexte de l'exercice.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+On considère $N$, un entier naturel supérieur ou égal à 1.
+
+Un groupe de $N$ personnes se présente à ce stand pour jouer à ce jeu dans des conditions identiques et indépendantes. 
+
+Un joueur est déclaré gagnant lorsqu'il atteint trois fois la cible.
+
+On note $Y$ la variable aléatoire qui compte parmi les $N$ personnes le nombre de joueurs déclarés gagnants.
+
+\medskip
+
+\begin{enumerate}
+\item Dans cette question, $N = 15$.
+	\begin{enumerate}
+		\item Justifier que $Y$ suit une loi binomiale dont on déterminera les paramètres.
+		\item Donner la probabilité, arrondie à $10^{-3}$, qu'exactement 5 joueurs soient gagnants à ce jeu.
+	\end{enumerate}
+\item Par la méthode de votre choix, que vous expliciterez, déterminer le nombre minimum de personnes qui doivent se présenter à ce stand pour que la probabilité qu'il y ait au moins un joueur gagnant soit supérieure ou égale à $0,98$.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Exercice 2 \hfill 5 points}
+
+\medskip
+
+Dans un repère orthonormé \Oijk{} on considère les points :
+\begin{center} A$(1~;~1~;~-4)$,\quad B$(2~;~-1~;~-3)$,\quad  C$(0~;~-1~;~-1)$\quad  et\quad  $\Omega$(1~;~1~;~2).\end{center}
+
+\smallskip
+
+\begin{enumerate}
+\item Démontrer que les points A, B et C définissent un plan.
+\item 
+	\begin{enumerate}
+		\item Démontrer que le vecteur $\vect{n}$ de coordonnées $\begin{pmatrix}1\\1\\1\end{pmatrix}$ est normal au plan (ABC).
+		\item Justifier qu'une équation cartésienne du plan (ABC) est $x + y + z + 2 = 0$.
+	\end{enumerate}
+\item 
+	\begin{enumerate}
+		\item Justifier que le point $\Omega$ n'appartient pas au plan (ABC).
+		\item Déterminer les coordonnées du point H, projeté orthogonal du point $\Omega$ sur le plan (ABC).
+	\end{enumerate}
+			\end{enumerate}
+
+On admet que $\Omega \text{H} = 2\sqrt 3$.
+
+On définit la sphère $S$ de centre $\Omega$ et de rayon $2\sqrt 3$ comme l'ensemble de tous les points M de l'espace tels que $\Omega\text{M} = 2\sqrt 3$.
+
+	\begin{enumerate}[resume]
+
+\item Justifier, sans calcul, que tout point N du plan (ABC), distinct de H, n'appartient pas à la sphère $S$.
+
+On dit qu'un plan $\mathcal{P}$ est tangent à la sphère $S$ en un point K lorsque les deux conditions suivantes sont vérifiées :
+
+\[\begin{array}{l}
+\bullet~~ \text{K} \in \mathcal{P} \cap S\\
+\bullet~~ (\Omega\text{K}) \perp \mathcal{P}
+\end{array}
+\]
+\item Soit le plan $\mathcal{P}$ d'équation cartésienne $x +y - z - 6 = 0$ et le point K de coordonnées K(3~;~3~;~0).
+
+Démontrer que le plan $\mathcal{P}$ est tangent à la sphère $S$ au point K.
+\item On admet que les plans (ABC) et $\mathcal{P}$ sont sécants selon une droite $(\Delta)$.
+
+Déterminer une équation paramétrique de la droite $(\Delta)$.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Exercice 3 \hfill 5 points}
+
+\medskip
+
+Soit la suite $\left(u_n\right)$ définie par $u_0 = 0$ et, pour tout $n \in \N$, 
+\[u_{n+1} = 5u_n - 8n + 6.\]
+
+\smallskip
+
+\begin{enumerate}
+\item Calculer $u_1$ et $u_2$.
+\item Soit $n$ un entier naturel.
+
+Recopier et compléter la fonction {\ttfamily suite\verb+_+u} d'argument {\ttfamily n}  ci-dessous, écrite en langage Python, afin qu'elle retourne la valeur de $u_n$.
+
+\begin{center}
+\begin{tabular}{>{\ttfamily}l}
+def suite\verb+_+u(n) : \\
+\qquad u = \ldots\\
+\qquad for i in range(1,n+1) :\\
+\qquad \vline \qquad u = \ldots\\
+\qquad return u
+\end{tabular}
+\end{center}
+\item
+	\begin{enumerate}
+		\item Démontrer par récurrence que, pour tout $n \in \N ,\quad  u_n \geqslant 2n$.
+		\item En déduire la limite de la suite $\left(u_n\right)$.
+		\item Soit $p \in \N^*$. Pourquoi peut-on affirmer qu'il existe au moins un entier $n_0$ tel que,  pour tout entier naturel $n$ vérifiant, $n \geqslant n_0$,\: $u_n \geqslant  10^p$ ?
+\end{enumerate}
+\item Démontrer que la suite $\left(u_n\right)$ est croissante.
+\item On considère la suite $\left(v_n\right)$, définie pour tout $n \in  \N$, par $v_n = u_n - 2n + 1$.
+	\begin{enumerate}
+		\item En dessous de la fonction {\ttfamily suite\verb+_+u} précédente, on a écrit la fonction {\ttfamily suite\verb+_+v} ci-dessous :
+\begin{center}
+\begin{tabular}{>{\ttfamily}l}
+def suite\verb+_+v(n):\\
+\qquad L = []\\
+\qquad  for i in range(n+1) :\\
+\qquad \vline \qquad L.append(suite\verb+_+u(i) - 2*i + 1)\\
+\qquad return L
+\end{tabular}
+\end{center}
+
+\emph{La commande \og L.append \fg permet de rajouter, en dernière position, un élément dans la liste L.}
+
+Lorsqu'on saisit {\ttfamily suite\verb+_+v(5)} dans la console, on obtient l'affichage suivant :
+
+\begin{center}
+\begin{tabular}{>{\ttfamily} l}
+$>>>$ suite\verb+_+v(5)\\
+$[1,\: 5,\: 25,\: 125,\: 625,\: 3125]$\\
+\end{tabular}
+\end{center}
+
+Conjecturer, pour tout entier naturel $n$, l'expression de $v_{n+1}$ en fonction de $v_n$.
+
+Démontrer cette conjecture.
+		\item En déduire, pour tout entier naturel $n$, la forme explicite de $u_n$ en fonction de $n$.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Exercice 4 \hfill 5 points}
+
+\medskip
+
+Soit la fonction $f$ définie sur $\R$ par 
+\[f(x) = \ln \left(1 + \text{e}^{-x}\right) + \dfrac14 x.\]
+
+On note $\mathcal{C}_f$ la courbe représentative de la fonction $f$ dans un repère orthonormé \Oij{} du plan.
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer la limite de $f$ en $+ \infty$.
+\item On admet que la fonction $f$ est dérivable sur $\R$ et on note $f'$ sa fonction dérivée.
+	\begin{enumerate}
+		\item Montrer que, pour tout réel $x,\: f'(x) = \dfrac{\e^x - 3}{4\left(\e^x + 1\right)}$.
+		\item En déduire les variations de la fonction $f$ sur $\R$.
+		\item Montrer que l'équation $f(x) = 1$ admet une unique solution $\alpha$ dans l'intervalle [2~;~5].
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+On admettra que la fonction $f'$ est dérivable sur $\R$ et pour tout réel $x$,
+
+\[f''(x) = \dfrac{\e^x}{\left(\e^x + 1\right)^2}.\]
+
+On note $\Delta$ la tangente à la courbe $\mathcal{C}_f$ au point d'abscisse $0$.
+
+Dans le graphique ci-dessous, on a représenté la courbe $\mathcal{C}_f$ la tangente $\Delta$ et le quadrilatère MNPQ tel que M et N sont les deux points de la courbe $\mathcal{C}_f$ d'abscisses respectives $\alpha$ et $- \alpha$, et Q et P sont les deux points de la droite $\Delta$ d'abscisses respectives $\alpha$ et $- \alpha$.
+
+%%%%%  fig
+\psset{unit=1.2cm,arrowsize=2pt 3}
+\begin{center}
+\begin{pspicture}(-6,-1)(6,5)
+\pspolygon[linewidth=1.25pt,linecolor=blue,fillcolor=lightgray](3.922,-0.3)(3.922,1)(- 3.922,2.961)(-3.922,1.7)
+%\psgrid[gridlabels=0pt]
+\psaxes[linewidth=1.25pt,Dx=10,Dy=10](0,0)(-6,-1)(6,5)
+\psaxes[linewidth=1.25pt,Dx=10,Dy=10]{->}(0,0)(1,1)
+\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{-6}{6}{1 1 2.71828 x exp div add ln 0.25 x mul add}
+\psplotTangent[linewidth=1.25pt,linecolor=blue]{0}{6}{1 1 2.71828 x exp div add ln 0.25 x mul add}
+%\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=green]{-6}{6}{0.6931 0.375 x mul sub}
+\psline[linestyle=dashed](-3.922,1.7)(-3.922,0)
+\uput[d](0.5,0){$\vect{\imath}$}\uput[l](0,0.5){$\vect{\jmath}$}
+\uput[d](3.922,-0.3){Q}\uput[u](3.922,1){M}\uput[ur](- 3.922,2.961){N}\uput[dl](-3.922,1.7){P}
+\uput[dr](3.922,0){$\alpha$}\uput[d](-3.922,0){$- \alpha$}\uput[dl](0,0){O}\uput[d](-5.2,2){\blue$\Delta$}
+\uput[d](-5.2,3.8){\red $\mathcal{C}_f$}
+\end{pspicture}
+\end{center}
+%
+\smallskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Justifier le signe de $f''(x)$ pour $x \in \R$.
+		\item En déduire que la portion de la courbe $\mathcal{C}_f$ sur l'intervalle $[-\alpha~;~\alpha]$, est inscrite dans le quadrilatère MNPQ.
+	\end{enumerate}
+\item 	
+	\begin{enumerate}
+		\item Montrer que $f(-\alpha) = \ln \left(\e^{-\alpha} + 1\right) + \dfrac34 \alpha$.
+		\item Démontrer que le quadrilatère MNPQ est un parallélogramme.
+	\end{enumerate}
+\end{enumerate}
+\end{document}

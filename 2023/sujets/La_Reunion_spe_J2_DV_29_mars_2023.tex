@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp} 
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Denis Vergès
+%Merci à Christophe Alavoine
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight15 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {La Réunion groupe 1 Sujet 1 28 mars 2023},
+allbordercolors = white,
+pdfstartview=FitH} 
+\usepackage{babel}
+\usepackage[np]{numprint}
+\renewcommand\arraystretch{1.3}
+%\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 2}
+\lfoot{\small{La Réunion}}
+\rfoot{\small{29 mars 2023}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat LA RÉUNION 29 mars 2023~\decofourright\\[7pt] Sujet 2\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\bigskip
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+
+\medskip
+
+Un commerçant vend deux types de matelas: matelas RESSORTS et matelas MOUSSE. 
+
+On suppose que chaque client achète un seul matelas.
+
+On dispose des informations suivantes :
+\begin{itemize}
+\item[$\bullet~~$] 20\,\% des clients achètent un matelas RESSORTS.
+
+Parmi eux, 90\,\% sont satisfaits de leur achat.
+\item[$\bullet~~$] 82\,\% des clients sont satisfaits de leur achat.
+\end{itemize}
+
+\emph{Les deux parties peuvent être traitées de manière indépendante.}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+On choisit au hasard un client et on note les évènements :
+
+\begin{itemize}
+\item[$\bullet~~$]$R$ : \og le client achète un matelas RESSORTS \fg,
+\item[$\bullet~~$]$S$ : \og le client est satisfait de son achat \fg.
+\end{itemize}
+
+On note $x = P_{\overline{R}}(S)$, où $P_{\overline{R}}(S)$ désigne la probabilité de $S$ sachant que $R$ n'est pas réalisé.
+
+\medskip
+
+\begin{minipage}{0.58\linewidth}
+\begin{enumerate}
+\item Recopier et compléter l'arbre pondéré ci-contre décrivant la situation.
+\item Démontrer que $x = 0,8$.
+\item On choisit un client satisfait de son achat.
+
+Quelle est la probabilité qu'il ait acheté un matelas RESSORTS ?
+
+On arrondira le résultat à $10^{-2}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}
+\begin{center}
+\pstree[treemode=R,nodesepA=0pt,nodesepB=2.5pt,treesep = 1cm,levelsep=2.5cm]{\TR{}}
+{\pstree{\TR{$R$~~}\taput{\ldots}}
+{\TR{$S$}\taput{\ldots}
+\TR{$\overline{S}$}\tbput{\ldots}
+}
+\pstree{\TR{$\overline{R}$~~}\tbput{\ldots}}
+{\TR{$S$}\taput{$x$}
+\TR{$\overline{S}$}\tbput{\ldots}
+}}
+\end{center}
+\end{minipage}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+\begin{enumerate}
+\item On choisit 5 clients au hasard. 
+
+On considère la variable aléatoire $X$ qui donne le
+nombre de clients satisfaits de leur achat parmi ces 5 clients.
+	\begin{enumerate}
+		\item On admet que $X$ suit une loi binomiale. Donner ses paramètres.
+		\item Déterminer la probabilité qu'au plus trois clients soient satisfaits de leur achat.
+		
+On arrondira le résultat à $10^{-3}$.
+	\end{enumerate}
+\item Soit $n$ un entier naturel non nul.
+
+On choisit à présent $n$ clients au hasard. Ce choix peut être assimilé à un tirage au sort avec remise.
+	\begin{enumerate}
+		\item On note $p_n$ la probabilité que les $n$ clients soient tous satisfaits de leur achat.
+		
+Démontrer que $p_n = 0,82^n$.
+		\item Déterminer les entiers naturels $n$ tels que $p_n < 0,01$. 
+		
+Interpréter dans le contexte de l'exercice.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 2}  \hfill 5 points}
+
+\medskip
+
+On considère la suite $\left(u_n\right)$ définie par $u_0 = 8$ et, pour tout entier naturel $n$,
+\[u_{n +1} = \dfrac{6u_n + 2}{u_n +5}.\]
+
+\smallskip
+
+\begin{enumerate}
+\item Calculer $u_1$.
+\item Soit $f$ la fonction définie sur l'intervalle $[0~;~+\infty[$ par :
+\[f(x) = \dfrac{6x + 2 }{x +5}.\]
+
+Ainsi, pour tout entier naturel $n$, on a : $u_{n+1} = f\left(u_n\right)$.
+	\begin{enumerate}
+		\item Démontrer que la fonction $f$ est strictement croissante sur l'intervalle $[0~;~+\infty[$.
+		
+En déduire que pour tout réel $x > 2$, on a $f(x) > 2$.
+		\item Démontrer par récurrence que, pour tout entier naturel n, on a $u_n > 2$.
+	\end{enumerate}
+\item On admet que, pour tout entier naturel $n$, on a :
+\[u_{n+1} - u_n = \dfrac{\left(2 - u_n\right)\left(u_n + 1\right)}{u_n +5}.\]
+
+	\begin{enumerate}
+		\item Démontrer que la suite $\left(u_n\right)$ est décroissante.
+		\item En déduire que la suite $\left(u_n\right)$ est convergente.
+	\end{enumerate}
+\item On définit la suite $\left(v_n\right)$ pour tout entier naturel par:
+\[v_n = \dfrac{u_n - 2}{u_n + 1}.\]
+
+	\begin{enumerate}
+		\item Calculer $v_0$.
+		\item Démontrer que $\left(v_n\right)$ est une suite géométrique de raison $\dfrac47$.
+		\item Déterminer, en justifiant, la limite de $\left(v_n\right)$.
+		
+En déduire la limite de $\left(u_n\right)$.
+	\end{enumerate}
+\end{enumerate}
+\begin{minipage}{0.53\linewidth}
+\begin{enumerate}[resume]
+		\item  On considère la fonction
+Python seuil ci-contre, où A est un nombre réel strictement plus grand que 2.
+
+Donner, sans justification, la valeur renvoyée par la commande seuil (2.001) puis interpréter cette valeur dans le contexte de l'exercice.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}
+\begin{center}
+\begin{tabular}{|l l|}\hline
+\textbf{def}&seuil (A) :\\
+&n = 0\\
+&u = 8\\
+&\textbf{while} u $>$ A :\\
+&\qquad u = (6*u + 2)/(u + 5)\\
+&\qquad n = n + 1\\
+&\textbf{return} n\\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\bigskip
+
+\textbf{\textsc{Exercice 3}  \hfill 5 points}
+
+\medskip
+
+On se place dans l'espace rapporté à un repère orthonormé \Oijk.
+
+On considère le point A(1~;~1~;~0) et le vecteur $\vect{u}\begin{pmatrix}0\\2\\- 1\end{pmatrix}$.
+
+On considère le plan $\mathcal{P}$ d'équation : $x + 4y + 2z + 1 = 0$.
+
+\medskip
+
+\begin{enumerate}
+\item On note $(d)$ la droite passant par A et dirigée par le vecteur $\vect{u}$.
+
+Déterminer une représentation paramétrique de $(d)$.
+\item Justifier que la droite $(d)$ et le plan $\mathcal{P}$ sont sécants en un point B dont les coordonnées sont (1~;~-1~;~1).
+\item On considère le point C$(1~;~-1~;~-1)$.
+	\begin{enumerate}
+		\item Vérifier que les points A, B et C définissent bien un plan.
+		\item Montrer que le vecteur $\vect{n}\begin{pmatrix}1\\0\\0\end{pmatrix}$ est un vecteur normal au plan (ABC).
+		\item Déterminer une équation cartésienne du plan (ABC).
+	\end{enumerate}
+\item 
+	\begin{enumerate}
+		\item Justifier que le triangle ABC est isocèle en A.
+		\item Soit H le milieu du segment [BC].
+		
+Calculer la longueur AH puis l'aire du triangle ABC.
+	\end{enumerate}
+\item Soit D le point de coordonnées $(0~;~-1~;~1)$.
+	\begin{enumerate}
+		\item Montrer que la droite (BD) est une hauteur de la pyramide ABCD.
+		\item Déduire des questions précédentes le volume de la pyramide ABCD.
+	\end{enumerate}
+	
+\begin{center}On rappelle que le volume $V$ d'une pyramide est donné par:
+	\[V = \dfrac13 \mathcal{B} \times h,\]
+
+où $\mathcal{B}$ est l'aire d'une base et $h$ la hauteur correspondante.\end{center}
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 4} \hfill 5 points}
+
+\medskip
+
+\emph{Cet exercice est un questionnaire à choix multiples.\\Pour chacune des questions suivantes, une seule des quatre réponses proposées est exacte.\\Pour répondre, indiquer sur la copie le numéro de la question et la lettre de la réponse choisie.\\Aucune justification n'est demandée.\\Une réponse fausse, une absence de réponse, ou une réponse multiple, ne rapporte
+ni n'enlève de point.}
+
+\medskip
+
+\begin{enumerate}
+\item On considère la fonction $f$ définie sur $\R$ par $f(x) = 2x\e^x$.
+
+Le nombre de solutions sur $\R$ de l'équation $f(x) = - \dfrac{73}{100}$ est égal à :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.~~} 0 &\textbf{b.~~} 1 &\textbf{c.~~}2&\textbf{d.~~}une infinité.
+\end{tabularx}
+\end{center}
+
+\item On considère la fonction $g$ définie sur $\R$ par :
+\[g(x) = \dfrac{x+ 1}{\e^x}.\]
+
+La limite de la fonction $g$ en $- \infty$ est égale à : 
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.~~} $-\infty$&\textbf{b.~~} $+\infty$ &\textbf{c.~~} 0&\textbf{d}elle n'existe pas.
+\end{tabularx}
+\end{center}
+
+\item On considère la fonction $h$ définie sur $\R$ par:
+\[h(x) = (4x - 16)\e^{2x}.\]
+
+On note $\mathcal{C}_h$ la courbe représentative de $h$ dans un repère orthogonal.
+
+On peut affirmer que:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{2}{X}}
+\textbf{a.~~} $h$ est convexe sur $\R$.&\textbf{b.~~} $\mathcal{C}_h$ possède un point d'inflexion en $x = 3$.\\
+\textbf{c.~~} $h$ est concave sur $\R$.&\textbf{d.~~} $\mathcal{C}_h$ possède un point d'inflexion 
+
+en $x = 3,5$.
+\end{tabularx}
+\end{center}
+
+\item On considère la fonction $k$ définie sur l'intervalle $]0~;~ +\infty[$ par :
+\[k(x) = 3 \ln (x) - x.\]
+
+On note $\mathcal{C}$ la courbe représentative de la fonction $k$ dans un repère orthonormé.
+
+On note $T$ la tangente à la courbe $\mathcal{C}$ au point d'abscisse $x = \text{e}$.
+
+Une équation de $T$ est:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{2}{X}}
+\textbf{a.~~} $y = (3 - \text{e})x$&\textbf{b.~~} $y = \left(\dfrac{3 - \text{e}}{\text{e}}\right)x$\\
+\textbf{c.~~} $y = \left(\dfrac{3}{\text{e} }- 1\right)x + 1$&\textbf{d.~~}$y = (\text{e} - 1)x + 1$
+\end{tabularx}
+\end{center}
+\item On considère l'équation $[\ln (x)]^2 + 10 \ln (x) + 21 = 0$, avec $x \in ]0~;~+\infty[$.
+
+Le nombre de solutions de cette équation est égal à :
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.~~} 0&\textbf{b.~~} 1&\textbf{c.~~} 2&\textbf{d.~~} une infinité.
+\end{tabularx}
+\end{center}
+\end{enumerate}
+\end{document}
