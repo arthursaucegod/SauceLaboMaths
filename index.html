@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>saucelabomaths — Annales Bac Spécialité Mathématiques (2010–2026)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4ff',
+              100: '#e0e9ff',
+              600: '#254edb',
+              700: '#1d3eb8',
+              800: '#193394',
+              900: '#14276e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .range-slider-container {
+      position: relative;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .slider-track {
+      position: absolute;
+      width: 100%;
+      height: 6px;
+      background-color: #e2e8f0;
+      border-radius: 9999px;
+      z-index: 1;
+    }
+
+    .slider-range-highlight {
+      position: absolute;
+      height: 6px;
+      background: linear-gradient(90deg, #1d3eb8, #2563eb);
+      border-radius: 9999px;
+      z-index: 2;
+    }
+
+    .range-slider-container input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      width: 100%;
+      pointer-events: none;
+      background: none;
+      z-index: 3;
+      margin: 0;
+    }
+
+    .range-slider-container input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 3px solid #1d3eb8;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .range-slider-container input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 3px 10px rgba(29, 62, 184, 0.35);
+    }
+
+    .range-slider-container input[type="range"]::-moz-range-thumb {
+      pointer-events: auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 3px solid #1d3eb8;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .math-content {
+      word-break: break-word;
+    }
+
+    .katex {
+      font-size: 1.02em;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-800 to-navy-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <span class="font-extrabold text-xl tracking-tight">∫dx</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">saucelabomaths</h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-navy-50 text-navy-700 border border-navy-100">
+              Terminale Spé
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Base d'exercices du Baccalauréat (2010–2026) • Source : <span class="font-medium text-slate-700">APMEP</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-50 sm:bg-transparent px-3 py-2 sm:p-0 rounded-xl border border-slate-200 sm:border-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-sm text-slate-600">
+            <strong id="counter-value" class="text-slate-900 font-bold text-base">0</strong>
+            <span id="counter-label">exercices trouvés</span>
+          </span>
+        </div>
+        <button
+          id="btn-reset-all"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-navy-700 hover:bg-navy-50 border border-slate-200 bg-white transition"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <aside class="lg:col-span-4 space-y-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm lg:sticky lg:top-24">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="calendar-range" class="w-4 h-4 text-navy-700"></i>
+              Période des annales
+            </label>
+            <span id="year-range-display" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-navy-50 text-navy-800 border border-navy-100">
+              De 2010 à 2026
+            </span>
+          </div>
+
+          <div class="range-slider-container my-2">
+            <div class="slider-track"></div>
+            <div id="slider-highlight" class="slider-range-highlight"></div>
+            <input type="range" id="year-min" min="2010" max="2026" value="2010" step="1" aria-label="Année minimale" />
+            <input type="range" id="year-max" min="2010" max="2026" value="2026" step="1" aria-label="Année maximale" />
+          </div>
+
+          <div class="flex justify-between text-[11px] font-medium text-slate-400 px-0.5 mb-3">
+            <span>2010</span>
+            <span>2015</span>
+            <span>2021 (Réforme)</span>
+            <span>2026</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-1.5">
+            <button
+              type="button"
+              data-preset="2021-2026"
+              class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 hover:border-navy-600 hover:bg-navy-50/60 text-slate-700 flex items-center justify-between transition"
+            >
+              <span>Programme actuel (2021–2026)</span>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Spé Maths</span>
+            </button>
+            <button
+              type="button"
+              data-preset="2013-2020"
+              class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 hover:border-navy-600 hover:bg-navy-50/60 text-slate-700 flex items-center justify-between transition"
+            >
+              <span>Ancien programme S (2013–2020)</span>
+              <span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">Bac S</span>
+            </button>
+            <button
+              type="button"
+              data-preset="2010-2026"
+              class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs font-medium border border-navy-600 bg-navy-50 text-navy-900 flex items-center justify-between transition"
+            >
+              <span>Toutes les archives (2010–2026)</span>
+              <span class="text-[11px] font-semibold text-navy-700 bg-white px-2 py-0.5 rounded-md border border-navy-100">Complet</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="hide-out-of-program"
+              checked
+              class="mt-0.5 w-4 h-4 rounded border-amber-400 text-navy-700 focus:ring-navy-600 cursor-pointer"
+            />
+            <div class="text-xs leading-relaxed">
+              <span class="font-bold text-slate-800 block">
+                Masquer les exercices contenant du hors-programme
+              </span>
+              <span class="text-slate-600 block mt-0.5">
+                Exclut automatiquement les notions retirées depuis 2021 (Nombres complexes, Arithmétique, Matrices, Loi normale).
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-navy-700"></i>
+              Thèmes du programme
+            </label>
+
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-[11px] font-semibold">
+              <button type="button" id="mode-or" class="px-2 py-0.5 rounded-md bg-white text-navy-800 shadow-xs transition">OU</button>
+              <button type="button" id="mode-and" class="px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition">ET</button>
+            </div>
+          </div>
+
+          <p id="theme-mode-hint" class="text-[11px] text-slate-500 mb-3">
+            Affiche les exercices contenant <strong>au moins un</strong> des thèmes sélectionnés.
+          </p>
+
+          <div id="themes-container" class="flex flex-wrap gap-2"></div>
+        </div>
+      </aside>
+
+      <section class="lg:col-span-8 space-y-5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Rechercher un centre (Métropole, Amérique du Nord, Asie...) ou un mot-clé..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-navy-600 focus:ring-2 focus:ring-navy-100 transition"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="sort-select" class="text-xs font-semibold text-slate-500 hidden sm:inline">Trier :</label>
+            <select
+              id="sort-select"
+              class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 focus:outline-none focus:border-navy-600 cursor-pointer"
+            >
+              <option value="desc">Plus récent (2026 → 2010)</option>
+              <option value="asc">Plus ancien (2010 → 2026)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="active-filters-bar" class="hidden flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">Filtres actifs :</span>
+          <div id="active-filters-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="exercises-list" class="space-y-4"></div>
+
+        <div id="load-more-container" class="hidden text-center pt-2">
+          <button
+            id="btn-load-more"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-navy-800 font-semibold text-sm border border-slate-200 shadow-xs transition"
+          >
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span id="load-more-label">Charger plus d'exercices</span>
+          </button>
+        </div>
+
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3 id="empty-title" class="text-base font-bold text-slate-900">Aucun exercice ne correspond à ces critères</h3>
+          <p id="empty-desc" class="text-sm text-slate-500 max-w-md mx-auto mt-1">
+            Essaie d'élargir la plage d'années, de passer le filtre des thèmes en mode <strong>OU</strong>, ou de décocher le masquage du hors-programme.
+          </p>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-700 text-white text-sm font-semibold hover:bg-navy-800 transition"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            Réinitialiser les filtres
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>saucelabomaths</strong> — Énoncés et corrigés issus des archives publiques de l'<strong>APMEP</strong>.</p>
+      <p>Base locale <code>exercices_index.json</code> + archives annales (2010–2026).</p>
+    </div>
+  </footer>
+
+  <!-- Modale : Aperçu détaillé de l'énoncé (corrigé masqué par défaut) -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-year" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-navy-800 text-white">2024</span>
+            <span id="modal-exo" class="text-sm font-bold text-slate-900">Exercice 1</span>
+            <span id="modal-origin" class="text-xs font-medium text-slate-500">• Métropole</span>
+          </div>
+          <h3 id="modal-exo-title" class="text-base font-extrabold text-slate-900 mt-1.5"></h3>
+          <div id="modal-themes" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition"
+          aria-label="Fermer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm leading-relaxed text-slate-700">
+        <div id="modal-hp-banner" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs items-start gap-2.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            <strong class="font-bold">Attention — Notion hors programme actuel :</strong>
+            <span>Cet exercice contient des notions retirées du programme actuel de Terminale.</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Énoncé de l'exercice</h4>
+          <div id="modal-statement" class="math-content p-5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800 space-y-2.5 text-[15px] leading-relaxed"></div>
+        </div>
+
+        <div id="modal-corrige-section" class="hidden">
+          <button
+            id="modal-toggle-corrige"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition"
+          >
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span>Afficher le corrigé</span>
+          </button>
+          <div id="modal-corrige" class="hidden math-content mt-3 p-5 rounded-xl bg-emerald-50/60 border border-emerald-200 text-slate-800 text-[14px] leading-relaxed"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-slate-500 truncate max-w-xs">Source : <code id="modal-filename" class="text-slate-700 font-mono"></code></span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="modal-btn-fullscreen"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-700 text-white hover:bg-navy-800 transition shadow-xs"
+          >
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            Ouvrir en grand écran
+          </button>
+          <button
+            type="button"
+            id="modal-btn-sujet"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition"
+          >
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-navy-700"></i>
+            PDF Sujet
+          </button>
+          <button
+            type="button"
+            id="modal-btn-corrige"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition"
+          >
+            <i data-lucide="file-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+            PDF Corrigé
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-5 right-5 z-50 max-w-md bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-start gap-3 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="w-8 h-8 rounded-xl bg-navy-600/40 text-blue-300 flex items-center justify-center shrink-0 mt-0.5">
+      <i data-lucide="info" class="w-4 h-4"></i>
+    </div>
+    <div class="text-xs leading-relaxed">
+      <p id="toast-title" class="font-bold text-white text-sm"></p>
+      <p id="toast-message" class="text-slate-300 mt-0.5"></p>
+    </div>
+  </div>
+
+  <script>
+    const BATCH_SIZE = 25;
+    let exercisesData = [];
+    let allThemes = [];
+    let currentFiltered = [];
+    let visibleCount = BATCH_SIZE;
+
+    const state = {
+      yearMin: 2010,
+      yearMax: 2026,
+      hideOutOfProgram: true,
+      selectedThemes: new Set(),
+      themeLogic: "OR",
+      searchQuery: "",
+      sortOrder: "desc"
+    };
+
+    const elYearMin = document.getElementById("year-min");
+    const elYearMax = document.getElementById("year-max");
+    const elYearDisplay = document.getElementById("year-range-display");
+    const elSliderHighlight = document.getElementById("slider-highlight");
+    const elHideHP = document.getElementById("hide-out-of-program");
+    const elThemesContainer = document.getElementById("themes-container");
+    const elModeOr = document.getElementById("mode-or");
+    const elModeAnd = document.getElementById("mode-and");
+    const elThemeModeHint = document.getElementById("theme-mode-hint");
+    const elSearchInput = document.getElementById("search-input");
+    const elSortSelect = document.getElementById("sort-select");
+    const elExercisesList = document.getElementById("exercises-list");
+    const elLoadMoreContainer = document.getElementById("load-more-container");
+    const elBtnLoadMore = document.getElementById("btn-load-more");
+    const elLoadMoreLabel = document.getElementById("load-more-label");
+    const elEmptyState = document.getElementById("empty-state");
+    const elEmptyTitle = document.getElementById("empty-title");
+    const elEmptyDesc = document.getElementById("empty-desc");
+    const elCounterValue = document.getElementById("counter-value");
+    const elCounterLabel = document.getElementById("counter-label");
+    const elActiveFiltersBar = document.getElementById("active-filters-bar");
+    const elActiveFiltersList = document.getElementById("active-filters-list");
+
+    const MATH_DELIMITERS = [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ];
+
+    function renderMath(element) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(element, {
+          delimiters: MATH_DELIMITERS,
+          throwOnError: false
+        });
+      }
+    }
+
+    function construireResume(enonceHtml) {
+      const propre = (enonceHtml || "")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\\[a-zA-Z]+\*?\{[^}]*\}/g, " ")
+        .replace(/[$\\{}]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!propre) return "Énoncé complet disponible dans l'aperçu ou en grand écran.";
+      return propre.length > 210 ? propre.slice(0, 210).trim() + "…" : propre;
+    }
+
+    function normaliserExercice(raw, index) {
+      const annee = Number(raw.annee) || 2020;
+      const numBrut = raw.numero ? String(raw.numero) : String(index + 1);
+      const themes = Array.isArray(raw.themes) && raw.themes.length > 0 ? raw.themes : ["Général"];
+      const titreExo = raw.titre_exo || `Exercice ${numBrut} : ${themes[0]}`;
+      const originLabel = raw.centre || `Baccalauréat ${annee}`;
+      const enonce = raw.enonce || raw.statement || "";
+      const corrige = raw.corrige || "";
+      const fichierSource = raw.fichier_source || raw.filename || "";
+
+      return {
+        id: raw.id || `exo-${index}`,
+        year: annee,
+        exoShort: `Exercice ${numBrut}`,
+        originLabel: originLabel,
+        exoTitle: titreExo,
+        mention: raw.mention || "",
+        themes: themes,
+        horsProgramme: Boolean(raw.hors_programme ?? raw.horsProgramme),
+        filename: fichierSource,
+        summary: raw.summary || construireResume(enonce),
+        statement: enonce,
+        corrige: corrige
+      };
+    }
+
+    function updateSliderVisuals() {
+      const minVal = parseInt(elYearMin.min, 10);
+      const maxVal = parseInt(elYearMin.max, 10);
+      const leftPercent = ((state.yearMin - minVal) / (maxVal - minVal)) * 100;
+      const rightPercent = ((state.yearMax - minVal) / (maxVal - minVal)) * 100;
+
+      elSliderHighlight.style.left = leftPercent + "%";
+      elSliderHighlight.style.width = (rightPercent - leftPercent) + "%";
+
+      elYearDisplay.textContent = state.yearMin === state.yearMax
+        ? `Année ${state.yearMin}`
+        : `De ${state.yearMin} à ${state.yearMax}`;
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        const [pMin, pMax] = btn.dataset.preset.split("-").map(Number);
+        const isActive = state.yearMin === pMin && state.yearMax === pMax;
+        if (isActive) {
+          btn.classList.add("border-navy-600", "bg-navy-50", "text-navy-900");
+          btn.classList.remove("border-slate-200", "text-slate-700");
+        } else {
+          btn.classList.remove("border-navy-600", "bg-navy-50", "text-navy-900");
+          btn.classList.add("border-slate-200", "text-slate-700");
+        }
+      });
+    }
+
+    function renderThemePills() {
+      elThemesContainer.innerHTML = "";
+      allThemes.forEach((theme) => {
+        const isSelected = state.selectedThemes.has(theme);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-700 text-white border border-navy-700 shadow-xs flex items-center gap-1.5 transition"
+          : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-navy-400 hover:bg-navy-50/50 flex items-center gap-1.5 transition";
+
+        btn.innerHTML = isSelected
+          ? `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>${theme}</span>`
+          : `<span>${theme}</span>`;
+
+        btn.addEventListener("click", () => {
+          if (state.selectedThemes.has(theme)) {
+            state.selectedThemes.delete(theme);
+          } else {
+            state.selectedThemes.add(theme);
+          }
+          renderThemePills();
+          renderExercises(true);
+          lucide.createIcons();
+        });
+
+        elThemesContainer.appendChild(btn);
+      });
+    }
+
+    let toastTimeout = null;
+    function showToast(title, message) {
+      const toast = document.getElementById("toast-notification");
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-message").textContent = message;
+
+      toast.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 4800);
+    }
+
+    function construireCheminFichierLocal(exercise, type, extension = ".pdf") {
+      if (!exercise.filename) return null;
+      let chemin = exercise.filename.replace(/^\/+/, "").replace(/\\/g, "/");
+      chemin = chemin.replace(/^bac_maths_terminale_2010_2026\//i, "");
+
+      if (type === "sujet") {
+        chemin = chemin.replace("/corriges/", "/sujets/");
+      } else if (type === "corrige") {
+        chemin = chemin.replace("/sujets/", "/corriges/");
+      }
+
+      if (extension) {
+        chemin = chemin.replace(/\.(tex|pdf)$/i, extension);
+      }
+      return chemin;
+    }
+
+    async function fichierExiste(url) {
+      try {
+        const resp = await fetch(url, { method: "HEAD" });
+        return resp.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function handlePdfAction(type, exercise) {
+      const pdfUrl = construireCheminFichierLocal(exercise, type, ".pdf");
+      const texUrl = construireCheminFichierLocal(exercise, type, ".tex");
+
+      if (pdfUrl && await fichierExiste(pdfUrl)) {
+        window.open(pdfUrl, "_blank");
+        return;
+      }
+
+      if (texUrl && await fichierExiste(texUrl)) {
+        window.open(texUrl, "_blank");
+        showToast(
+          "PDF absent — Fichier .tex ouvert",
+          `Aucun .pdf trouvé à « ${pdfUrl} », ouverture du fichier source « ${texUrl} ».`
+        );
+        return;
+      }
+
+      showToast(
+        type === "sujet" ? "Sujet introuvable" : "Corrigé introuvable",
+        `Chemins testés : « ${pdfUrl} » et « ${texUrl} ».`
+      );
+    }
+
+    function openExerciseInNewTab(exerciseId) {
+      const exo = exercisesData.find((e) => e.id === exerciseId);
+      if (!exo) return;
+
+      const pageTitle = `${exo.exoTitle} — ${exo.originLabel}`;
+      const themesHtml = exo.themes.map((t) => `<span class="badge-theme">${t}</span>`).join("");
+
+      const hpBannerHtml = exo.horsProgramme
+        ? `<div class="hp-warning">
+             <strong>Attention — Notion hors programme actuel :</strong> Cet exercice contient des notions retirées du programme actuel de Terminale.
+           </div>`
+        : "";
+
+      const corrigeHtml = exo.corrige
+        ? `<div class="corrige-actions">
+             <button id="btn-show-corrige-tab" class="btn btn-corrige" type="button">Afficher le corrigé</button>
+           </div>
+           <section id="corrige-panel" class="corrige-box" style="display:none;">
+             <h2>Corrigé associé</h2>
+             <div class="math-content">${exo.corrige}</div>
+           </section>`
+        : "";
+
+      const fullScreenHtml = [
+        "<!DOCTYPE html>",
+        '<html lang="fr"><head><meta charset="UTF-8" />',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+        `<title>${pageTitle} — saucelabomaths</title>`,
+        '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />',
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></' + 'script>',
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{left: \'$$\', right: \'$$\', display: true}, {left: \'\\\\[\', right: \'\\\\]\', display: true}, {left: \'$\', right: \'$\', display: false}, {left: \'\\\\(\', right: \'\\\\)\', display: false}], throwOnError: false });"></' + 'script>',
+        "<style>",
+        "body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.75; }",
+        ".topbar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; }",
+        ".sheet { max-width: 900px; margin: 32px auto 64px; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 36px 42px; }",
+        ".title-main { font-size: 24px; font-weight: 800; margin: 0 0 12px 0; }",
+        ".meta-row { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 2px solid #f1f5f9; align-items: center; }",
+        ".badge-points { background: #14276e; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }",
+        ".badge-origin { font-size: 13px; font-weight: 600; color: #475569; }",
+        ".badge-theme { background: #f0f4ff; color: #193394; border: 1px solid #e0e9ff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }",
+        ".hp-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px 16px; border-radius: 12px; font-size: 13px; margin-bottom: 20px; }",
+        ".math-content { font-size: 16px; }",
+        ".corrige-actions { margin-top: 22px; }",
+        ".corrige-box { margin-top: 18px; padding: 20px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; }",
+        ".btn { border: 1px solid #cbd5e1; background: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }",
+        ".btn-corrige { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }",
+        "</style></head><body>",
+        `<header class="topbar"><strong>saucelabomaths • Plein Écran</strong><div><button class="btn" onclick="window.print()">Imprimer / PDF</button> <button class="btn" onclick="window.close()">Fermer</button></div></header>`,
+        `<main class="sheet"><h1 class="title-main">${exo.exoTitle}</h1><div class="meta-row"><span class="badge-points">${exo.year}</span><span class="badge-origin">• ${exo.originLabel}</span>${themesHtml}</div>${hpBannerHtml}<div class="math-content">${exo.statement}</div>${corrigeHtml}</main>`,
+        "<script>",
+        'const btnC = document.getElementById("btn-show-corrige-tab"); const panelC = document.getElementById("corrige-panel");',
+        'if (btnC && panelC) { btnC.addEventListener("click", () => { const v = panelC.style.display === "block"; panelC.style.display = v ? "none" : "block"; btnC.textContent = v ? "Afficher le corrigé" : "Masquer le corrigé"; if (!v && typeof renderMathInElement === "function") { renderMathInElement(panelC, { delimiters: [{left: \'$$\', right: \'$$\', display: true}, {left: \'\\\\[\', right: \'\\\\]\', display: true}, {left: \'$\', right: \'$\', display: false}, {left: \'\\\\(\', right: \'\\\\)\', display: false}], throwOnError: false }); } }); }',
+        "</" + "script></body></html>"
+      ].join("\n");
+
+      const blob = new Blob([fullScreenHtml], { type: "text/html;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const newTab = window.open(blobUrl, "_blank");
+      if (!newTab) {
+        showToast("Ouverture bloquée", "Autorise les fenêtres pop-up pour ouvrir l'exercice en grand écran.");
+      }
+    }
+
+    function openPreviewModal(exerciseId) {
+      const exo = exercisesData.find((e) => e.id === exerciseId);
+      if (!exo) return;
+
+      document.getElementById("modal-year").textContent = exo.year;
+      document.getElementById("modal-exo").textContent = exo.exoShort;
+      document.getElementById("modal-origin").textContent = `• ${exo.originLabel}`;
+      document.getElementById("modal-exo-title").textContent = exo.exoTitle;
+      document.getElementById("modal-filename").textContent = exo.filename || "Non spécifié";
+
+      document.getElementById("modal-themes").innerHTML = exo.themes
+        .map((t) => `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-navy-50 text-navy-800 border border-navy-100">${t}</span>`)
+        .join("");
+
+      const hpBanner = document.getElementById("modal-hp-banner");
+      if (exo.horsProgramme) {
+        hpBanner.classList.remove("hidden");
+        hpBanner.classList.add("flex");
+      } else {
+        hpBanner.classList.add("hidden");
+        hpBanner.classList.remove("flex");
+      }
+
+      document.getElementById("modal-statement").innerHTML = exo.statement;
+
+      const corrigeSection = document.getElementById("modal-corrige-section");
+      const corrigeBox = document.getElementById("modal-corrige");
+      const toggleBtn = document.getElementById("modal-toggle-corrige");
+
+      corrigeBox.classList.add("hidden");
+      corrigeBox.innerHTML = "";
+      if (exo.corrige) {
+        corrigeSection.classList.remove("hidden");
+        toggleBtn.querySelector("span").textContent = "Afficher le corrigé";
+        toggleBtn.onclick = () => {
+          const isHidden = corrigeBox.classList.toggle("hidden");
+          toggleBtn.querySelector("span").textContent = isHidden ? "Afficher le corrigé" : "Masquer le corrigé";
+          if (!isHidden) {
+            corrigeBox.innerHTML = exo.corrige;
+            renderMath(corrigeBox);
+          }
+        };
+      } else {
+        corrigeSection.classList.add("hidden");
+      }
+
+      document.getElementById("modal-btn-fullscreen").onclick = () => openExerciseInNewTab(exo.id);
+      document.getElementById("modal-btn-sujet").onclick = () => handlePdfAction("sujet", exo);
+      document.getElementById("modal-btn-corrige").onclick = () => handlePdfAction("corrige", exo);
+
+      const modal = document.getElementById("preview-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      renderMath(document.getElementById("modal-statement"));
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("preview-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("preview-modal").addEventListener("click", (e) => {
+      if (e.target.id === "preview-modal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function renderActiveFiltersBar() {
+      const chips = [];
+      if (state.yearMin !== 2010 || state.yearMax !== 2026) chips.push(`Années : ${state.yearMin}–${state.yearMax}`);
+      if (!state.hideOutOfProgram) chips.push("Hors-programme inclus");
+      if (state.selectedThemes.size > 0) chips.push(`Thèmes (${state.themeLogic}) : ${Array.from(state.selectedThemes).join(", ")}`);
+      if (state.searchQuery.trim() !== "") chips.push(`Recherche : « ${state.searchQuery.trim()} »`);
+
+      if (chips.length === 0) {
+        elActiveFiltersBar.classList.add("hidden");
+        elActiveFiltersBar.classList.remove("flex");
+      } else {
+        elActiveFiltersBar.classList.remove("hidden");
+        elActiveFiltersBar.classList.add("flex");
+        elActiveFiltersList.innerHTML = chips
+          .map((c) => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium">${c}</span>`)
+          .join("");
+      }
+    }
+
+    function appendExerciseBatch() {
+      const slice = currentFiltered.slice(visibleCount - BATCH_SIZE, visibleCount);
+      const batchWrapper = document.createElement("div");
+      batchWrapper.className = "space-y-4";
+
+      slice.forEach((exo) => {
+        const card = document.createElement("article");
+        card.className =
+          "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs hover:shadow-md hover:border-navy-200 transition-all";
+
+        const yearBadgeClass = exo.year >= 2021 ? "bg-navy-800 text-white" : "bg-slate-700 text-white";
+
+        const themesBadges = exo.themes
+          .map((t) => {
+            const isHighlighted = state.selectedThemes.has(t);
+            return `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${
+              isHighlighted
+                ? "bg-navy-700 text-white"
+                : "bg-navy-50 text-navy-800 border border-navy-100"
+            }">${t}</span>`;
+          })
+          .join("");
+
+        const hpBadge = exo.horsProgramme
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+               <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-600"></i>
+               Hors programme
+             </span>`
+          : "";
+
+        const corrigeBadge = exo.corrige
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+               Corrigé disponible
+             </span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${yearBadgeClass}">${exo.year}</span>
+              <span class="text-xs font-bold text-navy-800">${exo.exoShort}</span>
+              <span class="text-xs font-medium text-slate-500">• ${exo.originLabel}</span>
+              ${corrigeBadge}
+            </div>
+            ${hpBadge}
+          </div>
+
+          <h3 class="text-base font-bold text-slate-900 mb-2.5">${exo.exoTitle}</h3>
+
+          <div class="flex flex-wrap gap-1.5 mb-3.5">
+            ${themesBadges}
+          </div>
+
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            ${exo.summary}
+          </p>
+
+          <div class="pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                class="btn-preview inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-navy-800 bg-navy-50 hover:bg-navy-100 border border-navy-100 transition"
+              >
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                Aperçu de l'énoncé
+              </button>
+
+              <button
+                type="button"
+                class="btn-new-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-navy-700 hover:bg-navy-800 transition shadow-xs"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Ouvrir en grand écran
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                class="btn-sujet inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition"
+              >
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-navy-700"></i>
+                PDF Sujet
+              </button>
+              <button
+                type="button"
+                class="btn-corrige inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition"
+              >
+                <i data-lucide="file-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                PDF Corrigé
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".btn-preview").addEventListener("click", () => openPreviewModal(exo.id));
+        card.querySelector(".btn-new-tab").addEventListener("click", () => openExerciseInNewTab(exo.id));
+        card.querySelector(".btn-sujet").addEventListener("click", () => handlePdfAction("sujet", exo));
+        card.querySelector(".btn-corrige").addEventListener("click", () => handlePdfAction("corrige", exo));
+
+        batchWrapper.appendChild(card);
+      });
+
+      elExercisesList.appendChild(batchWrapper);
+      renderMath(batchWrapper);
+      lucide.createIcons();
+
+      if (visibleCount < currentFiltered.length) {
+        const restant = currentFiltered.length - visibleCount;
+        elLoadMoreLabel.textContent = `Charger plus d'exercices (${restant} restants)`;
+        elLoadMoreContainer.classList.remove("hidden");
+      } else {
+        elLoadMoreContainer.classList.add("hidden");
+      }
+    }
+
+    function renderExercises(resetBatch = true) {
+      if (resetBatch) {
+        visibleCount = BATCH_SIZE;
+        elExercisesList.innerHTML = "";
+      }
+
+      const query = state.searchQuery.trim().toLowerCase();
+      const selectedArray = Array.from(state.selectedThemes);
+
+      currentFiltered = exercisesData.filter((exo) => {
+        if (exo.year < state.yearMin || exo.year > state.yearMax) return false;
+        if (state.hideOutOfProgram && exo.horsProgramme) return false;
+
+        if (selectedArray.length > 0) {
+          if (state.themeLogic === "OR") {
+            if (!selectedArray.some((t) => exo.themes.includes(t))) return false;
+          } else {
+            if (!selectedArray.every((t) => exo.themes.includes(t))) return false;
+          }
+        }
+
+        if (query !== "") {
+          const haystack = `${exo.year} ${exo.originLabel} ${exo.exoTitle} ${exo.themes.join(" ")} ${exo.summary} ${exo.statement}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      currentFiltered.sort((a, b) => (state.sortOrder === "desc" ? b.year - a.year : a.year - b.year));
+
+      elCounterValue.textContent = currentFiltered.length;
+      elCounterLabel.textContent = currentFiltered.length > 1 ? "exercices trouvés" : "exercice trouvé";
+
+      renderActiveFiltersBar();
+
+      if (currentFiltered.length === 0) {
+        elLoadMoreContainer.classList.add("hidden");
+        elEmptyState.classList.remove("hidden");
+        return;
+      }
+
+      elEmptyState.classList.add("hidden");
+      if (resetBatch) {
+        appendExerciseBatch();
+      }
+    }
+
+    function resetAllFilters() {
+      state.yearMin = 2010;
+      state.yearMax = 2026;
+      state.hideOutOfProgram = true;
+      state.selectedThemes.clear();
+      state.themeLogic = "OR";
+      state.searchQuery = "";
+      state.sortOrder = "desc";
+
+      elYearMin.value = 2010;
+      elYearMax.value = 2026;
+      elHideHP.checked = true;
+      elSearchInput.value = "";
+      elSortSelect.value = "desc";
+
+      setThemeLogic("OR");
+      updateSliderVisuals();
+      renderThemePills();
+      renderExercises(true);
+    }
+
+    function setThemeLogic(logic) {
+      state.themeLogic = logic;
+      if (logic === "OR") {
+        elModeOr.className = "px-2 py-0.5 rounded-md bg-white text-navy-800 shadow-xs transition";
+        elModeAnd.className = "px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition";
+        elThemeModeHint.innerHTML = "Affiche les exercices contenant <strong>au moins un</strong> des thèmes sélectionnés.";
+      } else {
+        elModeAnd.className = "px-2 py-0.5 rounded-md bg-white text-navy-800 shadow-xs transition";
+        elModeOr.className = "px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition";
+        elThemeModeHint.innerHTML = "Affiche uniquement les exercices croisant <strong>tous</strong> les thèmes sélectionnés.";
+      }
+      renderExercises(true);
+    }
+
+    elBtnLoadMore.addEventListener("click", () => {
+      visibleCount += BATCH_SIZE;
+      appendExerciseBatch();
+    });
+
+    elYearMin.addEventListener("input", () => {
+      let val = parseInt(elYearMin.value, 10);
+      if (val > state.yearMax) { val = state.yearMax; elYearMin.value = val; }
+      state.yearMin = val;
+      updateSliderVisuals();
+      renderExercises(true);
+    });
+
+    elYearMax.addEventListener("input", () => {
+      let val = parseInt(elYearMax.value, 10);
+      if (val < state.yearMin) { val = state.yearMin; elYearMax.value = val; }
+      state.yearMax = val;
+      updateSliderVisuals();
+      renderExercises(true);
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [pMin, pMax] = btn.dataset.preset.split("-").map(Number);
+        state.yearMin = pMin;
+        state.yearMax = pMax;
+        elYearMin.value = pMin;
+        elYearMax.value = pMax;
+        updateSliderVisuals();
+        renderExercises(true);
+      });
+    });
+
+    elHideHP.addEventListener("change", () => {
+      state.hideOutOfProgram = elHideHP.checked;
+      renderExercises(true);
+    });
+
+    elModeOr.addEventListener("click", () => setThemeLogic("OR"));
+    elModeAnd.addEventListener("click", () => setThemeLogic("AND"));
+
+    elSearchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderExercises(true);
+    });
+
+    elSortSelect.addEventListener("change", (e) => {
+      state.sortOrder = e.target.value;
+      renderExercises(true);
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", resetAllFilters);
+
+    async function chargerBaseJson() {
+      updateSliderVisuals();
+      lucide.createIcons();
+
+      try {
+        const response = await fetch("./exercices_index.json");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const rawData = await response.json();
+        if (!Array.isArray(rawData)) throw new Error("Format JSON invalide");
+
+        exercisesData = rawData.map(normaliserExercice);
+        allThemes = [...new Set(exercisesData.flatMap((e) => e.themes))].sort((a, b) => a.localeCompare(b, "fr"));
+
+        renderThemePills();
+        renderExercises(true);
+        lucide.createIcons();
+      } catch (err) {
+        console.error("Erreur chargement exercices_index.json :", err);
+        elCounterValue.textContent = "0";
+        elEmptyTitle.textContent = "Impossible de charger exercices_index.json";
+        elEmptyDesc.innerHTML =
+          "Lance un serveur local dans ce dossier avec <code>python -m http.server 8000</code> puis ouvre <code>http://localhost:8000</code>.";
+        elEmptyState.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", chargerBaseJson);
+  </script>
+</body>
+</html>
+```[cite: 8]
