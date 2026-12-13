@@ -1,0 +1,479 @@
+
+%
+% préambule APMEP - Annales
+%
+%%% Auteurs
+% tapuscrit : 			Hubert Proton
+% relecture :Valérie Tamboise
+% figures TikZ : Hubert Proton
+% figures pstricks :
+% modifications :
+% Remerciements :
+%%%
+\documentclass[10pt,a4paper,french]{article}
+
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+	\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécéssite (LuaLaTeX, XeLaTeX)
+	\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+\fi
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+%%% chargement des packages utiles
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+%\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{tabularray}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage[pstricks]{tablvar}
+\usepackage{esvect}
+\usepackage{babel}
+\DecimalMathComma
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+\usepackage[np]{numprint}
+\usepackage{fancyhdr}
+\usepackage{fancyvrb}
+\usepackage{makeidx}
+\makeindex
+\usepackage{scratch3}
+
+
+
+%%% pour PsTricks
+%\usepackage{pst-bezier}%% AVANT les autres PST
+%\usepackage{pstricks-add}
+%\usepackage{pst-func,pst-tree,pst-circ}
+%\usepackage{pst-eucl}
+%%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+%%% Définitions ou redéfinitions
+\newcommand{\euro}{\eurologo{}}
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+%
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%% Redéfinitions
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\providecommand{\up}{\textsuperscript}
+%%% Taille de la zone d'écriture
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=3cm]{geometry}
+%%% Formatage du pdf
+\iftutex % moteur utf-8 lualatex, xelatex
+	\usepackage{hyperref}
+\else
+	\usepackage[dvips]{hyperref}
+\fi
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {1ere générale, Enseignement spécifique},
+	pdftitle = {Baccalauréat -- Session 2026 -- voie générale, SANS spé Maths -- correction},
+	allbordercolors = white,
+	pdfstartview=FitH
+	}
+% packages ajoutés
+\usepackage{pas-tableur}% pour la question 3.b partie B de l'exercice 1
+\setlength{\parindent}{0pt}
+\begin{document}
+
+	\rhead{\textbf{A. P{}. M. E. P{}.}}
+	\lhead{\small Épreuve anticipée}
+	\lfoot{\small{Antilles-Guyane}}
+	\rfoot{\small{12 juin 2026}}
+	\pagestyle{fancy}
+	\thispagestyle{empty}
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+
+	\begin{center} {\Large \textbf{\decofourleft~Épreuve anticipée de Première~\decofourright\\[10pt]Voie générale - SANS Spécialité Mathématiques - Antilles-Guyane - 12 juin 2026}}
+	\end{center}
+
+	\vspace{10mm}
+	\begin{center}
+	\textbf{\large PREMIÈRE PARTIE : AUTOMATISMES - QCM (6 pts)}
+\end{center}
+
+	\textbf{Pour cette première partie, aucune justification n'est demandée et une seule réponse est possible par question. Pour chaque question, reportez son numéro sur votre copie et indiquez votre réponse.}
+
+	Une réponse fausse ou l'absence de réponse n'enlève aucun point.
+
+
+	\vspace{0,25cm}
+\subsubsection*{Question 1}
+\mbox{$\dfrac25-\dfrac{3}{10}=$}
+		\begin{enumerate}[label=\alph*)]
+\begin{multicols}{4}
+			\item \mbox{$-\dfrac{3}{25}$}
+			\item \mbox{$-\dfrac15$}
+			\item \mbox{$\dfrac{1}{10}$}
+			\item \mbox{$\dfrac15$}
+				\end{multicols}
+		\end{enumerate}
+
+
+	\textcolor{red}{\textsc{Correction}}\\
+
+	\mbox{$\dfrac25-\dfrac{3}{10}=\dfrac{4}{10}-\dfrac{3}{10}=\dfrac{1}{10}$}, \framebox[1.2\width]{réponse C}.
+		\subsubsection*{Question 2}
+
+Laquelle de ces fonctions est représentée graphiquement par une droite ?		\begin{enumerate}[label=\alph*)]
+			\begin{multicols}{4}
+				\item \mbox{$f(x)=\dfrac52 x-5$}
+				\item \mbox{$g(x)=x^3$}
+				\item \mbox{$h(x)=-\dfrac1 x +3$}
+				\item \mbox{$i(x)=2x^2+3x+1$}
+
+				\end{multicols}
+		\end{enumerate}
+
+
+\textcolor{red}{\textsc{Correction}}\\
+Une fonction \underline{affine} a pour représentation graphique une droite : il s'agit donc de \mbox{$f(x)=\dfrac52 x-5$}, \framebox[1.2\width]{réponse A}.
+\subsubsection*{Question 3}
+\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+	Dans le repère ci-contre sont tracées les droites $(d_1)$, $(d_2)$, $(d_3)$ et $(d_4)$.
+
+	La droite ayant pour équation réduite \mbox{$y=-\dfrac12 x +1$} est :
+	\begin{enumerate}[label=\alph*)]
+		\begin{multicols}{2}
+			\item $(d_1)$
+			\item $(d_2)$
+
+		\end{multicols}
+		\begin{multicols}{2}
+			\item $(d_3)$
+			\item $(d_4)$
+		\end{multicols}
+	\end{enumerate}
+
+\end{minipage}\hspace{0.05\linewidth}\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+
+	\begin{tikzpicture}[xscale=0.5,yscale=0.5,rotate=0,every node/.style={scale=0.6,rotate=0}]
+		\clip(-6.4,-3.8)rectangle(10.4,5.4);
+		\draw[blue!30,thick](-6.4,-3.8)grid(10.4,5.4);
+		\draw[blue, line width=0.3mm,->, >=triangle 45](-6.4,0)--(10.4,0);
+		\draw[blue, line width=0.3mm,->, >=triangle 45](0,-3.8)--(0,5.4);
+		\foreach \i in {-6,-5,...,-1,1,2,...,10}
+		{\draw(\i,-0.2)node{\textbf{\i}}(-0.2,\i)node{{$\i$}};}
+		\draw(-0.2,-0.2)node{{$0$}};
+		\draw[red, line width=0.3mm](-6.4,-2.2)--(10.4,6.2)node[pos=0.83, below]{$(d_1)$};
+				\draw[green, line width=0.3mm](-6.4,-3.7)--(10.4,4.7)node[pos=0.83, below]{$(d_2)$};
+				\draw[purple, line width=0.3mm](-6.4,-0.5)--(10.4,-0.5)node[pos=0.83, below]{$(d_3)$};
+						\draw[olive, line width=0.3mm](-6.4,4.2)--(10.4,-4.2)node[pos=0.83, above]{$(d_4)$};
+	\end{tikzpicture}
+
+\end{minipage}
+
+
+
+\textcolor{red}{\textsc{Correction}}\\
+La droite d'équation \mbox{$y=-\dfrac12 x +1$} a une pente négative (donc elle \og{}descend\fg{}) : il s'agit donc nécessairement de $(d_4)$, \framebox[1.2\width]{réponse D}.
+
+\subsubsection*{Question 4}
+Un automobiliste roule à 60~km/h de moyenne pendant 2~h~30~min. La distance parcourue est :
+\begin{enumerate}[label=\alph*)]
+	\begin{multicols}{4}
+		\item 150~km
+		\item 140~km
+		\item 130~km
+		\item 120~km
+				\end{multicols}
+\end{enumerate}
+
+
+\textcolor{red}{\textsc{Correction}}\\
+2~h~30~min, c'est deux heures et demi, donc la distance parcourue est \mbox{$60\times\np{2.5}=150$}~km, \framebox[1.2\width]{réponse A}.
+
+\subsubsection*{Question 5}
+Un article à 200~\euro{} coûtera après une augmentation de 20\,\% :
+\begin{enumerate}[label=\alph*)]
+	\begin{multicols}{4}
+		\null \vfill\item \mbox{$200+\np{0.2}$} \vfill \null
+		\columnbreak
+		\null \vfill\item \mbox{$200\times \dfrac{20}{100}$} \vfill \null
+		\columnbreak
+		\null \vfill\item \mbox{$200\times\np{1.2}$} \vfill \null
+		\columnbreak
+		\null \vfill\item \mbox{$100\times\np{0.20}+200$} \vfill \null
+
+	\end{multicols}
+\end{enumerate}
+
+
+\textcolor{red}{\textsc{Correction}}\\
+Augmenter une valeur de 20\,\% revient à multiplier celle-ci par \mbox{$\dfrac{100+20}{100}=\np{1.2}$}, \framebox[1.2\width]{réponse C}.
+\subsubsection*{Question 6}
+On développe \mbox{$(2x-5)^2$}. L'expression développée et réduite est :		\begin{enumerate}[label=\alph*)]
+	\begin{multicols}{4}
+		\item \mbox{$2x^2-10+25$}
+		\item \mbox{$4x^2-20x-25$}
+		\item \mbox{$4x^2-20x+25$}
+		\item \mbox{$4x^2-25$}
+		\end{multicols}
+\end{enumerate}
+
+
+\textcolor{red}{\textsc{Correction}}\\
+C'est une identité remarquable, \mbox{$(2x-5)^2=(2x)^2-2\times2x\times5+5^2=4x^2-20x+25$},\framebox[1.2\width]{ réponse C}.
+\subsubsection*{Question 7}
+
+	La résistance $R$ (en ohms) d'un appareil est donnée par la formule \mbox{$R=\dfrac{U^2}{P}$} où $U$ est la tension (en volts) et $P$ la puissance (en watts).
+
+	Quelle est la résistance d'un appareil lorsque la tension est de 20~volts et la puissance de 80~watts?
+
+		\begin{enumerate}[label=\alph*)]
+		\begin{multicols}{4}
+		\null\vfill	\item $\dfrac12$ \vfill \null
+			\columnbreak
+		\null\vfill		\item $2$ \vfill \null
+			\columnbreak
+		\null\vfill		\item $\dfrac15$ \vfill \null
+			\columnbreak
+		\null\vfill		\item $5$\vfill\null
+
+		\end{multicols}
+	\end{enumerate}
+
+
+	\textcolor{red}{\textsc{Correction}}\\
+	On calcule \mbox{$R=\dfrac{20^2}{80}=\dfrac{20\times{20}}{4\times{20}}=\dfrac{20}{4}=5$}, \framebox[1.2\width]{réponse D}.
+\subsubsection*{Question 8}
+On considère les nombres suivants : \quad \mbox{$A=\dfrac18$},\quad \mbox{$B=\dfrac19$},\quad \mbox{$C=\dfrac{1}{12}$}\quad et \quad \mbox{D$=\np{0.1}$}.
+
+Le plus petit de ces nombres est :
+\begin{enumerate}[label=\alph*)]
+	\begin{multicols}{4}
+		\item A
+		\item B
+		\item C
+		\item D
+		\end{multicols}
+\end{enumerate}
+
+
+\textcolor{red}{\textsc{Correction}}\\
+Puisque \mbox{$D=\dfrac{1}{10}$}, on doit comparer quatre fractions ayant le même numérateur $1$, la plus petite est celle qui a le plus grand dénominateur \mbox{$\dfrac{1}{12}$}, \framebox[1.2\width]{réponse C}.
+\vspace{10mm}
+%\newpage
+\begin{center}
+	\textbf{\large DEUXIÈME PARTIE (14 pts)}
+\end{center}
+
+\vspace{10mm}
+
+
+\subsection*{Exercice 1 (6 points)}
+
+Dans un lycée, on peut s'inscrire à deux clubs qui proposent des activités artistiques ou sportives.
+
+On constate que :
+\begin{itemize}[label=$\bullet$]
+	\item 40\,\% des élèves inscrits aux clubs ont choisi des activités artistiques;
+	\item parmi les élèves ayant choisi des activités artistiques, 20\,\% ont aussi choisi des activités sportives;
+	\item parmi les élèves n'ayant pas choisi des activités artistiques, 40\,\% ont choisi de faire des activités sportives.
+\end{itemize}
+
+Parmi l'ensemble des élèves inscrits à ces clubs, on choisit un élève au hasard.
+
+On note les événements suivants :
+
+\begin{itemize}[label=$\bullet$]
+	\item $A$ : \og{}l'élève choisi est inscrit à une activité artistique\fg{};
+	
+	\item $S$ :  \og{}l'élève choisi est inscrit à une activité sportive\fg{};
+\end{itemize}
+
+\emph{Pour un événement quelconque ~$E$,~ on note ~$\overline{E}$~ l'événement contraire de ~$E$,~ $P(E)$~ la probabilité de ~$E$~ et ~$P_F (E)$~ la probabilité de ~$E$~ sachant l'événement ~$F$.}
+
+\begin{enumerate}
+	\item Déterminer \mbox{$P_A(S)$} et \mbox{$P_{\overline{A}}(S)$}
+
+
+
+	\textcolor{red}{\textsc{Correction}}\\
+	\mbox{$P_A(S)$} est la probabilité qu'un élève, parmi ceux inscrits à une activité artistique, fasse aussi du sport : ils sont 20\,\% dans ce cas, donc \mbox{$P_A(S)=\np{0.2}$}.
+
+		\mbox{$P_{\overline{A}} (S)$} est la probabilité qu'un élève, parmi ceux ne faisant pas d'activité artistique, fasse du sport : ils sont 40\,\% dans ce cas, donc \mbox{$P_{\overline{A}} (S)=\np{0.4}$}.
+	\item Recopier et compléter sur votre copie l'arbre de probabilité suivant :
+
+
+	\textcolor{red}{\textsc{Correction}}\\
+
+\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+On détermine les valeurs manquantes :
+
+\mbox{$P(\overline{A})=1-P(A)=\np{0.6}$}
+
+\mbox{$P_A(\overline{S})=1-P_A(S)=\np{0.8}$}
+
+et enfin \mbox{$P_{\overline{A}} (\overline{S})=1-P_{\overline{A}} (S)=\np{0.6}$}
+\end{minipage}\hspace{0.05\linewidth}\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+
+
+			\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+			\node(n0)at(0,0){};
+			\node(n1_1)at(3,1){$A$};
+			\node(n1_2)at(3,-1){$\overline{A}$};
+			\node(n2_1)at(6,1.5){$S$};
+			\node(n2_2)at(6,0.5){$\overline{S}$};
+			\node(n2_3)at(6,-0.5){$S$};
+			\node(n2_4)at(6,-1.5){$\overline{S}$};
+			\draw[blue](n0)--(n1_1)node[pos=0.6,fill=white]{\np{0.4}};
+			\draw[blue](n0)--(n1_2)node[pos=0.4,fill=white]{\np{0.6}};
+			\draw[blue](n2_1)--(n1_1)node[pos=0.6,fill=white]{\np{0.2}};
+			\draw[blue](n2_2)--(n1_1)node[pos=0.4,fill=white]{\np{0.8}};
+			\draw[blue](n2_3)--(n1_2)node[pos=0.6,fill=white]{\np{0.4}};
+			\draw[blue](n2_4)--(n1_2)node[pos=0.4,fill=white]{\np{0.6}};
+
+		\end{tikzpicture}
+\end{minipage}
+
+
+		\item Calculer \mbox{$P(A\cap S)$} et \mbox{$P(\overline{A}\cap S)$}.
+
+
+
+		\textcolor{red}{\textsc{Correction}}\\
+		La probabilité d'un chemin de l'arbre est le produit des probabilités des branches.
+
+		 \mbox{$P(A\cap S)=\np{0.4}\times\np{0.2}=\np{0.08}$}. La probabilité qu'un élève choisi au hasard ait une activité artistique ET fasse du sport est \np{0.08}.
+
+		De même \mbox{$P(\overline{A}\cap S)=\np{0.6}\times\np{0.4}=\np{0.24}$} : la probabilité qu'un élève choisi au hasard n'ait pas d'activité artistique mais fasse du sport est \np{0.24}.
+	\end{enumerate}
+	On admet que \mbox{$P(S)=\np{0.32}$}.
+\begin{enumerate}\setcounter{enumi}{3}
+	\item 	Calculer \mbox{$P_S(A)$}. Interpréter la réponse.
+
+
+	\textcolor{red}{\textsc{Correction}}\\
+	Règle des probabilités conditionnelles : \mbox{$P_S (A)=\dfrac{P(A\cap S)}{P(S)}=\dfrac{\np{0.08}}{\np{0.32}}=\dfrac{8}{32}=\dfrac14$}.
+
+	Cela signifie que, parmi les élèves qui ont une activité sportive, un quart a également une activité artistique.
+	\item 		Les événements \textit{A} et \textit{S} sont-ils indépendants ?
+
+
+\textcolor{red}{\textsc{Correction}}\\
+Deux événements $A$ et $S$ sont indépendants si et seulement si \mbox{$P(A\cap S)=P(A)\times P(S)$}.
+
+Or \mbox{$P(A)\times P(S)=\np{0.4}\times\np{0.32}=\np{0.128}$}, tandis que \mbox{$P(A\cap S)=\np{0.08}$} : les deux événements ne sont donc pas indépendants.
+
+\textit{Variante} : ici, il est sans doute plus habile de comparer \mbox{$P_A(S)=\np{0.2}$}, et \mbox{$P_{\overline{A}}  (S)=\np{0.4}$}, ce qui suffit pour conclure à la non indépendance des deux événements.
+\end{enumerate}
+\subsection*{Exercice 2 (8 points)}
+On compte le nombre d'arbres de deux forêts où de nouveaux arbres sont plantés chaque année.
+
+\subsubsection*{Partie A\hspace{10mm}Première forêt}
+
+Dans cette forêt, au 1\up{er} janvier 2010, on dénombrait \np{1200}~arbres.
+
+On suppose que le nombre d'arbres augmente de \np{100} par an.
+
+On modélise cette évolution par une suite \mbox{$(u_n)$}, où $u_n$ représente le nombre d'arbres dans cette forêt au 1\up{er}~janvier de l'année \mbox{$2010+n$} pour tout entier naturel $n$.
+
+Ainsi, on a \mbox{$u_0=\np{1200}$}
+\begin{enumerate}
+	\item Calculer $u_1$ et $u_2$. Interpréter $u_2$ dans le contexte de l'exercice.
+
+
+	\textcolor{red}{\textsc{Correction}}\\
+	Le nombre d'arbres augmente de 100 par an, donc \mbox{$u_1=\np{1200}+100=\np{1300}$}  et \mbox{$u_2=\np{1300}+100=\np{1400}$}.
+
+	Dans le contexte de l'exercice, cela signifie que la forêt comptera \np{1400}~arbres en 2012.
+	\item Exprimer \mbox{$u_{n+1}$} en fonction de $u_n$ pour tout entier naturel $n$. En déduire la nature de la suite $(u_n)$ et préciser sa raison $r$.
+
+
+	\textcolor{red}{\textsc{Correction}}\\
+	Chaque année le nombre d'arbres augmente de 100, donc \mbox{$\forall n \in \N,~ u_{n+1}=u_n + 100$}.
+
+	La suite $(u_n)$ est donc une suite arithmétique, de raison 100 et de premier terme \mbox{$u_0=\np{1200}$}.
+		\item Exprimer $u_n$ en fonction de $n$.
+
+
+		\textcolor{red}{\textsc{Correction}}\\
+		L'expression explicite de $(u_n)$ est donc  \mbox{$\forall n \in \N,~ u_n=u_0 +r\times n= \np{1200} + 100~n$}
+	\item D'après ce modèle, à partir de quelle année la forêt comptera-t-elle plus de \np{2950}~arbres ?
+
+		\textcolor{red}{\textsc{Correction}}\\
+		Comme le nombre d'arbres est toujours un multiple de 100, la forêt comptera plus de \np{2950}~arbres\dots lorsqu'elle en aura \np{3000}.
+
+		\mbox{$u_n=\np{3000}\iff \np{1200}+100~n=\np{3000}\iff 100~n=\np{1800}$}, donc il faut que \mbox{$n=18$} : c'est à partir de 2028 que la forêt dépassera \np{2950}~arbres.
+\end{enumerate}
+
+\subsubsection*{Partie B\hspace{10mm}Seconde forêt}
+
+
+Dans cette forêt, au 1\up{er} janvier 2010, on dénombrait \np{1000}~arbres.
+
+On suppose que le nombre d'arbres augmente de 5\% par an.
+
+On modélise cette évolution par une suite \mbox{$(v_n)$}, où $v_n$ représente le nombre d'arbres dans cette forêt au 1\up{er}~janvier de l'année \mbox{$2010+n$} pour tout entier naturel $n$.
+
+Ainsi, on a \mbox{$v_0=\np{1000}$}
+
+\begin{enumerate}
+	\item Calculer le nombre d'arbres au 1\up{er}~janvier 2011.
+
+
+		\textcolor{red}{\textsc{Correction}}\\
+		Le nombre d'arbres augmente de 5\,\% par an, et 5\,\% de \np{1000} c'est 50.
+
+		Donc au 1\up{er} janvier 2011, il y aura dans cette forêt \np{1050}~arbres.
+	\item Déterminer la nature de la suite \mbox{$(v_n)$} et préciser sa raison $r$.
+
+		\textcolor{red}{\textsc{Correction}}\\
+		Chaque année, le nombre d'arbres augmente de 5\,\%, ce qui revient à multiplier la quantité de l'année précédente par \np{1,05}.
+
+		$(v_n)$ est donc une suite géométrique, de raison \np{1,05} et de premier terme \np{1000}.
+	\item D'après ce modèle, on estime qu'au 1\up{er}~janvier 2030, il y aura environ \np{2653}~arbres sur la parcelle. Quel terme de la suite a-t-on calculé? Quel a été le calcul effectué ?
+
+		\textcolor{red}{\textsc{Correction}}\\
+		L'année 2030 correspond à \mbox{$v_{20}$}, car \mbox{$2030=2010+20$.}
+
+
+		L'expression explicite de la suite \mbox{$(v_n)$} est \mbox{$v_n=v_0\times q^n= \np{1000}\times \np{1.05}^n$}, donc on a effectué le calcul \mbox{$\np{1000}\times\np{1.05}^{20}$} pour trouver ce résultat.
+\end{enumerate}
+\subsubsection*{Partie C\hspace{10mm}Comparaison des évolutions}
+Grâce à l'extrait de tableur ci-dessous, on visualise le nombre d'arbres arrondi à l'unité dans les deux forêts.
+\begin{center}
+	\begin{tblr}{|X[8mm]|*{9}{X[c]|}}\hline
+		$n$&	0&	1&	2&	3&	\dots&	26&	27&	28&	\textbf{29}\\\hline
+		$u_n$&	\np{1200}&	\np{1300}&	\np{1400}&	\np{1500}&	\dots&	\np{3800}&	\np{3900}&	\np{4000}&	\textbf{\np{4100}}\\\hline
+		$v_n$&	\np{1000}&	\np{1050}&	\np{1103}&	\np{1158}&	\dots&	\np{3556}&	\np{3733}&	\np{3920}&\textbf{	\np{4116}}\\\hline
+	\end{tblr}
+	\end{center}
+Interpréter dans le contexte de l'exercice les résultats de la dernière colonne.
+
+	\textcolor{red}{\textsc{Correction}}\\
+	Dans la dernière colonne, on observe que \mbox{$v_{29} > u_{29}$}, alors que pour tous les termes précédents, on  avait~\mbox{$u_n> v_n$}.
+
+	On peut en déduire qu'à partir de 2039, la forêt n°2 aura un plus grand nombre d'arbres que la forêt~n°1.
+\end{document}

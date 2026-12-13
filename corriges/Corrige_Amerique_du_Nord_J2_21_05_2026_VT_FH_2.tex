@@ -1,0 +1,884 @@
+\documentclass[11pt,a4paper,french]{article}
+%%%%Packages%%%%
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\RequirePackage[capsit]{frenchmath}%permet notamment de gérer les point-virgule en mode maths
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{pdflscape}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{tabularray}%Excellent package pour les tableaux
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{eurosym}
+
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\frenchsetup{StandardLists=true}
+\usepackage{xspace}
+% Merci à Pauline Fontaine pour le sujet
+%Tapuscrit : Denis Vergès
+%Relecture : Groupe_annales_apmep
+%Corrigé : Valérie Tamboise & François Hache
+%%%%Packages pour les figures pstricks%%%%
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+%%%%Packages pour les figures tikz%%%%
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\pgfplotsset{compat=1.18,
+	tick label style = {font=\footnotesize},
+	axis lines = center,
+	minor grid style={gray!75,line width=0.15pt},
+	major grid style={gray!85,line width=0.2pt},
+	/pgf/number format/.cd,
+	use comma}
+\usetikzlibrary{patterns.meta}
+\usetikzlibrary{3d}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{calc,arrows.meta,positioning,arrows,shapes,patterns,decorations.pathmorphing}
+\tikzset{%
+	>=stealth, % option for nice arrows
+	inner sep=1pt,%
+	outer sep=2pt,%
+	mark coordinate/.style={inner sep=0pt,outer sep=0pt,minimum size=3pt,
+		fill=black,circle}%
+}
+%%%%Packages pour les figures en PSTricks%%%%
+%\RequirePackage{scratch3}
+%%%%Commandes pour les ensembles de nombres, les vecteurs, repères, exponentielles et autres%%%%
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\mathrm{#1}\,}}
+\def\Oij{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~~;~~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}%pour le nombre e en droit en mode mathématique
+\newcommand{\ds}{\displaystyle}
+%%%%Géométrie de la page%%%%
+\usepackage[left=3cm, right=3cm, top=2cm, bottom=2cm,marginparwidth=20pt]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+%%%%Styles de numérotation, et autres%%%%
+\setlist[enumerate,1]{leftmargin=*}  % Questions alignées à gauche
+\setlist[enumerate,2]{leftmargin=0.5cm,topsep=0pt,itemsep=4pt} % Sous questions décalées de 5mm
+\setlist[itemize,1]{left=0.5cm,itemsep=0pt,topsep=2pt} % Sous questions décalées de 5mm
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}%Les questions en chiffres arabes
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}%Les sous questions avec des lettres
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\usepackage{titlesec}
+\titleformat{\section} %Paramétrage des numéros d'exercices
+{\Large \bfseries} %format, appliqué à tout le titre
+{\textsc{Exercice \thesection}}%étiquette
+{5mm} %séparation entre l'étiquette et le titre
+{\hfill}  %before
+{\normalsize} % after
+\titlespacing*{\section} {0mm}{20pt}{8pt}%marge à gauche, espace avant, espace après le titre de l'exercice
+\renewcommand \thesubsection{\Alph{subsection}}
+\titleformat{\subsection}%Paramétrage des parties dans un exercice
+{\large}{\textbf{\large Partie \thesubsection}}{1pt}{\bfseries}
+\titlespacing*{\subsection}{0mm}{12pt}{6pt}
+%%%%Remerciements%%%
+%Merci à Amélie Pietrement pour la fourniture du sujet
+%Tapuscrit : Denis Vergès
+%Relecture :
+%Corrigé : François Hache
+%%%%Paramétrage des hyperliens, métadonnées, en-têtes et pieds de page%%%
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {Baccalauréat Spécialité},
+	pdftitle = {Amérique du Nord, sujet 2, 21 mai 2026},
+	allbordercolors = white,
+	pdfstartview=FitH}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 2}
+\lfoot{\small Amérique du Nord - corrigé}
+\rfoot{\small 21 mai 2026}
+\pagestyle{fancy}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du Baccalauréat
+			Amérique du Nord -- 21 mai 2026 ~\decofourright
+			\marginpar{\rotatebox[origin=rt]{90}{\textbf{A. P{}. M. E. P{}.}}}\\[7pt]
+			Sujet 2 \\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\section{4 points}
+
+Un supermarché dispose d'un stock de tomates provenant de deux fournisseurs A et B.
+
+II a été constaté que :
+
+\begin{itemize}[label=$\bullet~$]
+\item 91\,\% du stock de tomates est commercialisable ;
+\item 60\,\% du stock de tomates provient du fournisseur A ;
+\item parmi les tomates provenant du fournisseur A, la proportion de tomates commercialisables
+est de 95\,\%.
+\end{itemize}
+
+On choisit au hasard une tomate dans le stock.
+
+On désigne par :
+\begin{itemize}[label=$\bullet~$]
+\item $A$ l'évènement \og La tomate provient du fournisseur A \fg ;
+\item $B$ l'évènement \og La tomate provient du fournisseur B \fg ;
+\item $C$ l'évènement \og La tomate est commercialisable \fg.
+\end{itemize}
+
+Pour un évènement quelconque $E$, on note $P(E)$ la probabilité de $E$.
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+\begin{enumerate}
+\item On complète l'arbre ci-dessous.
+
+%Arbre en PSTricks
+\begin{center}
+\pstree[treemode=R,levelsep=3.5cm, treesep=0.7cm,nodesepA=0pt,nodesepB=4pt,nrot=:U]{\TR{}}
+{\pstree[nodesepA=4pt]{\TR{$A$}\naput{\blue$0,60$}}
+	{\TR{$C$} \naput{\blue$0,95$}
+	\TR{$\overline{C}$} \nbput{\blue$1-0,95=0,05$}
+	}
+\pstree[nodesepA=4pt]{\TR{$B$}\nbput{\blue$1-0,60=0,40$}}
+	{\TR{$C$} 
+	\TR{$\overline{C}$} 
+	}
+}
+\end{center}
+%fin de l'arbre en PSTricks
+%%Arbre en tikz
+%\begin{center}
+%	\tikzset{etiquette/.style={pos=0.6, fill=white, inner xsep=3pt, inner ysep=1.5pt}}
+%	\begin{tikzpicture}[baseline={(R.center)},
+%		grow=right,
+%		level 1/.style={sibling distance=2cm,level distance=3.5cm},
+%		level 2/.style={sibling distance=1cm, level distance=3.5cm},
+%		edge from parent path={(\tikzparentnode.east) -- (\tikzchildnode.west)},
+%		every node/.style={}]
+%		\node (R){}
+%		child { node {$B$}
+%			child { node {$\overline{C}$} edge from parent}
+%			child { node {$C$}  edge from parent}
+%			edge from parent node[etiquette]{$\ldots$}}
+%		child { node {$A$}
+%			child { node {$\overline{C}$} edge from parent  node[etiquette]{$\ldots$}}
+%			child { node {$C$}  edge from parent node[etiquette]{$\ldots$}}
+%			edge from parent node[etiquette]{$\ldots$}}
+%	\end{tikzpicture}
+%\end{center}
+%%Fin de l'arbre en tikz
+
+\item
+	\begin{enumerate}
+		\item La probabilité que la tomate choisie soit commercialisable et provienne du fournisseur A est
+$P\left (A\cap C\right ) = P\left (A\right ) \times P_{A}\left (C\right ) = 0,60\times 0,95=0,57$.
+		
+		\item On cherche  $P_B\left (C\right )$.
+D'après le texte: $P\left (C\right ) = 0,91$.
+
+D'après la formule des probabilités totales, on a:
+
+$P\left (C\right )=P\left (A\cap C\right )+P\left (B\cap C\right )$ donc $P\left (C\right )= P\left (A\cap C\right )+P\left (B\right )\times P_{B}\left (C\right )$.
+
+Donc: $0,91=0,57+0,40\times P_{B}\left (C\right )$, 
+soit $0,34=0,40\times P_{B}\left (C\right )$,
+et donc: $P_{B}\left (C\right ) = \dfrac{0,34}{0,40}=0,85$.
+		
+		\item La tomate choisie est non commercialisable. Le responsable des achats estime qu'il y a deux fois moins de chance qu'elle provienne du fournisseur A que du fournisseur B.% A-t-il raison ?
+		
+Il faut donc comparer $P_{\overline{C}}\left (A\right )$ et  $P_{\overline{C}}\left (B\right )$.
+
+$P_{\overline{C}}\left (A\right ) = \dfrac{P\left ( A \cap \overline{C}\right )}{P\left (\overline{C}\right )}
+= \dfrac{0,60\times 0,05}{1-0,91} = \dfrac{0,03}{0,09}= \dfrac{1}{3}$ 
+
+$P_{\overline{C}}\left (B\right ) = \dfrac{P\left ( B \cap \overline{C}\right )}{P\left (\overline{C}\right )}
+= \dfrac{0,40\times \left (1-0,85\right )}{0,09} = \dfrac{0,06}{0,09}= \dfrac{2}{3}$ 
+
+$P_{\overline{C}}\left (A\right ) = \dfrac{1}{2}\times P_{\overline{C}}\left (B\right )$ donc le responsable commercial a raison.
+
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+On rappelle que 9\,\% des tomates du stock ne sont pas commercialisables.
+
+\medskip
+
+\begin{enumerate}
+\item On prend $15$ tomates dans le stock au hasard et de manière indépendante. On considère que le stock est suffisamment important pour qu'on puisse assimiler ce prélèvement à un tirage aléatoire avec remise.
+On note $X$ la variable aléatoire égale au nombre de tomates non commercialisables dans cet échantillon de $15$~tomates.
+
+	\begin{enumerate}
+		\item On admet que la variable aléatoire $X$ suit une loi binomiale; ses paramètres sont $n=15$ et $p=0,09$.
+		
+		\item La probabilité qu'exactement deux tomates soient non commercialisables est:
+		
+		$P\left (X=2\right ) = \ds\binom{15}{2}\times 0,09^{2}\times \left (1-0,09\right )^{15-2}$ qui a pour arrondi au millième $0,250$.
+
+%\emph{On donnera la valeur arrondie au millième.}
+
+		\item La probabilité qu'au plus deux tomates soient non commercialisables est:
+		
+		$P\left (X \leqslant 2\right ) \approx 0,853$ (à la calculatrice).
+
+%\emph{On donnera la valeur arrondie au millième.}
+	\end{enumerate}
+\item On constitue désormais un échantillon de $n$ tomates, toujours dans les mêmes conditions, où $n$ désigne un entier naturel non nul.
+
+On note $X_n$, la variable aléatoire égale au nombre de tomates non commercialisables et $F_n$ la variable aléatoire égale à la fréquence de tomates non commercialisables dans cet échantillon de $n$ tomates.
+
+On a donc $F_n = \dfrac{X_n}{n}$.
+
+On admet que la variable aléatoire $X_n$, suit la loi binomiale de paramètres $n$ et $0,09$.
+
+	\begin{enumerate}
+		\item %Calculer l'espérance $E(F_n)$ et exprimer la variance $V(F_n)$ en fonction de $n$.
+		\begin{list}{\textbullet}{}
+		\item Puisque $X_n$ suit la loi binomiale de paramètres $n$ et $0,09$, alors l'espérance de $X_n$ est, par propriété : $E(X_n) = np = 0,09n$.
+
+On a ensuite $F_n = \dfrac{1}{n} \times X_n$,
+
+donc, par linéarité de l'espérance : $E(F_n) = \dfrac{1}{n} E(X_n) = \dfrac{1}{n}\times 0,09n = 0,09$.
+
+\item Puisque $X_n$ suit la loi binomiale de paramètres $n$ et $0,09$, alors la variance de $X_n$ est, par propriété : $V(X_n) = np(1-p) = 0,09\times (1-0,09)\times n = 0,0819n$.
+
+D'après la formule: $V(aX) = a^2V(X)$, on a:
+$V\left (F_n\right ) = V\left ( \dfrac{X_n}{n} \right ) = V\left (\dfrac{1}{n} X_n\right ) = \dfrac{V\left (X_n\right )}{n^2}$.
+
+Donc $V\left (F_n\right )= \dfrac{V\left (X_n\right )}{n^2}	= \dfrac{0,0819n}{n^2}=\dfrac{0,0819}{n}$.
+		\end{list}
+
+		\item On veut démontrer que $P\left (0,04 < F_n < 0,14\right ) \geqslant 1 - \dfrac{32,76}{n}$.
+
+$\aligned
+0,04 < F_n < 0,14
+& \iff 0,09-0,05 < F_n < 0,09+0,05
+\iff -0,05 < F_n-0,09 < 0,05\\
+& \iff \left | F_n-0,09 \right | < 0,05
+\endaligned$
+
+donc 
+$P\left (0,04 < F_n < 0,14\right ) = P\left (\left | F_n-0,09 \right | < 0,05\right ) = 1-P \left (\left | F_n-0,09 \right |\geqslant 0,05\right ) $
+
+La variable aléatoire $F_n$ a pour espérance $E\left (F_n\right )$ et pour variance $V\left (F_n\right )$ donc, d'après l'inégalité de Bienaymé-Tchebychev, on a:
+
+pour tout $\delta\in\, \left ]0\;;\;+\infty\strut \right [$, 
+$P\left (\left |F_n-E\left (F_n\right)\strut \right | \geqslant \delta \right ) \leqslant \dfrac{V\left (F_n\right  )}{\delta^2}$.
+
+$E\left (F_n\right )=0,09$ et $V\left (F_n\right )= \dfrac{0,0819}{n}$ donc  l'inégalité de Bienaymé-Tchebychev devient:
+
+pour tout $\delta\in\, \left ]0\;;\;+\infty\strut \right [$, 
+$P\left ( \left |F_n-0,09\strut \right | \geqslant \delta \right ) \leqslant \dfrac{\frac{0,0819}{n}}{\delta^2}$.
+
+Pour $\delta=0,05$, l'inégalité:
+$P\left ( \left |F_n-0,09\strut \right | \geqslant 0,05 \right ) \leqslant \dfrac{\frac{0,0819}{n}}{0,05^2}$,
+soit
+$P\left ( \left |F_n-0,09\strut \right | \geqslant 0,05 \right ) \leqslant \dfrac{32,76}{n}$		
+		
+$P\left (0,04 < F_n < 0,14\right ) =  1-P \left (\left | F_n-0,09 \right | \geqslant 0,05\right )$	
+
+$P\left ( \left |F_n-0,09\strut \right | \geqslant 0,05 \right ) \leqslant \dfrac{32,76}{n}$
+donc
+$-P\left ( \left |F_n-0,09\strut \right | \geqslant 0,05 \right ) \geqslant -\dfrac{32,76}{n}$
+
+donc
+$1-P\left ( \left |F_n-0,09\strut \right | \geqslant 0,05 \right ) \geqslant 1 -\dfrac{32,76}{n}$
+et donc
+$P\left (0,04 < F_n < 0,14\right ) \geqslant 1 -\dfrac{32,76}{n}$
+
+		\item Le responsable des achats prélève dans le stock un échantillon de $500$ tomates. Il s'aperçoit que $55$ tomates ne sont pas commercialisables.
+
+%Est-ce conforme à ce qu'il pouvait attendre ? Justifier la réponse.
+
+\begin{list}{\textbullet}{Pour $n=500$:}
+\item La fréquence de tomates non commercialisables est $F=\dfrac{55}{500}=0,11$; on remarque que $0,04 \leqslant F \leqslant 0,14$
+\item $1-\dfrac{32,76}{n}= 1- \dfrac{32,76}{500} = \np{0,93448}$
+\end{list}
+
+On a donc $P\left (0,04 \leqslant F_{500} \leqslant 0,14\right ) \geqslant \np{0,93448}$.
+
+Il y a donc une probabilité supérieure à $93,448$\,\% que la fréquence de tomates non commercialisables soit comprise entre $0,04$ et $0,14$.
+
+Comme $0,11$ est compris  entre $0,04$ et $0,14$, le résultat est conforme à ce qu'attendait le responsable.
+
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\section{6 points}
+
+\textbf{Partie A: étude du sens de variation d'une fonction}
+
+\medskip
+
+On considère la fonction $f$ définie sur $\R$ par 
+$f(x) = \dfrac{2x}{\sqrt{1 + x^2}}$.
+
+\begin{enumerate}
+\item On résout l'équation $f(x) = x$.
+
+$\aligned
+f(x)=x
+& \iff  \dfrac{2x}{\sqrt{1 + x^2}} =x
+\iff x\left ( \dfrac{2}{\sqrt{1 + x^2}} - 1\right )=0
+\iff x \left (\dfrac{2-\sqrt{1+x^2}}{\sqrt{1+x^2}}\right )=0
+\endaligned$
+
+Soit $x=0$, soit $\dfrac{2-\sqrt{1+x^2}}{\sqrt{1+x^2}}=0$.
+
+$\aligned
+\dfrac{2-\sqrt{1+x^2}}{\sqrt{1+x^2}}=0
+& \iff 2-\sqrt{1+x^2}=0
+\iff 2=\sqrt{1+x^2}
+\iff 4=1+x^2
+\iff 3=x^2\\
+& \iff x=\sqrt{3}  \text{ ou } x=-\sqrt{3}
+\endaligned$
+
+L'équation $f(x)=x$ a pour ensemble solution $S=\left \{ -\sqrt{3}\,;\,0\,;\,\sqrt{3}\strut \right \}$.
+
+\item
+	\begin{enumerate}
+		\item On admet que la fonction $f$ est dérivable sur $\R$.
+
+La dérivée de la fonction $x \longmapsto \sqrt{1+x^2}$ est la fonction $x \longmapsto \dfrac{2x}{2\sqrt{1+x^2}}$, soit $x \longmapsto \dfrac{x}{\sqrt{1+x^2}}$.
+
+$\aligned
+f'(x)
+& = \dfrac{2\sqrt{1+x^2} - 2x\times\frac{x}{\sqrt{1+x^2}}}{1+x^2}
+= \dfrac{\frac{2\left ( \sqrt{1+x^2}\right )^2-2x^2}{\sqrt{1+x^2}}}{1+x^2}
+= \dfrac{2+2x^2-2x^2}{\left (1+x^2\right ) \sqrt{1+x^2}}
+= \dfrac{2}{\left (1+x^2\right ) \sqrt{1+x^2}}
+\endaligned$
+
+%Vérifier que, pour tout réel $x$,on a $f'(x) = \dfrac{2}{(1+x^2)\sqrt{1 + x^2}}$
+		\item %En déduire le sens de variation de la fonction $f$ sur $\R$.
+Pour tout réel $x$, $1+x^2>0$ et $\sqrt{1+x^2}>0$, donc $f'(x)>0$.
+
+Donc la fonction $f$ est strictement croissante sur $\R$.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B : étude de la convergence d'une suite récurrente}
+
+\medskip
+
+La suite $(u_n)$ est définie par $u_0 = 1$ et, pour tout entier naturel $n,\: u_{n+1} = f(u_n)$.
+
+\medskip
+
+\begin{enumerate}
+\item On veut démontrer par récurrence que, pour tout   $n$, la propriété $1 \leqslant u_n \leqslant u_{n+1} < \sqrt 3$ est vraie.
+
+\begin{list}{\textbullet}{}
+\item \textbf{Initialisation}
+
+$u_0=1$ et $u_1=f(u_0)=f(1)=\dfrac{2\times 1}{\sqrt{1+1^2}}=\dfrac{2}{\sqrt{2}}=\sqrt{2}<\sqrt{3}$
+
+Donc la propriété  $1 \leqslant u_0 \leqslant u_1 < \sqrt{3}$ est vraie pour $n=0$.
+
+\item \textbf{Hérédité}
+
+On suppose que la propriété est vraie au rang $n$, c'est-à-dire: $1 \leqslant u_n \leqslant u_{n+1} < \sqrt 3$.
+
+La fonction $f$ est strictement croissante sur $\R$ donc:
+$f(1) \leqslant f\left (u_n\right ) \leqslant f\left (u_{n+1}\right ) < f\left (\sqrt 3\right )$
+
+$f(1) = \sqrt{2}>1$;
+$f\left (u_n\right )=u_{n+1}$;
+$f\left (u_{n+1}\right )=u_{n+2}$ et
+
+$f\left (\sqrt{3}\right ) = \dfrac{2\times \sqrt{3}}{\sqrt{1+\left (\sqrt{3}\right )^2}}=\dfrac{2\sqrt{3}}{\sqrt{4}}=\sqrt{3}$
+
+Donc on a: $1 \leqslant u_{n+1} \leqslant u_{n+2} < \sqrt 3$, et donc la propriété est vraie au rang $n+1$.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 0, et elle est héréditaire pour tout $n\geqslant 0$. Elle est donc vraie pour tout entier naturel $n$.
+\end{list}
+
+On a donc démontré que, pour tout $n$, on a: $1 \leqslant u_n \leqslant u_{n+1} < \sqrt 3$.
+
+\item %En déduire que la suite $(u_n)$ converge et déterminer sa limite.
+\begin{list}{\textbullet}{}
+\item Pour tout $n$, on a: $u_n \leqslant u_{n+1}$ donc la suite $(u_n)$ est croissante.
+\item Pour tout $n$, on a: $u_n <  \sqrt{3}$ donc la suite $(u_n)$ est majorée.
+\end{list}
+
+La suite $(u_n)$ est croissante et majorée donc, d'après le théorème de la convergence monotone, on peut déduire que la suite $(u_n)$ est convergente.
+
+On appelle $\ell$ la limite de $(u_n)$. Comme pour tout $n$, $1 \leqslant u_n < \sqrt{3}$, on a: $1 \leqslant \ell \leqslant \sqrt{3}$.
+
+\begin{list}{\textbullet}{}
+\item $\ds\lim_{n\to +\infty} u_n=\ell$ et on sait que la fonction $f$ est dérivable sur $\R$ donc continue; on en déduit que $\ds\lim_{n\to +\infty}f(u_n) = f(\ell)$. Or $u_{n+1}=f(u_n)$ donc $\ds\lim_{n\to +\infty} u_{n+1}=f(\ell)$.
+
+\item La limite d'une suite est unique, donc $\ds\lim_{n\to +\infty}u_n = \ds\lim_{n\to +\infty} u_{n+1}$. 
+\end{list}
+
+On en déduit que $\ell=f(\ell)$ et  donc que  $\ell$ est solution de l'équation $f(x)=x$.
+
+%La suite $(u_n)$ vérifie l'égalité $f\left (u_n\right ) = u_{n+1}$, la fonction $f$ est dérivable donc continue sur $\R$ et la suite $(u_n)$ est convergente vers une limite $\ell$ donc, d'après le théorème du point fixe la limite $\ell$ vérifie $f(\ell)=\ell$. 
+
+%On déduit que $\ell$ est solution de l'équation $f(x)=x$.
+
+La seule solution vérifiant $1 \leqslant \ell \leqslant \sqrt{3}$ est $\sqrt{3}$ (voir \textbf{A.1}), donc $\ds\lim_{n\to +\infty} u_n=\sqrt{3}$.
+
+\item % Le but de cette question est de retrouver par une autre méthode les résultats de la question \textbf{2.} de la \textbf{partie B}.
+Pour tout entier naturel $n$, on pose :
+$v_n = \dfrac{u_n^2}{3 - u_n^2}$.
+
+On admet que la suite $(v_n)$ est bien définie.
+	\begin{enumerate}
+		\item %Démontrer que la suite $(v_n)$ est une suite géométrique de raison 4 dont on précisera le premier terme.
+\begin{list}{\textbullet}{}
+\item $u_0=1$ donc $v_0=\dfrac{u_0^2}{3-u_0^2} = \dfrac{1^2}{3-1^2}=\dfrac{1}{2}=0,5$
+\item
+$\aligned[t]
+v_{n+1}
+& = \dfrac{u_{n+1}^2}{3-u_{n+1}^2}
+= \dfrac{\left ( \frac{2u_n}{\sqrt{1+u_n^2}}\right )^2}{3-\left ( \frac{2u_n}{\sqrt{1+u_n^2}}\right )^2}
+= \dfrac{ \frac{4u_n^2}{1+u_n^2}}{3-\frac{4u_n^2}{1+u_n^2}}
+= \dfrac{ \frac{4u_n^2}{1+u_n^2}}{\frac{3\left ( 1+u_n^2\right ) -4u_n^2}{1+u_n^2}}\\
+& = \dfrac{4u_n^2}{1+u_n^2}\times \dfrac{1+u_n^2}{3 + 3u_n^2 -4u_n^2}
+= \dfrac{4u_n^2}{3-u_n^2}
+= 4\times \dfrac{u_n^2}{3-u_n^2}
+= 4v_n
+\endaligned$
+\end{list}
+
+Donc la suite $(v_n)$ est géométrique de premier terme $v_0=0,5$ et de raison $q=4$.
+
+		\item% En déduire une expression de $v_n$ en fonction de $n$ puis que $u_n = \sqrt{\dfrac{1,5 \times 4^n}{1 + 0,5 \times 4^n}}$ pour tout entier naturel $n$.
+\begin{list}{\textbullet}{}
+\item La suite $(v_n)$ est géométrique de premier terme $v_0=0,5$ et de raison $q=4$ donc, pour tout $n$, on a: $v_n=v_0\times q^n = 0,5 \times 4^n$.
+
+On en déduit que, pour tout $n$, $v_n>0$.
+
+\item 
+$\aligned[t]
+v_n = \dfrac{u_n^2}{3 - u_n^2}
+& \iff v_n \left (3-u_n^2\right ) = u_n^2
+\iff 3v_n -v_n\times u_n^2 = u_n^2
+\iff 3v_n = u_n^2\left (1+v_n\right )\\
+& \iff \dfrac{3v_n}{1+v_n} =u_n^2
+\endaligned$
+
+$v_n>0$ donc $1+v_n>0$ donc $\dfrac{3v_n}{1+v_n}>0$ et donc $\sqrt{\dfrac{3v_n}{1+v_n}}$ existe.
+
+De plus on sait que $1 \leqslant u_n < \sqrt{3}$ donc $u_n>0$.
+
+On a donc: $u_n=\sqrt{\dfrac{3v_n}{1+v_n}}$.
+\end{list}
+
+On en déduit que pour tout $n$, on a:
+$u_n=\sqrt{\dfrac{3\times 0,5 \times 4^n}{1+0,5\times 4^n}}
+=\sqrt{\dfrac{1,5 \times 4^n}{1+0,5\times 4^n}}$
+
+		\item% En déduire la limite de la suite $(u_n)$.
+$u_n = \sqrt{\dfrac{1,5 \times 4^n}{1+0,5\times 4^n}} = \sqrt{\dfrac{1,5 \times 4^n}{4^n \left ( \frac{1}{4^n}+0,5\right )}} = \sqrt{\dfrac{1,5}{ \frac{1}{4^n}+0,5}}$		
+
+D'après les propriétés des suites géométriques, on sait que si $q>1$, alors $\ds\lim_{n\to +\infty} q^n=+\infty$.
+
+4>1 donc $\ds\lim_{n\to +\infty}4^n=+\infty$ donc
+$\ds\lim_{n\to +\infty} \dfrac{1}{4^n} =0$ donc
+$\ds\lim_{n\to +\infty} \dfrac{1,5}{\frac{1}{4^n}+0,5}= \dfrac{1,5}{0,5} = 3$
+
+Par continuité de la fonction racine carrée, on en déduit que: $\ds\lim_{n\to +\infty} u_n=\sqrt{3}$.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie C : étude de la convergence de la somme de termes}
+
+\medskip
+
+Pour tout entier naturel $n$ non nul, on pose $S_n = u_0^2 + u_1^2 + \ldots + u_{n-1}^2$.
+
+\medskip
+
+\begin{enumerate}
+\item On complète le script Python ci-dessous afin que celui-ci permette de lister les $p$ premiers termes de la suite $(S_n)$.
+
+\begin{center}
+\begin{ttfamily}
+\begin{tabular}{|l|}\hline
+\textbf{from} math \textbf{import}*\\
+~\\
+\textbf{def} termes(p) :\\
+\qquad  u = \blue 1\\
+\qquad  S = 0\\
+\qquad  L = [ ]\\
+\qquad  \textbf{for} i \textbf{in} range(p) :\\
+\qquad \qquad S = \blue{}S+u**2\\
+\qquad \qquad u = \blue{}2*u/sqrt(1+u**2)\\
+\qquad \qquad L.append(S) \\
+\qquad \textbf{return} L\\ \hline
+\end{tabular}
+\end{ttfamily}
+\end{center}
+
+%Remarque : on rappelle qu'en langage Python,
+%
+%\begin{itemize}[label=$\bullet~$]
+%\item la commande L= [ ] crée une liste vide ;
+%\item la commande L.append (S) ajoute, à la fin de la liste L, l'élément supplémentaire S.
+%\end{itemize}
+
+\item On rappelle que, pour tout entier naturel $k$, on a $1 \leqslant u_k \leqslant \sqrt 3$. Donc: $1 \leqslant u_k^2 \leqslant 3$.
+
+$S_n$ est la somme de $n$ termes compris entre 1 et 3; donc $n\times 1 \leqslant S_n \leqslant n\times 3$ donc $n \leqslant S_n \leqslant 3n$.
+
+%Démontrer que, pour tout entier naturel $n$ non nul, on a $n \leqslant S_n \leqslant 3n$.
+
+\item% En déduire les limites respectives de $S_n$ et de $\dfrac{S_n}{n^2}$ lorsque $n$ tend vers $+ \infty$.
+\begin{list}{\textbullet}{Calculs de limites}
+\item $n \leqslant S_n$ et $\ds\lim_{n\to +\infty} n=+\infty$ donc, par comparaison, $\ds\lim_{n\to +\infty} S_n=+\infty$.
+\item $n \leqslant S_n \leqslant 3n$ donc $\dfrac{n}{n^2} \leqslant \dfrac{S_n}{n^2} \leqslant \dfrac{3n}{n^2}$  donc $\dfrac{1}{n} \leqslant \dfrac{S_n}{n^2} \leqslant \dfrac{3}{n}$.
+
+$\ds\lim_{n\to +\infty} \dfrac{1}{n}=0$ et $\ds\lim_{n\to +\infty} \dfrac{3}{n}=0$ donc, d'après le théorème des gendarmes, $\ds\lim_{n\to +\infty} \dfrac{S_n}{n^2}=0$.
+\end{list}
+
+\end{enumerate}
+
+\medskip
+
+\newpage
+
+\section{5 points}
+
+L'espace est muni d'un repère orthonormé \Oijk.
+
+On considère :
+
+\begin{itemize}[label=$\bullet~$]
+\item les points A(4~;~2~;~2), B$(5~;~-2~;~3)$ et C(1~;~1~;~1) ;
+\item la droite $\Delta$ dont une représentation paramétrique est donnée par
+
+\[\left\{\begin{array}{l c l}
+x &=& 1 + 2t\\
+y &=&1+ \phantom{2}t\\
+z &=& 1 +2t\\
+\end{array}\right. \text{avec}\: t \in \R\]
+	
+\item le plan $\mathcal{P}$ passant par le point A et perpendiculaire à la droite $\Delta$.
+\end{itemize}
+	
+\medskip
+	
+	\begin{enumerate}
+		\item \begin{itemize}
+		\item Pour $t = 0$ on trouve: 
+
+$\begin{cases}  x= 1+2\times 0 = 1 = x_C \\ y=1 +0 = 1= y_C\\ z=1 +2\times 0 =1=z_C \end{cases}$
+
+donc le point C appartient à la droite $\Delta$.
+		\item Le point A appartient à la droite $\Delta$  si et seulement si il existe un réel $t$ tel que 
+$\begin{cases} x_A =1 + 2t \\ y_A =1 + t \\ z_A = 1+2t 
+\end{cases}$
+
+c'est à dire si et seulement si le système  $\begin{cases} 4=1+2t \\ 2=1+t \\ 2=1+2t \end{cases}$ admet une unique solution.
+
+Or la première équation donne $t=\dfrac{3}{2}$ et la deuxième $t=1$, ce système n'admet donc pas de solution d'où le point A  n'appartient pas à la droite $\Delta$.
+\end{itemize}
+		\item
+		\begin{enumerate}
+			\item Le plan $\mathcal{P}$ est perpendiculaire à la droite $\Delta$, un vecteur directeur de la droite $\Delta$ est donc un vecteur normal à $\mathcal{P}$.
+
+La représentation paramétrique de $\Delta$ nous donne $\vect{n}\begin{pmatrix} 2\\1\\2 \end{pmatrix}$.
+
+Une équation cartésienne du plan $\mathcal{P}$ est donc de la forme $2x + y + 2z + d = 0$ avec $d\in \R$.
+
+De plus, le plan $\mathcal{P}$ contient le point A donc :
+
+$2x_A+ y_A + 2z_A + d = 0 \Longleftrightarrow 2 \times 4 + 2 + 2 \times 2 + d= 0 \Longleftrightarrow 8 +2 + 4 + d = 0 \Longleftrightarrow d = -14$
+
+			Une équation cartésienne de $\mathcal{P}$ est donc bien :   $2x + y + 2z - 14 = 0$.
+			\item  Un point appartient à un plan si et seulement si ses coordonnées vérifient une équation de ce plan.
+
+$2x_B+y_B+z_B-14 = 2 \times 5 -2 +2 \times 3 -14 =10-2+6-14 =0 $ 
+
+donc le point B appartient au plan $\mathcal{P}$.
+
+$2x_C+y_C+z_C-14 = 2 \times 1 +1 +2 \times 1 -14 = 2+1+2-14=-9 \neq 0 $ 
+
+donc le point C n'appartient pas au plan $\mathcal{P}$.
+
+	\end{enumerate}
+		\item %On considère le point D(3~;~2~;~3).
+			\begin{enumerate}
+				\item Le point D est le projeté orthogonal du point C sur le plan $\mathcal{P}$ si et seulement si le point D appartient au plan $\mathcal{P}$ et si la droite (DC) est orthogonale au plan $\mathcal{P}$.
+
+On a $\vectt{CD} \begin{pmatrix} 2\\1\\2 \end{pmatrix}$ et on sait que $\vect{n}\begin{pmatrix} 2 \\1\\2 \end{pmatrix}$ est un vecteur normal au plan $\mathcal{P}$.
+
+Les vecteurs $\vectt{CD}$ et $\vect{n}$ sont égaux et par suite colinéaires, donc la droite (CD) est orthogonale au plan $\mathcal{P}$.
+
+De plus : $2x_D +y_D + z_D - 14 = 2 \times 3 + 2 + 2 \times 3 - 14 =6 + 2+ 6 - 14 = 0 $
+
+donc le point D appartient au plan $\mathcal{P}$.
+
+Donc le point D est le projeté orthogonal du point C sur le plan $\mathcal{P}$.
+	\item  Par définition du point A, il appartient au plan $\mathcal{P}$.
+
+D'après la question 2.b., le point B appartient au plan $\mathcal{P}$
+
+D est le projeté du point C sur le plan $\mathcal{P}$, donc il appartient au plan $\mathcal{P}$. C distinct de D est sur la perpendiculaire en D au plan $\mathcal{P}$.
+
+On a $\vectt{AB} \begin{pmatrix} 1\\-4\\1 \end{pmatrix}$ et $\vectt{AD} \begin{pmatrix} -1\\0\\1 \end{pmatrix}$. Ces deux vecteurs ne sont pas colinéaires 
+
+(par exemple $\frac{1}{-1} \ne \frac{1}{1}$).
+
+Conclusion : les points A, B et D définissent bien le plan $\mathcal{P}$ et C $\notin \mathcal{P}$  : les points A, B, C et D ne sont pas coplanaires.
+			\item 
+
+On est dans un repère orthonormé donc :
+$\vect{\text{AB}} \cdot \vect{\text{AD}}= 1 \times (-1) -4 \times 0 + 1 \times 1 =0$.
+		\item Le produit scalaire $\vect{\text{AB}} \cdot \vect{\text{AD}}$ est nul donc ABD est un triangle rectangle en A.
+
+Soit $\mathcal{A}$ l'aire du triangle ABD.
+
+On a 
+$\begin{aligned}[t] \mathcal{A} &= \dfrac{\mathrm{AB} \times \mathrm{AD}}{2}\\ 
+	& = \dfrac{ \sqrt{1^2+4^2+1^2}\times \sqrt{(-1)^2+0^2+1^2}}{2}\\
+	& = \dfrac{\sqrt{18} \times \sqrt{2}}{2}\\
+	& = \dfrac{\sqrt{2 \times 9 \times 2}}{2}\\
+	&= 3 
+\end{aligned}$.
+
+Dans la pyramide ABCD, la hauteur associé à la base ABD est le segment [CD] car le point D est le projeté orthogonal du point C sur le plan (ABD). 
+
+D'où $\begin{aligned}[t]
+V&= \dfrac{1}{3} \times 3 \times \mathrm{CD}\\
+&= \sqrt{2^2+1^2+2^2}\\
+&=\sqrt{9}=3
+\end{aligned}$ 
+
+Le volume de la pyramide ABCD est 3 unités de volume. 
+		\end{enumerate}
+	\item %On appelle H le projeté orthogonal du point A sur la droite (BC).
+		\begin{enumerate}
+			\item H est le projeté orthogonal du point A sur la droite (BC) si et seulement H appartient à la droite (BC) et les droites (BC) et (AH) sont perpendiculaires.
+
+\begin{itemize}
+\item Soit $X\left(\dfrac{73}{29}~;~\dfrac{- 4}{29}~;~\dfrac{51}{29} \right)$.
+
+On a $\vectt{BC} \begin{pmatrix} -4 \\3 \\ -2 \end{pmatrix}$ et $\vectt{\text{AX}} \begin{pmatrix} -\frac{43}{29} \\ -\frac{62}{29} \\ \frac{-7}{29} \end{pmatrix}$ 
+
+Le repère étant orthonormé on peut calculer le produit scalaire :
+
+$\vectt{\text{AX}} \cdot \vectt{\text{BC}} =  \dfrac{172}{29} - \dfrac{186}{29}+ \dfrac{14}{29} = \dfrac{186}{29} - \dfrac{186}{29} = 0$ donc les vecteurs $\vectt{\text{AX}}$ et $\vectt{\text{BC}}$ sont orthogonaux.
+
+D'autre part $\vectt{\text{BX}} = \begin{pmatrix} -\dfrac{72}{29} \\\dfrac{54}{29}\\ -\dfrac{72}{29} \end{pmatrix}$ et on constate que $\vectt{\text{BX}} = \dfrac{18}{29}\vectt{\text{BC}}$.
+
+Conclusion les vecteurs $\vectt{\text{BX}}$ et $\vectt{\text{BC}}$ sont colinéaires ou encore X appartient à la droite (BC).
+
+X est donc le projeté orthogonal de A sur (BC) ; les coordonnées de H sont bien $\left(\dfrac{73}{29}~;~\dfrac{- 4}{29}~;~\dfrac{21}{29} \right)$.
+\end{itemize}
+
+Donc le point H est le projeté orthogonal du point A sur la droite (BC).
+	\item Le segment [AH] est donc la hauteur issue de A dans le triangle ABC. 
+L'aire du triangle ABC est  donc $\mathcal{A}'= \dfrac{\mathrm{BC} \times \mathrm{AH}}{2}$.
+
+$\mathrm{AH}^2 =  \left(-\dfrac{43}{29} \right)^2 + \left(-\dfrac{62}{29}\right)^2 +  \left(-\dfrac{7}{29}\right) ^2 = \dfrac{5742}{29^2} = \dfrac{198}{29} $ 
+
+$\mathrm{BC}^2= (-4)^2+3^2+(-2)^2= 16+9+4=29$
+
+D'où $\mathcal{A}'= \dfrac{ 1}{2} \times \sqrt{\dfrac{198}{29}} \times  \sqrt{29} = \dfrac{\sqrt{198}}{2}=   \dfrac{\sqrt{22 \times 9 }}{2}=\dfrac{3\sqrt{22}}{2}$.
+
+	\item Soit $h$ la distance du point D au plan (ABC). 
+
+$h$ sera la hauteur associé à la base (ABC) dans la pyramide ABCD. 
+	
+On a donc $V = \dfrac{1}{3} \times \mathcal{A}' \times h$
+	
+D'où $3 = \dfrac{1}{3} \times  \dfrac{3\sqrt{22}}{2}\times h $ donc $h = \dfrac{3 \times 2}{\sqrt{22}}= \dfrac{3\sqrt{22}}{11}$
+
+La distance du point D au plan (ABC) est donc égale à $\dfrac{3\sqrt{22}}{11}$ . 
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\section{5 points}
+
+On considère la fonction $f$ définie sur l'intervalle $]0~;~+\infty[$ par
+$f(x) = x(\ln x)^2$.
+%
+% On admet que la fonction $f$ est dérivable sur l'intervalle $]0~;~+\infty[$. On note $f'$ sa fonction dérivée.
+%
+%\medskip
+
+\begin{enumerate}
+	\item On cherche la limite de la fonction $f$ en $+\infty$.
+
+	Pour tout réel $x$ strictement positif, $f(x)=x\left(\ln x\right)^2=x \times \ln(x) \times \ln(x)$. 
+	
+	$\begin{cases}
+		\lim\limits_{x \to +\infty} \ln(x)= +\infty\\
+		\lim\limits_{x\to +\infty}  x = +\infty
+	\end{cases}$ donc, par produit,  $\lim\limits_{x \to +\infty} f(x)= +\infty$.
+	
+	\item Pour tout réel x > 0, on pose $g(x) = x\ln x$.
+	\begin{enumerate}
+		\item Soit $x \in ]0~;~+\infty[$, 
+
+		$4\left(g\left(\sqrt x\right)\right) ^2= 4 \left( \sqrt{x} \ln\big(\sqrt{x}\big) \right) ^2= 4 \left( \sqrt{x} \times \dfrac{1}{2} \ln(x)\right)^2 = 4 \times x \times \dfrac{1}{4} \left( \ln x\right) ^2 = x \left( \ln x\right) ^2 =f(x)$
+
+On a bien :  pour tout réel $x > 0$, on a $f(x) = 4\left(g\left(\sqrt x\right)\right)$.
+		\item On cherche $\displaystyle\lim_{x \to 0} f(x)$.
+
+$\begin{cases}
+\lim\limits_{x \to 0} \sqrt{x} =0 \\
+\lim\limits_{X \to 0} X\ln X = 0 \, \text{par croissances comparées} \\
+\end{cases}$ donc, par composition, $\lim\limits_{x\to 0} g(\sqrt x)=0$
+
+D'où, par produit, $\lim\limits_{x\to 0} f(x)=0$. 
+	\end{enumerate}
+\item On étudie les variations de la fonction $f$ sur l'intervalle $]0~;~+\infty[$.
+	\begin{enumerate}
+		\item $f$ est de la forme $uv$ avec : \quad $\forall x \in ]0;+\infty[  \begin{cases}
+u(x)=x\\ v(x)=(\ln x)^2\end{cases}$
+
+On a alors :\quad $\forall x \in ]0;+\infty[ 
+\begin{cases} u'(x)=1 \\ v'(x)=2 \times \dfrac{1}{x} \times \ln x 
+\end{cases}$ 
+
+Or :\quad $f' = u'v+v'u$ 
+
+Donc, $\aligned[t]\forall x \in ] 0 ;+\infty[, \quad f'(x)&= 1 \times (\ln x)^2 + x \times \dfrac{2 \ln x}{x}\\
+		&= \ln x \times \ln x + 2 \ln x \\
+		&=(\ln x)(\ln x +2)
+\endaligned$
+		
+Donc sur l'intervalle $]0~;~+\infty[$, \: $f'(x) = (\ln x)(2 + \ln x)$.
+
+	\item On en déduit les variations de la fonction $f$ sur l'intervalle $]0~;~+\infty[$.
+
+Étudions le signe de $f'(x)$ : 
+
+$2+ \ln(x)> 0 \Longleftrightarrow \ln x > -2 \Longleftrightarrow x > \e^{-2}$ 
+
+$\ln x > 0 \Longleftrightarrow x >1$ 
+
+On a donc le tableau de variations suivant : 
+
+\hfill~\begin{tikzpicture}
+	\tkzTabInit[lgt=3,espcl=2]{$x$/0.7,
+	signe de $\ln x$/0.7,
+	signe de $2 + \ln x$/0.7,
+	signe de $f'(x)$/0.7,
+	variations de $f$/1.5}{$0$,$\e^{-2}$,1,$+\infty$}
+	\tkzTabLine{,-,t,-,z,+,}
+	\tkzTabLine{,-,z,+,t,+,}
+	\tkzTabLine{,+,z,-,z,+,}
+	\tkzTabVar{-/0,+/$f\left(\e^{-2}\right)$,-/0,+/{$+\infty$}}
+		\end{tikzpicture}\hfill~
+
+		\item $f\left(\e^{-2}\right) = \e^{-2} \left( \ln \left(\e^{-2}\right) \right) ^2= \e^{-2} \times (-2)^2= 4 \e^{-2}$
+
+Le maximum de la fonction $f$ sur l'intervalle $]0~;~1]$ est $4\e^{-2}$.
+	\end{enumerate}
+
+\item % On considère l'équation $f (x) = 2$.
+	\begin{enumerate}
+		\item Sur l'intervalle $]0~;~1]$, le maximum est $4\e^{-2} \approx 0,54 < 2$ donc l'équation $f(x) = 2$ n'admet pas de solution sur cet intervalle.
+
+Sur l'intervalle $[1; +\infty[$ : 
+\begin{itemize}
+	\item $f$ est continue car dérivable ;
+	\item $f$ est strictement croissante ;
+	\item $f(1) =0 <2$ et $\lim\limits_{x \to +\infty} f(x)= +\infty >2$ 
+\end{itemize}
+
+Donc, d'après le théorème de la bijection, l'équation $f(x)=2$ admet une unique solution sur l'intervalle $[1~;~+\infty[$.
+
+donc l'équation admet une unique solution  $\alpha$ sur l'intervalle $]0~;~+\infty[$.
+
+\item À l'aide de la calculatrice, on trouve $\alpha \approx 2,46$ donc : \quad  $ 2,4 < \alpha <2,5$. 
+	\end{enumerate}
+\item Soit $a$ un nombre réel appartenant à l'intervalle ]0~;~1].
+	\begin{enumerate}
+		\item La fonction $f$ est positive sur l'intervalle $[a;1]$ donc $\displaystyle\int_a^1 f(x)\: \text{d}x$ est égal à l'aire, en unité d'aire,  du domaine délimité par les droites d'équation $x=a$ et $x=1$, par l'axe des abscisses et la courbe. 
+		
+		\item  $x \longmapsto x \left(\ln x \right)^2$\quad est de la forme $u' v$ avec \quad $\begin{cases}u'(x)=x\\ v(x)=(\ln x)^2 \end{cases}$
+
+Ce qui implique : \quad $\begin{cases}u(x)=\dfrac{1}{2}x^2\\v'(x)=2 \times \dfrac{1}{x}\ln (x)\end{cases}$
+
+Les fonctions $u$ et $v$ sont continues et dérivables sur $[a~;~1]$ et les fonctions $u'$ et $v'$ sont continues sur $[a~;~1]$, donc , d'après la formule d'intégration par parties :
+
+$\displaystyle \int_{a}^{1} u'(x)v(x)\, \mathrm{d}x = \Big [ u(x)v(x)\strut\Big]_{a}^{1} - \int_{a}^{1} u(x)v'(x) \, \mathrm{d}x$\
+
+donc 
+$\begin{aligned}[t]
+\displaystyle\int_a^1 f(x)\, \mathrm{d}x  & =\Big[ \dfrac{x^2}{2 }\times (\ln x)^2 \Big]_a^{1}-\int_a^{1} \dfrac{x^2}{2} \times \dfrac{2\ln x}{x} \, \mathrm{d}x \\
+	& = \dfrac{1^2}{2} (\ln 1)^2  - \dfrac{a^2}{2} (\ln a)^2  - \int_a^{1} x \ln(x) \, \mathrm{d}x \\
+	&= - \dfrac{a^2}{2} (\ln a)^2  - \int_a^{1} x \ln(x) \, \mathrm{d}x
+\end{aligned}	$
+
+Ce qui est le résultat demandé. 
+
+	\item  $x \longmapsto x \ln x $\quad est de la forme $u' v$ avec \quad $\begin{cases}u'(x)=x\\ v(x)=\ln x \end{cases}$
+
+Ce qui implique : \quad $\begin{cases}u(x)=\dfrac{1}{2}x^2\\v'(x)=\dfrac{1}{x}\end{cases}$
+
+Les fonctions $u$ et $v$ sont continues et dérivables sur $[a~;~1]$ et les fonctions $u'$ et $v'$ sont continues sur $[a~;~1]$, donc , d'après la formule d'intégration par parties :
+
+$\displaystyle \int_{a}^{1} u'(x)v(x)\, \mathrm{d}x = \Big [ u(x)v(x)\strut\Big]_{a}^{1} - \int_{a}^{1} u(x)v'(x) \, \mathrm{d}x$\
+
+donc 
+$\begin{aligned}[t]
+\displaystyle\int_a^1 x \ln (x)\, \mathrm{d}x  & =\Big[ \dfrac{x^2}{2 }\times \ln (x)\Big]_a^{1}-\int_a^{1} \dfrac{x^2}{2} \times \dfrac{1}{x} \, \mathrm{d}x \\
+	& =  \dfrac{1^2}{2} \ln (1)  - \dfrac{a^2}{2} \ln (a)  - \int_a^{1} \dfrac{1}{2}x \, \mathrm{d}x \\
+	&= - \dfrac{a^2}{2} \ln (a)  - \Big[ \dfrac{1}{2} \times \dfrac{x^2}{2 }\Big]_a^{1}\\
+	&= - \dfrac{a^2}{2} \ln (a)  - \Big[ \dfrac{1}{2} \times \dfrac{1^2}{2 } - \dfrac{1}{2} \times \dfrac{a^2}{2 }  \Big]\\
+	&= - \dfrac{a^2}{2} \ln (a)  -  \dfrac{1}{4} +  \dfrac{a^2}{4 } 
+\end{aligned}$
+
+D'où :
+$\begin{aligned}[t]
+\displaystyle\int_a^1 f(x)\: \text{d}x & =  - \dfrac{a^2}{2} (\ln a)^2  - \int_a^{1} x \ln(x) \, \mathrm{d}x \\
+	&= - \dfrac{a^2}{2}(\ln a)^2  - \left( - \dfrac{a^2}{2} \ln (a)  -  \dfrac{1}{4} +  \dfrac{a^2}{4 }  \right) \\
+	&= - \dfrac{a^2}{2}(\ln a)^2 + \dfrac{a^2}{2} \ln a + \dfrac14 - \dfrac{a^2}{4}
+		\end{aligned}$
+
+Ce qui est le résultat demandé.
+\item  On cherche  la limite de $\displaystyle\int_a^1 f(x)\: \text{d}x$ quand $a$ tend vers 0.
+
+$\displaystyle\int_a^1 f(x)\: \text{d}x = - \dfrac{a^2}{2}(\ln a)^2 + \dfrac{a^2}{2} \ln a + \dfrac14 - \dfrac{a^2}{4} = - \dfrac{1}{2} \left(a \ln a\right)^2+ \dfrac{a}{2} \times  a \ln a + \dfrac{1}{4} - \dfrac{a^2}{4}$.
+
+Par croissances comparées : $\lim\limits_{a \to 0} a \ln a = 0$ 
+
+donc : par produit $\lim\limits_{a \to 0} \left(a \ln a \right)^2= 0$ et $\lim\limits_{a \to 0} \dfrac{a}{2} \times a\ln a=0$.
+
+De plus, $\lim\limits_{a \to 0}  \dfrac{1}{4} - \dfrac{a^2}{4}=\dfrac{1}{4}$ 
+
+donc, par somme, $\lim\limits_{a \to 0 }	\displaystyle\int_a^1 f(x)\: \text{d}x  = \dfrac{1}{4}$
+
+	\end{enumerate}
+\end{enumerate}
+\end{document}

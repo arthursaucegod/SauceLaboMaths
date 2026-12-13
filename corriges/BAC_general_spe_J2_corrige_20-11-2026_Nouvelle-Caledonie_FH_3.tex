@@ -1,0 +1,804 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : Sébastien Dibos
+% relecture : Denis Vergès
+% corrigé : François Hache
+% figures TikZ :
+% figures pstricks :
+% modifications :
+% Remerciements :
+% version 0 : 2026-11-15
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécessite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Terminale, Série spécialité J2},
+    pdftitle = {Baccalauréat épreuve de spécialité (terminale)  -- Voie générale -- Session 2026},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  tabsize=4
+}
+  % usage (exemple)
+  %\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}} 
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\usepackage{esvect}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%---------------------------------------------------------
+% Réglage entête, pied de page
+%---------------------------------------------------------
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Sujet J2 - corrigé}
+\lfoot{\small{Nouvelle--Calédonie}}
+\rfoot{\small{20 novembre 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+%---------------------------------------------------------
+% Titre
+%---------------------------------------------------------
+\begin{center}
+{\Large \textbf{\decofourleft~ Corrigé du Baccalauréat spécialité (terminale) ~\decofourright\\[8pt]  Nouvelle--Calédonie J2 -- 20 novembre 2026 }}
+\end{center}
+
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+
+%---------------------------------------------------------
+% code LaTeX de l'épreuve
+%---------------------------------------------------------
+
+\needspace{10\baselineskip}
+% saut de page si moins de 10 lignes disponibles
+
+\section*{Exercice 1 \hfill 5 points}
+
+%\begin{center} \emph{Les trois parties peuvent être traitées de façon indépendante}\end{center}
+
+Une mission spatiale s'intéresse aux traces de vie microbienne sur la planète Mars.
+
+Pour cela, elle réalise des forages. Lorsqu'un forage permet de détecter une trace potentielle de vie microbienne, on dit que le forage est fructueux.
+
+\begin{flushleft}
+\textbf{Partie A}
+\end{flushleft}
+
+Pour réaliser les forages, la mission spatiale utilise parfois des instruments conçus par le CNES.
+On dispose des informations suivantes :
+
+\begin{itemize}[label=$\bullet~$]
+\item 60\,\% des forages utilisent des instruments conçus par le CNES, et parmi eux,
+18\,\% sont fructueux;
+\item sur l'ensemble de tous les forages, 12\,\% sont fructueux.
+\end{itemize}
+
+On choisit un forage au hasard et on considère les évènements suivants :
+
+\begin{description}
+\item[ ] $C$ : « le forage utilise un instrument conçu par le CNES » ;
+\item[ ] $F$: « le forage est fructueux ».
+\end{description}
+
+%\medskip
+
+\begin{enumerate}
+\item  On complète l'arbre pondéré ci-dessous représentant la situation.
+
+%Recopier cet arbre et compléter les pointillés.
+
+\begin{center}
+
+{\psset{treemode=R, treesep=0.8cm, nodesepB=2.5pt, nodesepA=0pt, levelsep=3.5cm, nrot=:U}
+\pstree{\Tp}{%
+    \pstree[nodesepA=2.5pt]{\TR{$C$}\naput{$0,6$}}{%
+            \TR{$F$}\naput{$0,18$}
+            \TR{$\overline{F}$}\nbput{\blue $1-0,18=0,82$}}
+     \pstree[nodesepA=2.5pt]{\TR{$\overline{C}$}\nbput{\blue $1-0,6=0,4$}}{%
+            \TR{$F$}
+            \TR{$\overline{F}$}}}}
+    \end{center}
+
+\item La probabilité que le forage utilise un instrument conçu par le CNES et qu'il soit fructueux est:
+
+$P(C\cap F) = P(C) \times P_C(F) = 0,6 \times 0,18 = 0,108$.
+
+\item %Montrer que la probabilité $P\left(\overline{C} \cap F\right)$ est égale à $0,012$.
+On sait que sur l'ensemble de tous les forages, 12\,\% sont fructueux; donc $P(F)=0,12$.
+
+D'après la formule des probabilités totales:
+$P(F) = P(C\cap F) + P \left (\overline{C}\cap F \right )$
+
+Donc 
+$P \left (\overline{C}\cap F \right ) = P(F) - P(C\cap F)
+= 0,12 - 0,108 = 0,012$
+
+\item Un ingénieur affirme que la probabilité qu'un forage soit fructueux est six fois plus importante lorsque le forage utilise un instrument conçu par le CNES que lorsque ce n'est pas le cas.
+
+%Cette affirmation est-elle exacte ?
+Il faut donc comparer $P_C(F)$ et $P_{\overline{C}}(F)$.
+
+$P_C(F)=0,18$ et
+$P_{\overline{C}}(F) = \dfrac{P \left (\overline{C}\cap F \right )}{P \left (\overline{C} \right )} = \dfrac{0,012}{0,4} = 0,03$
+
+Or $0,18=6\times 0,03$, donc  $P_C(F) = 6\times P_{\overline{C}}(F)$, donc l'ingénieur a raison.
+
+\end{enumerate}
+
+\begin{flushleft}
+\textbf{Partie B}
+\end{flushleft}
+
+Les forages réalisés par la mission spatiale sont entreposés dans un laboratoire.
+Un étudiant choisit, au hasard, dans ce laboratoire, un échantillon de 20 forages.
+
+%\smallskip
+
+On note $X$ la variable aléatoire qui compte le nombre de forages de cet échantillon qui sont fructueux.
+
+%\smallskip
+%
+%On rappelle que, pour un forage donné, la probabilité qu'il soit fructueux est égale à $0,12$.
+%
+%\medskip
+
+\begin{enumerate}
+\item On admet que la variable aléatoire $X$ suit une loi binomiale; ses paramètres sont $n=20$ et $p=0,12$.
+
+%Donner ses paramètres.
+\item  L'échantillon est de 20 forages, donc 10\,\% des forages en compte 2.
+
+La probabilité qu'au moins 10\,\% des forages de cet échantillon soient fructueux est donc $P(X\geqslant 2)$.
+
+À la calculatrice on obtient $P(X\geqslant 2) \approx 0,711$.
+
+\item On note $n$ un entier naturel et on considère désormais un échantillon aléatoire de $n$ forages.
+
+La variable aléatoire $Y$ qui donne le nombre de forages fructueux suit donc la loi binomiale de paramètres $n$ et $p=0,12$.
+
+On cherche la valeur minimale de $n$ pour que la probabilité qu'il y ait au moins un forage fructueux au sein de l'échantillon soit supérieure ou égale à $0,999$, c'est-à- dire telle que $P(Y\geqslant 1) \geqslant 0,999$.
+
+Or $P(Y\geqslant 1) = 1-P(Y=0)$ donc
+
+$P(Y\geqslant 1) \geqslant 0,999
+\iff 1-P(Y=0) \geqslant 0,999
+\iff 1-0,999 \geqslant P(Y=0)
+\iff P(Y=0) \leqslant 0,001$
+ 
+$Y$ suit la loi binomiale $\mathcal{B}(n\,;\,0,12)$ donc $P(Y=0)=\binom{n}{0}\times 0,12^0 \times (1-0,12)^{n-0} = 0,88^n$. 
+ 
+On résout l'inéquation $P(Y=0) \leqslant 0,001$.
+
+$\aligned
+P(Y=0) \leqslant 0,001
+& \iff 0,88^n \leqslant 0,001\\
+& \iff \ln\left (0,88^n\right ) \leqslant \ln\left (0,001\right ) 
+ \text{par croissance de la fonction logarithme népérien}\\
+ & \iff n\times \ln\left (0,88\right ) \leqslant \ln\left (0,001\right )\\
+& \iff n  \geqslant \dfrac{\ln\left (0,001\right )}{\ln (0,88)}
+\text{ car } \ln(0,88)< 0
+\endaligned$
+
+Or $\dfrac{\ln\left (0,001\right )}{\ln\left (0,88\right )} \approx 54,04$ donc la plus petite valeur cherchée est $n=55$.
+\end{enumerate}
+
+\begin{flushleft}
+\textbf{Partie C}
+\end{flushleft}
+
+On considère deux forages : un forage \no 1 et un forage \no 2.
+On suppose que les coûts respectifs, en euros, de ces forages peuvent être modélisés par deux variables aléatoires indépendantes 
+$C_1$ et $C_2$ ayant la même espérance, notée $\mu$, et le même écart-type, noté $\sigma$.
+
+On donne $\mu = \np{1000}$ et $\sigma = \sqrt{\np{5000}}$.
+
+On note $C$ la variable aléatoire définie par $C = C_1 + C_2$.
+
+%\medskip
+
+\begin{enumerate}
+\item %Montrer que l'écart-type de la variable aléatoire $C$ est égal à $100$.
+Les variables aléatoires $C_1$ et $C_2$ ont le même écart-type $\sigma = \sqrt{\np{5000}}$ donc la même variance 
+
+$\sigma^2 = \np{5000}$.
+
+$C_1$ et $C_2$ sont indépendantes donc on peut appliquer l'additivité de la variance:
+
+$V(C) = V\left (C_1 + C_2\right ) = V\left (C_1\right ) + V \left (C_2\right ) = \np{5000} + \np{5000} = \np{10000}$.
+
+L'écart-type de $C$ est donc $\sigma_C=\ds\sqrt{V(C)} = \sqrt{\np{10000}} = 100$.
+
+\item %En appliquant l'inégalité de Bienaymé-Tchebychev, montrer que 
+On veut minorer la probabilité que  la somme des coûts des deux forages soit comprise entre \np{1800} et \np{2200} (en euros), c'est-à-dire $P\left (\np{1800} < C <  \np{2200}\right )$.
+
+$\aligned
+\np{1800} < C <  \np{2200}
+& \iff \np{1800} - \np{2000} < C - \np{2000} <  \np{2200} - \np{2000}
+\iff -200 < C - \np{2000} < 200\\
+& \iff \left |  C - \np{2000} \strut \right | < 200
+\endaligned$
+
+C'est l'évènement contraire de $\left |  C - \np{2000} \strut \right | \geqslant 200$.
+
+L'inégalité de Bienaymé-Tchebychev est:
+
+$\forall t>0$, $P \left ( \left |C - E(C)\strut\right | \geqslant t \right ) \leqslant  \dfrac{V(C)}{t^2} $, où $E(C)$ est l'espérance de $C$.
+
+L'espérance étant linéaire, on a: $E(C) = E\left (C_1+C_2\right ) = E\left (C_1\right ) + E\left (C_2\right ) = \np{1000} + \np{1000} = \np{2000}$.
+
+En prenant $t=200$ et $E(C)=\np{2000}$ dans l'inégalité de Bienaymé-Tchebychev, on obtient:
+
+$P \left ( \left |C - \np{2000}\strut\right | \geqslant 200 \right ) \leqslant  \dfrac{\np{10000}}{200^2} $
+
+Par complémentarité on a donc:
+$P \left ( \left |C - \np{2000}\strut\right | < 200 \right ) \geqslant  1- \dfrac{\np{10000}}{200^2} $
+
+soit
+$P \left ( \np{1800} < C < \np{2200} \right ) \geqslant  0,75$
+
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 2 \hfill 5 points}
+
+%\begin{center} \emph{Les deux parties peuvent être traitées de façon indépendante}\end{center}
+
+Dans l'espace muni d'un repère orthonormé on considère les points
+
+\begin{center}A(1~;~0~;~1),\quad B(2~;~2; 3),\quad C( 1~;~0~;~2),\quad D(1~;~1~;~3)\quad et \quad E(3~;~2~;~1).\end{center}
+
+On considère la droite $\Delta$ de représentation paramétrique
+$\left\{\begin{array}{l !{=} r}
+x& 4t - 3\\
+y& 5t - 5 \\
+z&  t + 1
+\end{array}\right. \quad (t \in \R).$
+
+On note $\vect{u}$ le vecteur de coordonnées 
+$\begin{pmatrix}2\\- 2\\1 \end{pmatrix}$
+
+\begin{flushleft}
+\textbf{Partie A}
+\end{flushleft}
+
+\begin{enumerate}
+\item Le point C appartient à la droite $\Delta$ si et seulement s'il existe un réel $t$ tel que:
+$\left\{
+\begin{array}{l !{=} r}
+x_{\text C}& 4t - 3\\
+y_{\text C}& 5t - 5 \\
+z_{\text C}&  t + 1
+\end{array}
+\right.$
+
+C'est-à-dire:
+$\left\{
+\begin{array}{l !{=} r}
+ 1 & 4t - 3\\
+0 & 5t - 5 \\
+2 &  t + 1
+\end{array}
+\right.$
+\quad
+La valeur $t=1$ convient, donc $\text C \in \Delta$.
+
+\item On considère le plan $\mathcal{P}$ ayant pour équation $x - 3 = 0$.
+%Montrer que la droite $\Delta$ coupe le plan $\mathcal{P}$ en un point F dont on déterminera les coordonnées.
+Si la droite $\Delta$ et le plan $\mathcal{P}$ ont un point d'intersection F, ses coordonnées doivent vérifier le système:
+$\left\{
+\begin{array}{l !{=} r}
+x_{\text F}& 4t - 3\\
+y_{\text F}& 5t - 5 \\
+z_{\text F}&  t + 1\\
+x_{\text F} - 3& 0
+\end{array}
+\right.$
+
+De $x_{\text F}-3 = 0$ on déduit $x_{\text F}=3$.
+De $x_{\text F} = 4t-3$, on déduit $3=4t-3$ donc $t=\frac{3}{2}$.
+
+On a ensuite $y_{\text F}= 5t - 5 = 5\times \frac{3}{2}-5 = \frac{5}{2}$, et $z_{\text F}=  t + 1=\frac{3}{2}+1=\frac{5}{2}$.
+
+Le point F a pour coordonnées $\left (3\,;\, \dfrac{5}{2}\,;\,\dfrac{5}{2} \right )$. 
+
+\item Le vecteur $\vect{u}$ est un vecteur normal au plan (ABD) si et seulement s'il est orthogonal à deux vecteurs directeurs de (ABD).
+
+$\vectt{AB}$ a pour coordonnées
+$\begin{pmatrix}
+2-1 \\ 2-0 \\ 3-1
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 \\ 2 \\ 2
+\end{pmatrix}$
+et $\vectt{AD}$ a pour coordonnées
+$\begin{pmatrix}
+1-1 \\ 1-0 \\ 3-1
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\ 1 \\ 2
+\end{pmatrix}$
+
+$x_{\vv{\text{AB}}}=1$ et $x_{\vv{\text{AD}}} = 0$ donc $\vv{\text{AB}}$ et $\vect{\text{AD}}$ ne sont pas colinéaires, donc ce sont des vecteurs directeurs du plan (ABD). 
+
+$\vect{u}. \vect{\text{AB}}=2\times 1 + (-2)\times 2 + 1\times 2 = 2-4+2=0$ donc $\vect{u}\perp \vect{\text{AB}}$
+
+$\vect{u}. \vect{\text{AD}}=2\times 0 + (-2)\times 1 + 1\times 2 = 0-2+2=0$ donc $\vect{u}\perp \vect{\text{AD}}$
+
+Le vecteur $\vect{u}$ est orthogonal à deux vecteurs directeurs du plan (ABD) donc il est normal à ce plan.
+
+%En déduire une équation cartésienne du plan (ABD).
+Le plan (ABD) a donc une équation de la forme $2x-2y+z+d=0$ où $d$ est un réel.
+
+$\text A \in \text{(ABD)}$ donc $2x_{\text A}-2y_{\text A}+z_{\text A}+d=0$ autrement dit $2\times1 -2\times 0 + 1+d=0$ donc $d=-3$.
+
+Le plan (ABD) a pour équation $2x-2y+z-3=0$.  
+
+\item %Montrer que le point E appartient au plan (ABD).
+$2x_{\text E}-2y_{\text E}+z_{\text E}-3
+= 2\times 3 -2\times 2 + 1-3
+= 6-4+1-3=0$ donc le point  E appartient au plan (ABD).
+
+\item %Les droites (AB) et (DE) sont-elles sécantes ?
+Les points A, B, D et E appartiennent tous au plan (ABD); donc les droites (AB) et (DE) sont sécantes si et seulement si elles ne sont pas parallèles, c'est-à-dire si et seulement si les vecteurs $\vectt{AB}$ et $\vectt{DE}$ ne sont pas colinéaires.
+
+$\vectt{AB}$ a pour coordonnées
+$\begin{pmatrix}
+1 \\ 2 \\ 2
+\end{pmatrix}$
+et $\vectt{DE}$ a pour coordonnées
+$\begin{pmatrix}
+3-1 \\ 2-1 \\ 1-3
+\end{pmatrix}
+=
+\begin{pmatrix}
+2 \\ 1 \\ -2
+\end{pmatrix}$
+
+$x_{\vv{\text{AB}}}= \frac{1}{2}x_{\vv{\text{DE}}}$
+et $y_{\vv{\text{AB}}}= 2y_{\vv{\text{DE}}}$
+donc les vecteurs $\vect{\text{AB}}$ et $\vect{\text{DE}}$ ne sont pas colinéaires.
+
+On en déduit que les droites (AB) et (DE) sont sécantes.
+
+\end{enumerate}
+
+\begin{flushleft}
+\textbf{Partie B}
+\end{flushleft}
+
+On considère une sphère $S$ de centre $\Omega\left(\dfrac32~;~\dfrac32~;~\dfrac32\right)$ et de rayon $\dfrac{\sqrt 2}{2}$.
+
+On considère le point H de coordonnées $\left(\dfrac32~;~1~;~2\right)$.
+
+%\medskip
+
+\begin{enumerate}
+\item 
+\begin{list}{\textbullet}{On vérifier que le point H appartient à la droite (AB) et à la sphère $S$.}
+\item Le point H appartient à la droite (AB) si et seulement si les vecteurs $\vectt{AB}$ et $\vectt{AH}$ sont colinéaires.
+
+$\vectt{AB}$ a pour coordonnées
+$\begin{pmatrix}
+1 \\ 2 \\ 2
+\end{pmatrix}$
+et $\vectt{AH}$ a pour coordonnées
+$\begin{pmatrix}
+\frac{3}{2} -1 \\ 1-0 \\ 2-1
+\end{pmatrix}
+=
+\begin{pmatrix}
+\frac{1}{2} \\ 1 \\ 1
+\end{pmatrix}$.
+
+On voit que  $\vectt{AB}=2\vectt{AH}$ donc les vecteurs $\vectt{AB}$ et $\vectt{AH}$ sont colinéaires et donc le point H appartient à le droite (AB).
+
+\item Le point H appartient à la sphère $S$ de centre $\Omega$ et de rayon $\frac{\sqrt{2}}{2}$ si et seulement si $\text{$\Omega$H}=\dfrac{\sqrt{2}}{2}$.
+
+$\vect{\text{$\Omega$H}}$ a pour coordonnées
+$\begin{pmatrix}
+\frac{3}{2} -\frac{3}{2} \\ 1-\frac{3}{2} \\ 2-\frac{3}{2}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\ -\frac{1}{2} \\ \frac{1}{2}
+\end{pmatrix}$.
+
+$\text{$\Omega$H}^2 = \left |\left | \vect{\text{$\Omega$H}}\right |\right |^2
+=0^2+\left (-\dfrac{1}{2}\right )^2 + \left (\dfrac{1}{2}\right )^2 = \dfrac{1}{4}+\dfrac{1}{4}=\dfrac{1}{2}$
+donc $\text{$\Omega$H} = \dfrac{\sqrt{2}}{2}$ et donc $\text{H}\in S$.
+\end{list}
+
+\item Le point H est le seul point commun à la droite (AB) et à la sphère $S$ si et seulement si la droite (AB) est tangente en H à la sphère.
+
+H appartient à (AB) et à $S$; il suffit donc de démontrer que $\vectt{AH}$ est orthogonal à $\vectt{$\Omega$H}$.  
+
+$\vectt{AH}.\vectt{$\Omega$H} = \frac{1}{2}\times 0 + 1\times \left (-\frac{1}{2}\right ) +1\times \frac{1}{2}=0$ donc $\vectt{AH}\perp \vectt{$\Omega$H}$.
+
+Le droite(AH) est donc tangente en H à la sphère $S$, donc la droite (AH) et la sphère $S$ n'ont que le point H en commun.
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 3 \hfill 5 points}
+
+%Pour chacune des affirmations suivantes, indiquer s i elle est vraie ou fausse. Chaque réponse doit être justifiée. Une réponse non justifiée ne rapporte aucun point.
+
+%\begin{center}Les quatre questions sont indépendantes\end{center}
+
+\begin{enumerate}
+\item On s'intéresse au nombre $N$ de mots de six lettres (ayant un sens ou non) que l'on peut écrire avec les lettres A, B, C, D, E, en utilisant exactement deux fois la lettre A, et exactement une fois chacune des autres lettres.
+
+%Exemples : AABCDE ; BACADE ; CDBAEA.
+%\smallskip
+
+\textbf{Affirmation 1 }: $N = 120$.
+
+\begin{tabular}{@{\hspace{0.05\linewidth}} | p{0.93\linewidth}}
+\begin{list}{\textbullet}{On calcule le nombre de mots possibles.}
+\item On place les deux lettres A sur 2 emplacements possibles sur 6: il y a $\binom{6}{2}=15$ façons possibles de placer les deux A.
+\item Il reste 4 places sur lesquelles il faut placer 4 lettres différentes B, C, D et E; on peut le faire de $4\,!= 24$ façons possibles.
+\end{list}
+
+Pour chaque placement des deux lettres A, il y a 24 façons de placer les 4 autres lettres; il y a donc en tout $15\times 24=360$ mots possibles.
+
+\hfill\textbf{Affirmation 1 fausse}
+\end{tabular}
+
+\item On considère l'équation différentielle $(E)\quad  y' + 0,2y - 4 = 0$.
+
+\smallskip
+\textbf{Affirmation 2 }: La solution de l'équation différentielle $(E)$ qui s'annule en 0 est la fonction $f$ définie sur $\R$ par 
+$f(t) = 20 \left(1 - \e^{-0,2t}\right).$
+
+\begin{tabular}{@{\hspace{0.05\linewidth}} |  p{0.93\linewidth}}
+\begin{list}{\textbullet}{On vérifie si $f$ est la bonne solution de l'équation différentielle.}
+\item $f(t)= 20\left (1-\e^{-0,2t}\right )= 20- 20\e^{-0,2t}$ donc $f'(t)= 0-20\times (-0,2)\e^{-0,2t}= 4\e^{-0,2t}$
+
+$f'(t)+0,2f(t)-4 = 4\e^{-0,2t} + 0,2\times 20 \left(1 - \e^{-0,2t}\right) -4 = 4\e^{-0,2t}+4 -4\e^{-0,2t}-4=0$ donc la fonction $f$ est solution de l'équation différentielle.
+\item $f(0)= 20\left (1-\e^{0}\right ) = 20\left (1-1\right )=0$ 
+\end{list}
+
+La fonction $f$ est donc la solution cherchée.
+\hfill\textbf{Affirmation 2 vraie}
+\end{tabular}
+
+\item On considère la suite $(u_n)$ définie pour tout entier naturel $n$ par :
+$\left\{\begin{array}{l c r}
+u_0& = &0\\
+u_{n+1}&=&0,75u_n + 2 
+\end{array}\right.$
+
+%\smallskip
+\textbf{Affirmation 3} : Pour tout entier naturel $n$, on a 
+$0 \leqslant  u_n < u_{n+1} \leqslant 10.$
+
+\begin{tabular}{@{\hspace{0.05\linewidth}} |  p{0.93\linewidth}}
+En calculant à la calculatrice quelques termes de la suite, on conjecture que cette affirmation est vraie. On va le démontrer par récurrence.
+
+\begin{list}{\textbullet}{Soit $\mathcal{P}_n$ la propriété: $0 \leqslant  u_n < u_{n+1} \leqslant 10$.}
+\item \textbf{Initialisation}
+
+$u_1=0,75u_0+2=0,75\times 0+2=2$; or $0 \leqslant 0 < 2 \leqslant 10$ donc $0 \leqslant  u_0 < u_{1} \leqslant 10$.
+
+$\mathcal{P}_0$ est vérifiée.
+
+\item \textbf{Hérédité}
+
+On suppose $\mathcal{P}_n$ vraie, c'est-à-dire $0 \leqslant  u_n < u_{n+1} \leqslant 10$ avec $n \geqslant 0$. \newline
+C'est l'hypothèse de récurrence.
+
+$\aligned
+0 \leqslant  u_n < u_{n+1} \leqslant 10
+& \iff 0\times 0,75 \leqslant  u_n\times 0,75 < u_{n+1}\times 0,75 \leqslant 10\times 0,75\\
+& \iff 0 \leqslant 0,75 u_n < 0.75u_{n+1} \leqslant 7,5\\
+& \iff 0+2 \leqslant  0,75u_n +2 <  0,75u_{n+1}+2 \leqslant 7,5+2\\
+& \iff 2 \leqslant  0,75u_n +2 <  0,75u_{n+1}+2 \leqslant 9,5
+\endaligned$
+
+Or $0,75u_n +2 =u_{n+1}$ et $0,75u_{n+1}+2=u_{n+2}$.
+
+On a donc $2 \leqslant  u_{n+1} <  u_{n+2}\leqslant 9,5$ et donc $0 \leqslant  u_{n+1} <  u_{n+2}\leqslant 10$.
+
+La propriété $\mathcal{P}_{n+1}$ est donc vraie.
+\end{list}
+\end{tabular}
+
+\begin{tabular}{@{\hspace{0.05\linewidth}} |  p{0.93\linewidth}}
+\vspace*{-15pt}
+\begin{list}{\textbullet}{}
+\item \textbf{Conclusion}
+
+La propriété est vraie pour $n=0$, elle est héréditaire pour $n\geqslant 0$ donc, d'après le principe de récurrence, elle est vraie pour tout $n$.  
+\end{list}
+
+
+Pour tout $n$ de \N, on a: $0 \leqslant  u_n < u_{n+1} \leqslant 10$.
+\hfill\textbf{Affirmation 3 vraie}
+
+\end{tabular}
+ 
+\smallskip
+\textbf{Affirmation 4}:  La suite $(u_n)$ converge vers 8.
+
+\begin{tabular}{@{\hspace{0.05\linewidth}} |  p{0.93\linewidth}}
+\begin{list}{\textbullet}{On cherche la limite de la suite.}
+\item Comme $0 \leqslant  u_n < u_{n+1} \leqslant 10$, la suite $(u_n)$ est croissante et majorée par 10; d'après le théorème de la convergence monotone, on peut en déduire que la suite $(u_n)$ est convergente. On appelle $\ell$ sa limite.
+\item Comme $u_{n+1}=0,75u_n+2$, la limite $\ell$ doit vérifier l'égalité $\ell = 0,75\ell +2$. \newline
+Or $8=0,75\times 8 + 2$ donc $\ell=8$. 
+\end{list}
+
+\hfill\textbf{Affirmation 4 vraie}
+\end{tabular}
+
+\item On considère un réel $u$. On note $I(u)$ l'intégrale définie par
+$I(u) = \displaystyle\int_{-u}^{u} x \cos (x)\:\d x.$
+
+\textbf{Affirmation 5 }: $I(u) = 0$.
+
+\begin{tabular}{@{\hspace{0.05\linewidth}} |  p{0.93\linewidth}}
+On peut calculer $I(u)$ par une intégration par parties:
+
+$\ds\int_{a}^{b} u(x) v'(x) \d x = \left [ u(x) v(x)\strut \right ]_{a}^{b} - \ds\int_{a}^{b} u'(x) v(x) \d x$
+
+On pose $u(x)=x$ donc $u'(x)=1$, et $v'(x)= \cos(x)$ donc $v(x)=\sin(x)$.
+
+$\aligned
+I(u)
+&=\displaystyle\int_{-u}^{u} x \cos (x)\:\d x
+= \left [x\,\sin(x)\strut\right ]_{-u}^{u} - \ds\int_{-u}^{u} 1\times \sin (x)\:\d x
+= \left [x\,\sin(x)\strut\right ]_{-u}^{u} + \left [\cos(x)\strut\right ]_{-u}^{u}\\
+&= u\sin(u) -(-u)\sin(-u) + \cos(u)-\cos(-u)\\
+&= u\sin(u) -(-u)\left (-\sin(u)\right ) + \cos(u)-\cos(u)=0
+\endaligned$ 
+
+car $\sin(-u)=-\sin(u)$ et $\cos(-u)=\cos(u)$.
+\hfill\textbf{Affirmation 5 vraie}
+
+On peut aussi utiliser le fait que la fonction $x \longmapsto x\,\cos(x)$ est impaire.
+\end{tabular}
+
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 4 \hfill 5 points}
+
+On considère la fonction $f$ définie sur $\R$ par
+$f(x) = \ln \left(1 + \e^x \right).$
+
+%On note $\mathcal{C}$ la courbe représentative de la fonction $f$ dans un repère orthonormé.
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item On va déterminer la limite de la fonction $f$ en $+ \infty$.
+		
+$\left .
+\begin{array}{r}
+\ds\lim_{x\to +\infty} \e^{x}=+\infty \implies \ds\lim_{x\to +\infty} 1+\e^{x}=+\infty\\
+\ds\lim_{X\to +\infty} \ln(X)=+\infty
+\end{array}
+\right \}
+\ds\lim_{x\to +\infty} \ln\left (1+\e^x\right )=+\infty
+\implies \ds\lim_{x\to +\infty} f(x) =+\infty$		
+		
+		\item On va déterminer la limite de la fonction $f$ en $- \infty$.
+
+$\left .
+\begin{array}{r}
+\ds\lim_{x\to -\infty} \e^{x}=0 \implies \ds\lim_{x\to -\infty} 1+\e^{x}=1\\
+\ds\lim_{X\to 1} \ln(X)=\ln(1)=0
+\end{array}
+\right \}
+\ds\lim_{x\to -\infty} \ln\left (1+\e^x\right )=0
+\implies \ds\lim_{x\to -\infty} f(x)=0$				
+		
+%Interpréter graphiquement le résultat
+On en déduit que la courbe $\mathcal{C}_f.$ représentant la fonction $f$,  admet la droite d'équation $y=0$  pour asymptote horizontale en $-\infty$.
+	\end{enumerate}
+	
+\item On admet que la fonction $f$ est dérivable sur $\R$ et on note $f'$ sa fonction dérivée.
+	\begin{enumerate}
+		\item %Montrer que, pour tout réel $x$, on a
+%\[f'(x) = \dfrac{\e^x}{\e^x + 1}\]
+En appliquant la formule $\left (\strut\ln(u)\right )'=\dfrac{u'}{u}$, on a:
+$f'(x)=\dfrac{\e^{x}}{1+\e^{x}}$.
+
+		\item %Étudier le sens de variation de la fonction $f$ sur $\R$.
+Pour tout réel $x$, on sait que $\e^{x}>0$ donc $f'(x)>0$.
+
+La fonction $f$ est donc strictement croissante sur \R.
+	\end{enumerate}		
+
+\item On détermine les coordonnées des  points d'intersection de la courbe $\mathcal{C}$ avec les axes du repère.
+
+\begin{list}{\textbullet}{}
+\item Pour tout $x$, $\e^{x}>0$ donc $1+\e^{x}>1$ et par croissance de la fonction ln :  $f(x)=\ln\left (1+\e^{x}\right )>\ln 1$ ou $\ln\left (1+\e^{x}\right ) > 0$; la courbe $\mathcal{C}_f$ ne coupe donc pas l'axe des abscisses.
+\item $f(0)=\ln\left (1+\e^{0}\right ) =\ln(2)$; donc la courbe $\mathcal{C}_f$ coupe l'axe des ordonnées au point de coordonnées $\left (0\,;\,\ln(2)\right )$.
+\end{list}
+
+\item %On admet que la fonction $f$ est deux fois dérivable sur $\R$ et on note $f''$ sa fonction dérivée seconde. 
+On admet que, pour tout réel $x$, on a
+$f''(x) = \dfrac{\e^x}{\left(\e^x + 1\right)^2}$.
+
+%Étudier la convexité de la fonction $f$ sur $\R$.
+Pour tout $x$, $\e^{x}>0$ et par suite le dénominateur est supérieur ou égal à 1 donc $f''(x)>0$ ; la fonction est donc convexe sur \R.
+
+\item On cherche deux points distincts de la courbe $\mathcal{C}$ ayant des tangentes parallèles.
+
+Le coefficient directeur d'une tangente en un point de la courbe d'abscisse $a$ est égal à $f'(a)$, et deux droites sont parallèles si leurs coefficients directeurs sont égaux.
+
+Soient A et B deux points distincts de la courbe $\mathcal{C}_f$ d'abscisses respectives $a$ et $b$. Les deux nombres $a$ et $b$ sont distincts, un des deux est donc strictement supérieur à l'autre: on suppose $a<b$.
+
+Comme $f''(x)>0$ pour tout $x$, la fonction $f'$ est strictement croissante sur \R; ce qui implique que $f'(a)<f'(b)$; les tangentes en A et B ne sont donc pas parallèles.
+
+Donc il n'existe pas  deux points distincts de la courbe $\mathcal{C}$ ayant des tangentes parallèles.
+
+\item On considère le programme ci-dessous écrit en langage Python.
+
+%\newpage
+\begin{center}
+\begin{lstlisting}[style=python,numbers=none,xleftmargin=5cm,xrightmargin=5cm]
+from math import exp
+from math import log
+def seuil() :
+		x=0
+		y=log(2)
+		while y>=0.01 :
+			x=x-0.1
+			y=log(1+exp(x))
+		return x
+\end{lstlisting}
+%\end{tabular}
+\end{center}
+
+%On rappelle qu'en langage Python \texttt{log} désigne la fonction logarithme népérien et exp désigne la fonction exponentielle.
+
+%Donner la valeur renvoyée par l'instruction \texttt{seuil()}  et interpréter le résultat.
+
+$f(0)=\ln(2)\approx 0,69>0,01$
+
+La fonction \texttt{seuil()} démarre pour $x=0$, donc pour $f(x)=\ln(2)$, puis retire $0,1$ à $x$, recalcule \texttt{y} soit $f(x)$ tant que \texttt{y>=0.01}, c'est-à-dire jusqu'à ce que \texttt{y<0.01}.
+
+On résout l'inéquation $f(x)<0,01$.
+
+$f(x)<0.01
+\iff \ln\left (1+\e^{x}\right ) <0.01
+\iff 1+\e^{x} < \e^{0.01}
+\iff \e^{x} < \e^{0.01}-1
+\iff x < \ln \left ( \e^{0,01}-1\right )$
+
+Or $\ln \left ( \e^{0,01}-1\right ) \approx \np{-4,6002}$ donc le nombre \texttt{x} obtenu par la fonction \texttt{seuil(), qui ne contient qu'une décimale, est $-4,7$.}
+
+\end{enumerate}
+\end{document}

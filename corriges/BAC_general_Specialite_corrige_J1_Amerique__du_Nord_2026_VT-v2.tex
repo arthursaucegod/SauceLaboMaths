@@ -1,0 +1,768 @@
+\documentclass[11pt,a4paper,french]{article}
+%%%%Packages%%%%
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+%\RequirePackage[capsit]{frenchmath}%permet notamment de gérer les point-virgule en mode maths
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{pdflscape}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{tabularray}%Excellent package pour les tableaux
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{eurosym}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[french]{babel}
+\usepackage[np]{numprint}
+\frenchsetup{StandardLists=true}
+%%%%Packages pour les figures pstricks%%%%
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+%%%%Packages pour les figures tikz%%%%
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\pgfplotsset{compat=1.18,
+	tick label style = {font=\footnotesize},
+	axis lines = center,
+	minor grid style={gray!75,line width=0.15pt},
+	major grid style={gray!85,line width=0.2pt},
+	/pgf/number format/.cd,
+	use comma}
+\usetikzlibrary{patterns.meta}
+\usetikzlibrary{3d}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{calc,arrows.meta,positioning,arrows,shapes,patterns,decorations.pathmorphing}
+\tikzset{%
+	>=stealth, % option for nice arrows
+	inner sep=1pt,%
+	outer sep=2pt,%
+	mark coordinate/.style={inner sep=0pt,outer sep=0pt,minimum size=3pt,
+		fill=black,circle}}
+\RequirePackage{scratch3}
+%%%%Commandes pour les ensembles de nombres, les vecteurs, repères, exponentielles et autres%%%%
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\mathrm{#1}\,}}
+\def\Oij{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~~;~~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~~;~~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}%pour le nombre e en droit en mode mathématique
+%%%%Géométrie de la page%%%%
+\usepackage[left=3cm, right=3cm, top=2cm, bottom=2cm,marginparwidth=20pt]{geometry}
+\sloppy
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+%%%%Styles de numérotation, et autres%%%%
+\setlist[enumerate,1]{leftmargin=*} % Questions alignées à gauche
+\setlist[enumerate,2]{leftmargin=0.5cm,topsep=0pt,itemsep=4pt} % Sous questions décalées de 5mm
+\setlist[itemize,1]{left=0.5cm,itemsep=0pt,topsep=2pt} % Sous questions décalées de 5mm
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}%Les questions en chiffres arabes
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}%Les sous questions avec des lettres
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\usepackage{titlesec}
+\titleformat{\section} %Paramétrage des numéros d'exercices
+{\Large \bfseries} %format, appliqué à tout le titre
+{\textsc{Exercice \thesection}}%étiquette
+{5mm} %séparation entre l'étiquette et le titre
+{\hfill} %before
+{\normalsize} % after
+\titlespacing*{\section} {0mm}{20pt}{8pt}%marge à gauche, espace avant, espace après le titre de l'exercice
+\renewcommand \thesubsection{\Alph{subsection}}
+\titleformat{\subsection}%Paramétrage des parties dans un exercice
+{\large}{\textbf{\large Partie \thesubsection}}{1pt}{\bfseries}
+\titlespacing*{\subsection}{0mm}{12pt}{6pt}
+%%%%Remerciements%%%
+%Tapuscrit : Valérie Tamboise
+%Relecture : François Kriegk
+%%%%Paramétrage des hyperliens, métadonnées, en-têtes et pieds de page%%%
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {Baccalauréat Spécialité},
+	pdftitle = {Amérique du Nord, sujet 1, 20 mai 2026},
+	allbordercolors = white,
+	pdfstartview=FitH}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small Amérique du Nord}
+\rfoot{\small 20 mai 2026}
+\pagestyle{fancy}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat
+			Amérique du Nord -- 20 mai 2026 ~\decofourright
+			\marginpar{\rotatebox[origin=rt]{90}{\textbf{A. P{}. M. E. P{}.}}}\\[7pt]
+			Sujet 1 \\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+
+\section{6 points}
+
+\subsection{}
+\begin{enumerate}
+\item Le complément de l'arbre : on a au premier niveau :
+
+$P(E) = \dfrac{25}{100} = 0,25,\quad P(F) = \dfrac{15}{100} = 0,15$, donc par complément à 1 :
+
+$P(C) = 1 - (0,25 + 0,15) = 1 - 0,4 = 0,6 = \dfrac{60}{100} = 60\,\%$.
+
+Au second niveau :
+\begin{itemize}
+\item On sait que $ P_E(H) = 0,45$, d'où $P_E\left(\overline{H} \right)  = 1 - 0,45 = 0,55$ ;
+\item $P_C(H) = 0,30$ d'où $P_C(H)  = 1 - 0,30 = 0,70$;
+%\item $P_F\left(\overline{H} \right) = 0,12$, d'où $P_F(H) = 1 - 0,12 = 0,88.$
+\end{itemize}
+
+L'arbre de probabilités complété est :
+
+\hfill
+\begin{tikzpicture}[baseline={(R.center)},
+	grow=right,
+	level 1/.style={sibling distance=1.5cm,level distance=3.5cm},
+	level 2/.style={sibling distance=0.8cm, level distance=3.5cm},
+	edge from parent path={(\tikzparentnode.east) -- (\tikzchildnode.west)},
+	every node/.style={},]
+	\node (R){}
+	child { node {$F$}
+		child { node {$\overline{H}$} edge from parent}
+		child { node {$H$} edge from parent}
+		edge from parent node[pos=0.65,fill=white,inner sep=2pt]{$0,15$}}
+	child { node {$C$}
+		child { node {$\overline{H}$} edge from parent node[pos=0.65,fill=white,inner sep=2pt]{$0,7$}}
+		child { node {$H$} edge from parent node[pos=0.65,fill=white,inner sep=2pt]{$0,3$}}
+		edge from parent node[pos=0.65,fill=white,inner sep=2pt]{$0,6$}}
+	child { node {$E$}
+		child { node {$\overline{H}$} edge from parent node[pos=0.65,fill=white,inner sep=2pt]{$0,55$}}
+		child { node {$H$} edge from parent node[pos=0.65,fill=white,inner sep=2pt]{$0,45$}}
+		edge from parent node[pos=0.65,fill=white,inner sep=2pt]{$0,25$}};
+\end{tikzpicture}\hfill~
+
+\item Par définition des probabilités conditionnelles :
+
+$P(E \cap H) = P(E) \times P_E(H)= 0,25 \times 0,45 = \np{0,1125}$.
+\item Les évènements $E$, $C$ et $F$ forment une partition de l'univers, donc, d'après la formule des probabilités totales :
+
+\quad $P(H) = P\big(\,E\cap H\big) + P\big(\,C\cap H\big) + P\big(\,F\cap H\big) $
+
+D'où :\quad $\begin{aligned}[t] P(H)& = 0,1125 + P(C) \times P_C(H) +P\big(\,F\cap H\big) \\
+			& = \np{0,1125} + 0,6 \times 0,3 + 0,12\\
+			&= \np{0,1125} + 0,18 + 0,12\\
+			& = \np{0,4125}
+		\end{aligned} $
+
+La probabilité qu'un abonné ait activé l'option \og Écoute hors-ligne\fg{} est bien de \np{0,4125}.
+\item Trouver la probabilité qu'un abonné ayant activé l'option \og Écoute hors-ligne\fg{} ait choisi l'abonnement \og Étudiant\fg{} revient à calculer la probabilité $P_H(E)$.
+
+$P_H(E)=\dfrac{P\big(\,H\cap E\big)}{P(H)}= \dfrac{\np{0,1125}}{\np{0,4125}} = \dfrac{3}{11} \approx 0,273 \quad\text{ à }10^{-3} \text{ près.}$
+
+La probabilité qu'un abonné ayant activé l'option \og Écoute hors-ligne\fg{} ait choisi l'abonnement \og Étudiant\fg{} est égale à $0,273$ arrondi au millième.
+\end{enumerate}
+
+\subsection{}
+
+\begin{enumerate}
+\item On choisit huit abonnés de cette plateforme, au hasard et on considère qu'il y a suffisamment d'abonnés pour que ce choix soit assimilé à un tirage avec remise, c'est-à-dire à huit répétitions identiques et indépendantes.
+
+La probabilité du succès (un abonné ait activé l'option \og Écoute hors-ligne\fg{}) est égale à \np{0,4125}.
+
+Donc la variable aléatoire $X$ suit une loi binomiale de paramètres $n=8$ et $p= \np{0,4125}$.
+
+\emph{Remarque :} ici, on a une rédaction plus légère, car l'énoncé demande d'admettre que $X$ suit une loi binomiale. Sinon, il faudrait les trois arguments classiques :
+
+\begin{itemize}
+\item On a une épreuve à deux issues, succès de probabilité $p = \np{0,4125}$ et échec;
+\item cette épreuve est répétée $n = 8$ fois, de façon identique et indépendante (car la constitution de l'échantillon est assimilé à un tirage au sort \textbf{avec} remise);
+\item $X$ est la variable aléatoire qui compte le nombre de succès sur ces $n$ répétitions.
+\end{itemize}
+
+\item Calculer la probabilité qu'aucun de ces huit abonnés n'ait activé l'option \og Écoute hors-ligne \fg{} revient à calculer la probabilité $P(X =0)$.
+
+$\displaystyle P(X = 0)= \binom{8}{0} \times \np{0,4125}^0 \times (1 - \np{0,4125})^{8-0} = \np{0,5875}^8 \approx 0,014 \quad\text{ à } 10^{-3} \text{ près.}$
+
+La probabilité qu'aucun de ces huit abonnés n'ait activé l'option \og Écoute hors-ligne \fg{} est de 0,014 arrondi au millième.
+
+\item
+	\begin{enumerate}
+		\item Pour tout entier naturel non nul $n$, soit $X_n$ la variable aléatoire donnant le nombre d'abonnés ayant activé l'option \og Écoute hors-ligne \fg{}.
+
+La variable aléatoire $X_n$ suit donc une loi binomiale de paramètres $n$ et $\np{0,4125}$.
+
+$\displaystyle q_n = P(X_n \geqslant 1) = 1 - P (X_n=0) =1- \binom{n}{0} \times \np{0,4125}^0 \times (1- \np{0,4125})^{n-0}= 1- \np{0,5875}^n$.
+
+Pour tout $n$ entier naturel non nul, on a bien \quad $q_{n}=1- \np{0,5875}^{n}$.
+
+		\item Déterminer la plus petite valeur de $n$ telle que la probabilité qu'au moins un abonné de l'échantillon ait activé l'option \og Écoute hors-ligne\fg{} soit supérieure ou égale à $99,9\,\%$ revient à déterminer le plus petit entier naturel $n$ tel que $q_n \geqslant 0,999$.
+
+$\begin{aligned}
+q_n \geqslant 0,999 & \iff 1-\np{0,5875}^{n} \geqslant0,999 \\
+& \iff 0,001 \geqslant \np{0,5875}^n \\
+& \iff \ln(0,001) \geqslant \ln (\np{0,5875}^n) \quad \text{car la fonction logarithme népérien est croissante sur} ]0~;~+\infty[\\
+& \iff \ln(0,001) \geqslant n\ln (\np{0,5875}) \quad \text{par propriété de la fonction ln}\\
+& \iff \dfrac{\ln(0,001)}{\ln(\np{0,5875})} \leqslant n \quad \text{ car } \ln(\np{0,5875}) < 0
+\end{aligned}$
+
+Or $\dfrac{\ln(0,001)}{\ln(\np{0,5875})} \approx \np{12,9875}$
+
+La plus petite valeur de $n$ telle que la probabilité qu'au moins un abonné de l'échantillon ait activé l'option \og Écoute hors-ligne\fg{} soit supérieure ou égale à $99,9\,\%$ est donc égale à~13.
+	\end{enumerate}
+\end{enumerate}
+
+	\subsection{}
+
+	\begin{enumerate}
+	\item La variable aléatoire $Y$ peut prendre les valeurs :
+	\begin{itemize}
+		\item 5~\euro{} (uniquement l'abonnement \og Étudiant\fg{})
+		\item 7~\euro{} (uniquement l'abonnement \og Étudiant\fg{} avec l'option \og Écoute hors-ligne\fg{} )
+		\item 10~\euro{} (uniquement l'abonnement \og Classique \fg{})
+		\item 12~\euro{} (uniquement l'abonnement \og Classique \fg{} avec l'option \og Écoute hors-ligne\fg{} )
+		\item 16~\euro{} (uniquement l'abonnement \og Famille \fg{})
+		\item 18~\euro{} (uniquement l'abonnement \og Famille \fg{} avec l'option \og Écoute hors-ligne\fg{} )
+	\end{itemize}
+	\item Il reste à calculer $P\left(F \cap \overline{H}\right)$.
+
+On a $P(F) = P(F \cap H) + P\left(F \cap \overline{H}\right) \iff 0,15 =  0,12 + P\left(F \cap \overline{H}\right) \iff$
+
+$ P\left(F \cap \overline{H}\right) = 0,15 - 0,12 = 0,03$.
+
+Le tableau décrivant la loi de probabilité de la variable aléatoire $Y$ est donc :
+
+\hfill~
+\begin{tblr}{hlines, vlines, column{2-7}={1.2cm,c}}
+	$y_i$& 5 & 7 & 10 & 12 & 16 & 18\\
+	évènement $\left\{Y = y_i\right\}$& $E \cap \overline{H}$&$E \cap H$&$C \cap \overline{H}$&$C \cap H$&$F \cap \overline{H}$&$F \cap H$\\
+	$P(Y = y_i)$&$\np{0,1375}$ & $\np{0,1125}$ & $0,42$ & $0,18$ & $0,03$ & $0,12$
+\end{tblr}
+\hfill~
+
+\item $\begin{aligned}[t]
+E(Y) &= \displaystyle \sum_{i=1}^{6}P(Y=y_i)y_i \\
+	 &= 5 \times \np{0,1375} + 7 \times \np{0,1125} + 10 \times 0,42 + 12 \times 0,18 + 16 \times 0,03 + 18 \times 0,12\\	 &=10,475
+\end{aligned}$
+
+Ce qui est le résultat donné.
+
+Sur un très grand nombre d'abonnés, le tarif moyen mensuel sera de 10,475~\euro{}.
+
+\item À l'aide de la calculatrice, on trouve : $V(Y) \approx 13,70$ arrondi au centième.
+
+
+\item
+	\begin{enumerate}
+		\item $V(Z) = \big(\sigma(Z)\big)^2= 2^2 =4$
+
+La variance de la variable aléatoire $Z$ vaut 4.
+		\item On cherche la probabilité que le prix de son abonnement soit strictement compris entre 6 et 12 euros soit $P(6 < Z <12)$
+
+On remarque que l'espérance de $Z$ est $9$~\euro{}, c'est la valeur au milieu de l'intervalle $]6~;~12[$.
+
+On a donc :\quad $\begin{aligned}[t]
+	P(6 < Z <12)
+	&= P(9-3<Z<9+3) \\
+	&= P(-3 < Z-9 < 3)\\
+	&= P\Big(\big|Z-9\big| < 3\Big)\\
+	&= 1 - P(|Z-9|\geqslant 3)
+\end{aligned}$
+
+Or, pour tout réel $t > 0$, d'après l'inégalité de Bienaymé-Tchebychev, on a :
+
+$P\Big(\big|Z-E(Z)\big| \geqslant t\Big) \leqslant \dfrac{V(Z)}{t^2}$
+
+Pour $t = 3$ on obtient : \quad $ P\Big(\big|Z-9\big| \geqslant 3\Big)\leqslant \dfrac{4}{ 3^2}$.
+
+D'où :\quad $1- P\Big(\big|Z-9\big| \geqslant 3\Big)\geqslant 1- \dfrac{4}{9}$.
+
+Soit :\quad $P(6 <Z <12) \geqslant \dfrac{5}{9} > \dfrac{4,5}{9} = 0,5$.
+
+Donc le responsable a raison, si on interroge un abonné de cette plateforme vidéo au hasard, il y a au moins $50\,\%$ de chances pour que le prix de son abonnement soit strictement compris entre 6 et 12 euros.
+	\end{enumerate}
+\end{enumerate}
+
+\section{4 points}
+	\subsection{: étude d'un modèle discret}
+	\begin{enumerate}
+	\item $u_{1}=4-\dfrac{4}{u_{0}}= 4 - \dfrac{4}{4}=4-1=3$.
+
+Le nombre de perches-soleil au 1\up{er} janvier 2026 donné par ce modèle sera de \np{3000}.
+
+\item
+	\begin{enumerate}
+		\item La fonction $h$ est dérivable sur $] 0;~+\infty[$ et pour tout réel strictement positif $x$ on a :
+
+$h'(x) = 0 -4 \times \dfrac{-1}{x^2}= \dfrac{4}{x^2} > 0$
+
+Donc $h'$ est une fonction à valeurs strictement positives sur $]0~;~+\infty[$, cela implique que la fonction $h$ est strictement croissante sur l'intervalle $]0~;~+\infty[$.
+		\item On remarque que la fonction $h$ introduite dans la question est la fonction de récurrence de la suite, c'est-à-dire que pour tout entier naturel $n$, on a : \quad $h(u_n) = u_{n+1}$.
+
+Pour tout entier naturel $n$, on pose l'affirmation $P_n$ :\quad \og $2 \leqslant u_{n+1} \leqslant u_{n} \leqslant 4$.\fg{}
+
+\textbf{Initialisation : } pour $n = 0$, on a, d'après la définition de la suite $u_0 = 4$ et d'après la question précédente $u_1 = 3$.
+
+Donc \quad $2 \leqslant u_1 \leqslant u_0 \leqslant 4$. \quad Donc l'affirmation $P_0$ est vraie.
+
+\textbf{Hérédité :} Soit $n\in \N, \; n \geqslant 0$ et $2 \leqslant u_{n+1} \leqslant u_{n} \leqslant 4$ vraie (c'est l'hypothèse de récurrence $P_n$)
+
+Par croissance de la fonction $h$ démontrée à la question \textbf{2. a.} les images de ces quatre nombres sont rangées dans le même ordre que leurs antécédents, soit
+
+$h(2) \leqslant h(u_{n+1}) \leqslant h(u_n) \leqslant h(4)$.
+
+Or $h(2) = 4 - \dfrac42  = 4 - 2 = 2, \quad h(u_{n+1}) = u_{n+2}, \quad h(u_n) = u_{n+1}$ et \quad $h(4) = 4 - \dfrac 44 = 4 - 1 = 3$.
+
+On a donc $2 \leqslant u_{n+2} \leqslant u_{n+1} \leqslant 3$ et comme $3 < 4$, on a finalement
+
+$2 \leqslant u_{n+2} \leqslant u_{n+1} \leqslant 4$ : $P_{n+1}$ est vraie.
+%On suppose que, pour un entier naturel $n$ donné, l'affirmation $P_n$ est vraie montrons que l'affirmation $P_{n+1}$ est vraie.
+%
+%Par hypothèse de récurrence, on a :
+%
+%		$\begin{aligned}[t] 2 \leqslant u_{n+1} \leqslant u_{n} \leqslant 4
+%			&\implies h(2) \leqslant h(u_{n+1}) \leqslant h(u_{n}) \leqslant h(4)\\
+%			&\qquad \qquad \text{car $h$ est croissante sur }]0~;~+\infty[\\
+%			&\implies 2 \leqslant u_{n+2} \leqslant u_{n+1} \leqslant 3 \quad \text{car } h(1) = 2 \text{~ et ~} h(4) = 3.\\
+%			&\implies 2 \leqslant u_{n+2} \leqslant u_{n+1} \leqslant 4 \quad \text{car } 3 \leqslant 4.\\
+%		\end{aligned}$
+%
+%		$P_{n+1}$ est donc vraie.
+%
+%		\textbf{Conclusion : } On a établi que la propriété était vraie au rang 0, et que, pour tout entier naturel $n$, sa véracité est héréditaire, donc d'après le principe de récurrence, on en déduit :
+%		\quad
+
+\textbf{Conclusion : } la relation est vraie au rang 0 et si elle est vraie au rang $n \geqslant 0$, elle l'est aussi au rang $n+1$ : d'après le principe de récurrence :
+\[\forall n \in \N,\quad 2 \leqslant u_{n+1} \leqslant u_{n} \leqslant 4.\]
+
+		\item D'après la question précédente, on a :
+
+		\begin{itemize}
+			\item $\forall n \in \N,\quad 2\leqslant u_n \leqslant 4$ : \quad la suite est minorée par 2 et majorée par 4 ;
+			\item $\forall n \in \N,\quad u_{n+1} \leqslant u_{n}$:\quad la suite est décroissante;
+		\end{itemize}
+
+La suite est donc décroissante et minorée, elle est donc convergente, vers une limite $\ell~\geqslant~2$.
+
+%		Comme la suite est bornée par 2 et 4, on en déduit que la limite $\ell$ est donc un réel de l'intervalle $[2 ~;~4]$.
+
+		\item La suite $u$ est définie par récurrence, sa fonction de récurrence $h$  est continue car dérivable sur $]0~;~+\infty[$, et la suite est  convergente. D'après le théorème du point fixe, on en déduit que la limite $\ell$  de la suite $(u_n)$ doit vérifier l'équation $h(\ell) = \ell \iff 4 - \dfrac{4}{\ell} = \ell$.
+
+%		Résolvons cette équation : \quad
+%		$\begin{aligned}[t]
+%			h(x) = x
+%			& \iff 4 - \dfrac{4}{x}= x\\
+%			& \iff x- 4 + \dfrac{4}{x} =0\\
+%			& \iff \dfrac{x^2-4x+4}{x}= 0\\
+%			& \iff x^2-4x+4 = 0 \quad \text{ car } x \in ]0 ; + \infty[ \implies x\neq 0\\
+%			& \iff (x-2)^2=0\\
+%			& \iff x=2
+%		\end{aligned}$
+En multipliant chaque membre par $\ell \ne 0$, on obtient $\ell^2  = 4\ell  - 4 \iff \ell^2 - 4\ell + 4 = 0 \iff (\ell - 2)^2 = 0 \iff \ell - 2 = 0 \iff \ell = 2$.
+
+L'unique solution de l'équation étant 2, on a donc $\displaystyle\lim_{n \to + \infty} u_n = 2$.
+
+%La limite de la suite est donc bien $\ell = 2$.
+
+
+		\item Ce modèle prévoit une stabilisation de la population à \np{2000} perches-soleil, et ne prévoit donc pas une élimination à long terme de l'espèce envahissante.
+	\end{enumerate}
+
+	\item \begin{enumerate}
+		\item Soit $s$ un réel appartenant à l'intervalle $]2~;~4[$.
+
+Le script qui renvoie, après exécution, le plus petit entier $n$ tel que $u_{n}<s$ est :
+
+		\begin{center}
+			\begin{ttfamily}
+			\begin{tblr}{colspec={X[6cm]},hline{1,8}={solid},
+			vlines,rows={rowsep=0pt}}
+			def population(s) :\\
+			\quad u = 4\\
+			\quad n = 0\\
+			\quad while u >= s :\\
+			\quad \quad u = 4 - 4/u\\
+			\quad \quad n = n + 1\\
+			\quad return n
+			\end{tblr}
+		\end{ttfamily}
+		\end{center}
+
+La variable \texttt{u} va stocker la valeur d'un terme de la suite, tandis que la variable \texttt{n} va stocker la valeur de l'indice correspondant.
+
+Pour que la boucle \texttt{while} s'arrête dès que $u_n < s$, il faut qu'elle continue tant que cette condition n'est pas réalisée, c'est-à-dire tant que \texttt{u} contient une valeur qui n'est pas strictement inférieure à $s$.
+
+Et tant que c'est le cas, les deux instructions à répéter sont : de remplacer la valeur stockée dans \texttt{u} par la valeur suivante, en appliquant la relation de récurrence, et donc d'augmenter de 1 la valeur de l'indice stocké dans \texttt{n}, pour garder la correspondance.
+		\item L'algorithme donne :
+
+$\bullet~$ $u_9 = 2,2$ et
+
+$\bullet~$ $u_{10} \approx 2,182 <  2,2$, donc la commande \texttt{population(2.2)} renvoie 10.
+
+La population sera inférieure à \np{2200} perches-soleil à partir de 2035 (2025 + 10).
+	\end{enumerate}
+	\end{enumerate}
+
+	\subsection{: étude d'un modèle continu}
+	\begin{enumerate}
+		\item $(E) \quad y'+y=2$ \quad soit \quad $y'=-y+2$.
+
+		Cette équation différentielle est de la forme \quad $y'=ay+b$ \quad avec $a=-1$ et $b=2$.
+
+		Les solutions de l'équation $(E)$ sont donc les fonctions définies sur $\R$ de la forme :
+
+		$f(t) = k \e^{-t} - \dfrac{2}{-1}= k\e^{-t} +2$ \quad avec $k \in \R$.
+
+
+		\item $p$ est solution de l'équation $(E)$ donc il existe un réel $k$ tel que $p(t) = k\e^{-t} +2$
+
+		On sait que $p(0)=4$ donc : \quad $\begin{aligned}[t]
+			p(0) = 4 &\iff 4= k \e^{0} +2 \\
+		&\iff 2 = k
+		\end{aligned}$
+
+	L'expression de la fonction $p$ sur l'intervalle $[0;+\infty[$ est donc bien : \quad $p(t)=2 \e^{-t}+2$.
+		\item Comme $\lim\limits_{t\to +\infty} \e^{-t} = 0$, par limite de produit par 2 puis limite de somme $\lim\limits_{t\to +\infty} 2 \e^{-t} + 2 = 2$
+
+Donc ce modèle ne prévoit pas non plus une élimination à long terme de l'espèce envahissante, il prévoit une stabilisation à \np{2000} perches-soleil. Ce qui est cohérent avec le modèle étudié à la partie \textbf{A}.
+	\end{enumerate}
+
+\section{5 points}
+%	Dans cet exercice l'unité est le cm.
+%
+%	On considère une pyramide à base carrée SABCD comme dans la figure ci-dessous.
+%
+%	\begin{center}
+%		\begin{tikzpicture}[x=(225:20mm),y=(0:29mm),z=(90:30mm)]
+%			\coordinate (A) at (-1,-1,0);\node[above right] at (A) {A};
+%			\coordinate (B) at (-1,1,0); \node[above right] at (B) {B};
+%			\coordinate (C) at (1,1,0); \node[below right] at (C) {C};
+%			\coordinate (D) at (1,-1,0); \node[below left] at(D) {D};
+%			\coordinate (S) at (0,0,2); \node[above] at(S) {S};
+%			\coordinate (O) at (0,0,0); \node[above right] at(O) {O};
+%			\coordinate (I) at (1,0,0); \node[below left] at(I) {I};
+%			\coordinate (J) at (0,1,0); \node[right=2mm] at(J) {J};
+%			\coordinate (K) at (0,0,1); \node[above left] at(K) {K};
+%			\draw[dashed] (D)--(A)--(B)--cycle
+%				(C)--(A)--(S);
+%			\draw (D)--(C)--(B)--(S)--cycle
+%				(S)--(C);
+%			\draw[->,line width=1pt] (O)--(I);
+%			\draw[->,line width=1pt] (O)--(J);
+%			\draw[->,line width=1pt] (O)--(K);
+%		\end{tikzpicture}
+%	\end{center}
+%
+%	Dans cette figure :
+%
+%	\begin{itemize}
+%	\item AB = BC = CD = DA = OS = 2~cm;
+%	\item I est le milieu de [CD], J le milieu de [BC] et K le milieu de [OS].
+%	\end{itemize}
+%
+%	L'espace est muni du repère orthonormé $\left(\mathrm{O}; \vectt{OI}, \vectt{OJ}, \vectt{OK}\right)$.
+%
+%	On admet que B$(-1; 1; 0)$, C$(1; 1; 0)$, et S$(0; 0; 2)$.
+%
+%	\medskip
+%
+%	Les \textbf{parties A} et \textbf{B} sont indépendantes.
+
+\subsection{}
+\begin{enumerate}
+\item %Donner les coordonnées des points A et D.
+
+Dans le repère $\left(\mathrm{O}; \vectt{OI}, \vectt{OJ}, \vectt{OK}\right)$ on a :\quad A$(-1~;~-1~;~0)$ \quad et \quad D$(1~;~-1~;~0)$.
+
+\item Étant données les coordonnées de S et C, on a donc :
+
+$\vectt{SC}\begin{pmatrix}	x_\mathrm{C}-x_\mathrm{S} \\ y_\mathrm{C}-y_\mathrm{S}\\ z_\mathrm{C}-z_\mathrm{S} \end{pmatrix}$ \quad soit \quad $\vectt{SC}\begin{pmatrix}	1-0 \\ 1-0\\ 0-2 \end{pmatrix}$ \quad finalement :\quad $\vectt{SC}\begin{pmatrix}	1 \\1\\-2 \end{pmatrix}$
+\quad et de même :\quad $\vectt{SB}\begin{pmatrix}	-1 \\1\\-2 \end{pmatrix}$
+
+On est dans un repère orthonormé donc :
+
+$\vectt{SC}\cdot\vectt{SB}= 1 \times (-1) + 1 \times 1 + (-2) \times (-2) = -1 +1+4=4$.
+
+\item On a SC$=\sqrt{ 1^2+1^2+(-2)^2} = \sqrt{6}$ \quad et \quad SB$=\sqrt{ (-1)^2+1^2+(-2)^2} = \sqrt{6}$
+
+$	\begin{aligned} \vectt{SC}\cdot\vectt{SB} = \mathrm{SC} \times \mathrm{SB} \times \cos\left(\widehat{\mathrm{BSC}}\right) & \iff 4 = \sqrt{6} \times \sqrt{6} \times \cos\left(\widehat{\mathrm{BSC}}\right) \\
+			& \iff \dfrac{4}{6} = \cos\left(\widehat{\mathrm{BSC}}\right) \\
+				& \iff \dfrac{2}{3} = \cos\left(\widehat{\mathrm{BSC}}\right) \\
+			\end{aligned} $
+
+	D'où \quad $\widehat{\mathrm{BSC}} = \arccos\left(\dfrac{2}{3}\right) \approx 48,1897$(\degre) \quad soit \quad $\widehat{\mathrm{BSC}} \approx 48,2 $(\degre),\quad arrondi au dixième de degré près.
+	\end{enumerate}
+
+	\subsection{}
+	\begin{enumerate}
+	\item \begin{enumerate}
+		\item Les vecteurs $\vectt{SB}$ et $\vectt{SC}$ ne sont pas colinéaires.
+		(On peut le justifier par étude des coordonnées des vecteurs, ou parce que l'angle $\widehat{\mathrm{BSC}}$ n'est ni plat ni nul, ou parce que le plan étant nommé (SBC), cela implique que les points S, B et C ne sont pas alignés).
+
+		De plus : \quad $\vect{n} \cdot \vectt{SB} = 0 \times (-1) + 2 \times 1 +1 \times (-2) = 0 +2-2=0$
+
+		et \quad $\vect{n} \cdot \vectt{SC} = 0 \times (1) + 2 \times 1 +1 \times (-2) = 0 +2-2=0$
+
+		Le vecteur $\vect{n}$ est donc orthogonal à deux vecteurs non colinéaires du plan (SBC) donc le vecteur $\vect{n}$ est normal au plan (SBC).
+
+		\item Le vecteur $\vect{n}$ étant normal au plan (SBC), une équation cartésienne de ce plan est de la forme :\quad $0x+2y+z+d=0$ \quad avec $d \in \R$.
+
+		$S(0~;~0~;~2) \in (\mathrm{SBC})$ \quad donc \quad $0+ 2\times 0+ 2 + d=0 \iff d=-2$.
+
+Donc une équation cartésienne du plan (SBC) est \quad $2 y+z-2=0$.
+\end{enumerate}
+\item
+	\begin{enumerate}
+			\item H est le projeté orthogonal du point O sur le plan (SBC) donc la droite (OH) est orthogonale au plan (SBC). Un vecteur normal au plan (SBC) sera donc un vecteur directeur de la droite (OH).
+
+Un vecteur directeur de la droite (OH) est donc le vecteur $\vect{n}\begin{pmatrix} 0\\ 2\\ 1\\ \end{pmatrix}$.
+
+De plus le point O, de coordonnées $(0~;~0~;~0)$ appartient à la droite (OH) donc une représentation de la droite (OH) est :\quad
+$\begin{cases}
+x =x_{\text{O}} + x_{\vect{n}}t\\
+y =y_{\text{O}} + y_{\vect{n}}t\\
+z =z_{\text{O}} + z_{\vect{n}}t\\
+	\end{cases}\text{ avec } t \in \R$ \quad soit \quad
+	$\begin{cases}
+x =0\\
+y =2 t\\
+z =t\\
+\end{cases}\text{ avec } t~\in~\R.$
+		\item H est le projeté orthogonal de O sur (SBC), alors $\mathrm{H} = (\mathrm{OH}) \cap \mathrm{(SBC)}$.
+
+Donc H est le point de (OH) dont le paramètre fait que les coordonnées paramétriques vérifient l'équation de (SBC).
+
+On résout donc :
+\quad $\begin{aligned}[t]
+	4t+t-2= 0 & \iff 5t = 2\\
+	& \iff t = \dfrac{2}{5}
+	\end{aligned}$
+
+H est donc le point de paramètre $t = \dfrac{2}{5}$ sur (OH),
+
+donc ses coordonnées sont : \quad $\mathrm{H} \left(0 ~;~ \dfrac{4}{5} ~;~ \dfrac{2}{5}\right)$.
+
+\item La distance OH vaut donc : \quad $\begin{aligned}[t]
+	\mathrm{OH} &= \sqrt{(0-0)^2 + \left(\dfrac{4}{5}-0 \right)^2 + \left(\dfrac{2}{5} -0 \right)^2}\\
+			& =\sqrt{\dfrac{16}{25} + \dfrac{4}{25}}=\sqrt{\dfrac{20}{25}}=\sqrt{\dfrac{4 \times 5}{5^2}}\\
+			&=\dfrac{2\sqrt{5}}{5}
+		\end{aligned}$
+
+	La distance du point O au plan (SBC), c'est-à-dire la distance de O à son projeté orthogonal sur (SBC), est donc bien égale à $\dfrac{2 \sqrt{5}}{5}$~(cm).
+		\end{enumerate}
+	\end{enumerate}
+
+\subsection{}
+\begin{enumerate}
+\item
+	\begin{enumerate}
+			\item La base de la pyramide SABCD est le carré ABCD, de côté 2~cm et sa hauteur associé est le segment [SO], de longueur 2~cm.
+
+Donc $V= \dfrac{1}{3} \times 2^2\times 2 = \dfrac{8}{3}$~(cm\up{3}.
+
+Son volume est donc égal à \quad $\dfrac{8}{3}$~(cm\up{3}).
+
+			\item La base de la pyramide OCBS est le triangle OCB et sa hauteur associé est le segment [SO].
+
+L'aire du triangle OCB est égale au quart de l'aire du carré ABCD car O est le centre du carré ABCD.
+
+La hauteur étant la même, le volume de la pyramide OCBS est égal au quart du volume de la pyramide SABCD.
+
+$V'= \dfrac{1}{4} V = \dfrac{1}{4} \times \dfrac{8}{3} = \dfrac{2}{3}$.
+
+Donc le volume de la pyramide OCBS est bien égal à $\dfrac{2}{3}$~(cm\up{3}).
+	\end{enumerate}
+
+		\item Dans le triangle SBC, on a : \quad $\mathrm{SB} = \mathrm{SC} = \sqrt{6}$ \quad donc SBC est un triangle isocèle en S.
+
+J étant le milieu du segment [BC], le segment [SJ] est la hauteur issue de S dans le triangle SBC.
+
+Le triangle JSB est rectangle en J donc, d'après le théorème de Pythagore,
+
+$\begin{aligned} \mathrm{SB}^2 = \mathrm{SJ}^2+ \mathrm{BJ}^2 & \iff
+\mathrm{SJ}^2 = \mathrm{SB}^2- \mathrm{BJ}^2 \\
+	& \iff \mathrm{SJ}^2 = \left(\sqrt{6}\right)^2- 1^2= 6-1=5\\
+	& \iff	\mathrm{SJ}=\sqrt{5} \quad \text{ car une longueur est positive}
+\end{aligned}$
+
+Soit $A$ l'aire du triangle SBC.
+
+On a : \quad $A= \dfrac{\text{longueur de la base} \times \text{hauteur}}{2} = \dfrac{2 \times \sqrt{5}}{2}= \sqrt{5}$
+
+L'aire du triangle SBC est donc $\sqrt{5}$~(cm\up{2}).
+
+		\item Calculons le volume de la pyramide OCBS en prenant le triangle SBC comme base. La hauteur associée sera donc le segment [OH] car H est le projeté orthogonal de O sur le plan (SBC).
+
+On a donc : \quad $ V_{\mathrm{OCBS}} = \dfrac{1}{3} \times \sqrt{5} \times \mathrm{OH}$
+
+Or, d'après la question \textbf{1. b.} de la \textbf{Partie C}, \quad$ V_{\mathrm{OCBS}} = \dfrac{2}{3}$~(cm\up{3}).
+
+Donc \quad $\dfrac{2}{3}= \dfrac{\sqrt{5}}{3} \mathrm{OH} \iff \mathrm{OH} = \dfrac{2}{3} \times \dfrac{3}{\sqrt{5}} = \dfrac{2}{\sqrt{5}} = \dfrac{2 \sqrt{5}}{\sqrt{5}\times \sqrt{5}}x= \dfrac{2\sqrt{5}}{5}$.
+
+Donc la distance du point O au plan (SBC), c'est-à-dire la distance de O à son projeté orthogonal sur (SBC), est bien égale à $\dfrac{2 \sqrt{5}}{5}$~(cm).
+
+Cela confirme bien le résultat de la \textbf{Partie B}.
+	\end{enumerate}
+
+\section{5 points}
+
+\begin{enumerate}
+\item De ce que l'on voit de la courbe, la fonction est manifestement convexe d'abord, puis concave. Comme la tangente à $\mathcal{C}_f$ au point A semble traverser la courbe au point de tangence, on peut émettre la conjecture que la fonction $f$ est convexe sur $]-\infty~;~1]$ et concave sur $[1~;~+\infty[$.
+\item On a :
+\quad $ \begin{cases} \lim\limits_{x \to -\infty } x^2+1 = +\infty \\
+\lim\limits_{X \to +\infty } \ln(X) = +\infty \end{cases} $\quad donc, par composition, \quad $ \lim\limits_{x \to -\infty} \ln (x^2+1) = +\infty$.
+
+De plus, \quad $\lim\limits_{x \to -\infty} -3x = +\infty$
+
+Donc par produit et somme, \quad $\lim\limits_{x \to -\infty} f(x) = +\infty$.
+\item
+	\begin{enumerate}
+		\item Soit $x$ un réel strictement positif.
+
+$\begin{aligned} f(x) &= 5 \ln \left(x^{2}+1\right)-3 x\\
+	&= 5 \ln \left(x^{2} \left(1 + \dfrac{1}{x^2}\right)\right)-3 x \\
+	&= 5\ln \left(x^2 \right) + 5 \ln \left(1+\dfrac{1}{x^{2}}\right) -3x\quad \text{par propriété de la fonction ln}.\\
+	&= 5 \times 2 \ln(x) -3x + 5 \ln \left(1+\dfrac{1}{x^{2}}\right) \\
+	&= x\left(10 \dfrac{\ln x}{x}-3\right)+5 \ln \left(1+\dfrac{1}{x^{2}}\right)
+\end{aligned}$
+
+On a donc bien : pour tout $x$ réel strictement positif,\quad $f(x)=x\left(10 \dfrac{\ln x}{x}-3\right)+5 \ln \left(1+\dfrac{1}{x^{2}}\right)$.
+		\item On va utiliser la forme établie à la question précédente pour lever l'indétermination :
+		\begin{itemize}
+			\item D'une part :
+
+D'après la propriété des croissances comparées,\quad $\lim\limits_{x\to +\infty} \dfrac{\ln(x)}{x} = 0$.
+
+Donc par produit et somme,\quad $ \lim\limits_{x\to +\infty} 10\dfrac{\ln(x)}{x} - 3= - 3$.
+
+De plus \quad $\lim\limits_{x \to +\infty } x = +\infty $ \quad donc par produit, \quad $\lim\limits_{x \to +\infty } x\left(10 \dfrac{\ln x}{x}- 3\right) = -\infty$.
+
+			\item D'autre part :
+\quad
+$ \begin{cases} \lim\limits_{x \to +\infty } 1 + \dfrac{1}{x^2} = 1 \\
+\lim\limits_{X \to 1} \ln(X) = 0 \end{cases} $ \quad par composition, \quad $ \lim\limits_{x \to +\infty} \ln \left(1+\dfrac{1}{x^{2}}\right) = 0$
+
+Par produit on a donc $ \lim\limits_{x \to +\infty} 5 \ln \left(1+\dfrac{1}{x^{2}}\right) = 0$.
+		\end{itemize}
+
+		Finalement, par somme,\quad $\lim\limits_{x \to +\infty} f(x) = -\infty$.
+\end{enumerate}
+\item
+	\begin{enumerate}
+		\item Pour déterminer l'expression de la fonction dérivée de $f$, on va revenir à l'expression de départ de $f(x)$, plus simple que celle obtenue à la question \textbf{3. a.}.
+
+On a admis que $f$ est dérivable sur $\R$.
+
+Si on pose :\quad $\begin{cases}u : x \longmapsto x^2 + 1\\ u' : x \longmapsto 2x \end{cases}$ \quad on a \quad $\forall x \in \R,\quad f(x) = 5\ln\big(u(x)\big) - 3x$.
+
+Ainsi, on a :\quad $\forall x \in \R,\quad \begin{aligned}[t]
+	f'(x) &= 5\dfrac{u'(x)}{u(x)}-3\\
+	&=5\dfrac{2x}{x^2 + 1} - 3\\
+	&=\dfrac{10x}{x^2 + 1} + \dfrac{-3\big(x^2 + 1\big)}{x^2 + 1}\\
+	&=\dfrac{10x -3x^2 - 3}{x^2 + 1}\\
+	&=\dfrac{-3x^2 + 10x - 3}{x^2 + 1}\\
+\end{aligned}$
+
+On arrive bien à l'expression attendue.
+
+\item Pour tout $x$ réel, l'expression \quad $x^2 + 1$ \quad est supérieure à 1, et donc strictement positive.
+
+Le signe de $f'(x)$ est donc celui du trinôme :\quad $-3x^2 + 10x - 3$.
+
+Ce trinôme a un coefficient dominant égal à $-3$, donc négatif. Cela signifie que toutes les images \quad $-3x^2 + 10x - 3$ \quad sont négatives, sauf pour les valeurs $x$ comprises entre d'éventuelles racines.
+
+Le discriminant du trinôme est :\quad $\Delta = 10^2 - 4\times (-3) \times (-3) = 100 - 36 = 64 = 8^2$.
+
+Comme il est strictement positif, le trinôme admet deux racines réelles distinctes :
+
+$x_1 = \dfrac{-10 - 8}{2\times (-3)} = 3$\quad et \quad  $x_2 = \dfrac{-10 + 8}{2\times (-3)} = \dfrac{1}{3}$.
+
+On peut donc établir le tableau de signe suivant :
+
+\hfill~\begin{tikzpicture}
+\tkzTabInit[lgt=4,espcl=2]{$x$/1.1, signe de $-3x^2 + 10x - 3$/1,signe de $f'(x)$/1}
+{$-\infty$,$\dfrac{1}{3}$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,}
+\tkzTabLine{,-,z,+,z,-,}
+\end{tikzpicture}\hfill~
+
+On a donc une fonction $f$ qui est strictement décroissante sur l'intervalle $\left]-\infty~;~\dfrac{1}{3}\right]$, ainsi que sur l'intervalle $[3~;~+\infty[$ et strictement croissante sur l'intervalle $\left[\dfrac{1}{3}~;~3\right]$.
+
+Ceci est cohérent avec la courbe tracée sur le sujet.
+		\end{enumerate}
+\item
+	\begin{enumerate}
+		\item Puisque l'expression de la fonction dérivée seconde est donnée, on va pouvoir utiliser ce résultat.
+
+Le dénominateur \quad $\big(x^2 + 1\big)^2$\quad est à valeurs strictement positives sur $\R$, en tant que carré d'un réel lui-même strictement positif.
+
+$f''(x)$ a donc le même signe que son numérateur :
+
+\quad $-10x^2 + 10 = 10(1 - x^2) = 10(1 - x)(1 + x)$.
+
+Le numérateur est donc une expression polynomiale de degré 2, dont le coefficient dominant est négatif, et ayant deux racines évidentes : 1 et $- 1$.
+
+On peut donc établir le tableau de signe de $f''(x)$ :
+
+\hfill~\begin{tikzpicture}
+\tkzTabInit[lgt=4,espcl=2]{$x$/0.7, signe de $f''(x)$/0.7}
+	{$-\infty$,$-1$,$1$,$+\infty$}
+	\tkzTabLine{,-,z,+,z,-,}
+\end{tikzpicture}\hfill~
+
+$f$ est donc convexe sur $[-1 ; 1]$, et concave sur $]-\infty ; -1]$ ainsi que sur $[1 ; +\infty[$, avec deux points d'inflexion, à l'abscisse $-1$ et à l'abscisse 1(c'est le point A).
+
+Cela permet donc de rejeter la conjecture formulée à la question \textbf{1.}. Cette conjecture est faussée par l'échelle choisie pour la représentation de $f$. Ci-après, avec une échelle qui permet d'observer les images pour des abscisses inférieures à $- 1$, la concavité de cette zone devient apparente :
+
+\hfill~\begin{tikzpicture}[baseline={(current bounding box.center)}]%compiler avec pgfplots
+	\begin{axis}[
+	x={9mm}, y={1mm},
+	xmin = -7.1, xmax = 6.9,
+	ymin = -7.7, ymax = 44.9,
+	xtick distance=1,
+	ytick distance=5,
+	minor tick num = 0,
+	grid=none, axis lines =center]
+	\node[below left=3pt] at (axis cs: 0,0) {{\footnotesize 0}};
+	\addplot [line width=1.2pt, color=red, smooth, samples=100, domain= -7.1:6.9 ]{5*ln(x*x+1)-3*x};
+	\node[red] at(axis cs: -1,3) {$\mathcal{C}_f$};
+	\addplot [line width=1pt, color=teal, smooth, samples=10, domain= -1.5:6.9 ]{2*x-1.534};
+	\draw[shift={(axis cs: 1,0.466)}] (-2pt,-2pt)--(2pt,2pt) (-2pt,2pt)node[above left]{A}--(2pt,-2pt) ;
+\end{axis}
+\end{tikzpicture}\hfill~
+
+	\item L'équation réduite de la tangente à la courbe $\mathcal{C}_{f}$ au point A d'abscisse 1 est donnée par la formule classique :
+\quad $y = f'(1) \times \big(x - 1\big) + f(1)$.
+
+Avec : \quad $f(1) = 5\ln(1^2 + 1) - 3\times 1 = 5\ln(2) - 3$;
+
+et : \quad $f'(1) = \dfrac{-3\times 1^2 + 10 \times 1 - 3}{1^2 + 1} = \dfrac{4}{2} = 2$;
+
+On arrive à :\quad $y = 2\big(x - 1\big) + 5\ln(2) - 3$\quad soit  \quad $y = 2x + 5\ln(2) - 5$.
+
+	\item On nous demande d'établir une inégalité pour $x \geqslant 1$.
+
+Sur $[1~;~+\infty[$, on a établi à la question \textbf{5. a.} que la fonction est concave.
+
+Graphiquement, cela se traduit par le fait que la courbe représentative de $f$ est en dessous de toutes ses tangentes sur cet intervalle, notamment en dessous de celle au point d'abscisse 1, dont on vient de déterminer l'équation.
+
+On peut donc affirmer :\quad $\begin{aligned}[t]
+	f(x) \leqslant 2x + 5\ln(2) - 5
+	&\iff 5\ln\big(x^2 + 1\big) - 3x \leqslant 2x + 5\ln(2) - 5\\
+	&\iff 5\ln\big(x^2 + 1\big) \leqslant 3x + 2x + 5\ln(2) - 5\\
+	&\iff 5\ln\big(x^2 + 1\big) \leqslant 5x + 5\ln(2) - 5\\
+	&\iff 5\ln\big(x^2 + 1\big) \leqslant 5\big(x + \ln(2) - 1\big)\\
+	&\iff \ln\big(x^2 + 1\big) \leqslant x + \ln(2) - 1\quad \text{ car } 5 > 0\\
+\end{aligned}$
+
+On établit donc ainsi l'inégalité demandée.
+	\end{enumerate}
+\end{enumerate}
+\end{document}

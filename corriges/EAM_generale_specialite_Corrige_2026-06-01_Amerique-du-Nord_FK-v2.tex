@@ -1,0 +1,540 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : François Kriegk
+% relecture : Aymeric Picaud
+% figures TikZ :
+% figures pstricks :
+% modifications : v2 : mise à jour préambule
+% Remerciements :
+% version 2 : 2026-07-06
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+	\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécéssite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Première, Série avec spécialité},
+    pdftitle = {Épreuve anticipée de mathématiques (première)  -- Voie générale -- Session 2026},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  tabsize=4
+}
+  % usage (exemple)
+  %\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%---------------------------------------------------------
+% Réglage entête, pied de page
+%---------------------------------------------------------
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Corrigé}
+\lfoot{\small{Amérique du Nord}}
+\rfoot{\small{1 juin 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+
+
+%---------------------------------------------------------
+% Titre
+%---------------------------------------------------------
+\begin{center}\Large \bfseries
+	\decofourleft~ Épreuve anticipée de mathématiques (première) ~\decofourright\\[10pt]
+	Voie générale avec spécialité -- Amérique du Nord -- 1 juin 2026
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}\\[10pt]
+	Corrigé
+\end{center}
+
+\section*{\centering PREMIÈRE PARTIE : AUTOMATISMES -- QCM (6 pts)}
+
+\textbf{Tableau récapitulatif des réponses}
+
+\begin{center}
+
+	\begin{tblr}{hlines,vlines,colspec={c*{9}{c}},cells={c,m},row{1}={font=\bfseries}}
+		Question & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+		Réponse  & B & B & D & C & B & C & B & C & B \\
+	\end{tblr}
+\end{center}
+
+\medskip
+
+\textbf{Justifications}
+
+\begin{enumerate}
+	\item \textbf{Bonne réponse : B.}
+
+	$\dfrac{1}{2}+\dfrac{3}{2}\times 4= \dfrac{1}{2}+\dfrac{12}{2}=\dfrac{13}{2}$.
+
+	\item \textbf{Bonne réponse : B.}
+
+	La partie visible ($\np[km^3]{150}$) représente $10~\%$ du volume total $V$.
+
+	Donc \quad $0,10 \times V = 150 \iff V=\dfrac{150}{0,10}=\np[km^3]{1500}$.
+
+	\item \textbf{Bonne réponse : D.}
+
+	$0,845=1-0,155 = 1 + \dfrac{-15,5}{100}$ : le coefficient multiplicateur $0,845$ est donc associé à une évolution dont le taux est de $-15,5~\%$, c'est donc une baisse de $15,5~\%$.
+
+	\item \textbf{Bonne réponse : C.}
+
+	$A(x)=(x+5)(x+8)$ est un polynome du second degré, qui s'annule en $-5$ et $-8$.
+
+	Il est présenté sous sa forme factorisée, avec un coefficient dominant positif (égal à 1), donc les valeurs prises par ce polynome sont positives, sauf entre les deux racines.
+
+	On pouvait aussi établir le tableau de signe à partir du signe des facteurs de degré 1 :
+
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.5,espcl=1.4]
+			{$x$/0.7,$x+8$/0.7,$x+5$/0.7,$A(x)$/0.7}
+			{$-\infty$,$-8$,$-5$,$+\infty$}
+			\tkzTabLine{,-,z,+,,+,}
+			\tkzTabLine{,-,,-,z,+,}
+			\tkzTabLine{,+,z,-,z,+,}
+		\end{tikzpicture}
+	\end{center}
+
+	\item Les lettres du mot SINGE sont $\{$S, I, N, G, E$\}$ : $5$ lettres, dont $2$ voyelles (I et E).
+
+	Puisque le singe choisit une lettre au hasard, on est en situation d'équiprobabilité, chaque lettre a autant de chance qu'une autre d'être choisie.
+
+	$P_{M}(V)=\dfrac{\text{nombre de voyelles dans SINGE}}{\text{nombre de lettres de SINGE}}=\dfrac{2}{5}$.
+
+	\item \textbf{Bonne réponse : C.}
+
+	La droite passe par les points $(0 ; 30)$ et $(3 ; 0)$.
+
+	L'ordonnée à l'origine est donc : \quad $30$.
+
+	Le coefficient directeur est donné par :\quad $\dfrac{0-30}{3-0}=-10$.
+
+	Donc la fonction représentée a bien pour expression :\quad $f(x)=-10x+30$.
+
+	\item \textbf{Bonne réponse : B.}
+
+	$\begin{aligned}
+		(x+2)^{2}-(1-x)^{2}&=\left(x^{2}+4x+4\right)-\left(1-2x+x^{2}\right)\\
+		&=x^{2}+4x+4-1+2x-x^{2}\\
+		&=6x+3
+	\end{aligned}$
+
+	\item \textbf{Bonne réponse : C.}
+
+	$\forall x \in \R$,\quad $2(x-4)-(2x+1)=2x-8-2x-1=-9$.
+
+	L'égalité \quad $-9=0$ \quad est fausse, et ce pour tout réel $x$, puisqu'elle ne dépend pas de $x$ : l'équation n'admet aucune solution.
+
+	\item \textbf{Bonne réponse : B.}
+
+	$E=\dfrac{2\times 3^{2}}{27\times 2^{3}}
+	=\dfrac{2\times 3^2}{3^3\times 2^3}
+	=\dfrac{2^0 \times 3^0}{2^2 \times 3^1}
+	=\dfrac{1}{4\times 3}
+	=\dfrac{1}{12}$.
+\end{enumerate}
+
+\section*{\centering DEUXIÈME PARTIE (14 points)}
+
+\section*{Exercice 1}
+
+\subsection*{Partie A}
+
+Les boules sont indiscernables au toucher, donc on est en situation d'équiprobabilité. Les tirages se font avec remise, donc les probabilités d'obtenir une boule verte ou une boule rouge sont indépendants de l'ordre du tirage.
+
+\begin{enumerate}
+	\item Arbre pondéré complété :
+
+	\begin{center}
+		\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+			\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+			\tikzstyle{etiquettea}=[pos=0.55,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+			\tikzstyle{etiquetteb}=[pos=0.75,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+			\def\DistanceInterNiveaux{3.5}
+			\def\DistanceInterFeuilles{1}
+			\def\NiveauA{(0)*\DistanceInterNiveaux}
+			\def\NiveauB{(1)*\DistanceInterNiveaux}
+			\def\NiveauC{(2)*\DistanceInterNiveaux}
+			\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+			\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+			\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R_1$};
+			\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$R_2$};
+			\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{R_2}$};
+			\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R_1}$};
+			\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$R_2$};
+			\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{R_2}$};
+			\draw (R.east)--(Ra.west)   node[etiquette] {$\dfrac{1}{10}$};
+			\draw (Ra.east)--(Raa.west) node[etiquettea] {$\dfrac{1}{10}$};
+			\draw (Ra.east)--(Rab.west) node[etiquetteb] {$\dfrac{9}{10}$};
+			\draw (R.east)--(Rb.west)   node[etiquette] {$\dfrac{9}{10}$};
+			\draw (Rb.east)--(Rba.west) node[etiquettea] {$\dfrac{1}{10}$};
+			\draw (Rb.east)--(Rbb.west) node[etiquetteb] {$\dfrac{9}{10}$};
+		\end{tikzpicture}
+	\end{center}
+
+	\item \begin{enumerate}
+		\item Le joueur paie $1$~\euro{}, qui contribue donc négativement au gain algébrique de la partie.
+
+		Il peut recevoir $3$~\euro{} (deux rouges), $1$~\euro{} (deux vertes) ou $0$~\euro{} (sinon).
+
+		Le gain algébrique $X$ prend donc les valeurs :
+		\[X=3-1=2,\qquad X=1-1=0,\qquad X=0-1=-1.\]
+
+		\item $X=-1$ correspond à \og une rouge et une verte \fg{} (dans un ordre ou dans l'autre).
+
+		On a donc : \quad $\left\{X = -1\right\} = \left(R_1 \cap \overline{R_2}\right) \cup \left(\overline{R_1} \cap R_2\right)$.
+
+		Les événements que l'on réunit sont disjoints, donc :
+
+
+		$P(X=-1)=P\left(R_1 \cap \overline{R_2}\right) + P\left(\overline{R_1} \cap R_2\right)
+		= \dfrac{1}{10}\times\dfrac{9}{10}+\dfrac{9}{10}\times\dfrac{1}{10}
+		=\dfrac{9}{100}+\dfrac{9}{100}=\dfrac{18}{100}$.
+
+		On arrive bien à :\quad $P(X=-1)=\dfrac{18}{100}$.
+
+		\item $P(X=2)=P(R_1\cap R_2)=\dfrac{1}{10}\times\dfrac{1}{10}=\dfrac{1}{100}$ \quad et \quad
+		$P(X=0)=P\left(\overline{R_1} \cap \overline{R_2}\right) =  \dfrac{9}{10}\times\dfrac{9}{10}=\dfrac{81}{100}$.
+
+		\begin{center}
+			\begin{tblr}{colspec={X[2cm,c]X[c]X[c]X[c]},hlines,vlines,width=0.5\linewidth}
+				$x_k$ & $-1$ & $0$ & $2$ \\
+				$P(X=x_k)$ & $\dfrac{18}{100}$ & $\dfrac{81}{100}$ & $\dfrac{1}{100}$ \\
+			\end{tblr}
+		\end{center}
+
+		On peut se rassurer, en vérifiant : \quad $\dfrac{18}{100}+\dfrac{81}{100}+\dfrac{1}{100}=1$.
+
+		\item On a: \quad $\begin{aligned}[t]
+			E(X)&=x_1\times P(X = x_1) + x_2\times P(X = x_2) + x_3\times P(X = x_3)\\
+			&=(-1)\times\dfrac{18}{100}+0\times\dfrac{81}{100}+2\times\dfrac{1}{100}\\
+			&=\dfrac{-18 + 0 +2}{100}\\
+			&=\dfrac{-16}{100}=-0,16
+		\end{aligned}$.
+
+		\emph{Interprétation }: sur un grand nombre de parties, le joueur perd en moyenne $0,16$~\euro{} (soit $16$ centimes) par partie. Le jeu est défavorable au joueur (et donc favorable au forain).
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie B}
+
+On va reproduire le même raisonnement qu'à la partie A, avec un changement dans les probabilités, pour refléter la nouvelle répartition entre les boules vertes et les boucles rouges. L'arbre adapté est donc :
+
+\begin{center}
+	\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+		\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+		\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+		\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+		\tikzstyle{etiquettea}=[pos=0.65,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+		\tikzstyle{etiquetteb}=[pos=0.65,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+		\def\DistanceInterNiveaux{3.5}
+		\def\DistanceInterFeuilles{1.2}
+		\def\NiveauA{(0)*\DistanceInterNiveaux}
+		\def\NiveauB{(1)*\DistanceInterNiveaux}
+		\def\NiveauC{(2)*\DistanceInterNiveaux}
+		\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+		\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+		\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R_1$};
+		\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$R_2$};
+		\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{R_2}$};
+		\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R_1}$};
+		\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$R_2$};
+		\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{R_2}$};
+		\draw (R.east)--(Ra.west)   node[etiquette] {$\dfrac{n}{10}$};
+		\draw (Ra.east)--(Raa.west) node[etiquettea] {$\dfrac{n}{10}$};
+		\draw (Ra.east)--(Rab.west) node[etiquetteb] {$\dfrac{10-n}{10}$};
+		\draw (R.east)--(Rb.west)   node[etiquette] {$\dfrac{10-n}{10}$};
+		\draw (Rb.east)--(Rba.west) node[etiquettea] {$\dfrac{n}{10}$};
+		\draw (Rb.east)--(Rbb.west) node[etiquetteb] {$\dfrac{10-n}{10}$};
+	\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+	\item Comme en partie A, $Y$ prend les valeurs $-1$, $0$ et $2$ avec :
+
+	$P(Y=2)=P(R_1\cap R_2)=\left(\dfrac{n}{10}\right)^{2}=\dfrac{n^{2}}{100}$
+
+	Puis,\quad $\begin{aligned}[t]
+		P(Y=-1)&=P\left(\overline{R_1} \cap R_2\right) + P\left(R_1 \cap \overline{R_2}\right) =\dfrac{n}{10}\times\dfrac{10-n}{10} + \dfrac{10-n}{10}\times\dfrac{n}{10}\\
+		&=2\times\dfrac{n}{10}\times\dfrac{10-n}{10}=\dfrac{2n(10-n)}{100}.
+	\end{aligned}$
+
+	On ne calcule pas $P(Y = 0)$, car dans le calcul de l'espérance, cette probabilité sera multipliée par la valeur 0, donc sans effet sur l'espérance.
+
+	D'où :\quad $\begin{aligned}[t]
+		E(Y)&=2\times P(Y=2)+0\times P(Y=0)+(-1)\times P(Y=-1)\\
+		&=\dfrac{2n^{2}}{100}-\dfrac{2n(10-n)}{100}
+		=\dfrac{2n^{2}-20n+2n^{2}}{100}
+		=\dfrac{4n^{2}-20n}{100}.
+	\end{aligned}$
+
+	On arrive bien à l'expression donnée dans le sujet.
+
+	\item Le jeu est équitable lorsque $E(Y)=0$.
+
+	On résout :\quad $\begin{aligned}[t]
+		\dfrac{4n^{2}-20n}{100}=0
+		&\iff 4n(n-5)=0
+		&\iff n=0 \text{ ou } n=5.
+	\end{aligned}$
+
+	Il y a donc deux situations où le jeu est équitable :
+	\begin{itemize}[left=5mm,label={\textbullet~}]
+		\item La valeur $n=0$ correspond à une urne sans boule rouge. Ce n'est pas très intéressant : on tire toujours deux vertes, ce n'est plus vraiment un jeu de hasard.
+
+		\item Le cas pertinent est donc pour $n=5$ boules rouges : avec $5$ boules rouges (et $5$ vertes), le jeu est équitable entre le joueur et le forain.
+	\end{itemize}
+
+	\emph{Remarque }: La question n'était pas posée, mais dans le calcul de l'espérance de $Y$, on voit que le numérateur est un polynome de degré 2, dont le coefficient dominant est 4 donc positif et les racines sont 0 et 5, donc on peut dire que pour $n$ compris strictement entre 0 et 4 (c'est à dire avec un nombre de boules rouges compris entre 1 et 4, puisque ce nombre doit être entier), alors le jeu a une espérance négative, et est favorable au forain, pour un nombre de boules rouges compris entre 6 et 10, il est favorable au joueur.
+\end{enumerate}
+
+\section*{Exercice 2}
+
+\subsection*{Partie A}
+\begin{center}
+	\begin{tikzpicture}%compiler avec pgfplots
+		\begin{axis}[/pgf/number format/.cd, use comma,
+			x={6mm}, y={6mm},
+			xmin = -1, xmax = 24.5,
+			ymin = -0.9, ymax = 10.6,
+			xtick distance=1,
+			ytick distance=1,
+			minor tick num = 1,
+			grid=both, axis lines =center,
+			grid style={gray!,line width=0.35pt,dotted}]
+			\addplot[line width=1.2pt,color=red,smooth,samples=100,domain= 0:24] {8*exp(-0.08*(x-13)*(x-13))};
+			\node[below left=1mm] at (axis cs: 0,0) {{\footnotesize 0}};
+			\node at(axis cs: 8,2) {$ \mathcal{C}_f $};
+			\node[text width=2cm] at(axis cs: 2,9.25) {Puissance électrique (en kW)};
+			\node at(axis cs: 21.6,1) {Horaire de la journée};
+			\draw[teal,dashed,line width=1pt] (axis cs: 11,-0.5) circle (0.35) (axis cs: 11,-0.15)--(axis cs: 11,5.8)--(axis cs: 0,5.8);
+			\draw[teal,dotted,line width=1pt] (axis cs: -0.45,5) circle (0.35) (axis cs: -0.1,5)--(axis cs: 15.5,5)--(axis cs: 15.5,0) (axis cs: 10.5,0) -- (axis cs: 10.5,5);
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+%%% version pstricks
+%\begin{center}
+%\psset{xunit=0.5cm,yunit=0.5cm,comma=true}
+%\begin{pspicture*}(-1.5,-1.5)(25,11)
+%\psgrid[gridcolor=lightgray!30, subgridcolor=lightgray!30,gridlabels=0,subgriddiv=2]
+%\psaxes[linewidth=1.25pt]{->}(0,0)(-0.99,-0.5)(24.99,10.8)
+%\psplot[linewidth=1.25pt,linecolor=blue]{0}{24}{8 2.7183 -0.08 x 13 sub dup mul mul exp mul}
+%\uput[ul](8.5,1.5){\blue $\mathcal{C}_f$}
+%\uput[r](0.5,10){Puissance} \uput[r](0.5,9){électrique}
+%\uput[r](0.7,8){(en kW)}
+%\rput(22,2){Horaire de} \rput(22,1){la journée}
+%\end{pspicture*}
+%\end{center}
+\begin{enumerate}
+	\item À $11$~h, la lecture graphique donne une puissance d'environ $5,75$~kW (à la précision permise par le graphique, voir le tracé en ligne tiretée).
+
+	\item On lit les abscisses des points de la courbe situés de la droite d'équation $y=5$. (voir le tracé en ligne pointillée).
+	On obtient approximativement :	\quad $f(x)\geqslant 5$ \quad pour $x\in[10,5 ; 15,5]$.
+
+	\emph{Interprétation }: la puissance des panneaux solaires est supérieure ou égale à $5$~kW entre environ 10~h~30 et 15~h~30, soit pendant environ 5 heures dans la journée.
+\end{enumerate}
+
+\subsection*{Partie B}
+
+\begin{enumerate}
+	\item Chaque année, le tarif augmente de $6~\%$ : on obtient le tarif d'une année en prenant le tarif de l'année précédente, multiplié par $1,06$.
+
+	La suite $\left(c_{n}\right)$ est donc géométrique, de raison $q=1,06$ (et de premier terme $c_{0}=0,15$).
+
+	\item Comme la suite est géométrique, pour tout entier naturel $n$ : \quad $c_{n}=c_{0}\times q^{\,n}=0,15\times 1,06^{\,n}$.
+
+	\item L'année 2030 correspond à $2020 + 10$, donc $n=10$.
+
+	Le coût pour $1$~kWh en 2030 est donc :\quad $c_{10}=0,15\times 1,06^{10}$.
+
+	\item \begin{enumerate}
+		\item \texttt{c} représente le coût (en euros) de $1$~kWh pour l'année considérée ($2020+n$) ;
+
+		\texttt{S} représente l'économie totale cumulée (en euros) réalisée grâce aux panneaux solaires depuis 2020. Pour chaque exécution de la boucle \texttt{while}, on ajoute à la somme économisée précédemment la somme économisée cette année là, en multipliant la quantité d'énergie non achetée (\np[kWh]{2000}), par le prix d'achat. Puis, aux deux lignes suivantes, on met à jour l'indice de l'année, et le prix de l'énergie l'année suivante.
+
+		\item Le programme affiche $16$ : il faut $16$ années pour que l'économie cumulée \texttt{S} dépasse \np{7000}~\euro{}, c'est-à-dire le coût d'installation.
+
+		Selon cette modélisation, l'investissement de Camille sera rentabilisé au bout de $16$ ans, en 2020 + 16 = 2036.
+	\end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Exercice 3}
+
+\begin{enumerate}
+	\item Pour tout $x\in\R$,\quad $f(x)=(4x-4)\e^{-0,5x}+5$.
+
+	On a $f$ de la forme : \quad $f = u \times v + 5$, \quad et donc : $f'=u'v + uv' + 0$.
+
+	On dérive le produit $u\times v$ avec :\quad $u : x\longmapsto 4x-4$, \quad donc \quad $u': x \longmapsto 4$,
+
+	et \quad $v : x\longmapsto \e^{-0,5x}$,\quad donc \quad $v':x\longmapsto -0,5\,\e^{-0,5x}$.
+
+	$\forall x \in \R,\quad \begin{aligned}[t]
+		f'(x)&=u'(x)v(x)+u(x)v'(x) + 0\\
+		&=4\e^{-0,5x}+(4x-4)\times(-0,5)\e^{-0,5x}\\
+		&=\big[4-0,5\times(4x-4)\big]\e^{-0,5x}\\
+		&=\big[4-2x+2\big]\e^{-0,5x}\\
+		&=(-2x+6)\e^{-0,5x}.
+	\end{aligned}$
+
+	On arrive bien à l'expression donnée pour la fonction $f'$.
+
+	\item La fonction exponentielle est à valeurs strictement positives, donc pour tout $x\in\R$,\quad $\e^{-0,5x}>0$.
+
+	Le signe de $f'(x)$ est celui de $-2x+6$.
+	$-2x+6=0\Longleftrightarrow x=3$,\quad et \quad $-2x+6>0\Longleftrightarrow x<3$.
+
+	On en déduit donc :
+	\begin{itemize}[left=5mm,label={\textbullet~} ]
+		\item sur $]-\infty ; 3]$, $f'$ est à valeurs positives, et donc $f$ est croissante;
+
+		\item sur $[3\,;\,+\infty[$, $f'$ est à valeurs négatives et donc $f$ est décroissante.
+	\end{itemize}
+
+	On peut donc donner le tableau de variations :
+
+	\hfill~\begin{tikzpicture}
+		\tkzTabInit[lgt=3]{$x$/0.7, signe de $f'(x)$/0.7, variations de $f$/2.5}{$-\infty$,$3$,$+\infty$}
+		\tkzTabLine{,+,z,-,}
+		\tkzTabVar{-/,+/$8\e^{-1,5}+5$,-/}
+	\end{tikzpicture}\hfill~
+
+	\item La tangente à $\mathcal{C}_{f}$ est horizontale quand $f'(x)=0$, c'est-à-dire en $x=3$ uniquement.
+
+	$f(3)=(4\times 3-4)\e^{-0,5\times 3}+5=8\e^{-1,5}+5$.
+
+	$\mathcal{C}_{f}$ admet donc un seul point à tangente horizontale.
+
+	Les coordonnées exactes de ce point sont :\quad $\left(3\,;\,8\e^{-1,5}+5\right)$.
+	\end{enumerate}
+\end{document}
