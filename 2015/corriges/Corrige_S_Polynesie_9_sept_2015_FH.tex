@@ -1,0 +1,863 @@
+%!TEX encoding = UTF-8 Unicode
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{lscape}
+\usepackage{diagbox}
+\usepackage{tabularx}
+\usepackage{multirow}
+\newcommand{\euro}{\eurologo{}}
+% Tapuscrit : Denis Vergès
+% Merci à Yves IV pour le sujet
+% Corrigé : François Hache
+\usepackage{pst-all}
+\usepackage{pstricks-add}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3cm]{geometry}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O},~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O},~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O},~\vect{u},~\vect{v}\right)$}
+%%%%   Commandes perso FH
+\usepackage{vmargin}
+\usepackage{multicol}
+\newcommand{\ds}{\displaystyle}		%displaystyle
+\newcommand{\cg}{\texttt{]}}		% crochet gauche
+\newcommand{\cd}{\texttt{[}}		% crochet droit
+\newcommand{\pg}{\geqslant}			% plus grand ou égal
+\newcommand{\pp}{\leqslant}			% plus petit ou égal
+\newcommand{\ssi}{\Leftrightarrow}	%équivalent
+\newcommand{\dc}{\Longrightarrow}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat S},
+pdftitle = {Polynésie - 9 septembre 2015},
+allbordercolors = white,
+pdfstartview=FitH} 
+\usepackage[frenchb]{babel}
+\usepackage[np]{numprint}
+\renewcommand{\d}{\,\text{d}}%    le d de différentiation
+\newcommand{\e}{\,\text{e}\,}%    le e de l'exponentielle
+\renewcommand{\i}{\text{\,i\,}}%  le i des complexes
+\begin{document}
+\setlength\parindent{0mm}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Corrigé du baccalauréat S }
+\lfoot{\small{Polynésie}}
+\rfoot{\small{9 septembre 2015}}
+\renewcommand \footrulewidth{.2pt}
+\pagestyle{fancy}
+\thispagestyle{empty} 
+
+\begin{center} {\Large{\textbf{\decofourleft~Corrigé du baccalauréat S (spécialité)  Polynésie~\decofourright\\[4pt]9 septembre 2015}}}
+\end{center}
+
+\vspace{0,5cm}
+
+\subsection*{\textsc{Exercice 1} \hfill Commun  à tous les candidats \hfill 7 points}
+ 
+%\medskip
+%
+%\emph{Les parties A et B peuvent être traitées de façon indépendante.}
+%
+%\medskip
+
+\subsubsection*{Partie A}
+
+%\medskip
+%
+%On rappelle que la partie réelle d'un nombre complexe $z$ est notée $\Re (z)$.
+%
+%\medskip
+
+\begin{enumerate}
+\item% Déterminer l'écriture exponentielle du nombre complexe $u = 1 - \text{i}$.
+Soit $u$ le nombre complexe $1-\i$.
+
+$|u|=\ds\sqrt{1^2+(-1)^2}=\ds\sqrt{2}$;
+donc $u=\ds\sqrt{2}\left ( \dfrac{1}{\ds\sqrt{2}} - \dfrac{1}{\ds\sqrt{2}} \i\right )= \ds\sqrt{2}\left ( \dfrac{\ds\sqrt{2}}{2} - \dfrac{\ds\sqrt{2}}{2} \i\right )$ 
+
+On cherche le réel $\alpha$ tel que
+$\left\lbrace 
+\begin{array}{l !{=} l}
+\cos (\alpha) & \dfrac{\ds\sqrt{2}}{2}\\[7pt]
+\sin (\alpha) & -\dfrac{\ds\sqrt{2}}{2}
+\end{array}
+\right. $
+Donc $\alpha = -\dfrac{\pi}{4} + k2\pi$ où $k \in \Z$
+
+L'écriture complexe du nombre $u=1-\i$ est donc $\ds\sqrt{2} \e^{-\frac{\i\pi}{4}}$.
+
+\item% Déterminer, pour tout réel $\theta$, la forme algébrique et l'écriture exponentielle du nombre complexe $\text{e}^{\text{i} \theta} (1 - \text{i})$.
+$\e^{\i\theta} = \cos (\theta) + \i \sin (\theta)$ donc
+
+$\e^{\i\theta} (1-\i) = (\cos (\theta) + \i \sin (\theta)) (1-\i) 
+= \cos(\theta) + \i \sin (\theta) - \i\cos(\theta) -\i^2 \sin(\theta)\\
+\phantom{\e^{\i\theta} (1-\i)} = (\cos(\theta) + \sin(\theta)) +\i \left ( \sin(\theta) - \cos(\theta) \right )$
+(forme algébrique)
+
+$1-\i = \ds\sqrt{2} \e^{-\frac{\i\pi}{4}}$ donc
+$\e^{\i\theta} (1-\i) = \e^{\i\theta} \times \ds\sqrt{2} \e^{-\frac{\i\pi}{4}} =
+\ds\sqrt{2} \e^{\i \left ( \theta-\frac{\pi}{4}\right )}$
+(écriture exponentielle)
+
+\item% Déduire des questions précédentes que, pour tout réel $\theta$,\: 
+%$\cos(\theta) + \sin(\theta) = \sqrt{2} \cos \left(\theta - \dfrac{\pi}{4}\right)$.
+Le nombre complexe $\e^{\i\theta} (1-\i)$ s'écrit d'une part $(\cos(\theta) + \sin(\theta)) +\i \left( \sin(\theta) - \cos(\theta) \right)$
+et d'autre part $\ds\sqrt{2} \e^{\i \left ( \theta-\frac{\pi}{4}\right )}$,
+c'est-à-dire $\ds\sqrt{2}\left( \cos\left(\theta -\dfrac{\pi}{4}\right) + \i \sin \left(\theta - \dfrac{\pi}{4} \right)\right)$.
+
+En identifiant les parties réelles, on obtient: 
+$\cos(\theta) + \sin(\theta) = \sqrt{2} \cos \left(\theta - \dfrac{\pi}{4}\right)$.
+
+\emph{C'est un résultat que l'on peut retrouver directement en développant $\cos \left(\theta - \dfrac{\pi}{4}\right)$ au moyen de la formule \mbox{$\cos(a-b) = \cos a \cos b + \sin a \sin b$}.}
+
+\end{enumerate}
+
+%\bigskip
+
+\subsubsection*{Partie B}
+
+%\medskip
+%
+%Dans cette partie, on admet que, pour tout réel $\theta,\: \cos(\theta) + \sin(\theta) = \sqrt{2} \cos \left(\theta - \dfrac{\pi}{4}\right)$.
+%
+%\medskip
+
+On considère les fonctions $f$ et $g$ définies sur l'intervalle $[0~;~+ \infty[$ par:
+$f(x) = \e^{-x} \cos(x)$, \: $g(x) = \e^{-x}$.
+
+On définit la fonction $h$ sur $[0~;~+ \infty[$ par $h(x) = g(x) - f(x)$.
+
+Les représentations graphiques $\mathcal{C}_f,\:  \mathcal{C}_g$ et $\mathcal{C}_h$ des fonctions $f,\: g$ et $h$ sont données, en annexe, dans un repère orthogonal.
+
+\medskip
+
+\begin{enumerate}
+\item D'après les graphiques:
+	\begin{enumerate}
+
+		\item% les limites des fonctions $f$ et $g$ en $+\infty$ ;
+On peut conjecturer que les limites des fonctions $f$ et $g$ en $+\infty$ sont égales à 0.
+
+		\item% la position relative de $\mathcal{C}_f$ par rapport à $\mathcal{C}_g$ ;
+La courbe $\mathcal{C}_f$ semble située en dessous de la courbe $\mathcal{C}_g$.
+
+		\item% la valeur de l'abscisse $x$ pour laquelle l'écart entre les deux courbes $\mathcal{C}_f$ et $\mathcal{C}_g$ est maximal.
+L'écart entre les deux courbes $\mathcal{C}_f$ et $\mathcal{C}_g$ semble maximal pour $x=2$.
+
+	\end{enumerate}
+	
+\item% Justifier que $\mathcal{C}_g$ est située au-dessus de $\mathcal{C}_f$ sur l'intervalle $[0~;~+ \infty[$.
+$g(x)-f(x)=\e^{-x} - \e^{-x}\cos(x) = (1-\cos(x))\e^{-x}$
+
+Pour tout réel $x$, $\e^{-x}>0$ et $\cos(x)\pp 1$ donc $(1-\cos(x)) \pg 0$; donc, pour tout $x$, $g(x)-f(x) \pg 0$ et donc la courbe $\mathcal C_g$ est située au-dessus de la courbe $\mathcal C_f$ sur l'intervalle $\cd 0\,;\, +\infty\cd$.
+
+\item% Démontrer que la droite d'équation $y = 0$ est asymptote horizontale aux courbes $\mathcal{C}_f$ et $\mathcal{C}_g$.
+\begin{list}{\textbullet}{}
+\item On sait que $\ds\lim_{x \to +\infty} \e^{-x}=0$; donc la courbe $\mathcal C_g$ admet la droite d'équation $y=0$ comme asymptote horizontale en $+\infty$.
+
+\item Pour tout $x$, $-1\pp \cos(x) \pp +1$ et comme $\e^{-x}>0$, $-\e^{-x} \pp \e^{-x}\cos(x) \pp \e^{-x}$.
+
+$\ds\lim_{x \to +\infty} -\e^{-x}= \lim_{x \to +\infty} \e^{-x}= 0$ donc, d'après le théorème des gendarmes, $\ds\lim_{x \to +\infty} \e^{-x} \cos(x)= 0$, c'est-à-dire $\ds\lim_{x \to +\infty} f(x)=0$.
+
+$\ds\lim_{x \to +\infty} f(x)=0$ donc la courbe $\mathcal C_f$ admet la droite d'équation $y=0$ comme asymptote horizontale en $+\infty$.
+
+\end{list}
+
+\item
+
+	\begin{enumerate}
+
+		\item On note $h'$ la fonction dérivée de la fonction $h$ sur l'intervalle $[0~;~+ \infty[$.
+		
+%Démontrer que, pour tout $x$ de l'intervalle $[0~;~+ \infty[$,\: 
+
+Les fonctions $f$ et $g$ sont dérivables sur $\cd 0\,;\, +\infty\cd$ donc la fonction $h$ est dérivable sur $\cd 0\,;\, +\infty\cd$:
+
+$h'(x)=g'(x)-f'(x) = -\e^{-x} -\left ( -\e^{-x}\cos(x) + \e^{-x}(-\sin(x))\right ) = \e^{-x}\left ( -1 +\cos(x) +\sin(x) \right )$
+
+On a vu dans la partie A que, pour tout réel $\theta$, $\ds\sqrt{2}\cos \left(\theta - \dfrac{\pi}{4}\right) = \cos(\theta) + \sin(\theta)$, donc 
+
+$\ds\sqrt{2}\cos \left(x - \dfrac{\pi}{4}\right) = \cos(x) + \sin(x)$.
+
+On peut donc en déduire que $h'(x) = \e^{-x} \left[\sqrt{2}\cos  \left(x - \dfrac{\pi}{4}\right) - 1\right]$.
+
+		\item % Justifier que, sur l'intervalle $\left[0~;~\dfrac{\pi}{2}\right]$,\: $\sqrt{2} \cos \left(x - \dfrac{\pi}{4}\right) - 1 \geqslant 0$ et que, sur l'intervalle $\left[\dfrac{\pi}{2}~;~2\pi\right]$, $\sqrt{2} \cos \left(x - \dfrac{\pi}{4}\right) - 1 \leqslant 0$.
+
+\ \null
+
+%\fbox{
+\begin{minipage}[b][5.5cm][t]{0.55\linewidth}
+\vspace{0pt}
+\textbullet\ \ On se place dans l'intervalle $\left[0~;~\dfrac{\pi}{2}\right]$.\\
+
+$\hspace*{0.4cm} 0 \pp x \pp \dfrac{\pi}{2}\\[8pt]
+\hspace*{1cm}\iff
+-\dfrac{\pi}{4} \pp x-\dfrac{\pi}{4} \pp \dfrac{\pi}{4}\\[8pt]
+\hspace*{1cm}\Longrightarrow
+\cos\left ( x-\dfrac{\pi}{4}\right ) \pg \dfrac{\ds\sqrt{2}}{2}\\[8pt]
+\hspace*{1cm}\iff
+\ds\sqrt{2}\cos\left ( x-\dfrac{\pi}{4}\right ) \pg 1\\[8pt]
+\hspace*{1cm}\iff
+\ds\sqrt{2}\cos\left ( x-\dfrac{\pi}{4}\right ) - 1 \pg 0$
+\par\vspace{0pt}
+\end{minipage}%}
+\hfill
+%\fbox{
+\begin{minipage}[b][5.5cm][t]{0.4\linewidth}
+\psset{xunit=1cm,yunit=1cm}
+\begin{pspicture}(-2.5,-2.8)(2.5,2.7)
+\psgrid[subgriddiv=0,gridlabels=0,gridcolor=lightgray](0,0)(-2,-2)(2,2)
+%\psset{dotstyle=*,dotsize=3pt 0,linewidth=0.8pt,arrowsize=3pt 2,arrowinset=0.25}
+\psaxes[xAxis=true,yAxis=true,Dx=1,Dy=1,labels=none,ticksize=0,subticks=0,arrowsize=3pt 2](0,0)(-2.5,-2.5)(2.5,2.5)
+\psaxes[linewidth=1.5pt]{->}(0,0)(1,1)
+\uput[-135](0,0){$O$}
+\pscircle(0,0){2}
+%\psdots(1.414,1.414)(1.414,-1.414)
+\psline[linestyle=dashed,showpoints=true](0,0)(1.414,1.414)(1.414,-1.414)(0,0)
+\uput[30](1.414,1.414){$\frac{\pi}{4}$}
+\uput[-30](1.414,-1.414){$-\frac{\pi}{4}$}
+\uput[ul](1.414,0){$\frac{\sqrt{2}}{2}$}
+\psarc[linewidth=2pt](0,0){2}{-45}{45}
+\psline[linewidth=2pt,linecolor=red](1.414,0)(2,0)
+\end{pspicture}
+\end{minipage}%}
+
+\bigskip
+
+\begin{minipage}[b][5.5cm][t]{0.55\linewidth}
+\vspace{0pt}
+\textbullet\ \ On se place dans l'intervalle $\left[\dfrac{\pi}{2}~;~2\pi\right]$.\\
+
+$\hspace*{0.4cm} \dfrac{\pi}{2} \pp x \pp 2\pi\\[8pt]
+\hspace*{1cm}\iff
+\dfrac{\pi}{4} \pp x-\dfrac{\pi}{4} \pp 2\pi-\dfrac{\pi}{4}\\[8pt]
+\hspace*{1cm}\Longrightarrow
+\cos\left ( x-\dfrac{\pi}{4}\right ) \pp \dfrac{\ds\sqrt{2}}{2}\\[8pt]
+\hspace*{1cm}\iff
+\ds\sqrt{2}\cos\left ( x-\dfrac{\pi}{4}\right ) \pp 1\\[8pt]
+\hspace*{1cm}\iff
+\ds\sqrt{2}\cos\left ( x-\dfrac{\pi}{4}\right ) - 1 \pp 0$
+\par\vspace{0pt}
+\end{minipage}
+\hfill
+\begin{minipage}[b][5.5cm][t]{0.4\linewidth}
+\psset{xunit=1cm,yunit=1cm}
+\begin{pspicture}(-2.5,-2.8)(2.5,2.7)
+\psgrid[subgriddiv=0,gridlabels=0,gridcolor=lightgray](0,0)(-2,-2)(2,2)
+%\psset{dotstyle=*,dotsize=3pt 0,linewidth=0.8pt,arrowsize=3pt 2,arrowinset=0.25}
+\psaxes[xAxis=true,yAxis=true,Dx=1,Dy=1,labels=none,ticksize=0,subticks=0,arrowsize=3pt 2](0,0)(-2.5,-2.5)(2.5,2.5)
+\psaxes[linewidth=1.5pt]{->}(0,0)(1,1)
+\uput[-135](0,0){$O$}
+\uput[ul](1.414,0){$\frac{\sqrt{2}}{2}$}
+\pscircle(0,0){2}
+%\psdots(1.414,1.414)(1.414,-1.414)
+\psline[linestyle=dashed,showpoints=true](0,0)(1.414,1.414)(1.414,-1.414)(0,0)
+\uput[30](1.414,1.414){$\frac{\pi}{4}$}
+\uput[-30](1.414,-1.414){\footnotesize $2\pi-\dfrac{\pi}{4}$}
+\psarc[linewidth=2pt](0,0){2}{45}{315}
+\psline[linewidth=2pt,linecolor=red](1.414,0)(-2,0)
+\end{pspicture}
+\end{minipage}
+
+
+		\item
+$h(x)=g(x)-f(x)=\e^{-x} (1-\cos(x))$
+
+$h(0)=\e^{0}(1-\cos(0)) = 1(1-1)=0$
+
+$h(2\pi)=\e^{-2\pi}(1-\cos(2\pi)) = \e^{-2\pi}(1-1)=0$
+
+$h \left( \frac{\pi}{2}\right) 
+= \e^{-\frac{\pi}{2}} \left (1-\cos\left (\frac{\pi}{2} \right )\right ) 
+= \e^{-\frac{\pi}{2}} \left(1- 0 \right) 
+= \e^{-\frac{\pi}{2}} \approx 0,21$ 
+
+		 On en déduit le tableau de variation de la fonction $h$ sur l'intervalle $[0~;~2\pi]$.
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.3}
+\psset{nodesep=3pt,arrowsize=2pt 3}%  paramètres
+\def\esp{2.5cm}% pour modifier la largeur du tableau
+\def\hauteur{20pt}% mettre au moins 20pt pour augmenter la hauteur
+$\begin{array}{|c|*5{c}|}
+\hline
+x & 0  & \hspace*{\esp} & \frac{\pi}{2}\rule[-8pt]{0pt}{0pt} & \hspace*{\esp} \hspace*{\esp} & 2\pi \\ 
+\hline
+\e^{-x} &  &   \pmb{+} & \vline\hspace{-2.7pt}\phantom{0}  & \pmb{+} & \\ 
+\hline
+\ds\sqrt{2}\cos\left ( x-\dfrac{\pi}{4} \right ) -1 \rule[-10pt]{0pt}{25pt} &  &   \pmb{+} & \vline\hspace{-2.7pt}0 & \pmb{-} & \\ 
+\hline
+h'(x) &  &   \pmb{+} & \vline\hspace{-2.7pt}0 & \pmb{-} & \\ 
+\hline
+ & &  &   \Rnode{max}{\e^{-\frac{\pi}{2}}}\rule{0pt}{15pt}  &  &   \\  
+h(x) & &     &  &  &  \rule{0pt}{\hauteur} \\ 
+ & \Rnode{min1}{0} &   &  &  &   \Rnode{min2}{0} \rule{0pt}{\hauteur}    
+ \ncline{->}{min1}{max} 
+ \ncline{->}{max}{min2} 
+ \\ 
+\hline
+\end{array} $
+}
+\end{center}
+
+ 	\end{enumerate}
+
+\item  On admet que, sur l'intervalle $[0~;~+ \infty[$, la fonction $H$ définie par
+$H(x) = \dfrac{1}{2} \e^{-x} [- 2 + \cos (x) - \sin (x)]$
+
+est une primitive de la fonction $h$.
+On note $\mathcal{D}$ le domaine du plan délimité par les courbes $\mathcal C_f$ et $\mathcal C_g$, et les droites d'équations $x = 0$ et $x = 2\pi$.
+
+%Calculer l'aire $\mathcal{A}$ du domaine $\mathcal{D}$, exprimée en unités d'aire.
+ 
+On a démontré dans la question \textbf{2.} que, pour tout $x$, $g(x)-f(x)\pg 0$ donc on peut en déduire que $h(x)\pg 0$ sur $\cd 0\,;\, +\infty\cd$.
+
+Donc l'aire $\mathcal{A}$ du domaine $\mathcal{D}$, exprimée en unités d'aire, est donnée par:
+$\mathcal{A}= \ds\int_{0}^{2\pi} h(x) \d x$
+
+On sait que la fonction $h$ est une primitive de la fonction $h$, donc:
+
+$\mathcal{A}= \ds\int_{0}^{2\pi} h(x) \d x = H(2\pi) - H(0) = \left [ \dfrac{1}{2} \e^{-x} [- 2 + \cos (x) - \sin (x)] \right ]_{0}^{2\pi}\\[5pt]
+\phantom{\mathcal{A}} = \dfrac{1}{2} \e^{-2\pi} [- 2 + \cos (2\pi) - \sin (2\pi)] - \dfrac{1}{2} \e^{0} [- 2 + \cos (0) - \sin (0)]
+= \dfrac{1}{2} \e^{-2\pi} [- 2 + 1] - \dfrac{1}{2} [- 2 + 1]\\[5pt]
+\phantom{\mathcal{A}} = \dfrac{1}{2} - \dfrac{1}{2} \e^{-2\pi}$   
+unité d'aire
+ 
+\end{enumerate}
+ 
+\vspace{0,5cm}
+
+\subsection*{\textsc{Exercice 2} \hfill Commun  à tous les candidats \hfill 5 points}
+ 
+%\textbf{Commun  à tous les candidats}
+%
+%\medskip
+
+\subsubsection*{Partie A}
+
+%\medskip
+
+On étudie une maladie dans la population d'un pays. On a constaté que le taux, en nanogrammes par millilitre $\left(\text{ng.mL}^{-1}\right)$, d'une substance Gamma présente dans le sang est plus élevé chez les personnes atteintes de cette maladie que chez les personnes qui n'en sont pas atteintes.
+
+\medskip
+
+\begin{enumerate}
+\item Le taux de cette substance Gamma dans la population des personnes qui ne sont pas
+atteintes par la maladie est modélisé par une variable aléatoire $T$ qui suit la loi normale
+d'espérance $\mu = 40$ et d'écart-type $\sigma = 8$.
+
+On choisit au hasard une personne parmi celles qui ne sont pas atteintes par la maladie
+étudiée.
+
+La probabilité que le taux dans le sang de la substance Gamma soit supérieur à 60 ng.mL$^{-1}$ est $P(T \pg 60)$.
+
+\`A la calculatrice, on trouve: $P(T \pg 60) \approx 0,006$.
+
+\item Des études ont mis en évidence que le taux moyen de la substance Gamma chez les personnes atteintes par la maladie étudiée est de 50 ng.mL$^{-1}$ et que 10\,\% d'entre elles ont un taux de substance Gamma inférieur à 43 ng.mL$^{-1}$.
+
+On appelle $T'$ la variable aléatoire qui modélise le taux de la substance Gamma en ng.mL$^{-1}$ chez une personne atteinte par la maladie étudiée.
+
+On admet que $T'$ suit la loi normale d'espérance $\mu'$ et d'écart-type $\sigma'$.
+
+D'après le texte, $\mu'=50$; et il faut chercher $\sigma'$ pour que $P(T' \pp 43)=0,1$.
+
+D'après le cours, on sait que si $T'$ suit la loi normale de paramètres $\mu'=50$ et $\sigma'$, alors la variable aléatoire $Z'=\dfrac{T'-50}{\sigma'}$ suit la loi normale centrée réduite (moyenne 0 et d'écart type 1).
+
+%Préciser la valeur de $\mu'$ et déterminer la valeur de $\sigma'$.
+
+$T' \pp 43 \iff T'-50 \pp -7 \iff \dfrac{T'-50}{\sigma'} \pp \dfrac{-7}{\sigma'}$
+donc
+
+$P(T' \pp 43)=0,1 \iff P\left ( \dfrac{T'-50}{\sigma'} \pp \dfrac{-7}{\sigma'} \right )=0,1 \iff P\left ( Z' \pp \dfrac{-7}{\sigma'} \right )=0,1$ sachant que la variable aléatoire $Z'$ suit la loi normale centrée réduite.
+
+\`A la calculatrice, pour $P(Z' \pp \beta) = 0,1$, on trouve $\beta \approx \np{-1,2816}$;
+on a donc: $\np{-1,2816} = \dfrac{-7}{\sigma'}$ ce qui donne $\sigma'\approx 5,46$.
+
+La variable aléatoire $T'$ suit donc la loi normale de moyenne $\mu'=50$ et d'écart type $\sigma' \approx 5,46$.
+
+
+\end{enumerate}
+ 
+%\bigskip
+
+\subsubsection*{Partie B}
+
+%\medskip
+ 
+ Pour dépister chez une personne la maladie étudiée, on effectue une prise de sang. On considère que le dépistage est positif si le taux de la substance Gamma est supérieur ou égal à 45 ng.mL$^{-1}$.
+
+Une personne étant choisie au hasard dans la population, on appelle:
+
+\begin{itemize}
+\item[$\bullet~~$] $M$ l'évènement \og le patient est atteint par la maladie étudiée \fg{} ;
+\item[$\bullet~~$] $D$ l'évènement \og le patient a un dépistage positif\fg.
+\end{itemize}
+
+On admet que :
+
+\begin{itemize}
+\item[$\bullet~~$]82\,\% des personnes atteintes par la maladie étudiée ont un dépistage positif ;
+\item[$\bullet~~$]73\,\% des personnes non atteintes par cette maladie ont un dépistage négatif.
+\end{itemize}
+On sait de plus que 10\,\% de la population étudiée est atteinte par cette maladie.
+
+On regroupe ces données dans un arbre pondéré:
+
+\medskip
+
+\begin{center}
+\pstree[linecolor=blue,treemode=R,nrot=:U,levelsep=4cm,nodesepA=0pt,nodesepB=3pt, treesep=1cm]
+{\Tr{}}
+{
+\pstree[nodesepA=3pt]{\TR{$M$}\naput{$0,1$}}
+	  { 
+		  \TR{$D$}\naput{$0,82$}
+		  \TR{$\overline D$}\nbput{\red $1-0,82=0,18$}
+	  }
+\pstree[nodesepA=3pt]{\TR{$\overline M$}\nbput{\red $1-0,1=0,9$}}
+	  {
+		  \TR{$D$}\naput{\red $1-0,73=0,27$}
+		  \TR{$\overline{D}$}\nbput{$0,73$}
+	  }
+}
+\end{center}
+
+\bigskip
+ 
+\begin{enumerate}
+
+\item% Démontrer que la probabilité qu'un patient ait un dépistage positif est de $0,325$.
+On cherche $P(D)$; d'après la formule des probabilités totales:
+
+$P(D)=P(M \cap D) + P(\overline{M} \cap D)
+= P(M)\times P_M(D) + P(\overline{M})\times P_{\overline{M}}(D)\\
+\phantom{P(D)} 
+= 0,1\times 0,82 + 0,9 \times 0,27 = 0,082 + 0,243 = 0,325$ 
+
+\item% Calculer $P_{\overline{D}}(M)$. Interpréter ce résultat.
+$P_{\overline{D}}(M) = \dfrac{P(\overline{D} \cap M)}{P(\overline{D})}$
+
+$P(\overline{D} \cap M) = P(M) \times P_{M}(\overline{D}) = 0,1\times 0,18 = 0,018$
+et
+$P(\overline{D}) = 1 - P(D) = 1-0,325 = 0,675$
+
+Donc $P_{\overline{D}}(M) = \dfrac{0,018}{0,675} \approx 0,027$
+
+La probabilité que le patient soit malade sachant que son test de dépistage est négatif est d'environ $0,027$.
+
+\item Un patient a un dépistage positif. Le médecin le rassure en lui indiquant qu'il n'a qu'une chance sur quatre d'avoir contracté la maladie. 
+Il faut donc déterminer $P_{D}(M)$.
+
+$P_{D}(M) = \dfrac{P(D \cap M)}{P(D)} = \dfrac{0,082}{0,325}
+\approx 0,252$
+
+Une chance sur 4 correspond à 25\,\% soit 0,25 donc le malade a un peu plus d'une chance sur 4 d'avoir contracté la maladie.
+
+\end{enumerate}
+
+%\bigskip
+
+\subsubsection*{Partie C}
+
+%\medskip
+
+Lors du dépistage précédent, la prise de sang est effectuée chez des sujets à jeun.
+
+Les données montrent que 82\,\% des patients malades ont un dépistage positif.
+
+Pour améliorer le confort des personnes susceptibles de subir cet examen sanguin, on souhaite vérifier si le fait d'être à jeun est une condition indispensable dans le protocole.
+
+On considère un groupe de $300$~personnes malades sur lesquelles la prise de sang n'est pas effectuée à jeun.
+La proportion $p$ de patients malades qui ont un dépistage positif est égale à 0,82; l'échantillon est de taille $n=300$.
+Donc $n=300 \pg 30$; $np=300 \times 0,82 = 246 \pg 5$ et $n(1-p)=300 \times 0,18 = 54 \pg 5$
+
+Les conditions sont donc vérifiées pour que l'on établisse un intervalle de fluctuation asymptotique au seuil de 95\,\% de la fréquence des patients malades qui ont un test positif dans un échantillon de taille 300:
+
+\medskip
+
+$I = 
+\left [
+p-1,96\dfrac{\ds\sqrt{p(1-p)}}{\ds\sqrt{n}}\,;\,
+p+1,96\dfrac{\ds\sqrt{p(1-p)}}{\ds\sqrt{n}}
+\right ]
+=
+\left [
+0,82-1,96\dfrac{\ds\sqrt{0,82\times 0,18}}{\ds\sqrt{300}}\,;\,
+0,82+1,96\dfrac{\ds\sqrt{0,82\times 0,18}}{\ds\sqrt{300}}
+\right ]\\[8pt]
+\phantom{I}
+\approx
+\cd 0,77\,;\,0,87 \cg$
+
+\medskip
+
+Le dépistage se révèle positif pour 74\,\% de personnes à jeun soit avec une fréquence de $f=0,74$.
+
+%Ce dépistage peut-il être effectué sur des personnes qui ne sont pas à jeun ?
+
+$f =0,74 \not\in I$ donc il ne faut pas pratiquer le test sur des personnes qui ne sont pas à jeun.
+ 
+\vspace{0,5cm}
+
+\subsection*{\textsc{Exercice 3} \hfill Commun  à tous les candidats \hfill 3 points}
+ 
+%\textbf{Commun  à tous les candidats}
+%
+%\medskip
+
+\parbox{0.47\linewidth}{
+$ABCDEFGH$ est un cube. 
+
+$I$ est le milieu de $[AB]$, $J$ est le milieu de $[HD]$ et $K$ est le milieu de $[HG]$.
+
+On se place dans le repère $\left(A~;~ \vect{AB},~ \vect{AD},~ \vect{AE}\right)$.}\hfill
+\parbox{0.5\linewidth}{\psset{unit=0.9cm}
+\begin{pspicture}(6,5.7)
+\psframe(0.2,0.2)(3.7,3.7)
+\psline(3.7,0.2)(5.6,1.4)(5.6,4.9)(3.7,3.7)
+\psline(5.6,4.9)(2.1,4.9)(0.2,3.7)
+\psline[linestyle=dotted](0.2,0.2)(2.1,1.4)(2.1,4.9)
+\psline[linestyle=dotted](2.1,1.4)(5.6,1.4)
+\uput[dl](0.2,0.2){$A$} \uput[dr](3.7,0.2){$B$} \uput[r](5.6,1.4){$C$} 
+\uput[ur](2.1,1.4){$D$} \uput[ul](0.2,3.7){$E$} \uput[ul](3.7,3.7){$F$} 
+\uput[ur](5.6,4.9){$G$} \uput[u](2.1,4.9){$H$} \uput[d](1.95,0.2){$I$} 
+\uput[l](2.1,3.15){$J$} \uput[u](3.9,4.9){$K$}
+\psdots(1.95,0.2)(2.1,3.15)(3.9,4.9) 
+\end{pspicture}
+}
+
+\bigskip
+
+On détermine les coordonnées tous les points de la figure dans le repère donné:
+
+$A\left(  0 \,;\, 0 \,;\, 0 \right) $\hfill
+$B\left(  1 \,;\, 0 \,;\, 0 \right)$\hfill
+$D\left(  0 \,;\, 1 \,;\, 0 \right)$\hfill
+$E\left( 0 \,;\, 0 \,;\, 1 \right)$\\[5pt]
+$\vect{AC} = \vect{AB} + \vect {BC} = \vect{AB} + \vect {AD} \Longrightarrow C\left( 1 \,;\, 1 \,;\, 0 \right)$\hfill
+$\vect{AF} = \vect{AB} + \vect {BF} = \vect{AB} + \vect {AE} \Longrightarrow F\left( 1 \,;\, 0 \,;\, 1 \right)$\\[5pt]
+$\vect{AH} = \vect{AD} + \vect {DH} = \vect{AD} + \vect {AE} \Longrightarrow H\left( 0 \,;\, 1 \,;\, 1 \right)$\hfill
+$\vect{AG} = \vect{AB} + \vect {BC} +\vect{CG} = \vect{AB} + \vect {AD} + \vect{AE} \Longrightarrow G\left( 1 \,;\, 1 \,;\, 1 \right)$
+
+\medskip
+
+$I$ est le milieu de $[AB]$ donc
+$\left\lbrace
+\begin{array}{l !{=} l}
+x_I & \dfrac{x_A+x_B}{2}\\[7pt]
+y_I & \dfrac{y_A+y_B}{2}\\[7pt]
+z_I & \dfrac{z_A+z_B}{2}
+\end{array}
+\right. $
+et donc
+$I\left( \dfrac{1}{2} \,;\, 0 \,;\, 0 \right)$
+
+\medskip
+
+On trouve de même:
+$J\left( 0 \,;\, 1 \,;\, \dfrac{1}{2} \right)$
+et
+$K\left( \dfrac{1}{2} \,;\, 1 \,;\, 1 \right)$
+
+\begin{enumerate}
+\item% Démontrer que le vecteur $\vect{CE}$ est un vecteur normal au plan $(IJK)$.
+Les coordonnées de $\vect{CE}$ sont 
+$\left\lbrace
+\begin{array}{l !{=} l}
+x_E-x_C & -1\\
+y_E-y_C & -1\\
+z_E-z_C & 1
+\end{array}
+\right. $;
+celles de $\vect{IJ}$ sont
+$\left\lbrace
+\begin{array}{l !{=} l}
+x_J-x_I & -\dfrac{1}{2}\\[7pt]
+y_J-y_I & 1\\
+z_J-z_I & \dfrac{1}{2}
+\end{array}
+\right. $
+
+et celles de $\vect{IK}$ sont
+$\left\lbrace
+\begin{array}{l !{=} l}
+x_K-x_I & 0\\
+y_K-y_I & 1\\
+z_K-z_I & 1
+\end{array}
+\right. $
+
+$\vect{CE}.\vect{IJ} = (-1)\left ( -\dfrac{1}{2}\right ) + (-1)\times 1 + 1\times \dfrac{1}{2} = 0$ donc $\vect{CE} \perp \vect{IJ}$
+
+$\vect{CE}.\vect{IK} = 0 + (-1)\times 1 + 1\times 1 = 0$ donc $\vect{CE} \perp \vect{IK}$
+
+Le vecteur $\vect{CE}$ est orthogonal à deux vecteurs directeurs $\vect{IJ}$ et $\vect{IK}$ du plan $(IJK)$, donc il est normal au plan $(IJK)$.
+
+\item% Démontrer que la droite $(BD)$ est parallèle au plan $(IJK)$.
+Les coordonnées de $\vect{BD}$ sont 
+$\left\lbrace
+\begin{array}{l !{=} r}
+x_D-x_B & -1\\
+y_D-y_B & 1\\
+z_D-z_B & 0
+\end{array}
+\right. $
+
+$\vect{CE}.\vect{BD} = (-1)(-1) + (-1)\times 1 + 1\times 0 = 0$ donc $\vect{CE} \perp \vect{BD}$
+
+Le vecteur $\vect{BD}$ est orthogonal au vecteur $\vect{CE}$ qui est un vecteur normal au plan $(IJK)$ donc la droite $(BD)$ est parallèle au plan $(IJK)$.
+
+\emph{On pourrait préciser la réponse en démontrant que la droite $(BD)$ n'est pas contenue dans le plan $(IJK)$ mais ce n'est pas explicitement demandé dans le texte.}
+
+\emph{Si le point $B$ appartient au plan $(IJK)$, on peut dire que le point $A$, appartenant à la droite $(BI)$, appartient aussi à ce plan donc les plans $(ABD)$ et $(IJK)$ sont confondus, ce qui est faux.}
+
+\item Soit $M$ un point de la droite $(CE)$ donc les vecteurs $\vect{CM}$ et $\vect{CE}$ sont colinéaires.% Quelle est la position du point $M$ sur la droite $(CE)$ pour laquelle le plan $(BDM)$ est parallèle au plan $(IJK)$ ?
+
+On a donc
+$\vect{CM}=k\,\vect{CE}$ (où $k \in \R$), ce qui équivaut à
+$\left\lbrace
+\begin{array}{l !{=} l}
+x_M - x_C & k \times (-1)\\ 
+y_M - y_C & k \times (-1)\\
+z_M - z_C & k \times 1$  $
+\end{array}
+\right. 
+\iff
+\left\lbrace 
+\begin{array}{l !{=} l}
+x_M  & 1-k\\ 
+y_M  & 1-k\\
+z_M  & k  
+\end{array}
+\right. $
+
+Le plan $(BDM)$ et le plan $(IJK)$ sont parallèles, s'ils ont les mêmes vecteurs normaux; autrement dit pour que le plan $(BDM)$ soit parallèle au plan $(IJK)$ il faut et il suffit que le vecteur $\vect{CE}$ qui est normal au plan $(IJK)$ soit également normal au plan $(BDM)$.
+
+Comme ce vecteur est déjà orthogonal au vecteur $\vect{BD}$, il suffit qu'il soit orthogonal à un deuxième vecteur directeur du plan $(BDM)$ non colinéaire à $\vect{BD}$, soit $\vect{BM}$.
+
+Le vecteur $\vect{BM}$ a pour coordonnées
+$\left\lbrace 
+\begin{array}{l !{=} r !{=} l}
+x_M-x_B & 1-k-1 & -k\\
+y_M-y_B & 1-k-0 & 1-k\\
+z_M-z_B & k-0 & k
+\end{array}
+\right. $
+
+$\vect{BM} \perp \vect{CE}
+\iff
+\vect{BM}\,.\,\vect{CE} = 0
+\iff
+(-k)\times (-1) + (1-k)\times (-1) + k \times 1 = 0
+\iff
+k -1+k +k = 0\\
+\phantom{\vect{BM} \perp \vect{CE}}
+\iff
+k=\dfrac{1}{3}$
+
+Donc $M$ a pour coordonnées 
+$\left ( 
+1-\dfrac{1}{3}\,;\,1-\dfrac{1}{3}\,;\,\dfrac{1}{3}\right )
+=
+\left(
+\dfrac{2}{3}\,;\,\dfrac{2}{3}\,;\,\dfrac{1}{3} \right )
+$
+
+ \end{enumerate}
+ 
+\vspace{0,5cm}
+
+\subsection*{\textsc{Exercice 4} \hfill Candidats ayant suivi l'enseignement de spécialité \hfill 5 points}
+ 
+%
+%\medskip
+
+Pour tout entier naturel $n$ de $\N^*$, on appelle $S(n)$ le nombre égal à la somme des diviseurs positifs de $n$.
+
+\medskip
+
+\begin{enumerate}
+
+\item% Vérifier que $S(6) = 12$ et calculer $S(7)$.
+Le nombre 6 a pour diviseurs positifs 1, 2, 3 et 6; donc $S(6)=1+2+3+6=12$.
+
+Le nombre 7 n'a que 2 diviseurs, 1 et 7; donc $S(7)=1+7=8$.
+
+\item 
+	\begin{enumerate}
+
+		\item% Démontrer que, pour tout entier naturel $n$ supérieur ou égal à 2, $S(n) \geqslant 1 + n$.
+Tout nombre entier $n$ supérieur ou égal à 2 a au moins 2 diviseurs, 1 et lui-même; \\
+donc $S(n) \pg 1+n$. 
+
+
+		\item%  Quels sont les entiers naturels $n$ tels que $S(n) = 1 + n$ ?
+Les entiers naturels $n$ tels que $S(n) = 1 + n$ sont les entiers qui ont exactement 2 diviseurs: 1 et $n$; ce sont donc tous les nombres premiers.		
+				
+ 	\end{enumerate}
+
+\item  On suppose dans cette question que $n$ s'écrit $p \times q$ où $p$ et $q$ sont des nombres premiers distincts.
+
+	\begin{enumerate}
+
+		\item% Démontrer que $S(n) = (1 + p)(1 + q)$.
+Si $n=p \times q$ où $p$ et $q$ sont deux nombres premiers distincts, alors les seuls diviseurs de $n$ sont: $1$, $p$, $q$ et $p\times q$.
+
+Donc $S(n)=1+p+q+pq = (1+p) + q(1+p) = (1+p)(1+q)$.
+
+		\item On considère la proposition suivante :
+		
+\og Pour tous entiers naturels $n$ et $m$ non nuls distincts, 
+$S(n \times m) = S(n) \times S(m)$ \fg.
+
+L'ensemble des diviseurs de 4 est $\left\lbrace 1\,;\, 2 \,;\, 4 \right\rbrace $ donc $S(4)=1+2+4=7$.
+
+On a déjà vu que $S(6)=12$.
+
+$4\times 6 = 24$; les diviseurs de 24 sont 1, 2, 3, 4, 6, 8, 12 et 24, donc $S(24)= 1+ 2+ 3+ 4+ 6+ 8+ 12 + 24 = 60$.
+
+$S(4)\times S(6)=7\times 12 = 84$ est différent de $S(4\times 6) = 60$.
+
+La proposition est donc fausse. 
+
+%Cette proposition est-elle vraie ou fausse ? Justifier.
+
+ 	\end{enumerate}
+
+\item  On suppose dans cette question que l'entier $n$ s'écrit $p^k$, où $p$ est un nombre premier et $k$ un nombre entier naturel non nul.
+
+	\begin{enumerate}
+
+		\item% Quels sont les diviseurs de $n$ ?
+Les diviseurs de $n=p^k$ sont $1$, $p$, $p^2$,\ldots{}, $p^k$.
+
+		\item% En déduire que $S(n) = \dfrac{1- p^{k+1}}{1- p}$.
+La suite $(1,\, p,\, p^2,\,\ldots,\, p^k,\,\ldots)$ est une suite géométrique de premier terme 1 et de raison $p$; 		
+on en déduit que $s(n)=1+p+p^2+\ldots+ p^k = \dfrac{1-p^{k+1}}{1-p}$ d'après la formule qui donne la somme des premiers termes d'une suite géométrique:
+$\text{premier terme}\times \dfrac{1-\text{raison}^{\text{nombre de termes}}}{1-\text{raison}}$
+
+ 	\end{enumerate}
+
+\item  On suppose que $n$ s'écrit $p^{13} \times q^7$, où $p$ et $q$ sont des nombres premiers distincts.
+
+	\begin{enumerate}
+
+		\item% Soit $m$ un entier naturel.
+		
+%Démontrer que $m$ divise $n$ si, et seulement si, il existe deux nombres entiers $s$ et $t$ avec $0 \leqslant s \leqslant 13$ et $0 \leqslant t \leqslant 7$ tels que $m = p^s \times q^t$.
+
+\begin{list}{\textbullet}{}
+\item On suppose que l'entier naturel $m$ s'écrit $p^s \times q^t$ avec $0 \pp s \pp 13$ et $0 \pp t \pp 7$.
+
+$\left ( p^s \times p^{13-s} \right )\left (q^t \times q^{7-t} \right ) = p^{13} \times q^{7} 
+\ssi \left( p^s \times q^t \right )\left ( p^{13-s} \times q^{7-t} \right )=n 
+\ssi m\left ( p^{13-s} \times q^{7-t} \right )=n$.
+
+On peut donc dire que $m$ est un diviseur de $n$.
+
+\item Soit $m$ est un diviseur de $n$. On décompose $m$ en produit de facteurs premiers; si $r$ est un facteur premier de la décomposition de $m$, alors $r$ divise $p^{13}q^{7}$ donc, d'après le théorème de Gauss, $r$ divise $p^{13}$ ou $r$ divise $q^7$, donc $r=p$ ou $r=q$.
+
+Donc $m$ s'écrit $p^s \times q^t$ avec $s\in \N $ et $t\in \N$.
+
+Comme $m$ est un diviseur de $n$, on peut écrire $n=m\times m'$ où $m'$ est un autre diviseur de $n$ qui peut donc s'écrire $m'= p^{s'}\times q^{t'}$.
+Or $n=p^{13}\times q^{7}$ et $n=m\times m'$.
+
+On a donc 
+$p^{13}q^{7} = p^{s}q^{t} \times p^{s'}q^{t'}$ ce qui équivaut à   
+$p^{13}q^{7} = p^{s+s'}q^{t+t'}$.
+
+D'après l'unicité de la décomposition en produit de facteurs premiers, on peut dire que $s+s'=13$ et que $t+t'=7$ et comme $s$, $s'$, $t$ et $t'$ sont des entiers naturels, on peut en déduire que $s\pp 13$ et que $t\pp 7$.
+
+Donc tout diviseur $m$ de $n$ s'écrit $p^s \times q^t$ avec $0 \pp s \pp 13$ et $0 \pp t \pp 7$.
+
+\end{list}
+
+\medskip
+
+Tous les diviseurs de $n$ sont: 
+\hspace*{1cm}
+$\begin{array}[t]{*7{c}}
+1 & p & p^2 & \ldots & p^i & \ldots & p^{13}\\[5pt]
+q & pq & p^2q & \ldots & p^iq & \ldots & p^{13}q\\[5pt]
+%q^2 & pq^2 & p^2q^2 & \ldots & p^iq^2 & \ldots & p^{13}q^2\\[5pt]
+\ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots\\[5pt]
+q^j & pq^j & p^2q^j & \ldots & p^iq^j & \ldots & p^{13}q^j\\[5pt]
+\ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots\\[5pt]
+q^7 & pq^7 & p^2q^7 & \ldots & p^iq^7 & \ldots & p^{13}q^7\\[5pt]
+\end{array}$
+
+		\item% Démontrer que $S(n) = \dfrac{1 - p^{14}}{1 - p}  \times  \dfrac{1 - q^8}{1 - q}$.
+La somme des $14\times 8=112$ diviseurs de $n$ est:
+
+$S(n)=
+\left (1 + p + p^2 + \ldots + p^{13}\right )
++
+\left (q + pq + p^2q + \ldots + p^{13}q\right )
++
+\ldots
++
+\left (q^7 + pq^7 + p^2q^7 + \ldots + p^{13}q^7\right )\\[5pt]
+\phantom{S(n)} =
+\left (1 + p + p^2 + \ldots + p^{13}\right )
++
+\left (1 + p + p^2 + \ldots + p^{13}\right )q
++ \ldots +
+\left (1 + p + p^2 + \ldots + p^{13}\right )q^7\\[5pt]
+\phantom{S(n)} =
+\left ( 1+p+p^2+ \ldots + p^{13}\right )\left (1+q+q^2+ \ldots + q^7 \right ) = \dfrac{1-p^{14}}{1-p} \times \dfrac{1-p^{8}}{1-p}$
+
+
+	\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+\subsection*{\hfill{} Annexe \hfill{} }
+
+\begin{center}
+
+\vspace{1cm}
+
+{\textbf{Exercice 1}}
+
+\vspace{1cm}
+
+\psset{xunit=1.7cm,yunit=6.8cm,comma=true}
+\begin{pspicture}(-0.5,-0.15)(6.5,1.1)
+\multido{\n=0.0+0.5}{14}{\psline[linewidth=0.2pt,linecolor=cyan](\n,-0.15)(\n,1.1)}
+\multido{\n=-0.1+0.1}{13}{\psline[linewidth=0.2pt,linecolor=cyan](0,\n)(6.5,\n)}
+\psaxes[linewidth=1pt,Dy=0.1](0,0)(-0.2,-0.1)(6.5,1.1)
+\psaxes[linewidth=1pt,Dy=0.1](0,0)(6.5,1.1)
+\psaxes[linewidth=1.5pt]{->}(0,0)(1,1)
+\psplot[plotpoints=3000,linewidth=1.25pt,linecolor=blue]{0}{6.1}{x 57 mul cos 2.71828 x exp div}
+\psplot[plotpoints=3000,linewidth=1.25pt,linecolor=red]{0}{6.1}{1 2.71828 x exp div}
+\psplot[plotpoints=3000,linewidth=1.25pt,linecolor=black]{0}{6.1}{1 x 57 mul cos sub 2.71828 x exp div}
+\uput[l](0.5,0.5){\blue $\mathcal{C}_f$}
+\uput[ur](1,0.38){\red $\mathcal{C}_g$}
+\uput[ul](0.5,0.08){\black $\mathcal{C}_h$}
+\end{pspicture}
+\end{center}
+
+\end{document}
