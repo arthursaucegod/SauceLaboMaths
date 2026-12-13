@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp} 
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Denis Vergès
+%Relecture : 
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl}
+\usepackage{pstricks-add}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3cm]{geometry}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat spécialité},
+pdftitle = {Métropole 7 juin 2021},
+allbordercolors = white,
+pdfstartview=FitH} 
+\usepackage[french]{babel}
+\usepackage[np]{numprint}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Corrigé du baccalauréat spécialité}
+\lfoot{\small{Asie}}
+\rfoot{\small{7 juin 2021}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du baccalauréat Asie 7 juin 2021 Jour 1~\decofourright\\[6pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\vspace{0,25cm}
+
+Le candidat traite 4 exercices : les exercices 1, 2 et 3 communs à tous les candidats et un seul des deux exercices A ou B.
+
+\bigskip
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+
+\textbf{Commun à tous les candidats}
+
+\medskip
+
+En 2020, une influenceuse sur les réseaux sociaux compte \np{1000}~abonnés à son profil. On modélise le nombre d'abonnés ainsi : chaque année, elle perd 10\,\% de ses abonnés auxquels s'ajoutent $250$ nouveaux abonnés.
+
+Pour tout entier naturel $n$, on note $u_n$ le nombre d'abonnés à son profil en l'année $(2020 + n)$, suivant cette modélisation. Ainsi $u_0 = \np{1000}$.
+
+\medskip
+
+\begin{enumerate}
+\item %Calculer $u_1$.
+On a donc $u_1 = \np{1000} \times \left(1 - \dfrac{10}{100}\right) + 250 = \np{1000} \times 0,9 + 250 = 900 + 250 = \np{1150}$.
+\item %Justifier que pour tout entier naturel $n,\,  u_{n+1} = 0,9u_n + 250$.
+
+Enlever 10\,\% c'est multiplier par $1 - \dfrac{10}{100} = 1 - 0,10 = 0,90$.
+
+Le nombre d'abonnés de l'année précédente est donc multiplié par $0,9$ ; on ajoute ensuite chaque année $250$ nouveaux abonnés, donc pour tout naturel $n$ :
+
+\[u_{n+1} = 0,9u_n + 250.\]
+
+\item %La fonction Python nommée \og suite \fg{} est définie ci-dessous. Dans le contexte de l'exercice, interpréter la valeur renvoyée par suite(10).
+
+%\begin{center}
+%\begin{tabular}{|l|}\hline
+%def suite( n) :\\
+%\quad u = \np{1000}\\
+%\quad for i in range(n) :\\
+%\qquad  u = 0,9*u + 250\\
+%\quad return u\\ \hline
+%\end{tabular}
+%\end{center}
+$u(10)$ donne le nombre d'abonnés au bout de $10$ ans ; une calculatrice donne $\approx \np{1977}$.
+\item 
+	\begin{enumerate}
+		\item %Montrer, à l'aide d'un raisonnement par récurrence, que pour tout entier naturel $n$,
+%$u_n \leqslant  \np{2500}$.
+\emph{Initialisation } : on a $u_0 = \np{1000} \leqslant  \np{2500}$ : la relation est vraie au rang $0$ ;
+
+\emph{Hérédité} : on suppose que pour $n \in \N$, on ait $u_n \leqslant \np{2500}$.
+
+La multiplication par $0,9  > 0$ respectant l'ordre, on a donc $0,9u_n \leqslant 0,9 \times \np{2500}$ ou $0,9u_n \leqslant \np{2250}$, puis en ajoutant 250 à chaque membre :
+
+$0,9u_n + 250 \leqslant \np{2250} + 250$, soit $u_{n+1} \leqslant \np{2500}$ : la relation est encore vraie au rang $n+1$.
+
+La relation est vraie au rang $0$ et si elle est vraie au rang $n \in \N$, elle est vraie au rang $n + 1$ : d'après le principe de récurrence : quel que soit $n \in \N$, \, $u_n \leqslant \np{2500}$.
+		\item %Démontrer que la suite $\left(u_n\right)$ est croissante.
+Soit $n \in \N$, on a $u_{n+1} - u_n = 0,9u_n + 250 - u_n = -0,1u_n + 250$.
+
+Or d'après la question précédente : $u_n \leqslant \np{2500}$, puis $0,1u_n \leqslant 0,1 \times \np{2500}$ ou encore 
+
+$0,1u_n \leqslant 250$, soit en prenant les opposés : $- 250 \leqslant - 0,1u_n$ et en ajoutant à chaque membre 250 : $0 \leqslant -0,1u_n + 250$.
+
+On a donc pour $n \in \N$, \, $u_{n+1} - u_n \geqslant 0$ ou $u_{n+1}  \geqslant u_n$ : la suite $\left(u_n\right)$ est croissante.
+		\item %Déduire des questions précédentes que la suite $\left(u_n\right)$ est convergente.
+La suite $\left(u_n\right)$ est croissante (d'après 4. b.) et majorée par \np{2500} (d'après 4. a.) : elle converge donc vers une limite inférieure ou égale à \np{2500}.
+	\end{enumerate}
+\item %Soit $\left(v_n\right)$ la suite définie par $v_n = u_n - \np{2500}$ pour tout entier naturel $n$.
+	\begin{enumerate}
+		\item %Montrer que la suite $\left(v_n\right)$ est une suite géométrique de raison $0,9$ et de terme initial $v_0 = \np{- 1500}$.
+		Pour $n \in \N$, \, $v_{n+1} = u_{n+1} - \np{2500} = 0,9u_n + 250 - \np{2500}$, soit 
+		
+$v_{n+1} = 0,9u_n - \np{2250} = 0,9\left(u_n  - \np{2500} \right) = 0,9v_n$.
+
+L'égalité vraie quel que soit $n \in \N$,\, $v_{n+1} = 0,9v_n$ montre que la suite $\left(v_n\right)$ est une suite géométrique de raison $0,9$ et de terme initial $v_0 = u_0 - \np{2500} = \np{1000} - \np{2500}  =  \np{- 1500}$.
+		\item %Pour tout entier naturel $n$, exprimer $v_n$ en fonction de $n$ et montrer que :
+On sait que quel que soit $n \in \N$, \, $v_n = v_0 \times 0,9^n = - \np{1500}\times 0,9^n$.
+		
+Or $v_n = u_n - \np{2500} \iff u_n = v_n + \np{2500}  = \np{2500} - \np{1500}\times 0,9^n$.
+		
+%\[u_n = - \np{1500} \times  0,9^n + \np{2500}.\]
+		\item %Déterminer la limite de la suite $\left(u_n\right)$ et interpréter dans le contexte de l'exercice.
+		Comme $0 < 0,9 < 1$, on sait que $\displaystyle\lim_{n \to + \infty}0,9^n = 0$ et par suite par produit de limites $\displaystyle\lim_{n \to + \infty}- \np{1500}\times 0,9^n = 0$ et finalement $\displaystyle\lim_{n \to + \infty}u_n = \np{2500}.$
+	\end{enumerate}
+\item Écrire un programme qui permet de déterminer en quelle année le nombre d'abonnés dépassera \np{2200}.
+
+Déterminer cette année.
+\begin{center}
+\begin{tabular}{|l|}\hline
+n = 0\\
+u = \np{1000}\\
+\quad while u < = \np{2200} :\\
+\qquad  u = 0,9*u + 250\\
+\qquad n = n+1\\
+\quad return n\\ \hline
+\end{tabular}
+\end{center}
+
+Le programme s'arrêtera la 16\up{e} année.
+\end{enumerate}
+
+\bigskip
+
+\textbf{EXERCICE 2 commun à tous les candidats \hfill 5 points}
+
+\medskip
+
+%On considère un cube ABCDEFGH d'arête 8 cm et de centre $\Omega$.
+%
+%Les points P, Q et R sont définis par $\vect{\text{AP}} = \dfrac{3}{4}\vect{\text{AB}},\, \vect{\text{AQ}} = ~\dfrac{3}{4}\vect{\text{AE}}$ et $\vect{\text{FR}} = \dfrac{1}{4}\vect{\text{FG}}$.
+%
+%On se place dans le repère orthonormé $\left(\text{A}~;\vect{\imath},~\vect{\jmath},~\vect{k}\right)$ avec : $\vect{\imath} = \dfrac{1}{8}\vect{\text{AB}},\, \vect{\jmath}= \dfrac{1}{8}\vect{\text{AD}}$ et 
+%
+%$\vect{k} = \dfrac{1}{8}\vect{\text{AE}}$.
+
+\begin{center}
+\psset{unit=0.85cm,arrowsize=2pt 4}
+\begin{pspicture}(11,12)
+%\psgrid
+\pspolygon(0,1.7)(6.5,0)(6.5,7.2)(0,8.9)%BCGF
+\uput[d](0,1.7){B}\uput[d](6.5,0){C}\uput[u](6.5,7.2){G}\uput[u](0,8.9){F}
+\psline(6.5,0)(10,2.6)(10,9.8)(6.5,7.2)%CDHG
+\uput[r](10,2.6){D}\uput[u](10,9.8){H}
+\psline(10,9.8)(3.5,11.5)(0,8.9)%HEF
+\uput[u](3.5,11.5){E}
+\psline[linestyle=dashed](0,1.7)(3.5,4.3)(3.5,11.5)%BAE
+\uput[d](3.5,4.3){A}\uput[r](5,5.73){$\Omega$}
+\psline[linestyle=dashed](3.5,4.3)(10,2.6)%AD
+\psline[linestyle=dashed](3.5,4.3)(6.5,7.2)%AG
+\psline[linestyle=dashed](3.5,11.5)(6.5,0)%EC
+\psdots(0.88,2.35)(3.5,9.7)(5,5.73)(1.625,8.475)
+\uput[u](0.88,2.35){P}\uput[l](3.5,9.7){Q}\uput[u](1.625,8.475){R}
+\uput[u](3.0625,3.975){$\vect{\imath}$}\uput[u](4.3125,4.0875){$\vect{\jmath}$}
+\uput[l](3.5,5.2){$\vect{k}$}
+\psline{->}(3.5,4.3)(3.0625,3.975) \psline{->}(3.5,4.3)(4.3125,4.0875) \psline{->}(3.5,4.3)(3.5,5.2)
+\end{pspicture}
+\end{center}
+
+\textbf{Partie I}
+
+\medskip
+
+\begin{enumerate}
+\item %Dans ce repère, on admet que les coordonnées du point R sont (8~;~2~;~8). 
+
+%Donner les coordonnées des points P et Q.
+On a P(6~;~0~;~0) et Q(0~;~0~;~6).
+\item %Montrer que le vecteur $\vect{n}(1~;~-5~;~1)$ est un vecteur normal au plan (PQR).
+On a $\vect{\text{PQ}}\begin{pmatrix}-6\\0\\6\end{pmatrix}$ et $\vect{\text{PR}}\begin{pmatrix}2\\2\\8\end{pmatrix}$.
+
+\starredbullet~$\vect{n} \cdot \vect{\text{PQ}} = - 6  + 0 + 6 = 0$ : les vecteurs $\vect{n}$ et $\vect{\text{PQ}}$ sont orthogonaux ;
+
+
+\starredbullet~$\vect{n} \cdot \vect{\text{PR}} = 2 - 10 + 8 = 0$ : les vecteurs $\vect{n}$ et $\vect{\text{PR}}$ sont orthogonaux.
+
+Conclusion : le vecteur $\vect{n}$ orthogonal à deux vecteurs non colinéaires du plan PQR est normal à ce plan.
+\item %Justifier qu'une équation cartésienne du plan (PQR) est $x - 5y + z - 6 = 0$.
+D'après le résultat précédent :
+
+$M(x~;~y~;~z) \in (\text{PQR}) \iff 1x - 5y + 1z  + d = 0$, avec $d \in \R$.
+
+Or P(6~;~0~;~0) $ \in (\text{PQR}) \iff 1\times 6  - 5\times 0  + 1\times 0  + d = 0 \iff d = - 6$.
+
+Donc $M(x~;~y~;~z) \in (\text{PQR}) \iff x - 5y + z  - 6 = 0$.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie II}
+
+\medskip
+
+%On note L le projeté orthogonal du point $\Omega$ sur le plan (PQR).
+%
+%\medskip
+
+\begin{enumerate}
+\item %Justifier que les coordonnées du point $\Omega$ sont (4~;~4~;~4).
+\starredbullet~Les plans (ABCD) et (EFGH) sont parallèles, donc les droites (AC) et (EG) sont parallèles ;
+
+\starredbullet~Les droites (AE) et (CG) sont perpendiculaires au plan (ABCD) , elles sont donc  parallèles.
+
+Le quadrilatère (AEGC) ayant ses côtés opposés parallèles est donc un parallélogramme  ; ses diagonales [AG] et [CE] ont donc le même milieu $\Omega$.
+
+Comme G(8~;~8~;~8), les coordonnées de $\Omega$ sont donc $\left(\dfrac{0 + 8}{2}~;~\dfrac{0 + 8}{2}~;~\dfrac{0 + 8}{2}\right) = (4~;~4~;~4)$.
+\item %Donner une représentation paramétrique de la droite $d$ perpendiculaire au plan (PQR) et passant par $\Omega$.
+La droite (d) a donc pour vecteur directeur $\vect{n}$ et contient $\Omega$, donc :
+
+$M(x~;~y~;~z) \in (d) \iff \vect{\Omega M} = t\vect{n}, \, \text{avec}\, t \in \R$, soit :
+
+$\left\{\begin{array}{l c l}
+x - 4&=&t \times 1\\
+y - 4&=&t \times (- 5)\\
+z - 4&=&t \times 1
+\end{array}\right., t\, \in \R \iff \left\{\begin{array}{l c l}
+x &=&4 + t\\
+y &=&4 - 5t\\
+z &=&4 + t
+\end{array}\right., t \, \in \R $.
+\item %Montrer que les coordonnées du point L sont $\left(\dfrac{14}{3}~;~ \dfrac{2}{3}~;~\dfrac{14}{3}\right)$
+L est le le projeté orthogonal du point $\Omega$ sur le plan (PQR) donc la droite ($\Omega$L) est perpendiculaire au plan (PQR), c'est donc la droite $(d)$.
+
+L est donc le point commun au plan (PQR) et à la droite $(d)$, ses coordonnées vérifient donc le système :
+
+$\left\{\begin{array}{l c l}
+x &=&4 + t\\
+y &=&4 - 5t\\
+z &=&4 + t\\
+ x - 5y + z  - 6 &=& 0
+\end{array}\right., t \in \R \Rightarrow 4 + t  - 5(4 - 5t) + 4 + t - 6 = 0 \iff 2 + 2t - 20 + 25t = 0 \iff 27t = 18 \iff 9 \times 3t = 9 \times 2 \iff 3t = 2 \iff t = \dfrac{2}{3}$.
+
+En reportant cette valeur de $t$ dans les trois premières équations du système, on trouve que L$\left(\dfrac{14}{3}~;~ \dfrac{2}{3}~;~\dfrac{14}{3}\right)$.
+\item %Calculer la distance du point $\Omega$ au plan (PQR).
+L étant le projeté orthogonal de $\Omega$ sur le plan (PQR), la distance $\Omega$L est la distance (la plus petite) du point $\Omega$ au plan (PQR) ; on a  
+
+$\Omega \text{L}^2 = \left(\dfrac{14}{3} - 4\right)^2 + \left(\dfrac{2}{3} - 4\right)^2 + \left(\dfrac{14}{3} - 4\right)^2 = \left(\dfrac{2}{3}\right)^2 + \left(-\dfrac{10}{3}\right)^2 + \left(\dfrac{2}{3}\right)^2 = \dfrac{4 + 100 + 4}{9} = \dfrac{108}{9} = \dfrac{9 \times 12}{9 \times 1} = 12$.
+
+On a donc $\Omega$L$  = \sqrt{12} = \sqrt{4 \times 3} = 2\sqrt{3}$.
+\end{enumerate}
+
+\bigskip
+
+\textbf{EXERCICE 3 commun à tous les candidats \hfill 5 points}
+
+\medskip
+
+%Un sac contient les huit lettres suivantes: A B C D E F G H (2 voyelles et 6 consonnes).
+%
+%Un jeu consiste à tirer simultanément au hasard deux lettres dans ce sac. 
+%
+%On gagne si le tirage est constitué d'une voyelle \textbf{et} d'une consonne.
+%
+%\medskip
+
+\begin{enumerate}
+\item %Un joueur extrait simultanément deux lettres du sac.
+	\begin{enumerate}
+		\item %Déterminer le nombre de tirages possibles.
+Il y a 7 tirages contenant la lettre A, puis 
+
+6 tirages contenant la lettre B (le tirage AB étant le même que le tirage BA), 
+
+5 tirages contenant la lettre C, etc.
+
+Il y a donc : $7 + 6 + 5 + 4 + 3 + 2 + 1 = \dfrac{7 \times 8}{2}= 7 \times 4 = 28$ tirages différents.
+		\item %Déterminer la probabilité que le joueur gagne à ce jeu.
+Les tirages gagnant sont les 6 tirages contenant la lettre A et une consonne et les 6 contenanr la lettre E et une consonne : il y a donc $6 + 6 = 12$ tirages gagants.
+
+La probabilité que le joueur gagne à ce jeu est donc égale à $\dfrac{12}{28} = \dfrac{4\times 3}{4 \times 7} = \dfrac{3}{7}$.
+	\end{enumerate}
+\end{enumerate}
+	
+%Les questions 2 et 3 de cet exercice sont indépendantes.
+%
+%Pour la suite de l'exercice, on admet que la probabilité que le joueur gagne est égale à $\dfrac{3}{7}$.
+
+\begin{enumerate}[resume]
+\item %Pour jouer, le joueur doit payer $k$ euros, $k$ désignant un entier naturel non nul. 
+
+%Si le joueur gagne, il remporte la somme de $10$ euros, sinon il ne remporte rien.
+
+%On note $G$ la variable aléatoire égale au gain algébrique d'un joueur (c'est-à-dire la somme remportée à laquelle on soustrait la somme payée).
+
+	\begin{enumerate}
+		\item %Déterminer la loi de probabilité de $G$.
+On a $P(G = 10 - k) = \dfrac{3}{7}$ et $P(G = -k) = \dfrac{4}{7}$. D'où le tableau :
+
+\begin{center}
+$\begin{array}{|*{3}{c|}}\hline
+G				&- k			&10 - k\\ \hline
+P(G = ...)		&\dfrac{4}{7}	&\dfrac{3}{7}\rule[-3mm]{0mm}{9mm}\\ \hline
+\end{array}$
+\end{center}
+		\item %Quelle doit être la valeur maximale de la somme payée au départ pour que le jeu reste favorable au joueur ?
+L'espérance mathématique de la variable aléatoire $G$ est égale à 
+		
+$E(G) = - k \times \dfrac{4}{7} + (10 - k) \times \dfrac{3}{7} = \dfrac{-4k + 30 - 3k}{7} = \dfrac{30 - 7k}{7}$.
+
+Le jeu est favorable au joueur si :
+
+$E(G) > 0 \iff \dfrac{30 - 7k}{7} \iff 30 - 7k > 0 \iff 7k < 30 \iff k < \dfrac{30}{7}$.
+
+$\dfrac{30}{7} \approx 4,3$.
+
+La somme payée au départ pour que le jeu reste favorable au joueur ne doit pas dépasser 4~\euro.	
+	\end{enumerate}
+\item %Dix joueurs font chacun une partie. Les lettres tirées sont remises dans le sac après chaque partie.
+
+%On note $X$ la variable aléatoire égale au nombre de joueurs gagnants.
+	\begin{enumerate}
+		\item %Justifier que $X$ suit une loi binomiale et donner ses paramètres.
+Le tirage par un joueur est indépendant de celui des autres et chacun a une probabilité de gagner de $\dfrac{3}{7}$ ; $X$ suit donc une loi binomiale de paramètres $n = 10$ et $p = \dfrac{3}{7}$.
+		\item %Calculer la probabilité, arrondie à $10^{-3}$, qu'il y ait exactement quatre joueurs gagnants.
+On a $p(X = 4) = \displaystyle\binom{10}{4}\left(\dfrac{3}{7}\right)^4\left( 1 - \dfrac{3}{7}  \right)^{10-4} = 210 \times\left(\dfrac{3}{7}\right)^4 \times \left(\dfrac{4}{7}\right)^6 \approx \np{0,2466}$, soit 0,247 au millième près.
+		\item  %Calculer $P(X \geqslant 5)$ en arrondissant à $10^{-3}$. Donner une interprétation du résultat obtenu.
+La calculatrice donne $p(X\leqslant 4) \approx 0,560$ donc 
+
+$p(X\geqslant 5) = 1 - p(X\leqslant 4) \approx (1 - 0,560)$.
+
+Finalement : $p(X\geqslant 5) \approx 0,440$.
+		
+La probabilité qu'il y ait au moins 5 gagnants sur 10 joueurs est d'environ 0,440.
+		\item %Déterminer le plus petit entier naturel $n$ tel que $P(X \leqslant n) \geqslant 0,9$.
+La calculatrice donne :
+		
+$p(X \leqslant 5) \approx 0,782$ et $p(X \leqslant 6) \approx 0,921$, donc 
+le plus petit entier $n$ tel que 
+
+$P(X \leqslant n) \geqslant 0,9$ est donc $n = 6$.
+	\end{enumerate}
+\end{enumerate}
+
+\newpage
+
+\begin{center}\textbf{EXERCICE au choix du candidat \hfill 5 points}\end{center}
+
+\medskip
+
+\textbf{Le candidat doit traiter UN SEUL des deux exercices A ou B}
+
+\textbf{Il indique sur sa copie l'exercice choisi: exercice A ou exercice B}
+
+\medskip
+
+\textbf{EXERCICE -- A}
+
+\medskip
+
+\begin{tabular}{|l|}\hline
+\textbf{Principaux domaines abordés}\\
+-- convexité\\
+-- fonction logarithme\\ \hline
+\end{tabular}
+
+\bigskip
+
+\textbf{Partie I : lectures graphiques}
+
+\medskip
+
+$f$ désigne une fonction définie et dérivable sur $\R$.
+
+On donne ci-dessous la courbe représentative de la fonction dérivée $f'$.
+
+\begin{center}
+\psset{xunit=0.9cm,yunit=3cm}
+\begin{pspicture}(-7,-0.8)(7,1.2)
+\multido{\n=-7+1}{15}{\psline[linestyle=dashed,linewidth=0.1pt](\n,-0.8)(\n,1.2)}
+\multido{\n=-0.8+0.2}{11}{\psline[linestyle=dashed,linewidth=0.1pt](-7,\n)(7,\n)}
+\psaxes[linewidth=1.25pt,labelFontSize=\scriptstyle]{->}(0,0)(-7,-0.8)(7,1.2)
+\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{-7}{7}{x 2 mul 1 add x dup mul x add 2.5 add div}
+\uput[u](0,1){\red Courbe de la fonction dérivée $f'$}
+\end{pspicture}
+\end{center}
+
+\medskip
+
+%\emph{Avec la précision permise par le graphique, répondre aux questions suivantes}
+
+\medskip
+
+\begin{enumerate}
+\item %Déterminer le coefficient directeur de la tangente à la courbe de la fonction $f$ en 0.
+On lit $f'(0) = 0,4 = \dfrac{2}{5}$. 
+\item 
+	\begin{enumerate}
+		\item %Donner les variations de la fonction dérivée $f'$.
+D'après la figure :
+		
+\starredbullet~$f'(x)$ est croissante si  $x \in [-2~;~1]$;
+
+\starredbullet~$f'(x)$ est décroissante si $x < - 2$ et si $x > 1$.
+
+
+		\item %En déduire un intervalle sur lequel $f$ est convexe.
+\starredbullet~$f'\left(- \dfrac{1}{2}\right) = 0$.
+
+Donc $f''(x) > 0$ sur l'intervalle $[-2~;~1]$ ; la fonction $f$ est convexe sur l'intervalle $[-2~;~1]$.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie II : étude de fonction}
+
+\medskip
+
+La fonction $f$ est définie sur $\R$ par 
+
+\[f(x) = \ln \left(x^2 + x + \dfrac{5}{2}\right).\]
+
+\medskip
+
+\begin{enumerate}
+\item %Calculer les limites de la fonction $f$ en $+\infty$ et en $-\infty$.
+\starredbullet~On a $\displaystyle\lim_{x \to + \infty} x^2 + x + \dfrac{5}{2} = + \infty$, d'où par composition de limites $\displaystyle\lim_{x \to + \infty} f(x) = + \infty$.
+
+\starredbullet~On a $x^2 + x + \dfrac{5}{2} = x^2\left(1 + \dfrac{1}{x} + \dfrac{5}{2x^2}\right)$.
+
+Donc $f(x) = \ln x^2\left(1 + \dfrac{1}{x} + \dfrac{5}{2x^2}\right) = \ln x^2 + \ln \left(1 + \dfrac{1}{x} + \dfrac{5}{2x^2}\right)$.
+
+Or $\displaystyle\lim_{x \to - \infty}\dfrac{1}{x} = \displaystyle\lim_{x \to - \infty}\dfrac{5}{2x^2x} = 0$, donc 
+$\displaystyle\lim_{x \to - \infty}1 + \dfrac{1}{x} + \dfrac{5}{2x^2} = 1$ et $\displaystyle\lim_{x \to - \infty}\ln \left(1 + \dfrac{1}{x} + \dfrac{5}{2x^2}\right) = \ln 1 = 0$.
+
+Finalement :
+
+$\displaystyle\lim_{x \to - \infty}f(x) = \displaystyle\lim_{x \to - \infty}\ln x^2 = + \infty$.
+\item %Déterminer une expression $f'(x)$ de la fonction dérivée de $f$ pour tout $x \in \R$.
+On a $f(x) = \ln u(x)$, avec $u(x) = x^2 + x + \dfrac{5}{2}$.
+
+$u$ étant dérivable sur $\R$ et pour le trinôme $x^2 + x + \dfrac{5}{2}$, \, $\Delta = 1 - 10 = - 9 < 0$, donc 
+
+$x^2 + x + \dfrac{5}{2} > 0$ quel que soit le réel $x$.
+
+La fonction $\ln u$ est donc dérivable sur $\R$ et sur cet intervalle :
+
+$\left(\ln u \right)' = \dfrac{u'(x)}{u(x)} = \dfrac{2x + 1}{x^2 + x + \dfrac{5}{2}}$.
+
+Conclusion : quel que soit $x \in \R$, \, $f'(x) = \dfrac{2x + 1}{x^2 + x + \dfrac{5}{2}}$.
+\item %En déduire le tableau des variations de $f$. On veillera à placer les limites dans ce tableau.
+On a vu que $x^2 + x + \dfrac{5}{2} > 0$ sur $\R$ ; le signe de $f'(x)$ est donc celui de $2x + 1$ :
+
+\starredbullet $f'(x) > 0 \iff 2x + 1 > 0 \iff x > - \dfrac{1}{2}$ : la fonction $f$ est croissante sur $\left]- \dfrac{1}{2}~;~+ \infty\right[$ ;
+
+\starredbullet $f'(x) < 0 \iff 2x + 1 < 0 \iff x < - \dfrac{1}{2}$ : la fonction $f$ est décroissante sur $\left]- \infty~;~-\dfrac{1}{2} \right[$. 
+
+On a $f\left(-\dfrac{1}{2}\right) = \ln \left(\left(- \dfrac{1}{2}\right)^2 - \dfrac{1}{2} + \dfrac{5}{2} \right) = \ln \left(\dfrac{1}{4} - \dfrac{1}{2} + \dfrac{5}{2}\right) = \ln \dfrac{9}{4}$.
+
+D'où le tableau de variations de $f$ :
+
+\begin{center}
+\psset{unit=1cm}
+\begin{pspicture}(7,3)
+\psframe(7,3)\psline(0,2)(7,2)\psline(0,2.5)(7,2.5)\psline(1,0)(1,3)
+\uput[u](0.5,2.4){$x$} \uput[u](1.5,2.4){$- \infty$} \uput[u](4,2.4){$- \frac{1}{2}$} \uput[u](6.5,2.4){$+ \infty$} 
+\uput[d](1.5,2){$+ \infty$}\uput[u](4,0){$\ln \dfrac{9}{4}$}\uput[d](6.5,2){$+ \infty$}
+\rput(0.5,1){$f$}
+\psline{->}(1.5,1.5)(3.5,0.5)\psline{->}(4.5,0.5)(6.5,1.5)
+\end{pspicture}
+\end{center}
+\item 
+	\begin{enumerate}
+		\item %Justifier que l'équation $f(x) = 2$ a une unique solution $\alpha$ dans l'intervalle $\left[-\dfrac{1}{2}~;~+ \infty\right[$.
+		
+Dans la tableau précédent $f\left(-\dfrac{1}{2}\right) =\ln \dfrac{9}{4} \approx 0,81$.
+
+Sur l'intervalle $\left[-\dfrac{1}{2}~;~+ \infty\right[$ la fonction $f$ est continue car dérivable et comme $2 \in \left[\ln \frac{9}{4}~;~+ \infty\right[$, il existe d'après le théorème des valeurs intermédiaires un réel unique $\alpha \in \left[-\dfrac{1}{2}~;~+ \infty\right[$ tel que $f(\alpha) = 2$.
+		\item %Donner une valeur approchée de $\alpha$ à $10^{-1}$ près.
+La calculatrice donne :
+
+$f(1) \approx 1,5$ et $f(2) \approx 2,14$, donc $\alpha \in ]1~;~2[$ ;
+
+$f(1,7) \approx 1,96$ et $f(1,8) \approx 2,02$, donc $\alpha \in ]1,7~;~1,8[$ ;
+
+$f(1,76) \approx 1,995$ et $f(1,77) \approx 2,002$, donc $\alpha \in ]1,76~;~1,77[$.
+
+Conclusion $\alpha \approx 1,8$ à $10^{-1}$ près.
+ 	\end{enumerate}
+\item ~%La fonction $f'$ est dérivable sur $\R$. On admet que, pour tout $x \in  \R$,\,  $f''(x) =
+%$\dfrac{-2x^2 - 2x + 4}{\left(x^2 + x + \dfrac{5}{2}\right)^2}$.
+
+%Déterminer le nombre de points d'inflexion de la courbe représentative de $f$.
+
+La fonction a un point d'inflexion si en ce point sa dérivée seconde s'annule en changeant de signe.
+
+On a $f'(x) = \dfrac{2x + 1}{x^2 + x + \dfrac52}$ : cette fonction est dérivable car le dénominateur ne s'annule pas, donc sur $\R$ :
+
+$f''(x) = \dfrac{2\left(x^2 + x +  \frac52\right) - (2x + 1)(2x + 1)}{\left(x^2 + x + \frac52\right)^2} =
+\dfrac{2x^2 + 2x + 5 - 4x^2 - 4x - 1}{\left(x^2 + x + \frac52\right)^2} =$
+
+$\dfrac{- 2x^2 - 2x + 4}{\left(x^2 + x + \frac52\right)^2} = \dfrac{-2\left(x^2 + x - 2 \right)}{\left(x^2 + x + \frac52\right)^2} ;
+f''(x) = \dfrac{-2\left[\left( x + \frac12\right) - \frac14 - 2 \right]}{\left(x^2 + x + \frac52\right)^2} = $
+
+$\dfrac{- 2\left[\left(x + \frac12\right)^2 - \frac94 \right]}{\left(x^2 + x + \frac52\right)^2} =\dfrac{- 2\left(x + \frac12 + \frac32 \right)\left(x + \frac12 - \frac32 \right)}{\left(x^2 + x + \frac52\right)^2} =
+\dfrac{-2(x + 2)(x - 1)}{\left(x^2 + x + \frac52\right)^2}$.
+
+Comme $\left(x^2 + x + \frac{5}{2}\right)^2 > 0$, quel que soit le réel $x$, le signe de $f''(x)$ est celui du numérateur $-2(x + 2)(x - 1) = 2(x + 2)(1 - x)$, soit celui du trinôme $(x + 2)(1 - x)$. On en déduit le 
+
+Tableau de signes :
+
+\begin{center}
+\psset{unit=1cm}
+\begin{pspicture}(-1,0)(7,2)
+\psframe(-1,0)(7,2)\psline(-1,0.5)(7,0.5)\psline(-1,1)(7,1)\psline(-1,1.5)(7,1.5)\psline(1,0)(1,2)
+\psline(-1,0)(7,0)
+\uput[u](0,1.4){$x$} \uput[u](1.5,1.4){$-\infty$} \uput[u](3,1.4){$-2$} \uput[u](5,1.4){$1$} \uput[u](6.5,1.4){$+\infty$} 
+\uput[u](0,0.9){$x+2$} \uput[u](2,0.9){$-$} \uput[u](3,0.9){$0$}  \uput[u](4,0.9){$+$}\uput[u](6,0.9){$+$}
+\uput[u](0,0.4){$1 - x$} \uput[u](2,0.4){$+$} \uput[u](4,0.4){$+$}\uput[u](5,0.4){$0$} \uput[u](6,0.4){$-$} 
+\uput[u](0,-0.1){\small $(x+2)(1 - x)$} \uput[u](2,-0.1){$-$} \uput[u](3,-0.1){$0$} \uput[u](4,-0.1){$+$}\uput[u](5,-0.1){$0$}\uput[u](6,-0.1){$-$}
+%\uput[u](0,-0.6){\small $-(x+1)(x - 2)$}\uput[u](2,-0.6){$-$}\uput[u](3,-0.6){$0$}\uput[u](4,-0.6){$+$}\uput[u](5,-0.6){$0$}\uput[u](6,-0.6){$-$}
+\end{pspicture}
+\end{center}
+\end{enumerate}
+
+
+%$$\sqrt{y} + \sqrt{x} + \sqrt{\smash[b]{y}}$$
+
+On constate que la dérivée seconde s'annule en changeant de signe en $- 2$ et en 1. La courbe a donc deux points d'inflexion.
+
+\bigskip
+
+\textbf{EXERCICE -- B}
+
+\medskip
+
+\begin{tabular}{|l|}\hline
+\textbf{Principaux domaines abordés}\\
+-- Étude de fonction, fonction exponentielle\\
+-- Équations différentielles\\ \hline
+\end{tabular}
+
+\bigskip
+
+\textbf{Partie I}
+
+\medskip
+
+%Considérons l'équation différentielle
+
+\[y'= -0,4y + 0,4\]
+
+%où $y$ désigne une fonction de la variable $t$, définie et dérivable sur $[0~;~ + \infty[$.
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item %Déterminer une solution particulière constante de cette équation différentielle.
+$y = K$, avec $K \in \R$ est solution de l'équation, si, avec $y' = 0$,
+		
+$0 = -0,4K + 0,4 \iff 0,4K = 0,4 \iff K = 1$
+		\item %En déduire l'ensemble des solutions de cette équation différentielle.
+\starredbullet~On sait que les solutions de l'équation différentielle $y' = - 0,4y$ sont les fonctions définies par : $t \longmapsto y = C\text{e}^{-0,4t}$, avec $C \in \R$ ;
+		
+\starredbullet~Les solutions de l'équation $y' = - 0,4u + 0,4$ sont donc les fonctions :
+
+\[t \longmapsto y = 1 + C\text{e}^{-0,4t},\, \text{avec }\,  C \in \R.\]
+
+\item %Déterminer la fonction $g$, solution de cette équation différentielle, qui vérifie $g(0) = 10$.
+$g$ définie par $g(t) = 1 + C\text{e}^{-0,4t}$ vérifie :
+
+$g(0) = 10 \iff 1 + C\text{e}^{-0,4\times 0} = 10 \iff 1 + C = 10 \iff C = 9$.
+
+On a donc $g(t) = 1 + 9\text{e}^{-0,4t}$
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie II}
+
+\medskip
+
+%Soit $p$ la fonction définie et dérivable sur l'intervalle $[0~;~+ \infty[$ par 
+%
+%\[p(t) = \dfrac{1}{g(t)} = \dfrac{1}{1 + 9\e^{-0,4t}}.\]
+
+\smallskip
+
+\begin{enumerate}
+\item %Déterminer la limite de $p$ en $+ \infty$.
+On sait que $\displaystyle\lim_{t \to + \infty} \e^{-0,4t} = 0$, donc $\displaystyle\lim_{t \to + \infty} p(t) = 1$. 
+\item %Montrer que $p'(t) = \dfrac{3,6\e^{-0,4t}}{ \left(1 + 9\e^{-0,4t}\right)^2}$ pour tout $t \in  [0~;~+ \infty[$.
+$g$ somme de fonctions dérivables sur $\R$ est dérivable et sur cet intervalle :
+
+$g'(t) = - 0,4 \times 9\e^{-0,4t} = - 3,6\e^{-0,4t}$.
+
+Or $p(t) = \dfrac{1}{g(t)} \Rightarrow p'(t) = - \dfrac{g'(t)}{(g(t))^2} = - \dfrac{- 3,6\e^{-0,4t}}{\left(1 + 9\e^{-0,4t} \right)^2} = \dfrac{3,6\e^{-0,4t}}{\left(1 + 9\e^{-0,4t} \right)^2}$  pour tout $t \in  [0~;~+ \infty[$.
+\item  
+	\begin{enumerate}
+		\item %Montrer que l'équation $p(t) = \dfrac{1}{2}$ admet une unique solution $\alpha$ sur $[0~;~+ \infty[$.
+Le résultat précédent montre que, comme $3,6 > $,\, $\e^{-0,4t} > $ quel que soit le réel $y$, \, $\left(1 + 9\e^{-0,4t} \right)^2 > 0$, \, $p'(t) > 0$ sur $[0~;~+ \infty[$ : la fonction $p$ est strictement croissante sur cet intervalle.
+
+Or $p(0) = \dfrac{1}{1 + 9} = \dfrac{1}{10} = 0,1$ ,  et $\displaystyle\lim_{t \to + \infty} p(t) = \dfrac{1}{1} = 1$.
+
+Par application du théorème des valeurs intermédiaires comme $\dfrac{1}{2} \in [0~;~1]$, il existe un réel unique $\alpha \in [0~;~+ \infty[$ tel que $p(\alpha) = \dfrac{1}{2}$.
+		\item %Déterminer une valeur approchée de $\alpha$ à $10^{-1}$ près à l'aide d'une calculatrice.
+La calculatrice donne :
+
+$p(5) \approx 0,45$ et $p(6) \approx 0,55$, donc $5 < \alpha < 6$ ;
+
+$p(5,4) \approx 0,491$ et $p(5,5) \approx 0,501$, donc $5,4 < \alpha < 5,5$ ;
+
+$p(5,49) \approx 0,499$ et $p(5,50) \approx 0,501$, donc $5,49 < \alpha < 5,50$.
+
+Conclusion $\alpha \approx 5,5$ à $10^{-1}$ près.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie III}
+
+\medskip
+
+\begin{enumerate}
+\item %$p$ désigne la fonction de la partie II.
+
+%Vérifier que $p$ est solution de l'équation différentielle $y' = 0,4y(1 - y)$ avec la condition initiale 
+%$y(0) = \dfrac{1}{10}$ où $y$ désigne une fonction définie et dérivable sur $[0~;~ + \infty[$.
+
+\starredbullet~$p'(t) = \dfrac{3,6\e^{-0,4t}}{\left(1 + 9\e^{-0,4t} \right)^2}$ d'après la question 2.
+
+\starredbullet~$0,4p(t)(1 - p(t)) = 0,4 \times \dfrac{1}{1 + 9\text{e}^{-0,4t}} \times \left(1 - \dfrac{1}{1 + 9\text{e}^{-0,4t}} \right)^2 = 0,4\times \dfrac{9\text{e}^{-0,4t}}{1 + 9\text{e}^{-0,4t}} = \dfrac{3,6\e^{-0,4t}}{\left(1 + 9\e^{-0,4t} \right)^2}$, donc $p$ est solution de l'équation différentielle.
+
+De plus on a vu que $p(0) = \dfrac{1}{10}$.
+\item %Dans un pays en voie de développement, en l'année 2020, 10\,\% des écoles ont accès à internet. 
+
+%Une politique volontariste d'équipement est mise en œuvre et on s'intéresse à l'évolution de la proportion des écoles ayant accès à internet. 
+%
+%On note $t$ le temps écoulé, exprimé en année, depuis l'année 2020.
+%
+%La proportion des écoles ayant accès à internet à l'instant $t$ est modélisée par $p(t)$.
+%
+%Interpréter dans ce contexte la limite de la question II 1 puis la valeur approchée de $\alpha$ de la question II 3. b. ainsi que la valeur $p(0)$.
+$\bullet~~$$\displaystyle\lim_{t \to + \infty} p(t) = 1$ signifie qu'à long terme toutes les écoles auront accès à internet.
+
+$\bullet~~$$\alpha \approx 5,5$ signifie qu'au bout de 5 ans et demi la moitié des écoles aura accès à internet.
+
+$\bullet~~$$p(0) = 0,1$ signifie qu'en 2020, 10\,\% des écoles ont accès à internet.
+\end{enumerate}
+\end{document}
