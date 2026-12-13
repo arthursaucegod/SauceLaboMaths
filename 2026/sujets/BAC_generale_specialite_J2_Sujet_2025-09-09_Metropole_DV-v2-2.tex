@@ -1,0 +1,415 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : 			Denis Vergès et Laure Bienaimé
+% relecture :
+% figures TikZ :
+% figures pstricks :
+% modifications :
+% Remerciements :
+% version 2 : 2026-09-12
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+	\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécéssite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Terminale, Série spécialité J2},
+    pdftitle = {Baccalauréat épreuve de spécialité (terminale)  -- Voie générale -- Session 2025},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  tabsize=4
+}
+  % usage (exemple)
+  %\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%---------------------------------------------------------
+% Réglage entête, pied de page
+%---------------------------------------------------------
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Sujet}
+\lfoot{\small{Métropole}}
+\rfoot{\small{09 septembre 2025}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+
+
+%---------------------------------------------------------
+% Titre
+%---------------------------------------------------------
+\begin{center} \bfseries {\Large
+		\decofourleft~ Baccalauréat épreuve de spécialité (terminale) ~\decofourright\\[10pt]
+		Voie générale -- J2 -- Métropole -- 09 septembre 2025\\[10pt]
+		\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+		Sujet}
+\end{center}
+
+
+
+%---------------------------------------------------------
+% code LaTeX de l'épreuve
+%---------------------------------------------------------
+\section*{Exercice 1 \hfill 5 points}
+
+\subsection*{Partie A}
+
+Une joueuse de basket constate qu'elle réussit 60\,\% de ses lancers francs au cours d'une séance d'entraînement.
+
+En se basant sur ces statistiques, on modélise la situation comme une succession
+d'épreuves aléatoires indépendantes.
+
+\medskip
+
+\begin{enumerate}
+	\item Cette joueuse effectue cinq lancers consécutifs.
+	\begin{enumerate}
+		\item Soit $X$ la variable aléatoire donnant le nombre de lancers réussis.
+
+		Justifier que $X$ suit une loi binomiale dont on précisera les paramètres.
+		\item Donner une valeur approchée à $10^{-2}$ près de $P(X \geqslant 4)$.
+
+		Interpréter ce résultat dans le contexte de l'exercice.
+	\end{enumerate}
+	\item On suppose maintenant que cette sportive doit effectuer $n$ lancers, où $n$ est un entier naturel non nul.
+
+	Soit $Y$ la variable aléatoire donnant le nombre de lancers réussis.
+
+	On admet que la variable aléatoire $Y$ suit la loi binomiale de paramètres $n$ et $p = 0,6$.
+	\begin{enumerate}
+		\item Montrer que $P(Y \geqslant 1)=1 - 0,4^n$.
+		\item En déduire le nombre $n$ de lancers à partir duquel la probabilité d'en
+		réussir au moins un dépasse \np{0,9999}.
+		\item Recopier et compléter le script de la fonction Python suivante afin qu'elle
+		permette de retrouver le résultat de la question \textbf{2. b.}
+	\end{enumerate}
+\end{enumerate}
+
+\begin{lstlisting}[style=python,xleftmargin=0.3\linewidth,xrightmargin=0.3\linewidth,numbers=none]
+def basket ():
+	p = 0.6
+	n = 1
+	while ..... :
+		n = n + 1
+		p = .....
+	return ...
+\end{lstlisting}
+
+\subsection*{Partie B}
+
+Pour un autre joueur, on remarque que :
+\begin{itemize}
+	\item lorsqu'il a réussi un lancer franc, il réussit le suivant avec une probabilité de $0,7$.
+	\item lorsqu'il a raté un lancer franc, il réussit le suivant avec une probabilité de $0,4$.
+\end{itemize}
+
+On considère que la probabilité de réussir son premier lancer est de  0,5
+
+On note $G_1$ l'évènement : \og le joueur réussit son premier lancer franc \fg.
+
+On a donc $P(G_1) = 0,5$.
+
+On note $G_2$ l'évènement : \og le joueur réussit son deuxième lancer franc \fg .
+
+\medskip
+
+\begin{enumerate}
+	\item Calculer $P(G_2)$.
+
+	On pourra utiliser un arbre de probabilité.
+\end{enumerate}
+
+Soit $n$ un entier naturel non nul.
+
+On note $G_n$ l'évènement \og le joueur réussit le $n$-ième lancer franc \fg{} et $p_n$, la
+probabilité de $G_n$.
+
+On définit ainsi une suite $(p_n)$ de réels.
+
+On admet que pour tout $n \geqslant 1,\: p_{n+1} = 0,3p_n + 0,4$.
+\begin{enumerate}[resume]
+	\item
+	\begin{enumerate}
+		\item En utilisant un raisonnement par récurrence, démontrer que
+
+		\begin{center}pour tout $n \geqslant 1,\quad p_n \leqslant p_{n+1}$ \end{center}
+
+		\item Quel argument permet d'affirmer que la suite $(p_n)$ est majorée ?
+		\item En déduire que la suite $(p_n)$ est convergente.
+	\end{enumerate}
+	\item On admet que la limite de $(p_n)$ quand $n$ tend vers $+\infty$ est $\dfrac47$.
+
+	Interpréter cette valeur dans le contexte de l'exercice.
+\end{enumerate}
+
+\section*{Exercice 2 \hfill 5 points}
+
+Soit $f$ la fonction dérivable sur $\R$ définie par \quad
+$f(x) = (3x- 1)\e^{-x} +2$.
+
+On note $\mathcal{C}_f$ sa courbe représentative dans un repère orthonormé \Oij.
+
+
+\begin{enumerate}
+	\item Déterminer la limite de la fonction $f$ en $- \infty$.
+	\item Déterminer la limite de la fonction $f$ en $+ \infty$.
+
+	Interpréter graphiquement ce résultat.
+	\item On note $f'$ la fonction dérivée de $f$.
+	\begin{enumerate}
+		\item Vérifier que, pour tout nombre réel $x,\quad f'(x) = (4 - 3x)\e^{-x}$.
+		\item Étudier le signe de la dérivée et en déduire le tableau de variations de la fonction $f$ sur $\R$.
+	\end{enumerate}
+	\item \begin{enumerate}
+		\item Démontrer que l'équation $f(x) = 0$ admet une unique solution sur $\R$.
+
+		On notera $\alpha$ cette solution.
+
+		\item Donner une valeur approchée de $\alpha$ à $10^{-2}$  près.
+		\item En déduire le tableau de signes de la fonction $f$ sur $\R$.
+		\item Soit la fonction $F$ définie sur $\R$ par : $F(x) =(- 3x - 2)\e^{-x} + 2x$.
+
+		On admet que la fonction $F$ est une primitive de $f$.
+
+		Calculer, en unités d'aire, l'aire du domaine limité par la courbe $\mathcal{C}_f$, l'axe de
+		abscisses et les droites d'équation $x = 0$ et $x = 2$.
+	\end{enumerate}
+	\item  On admet que la droite d'équation $y = 4x + 1$ est la tangente à la courbe $\mathcal{C}_f$ au point d'abscisse 0.
+
+	Vérifier que, pour tout réel $x,\: (3x - 1)\e^{-x} + 2 \leqslant 4x + 1$.
+\end{enumerate}
+
+\section*{Exercice 3 \hfill 5 points}
+
+Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse.
+
+Chaque réponse doit être justifiée. Une réponse non justifiée ne rapporte aucun point.
+
+Les affirmations sont indépendantes.
+
+\medskip
+
+\begin{enumerate}
+	\item On considère l'équation différentielle \quad $(E)\quad y' - 2y = (x- 3)\e^x$,
+	\quad
+	où $y$ est une fonction de la variable $x$, définie et dérivable sur $\R$.
+
+	\textbf{Affirmation 1} :
+
+	La fonction $f$ définie sur $\R$ par : $f(x) = (x - 2)\e^x$ est solution de l'équation différentielle (E).
+
+	\item Soit $f$ la fonction définie sur $\R$, par \quad $f(x) = (2x + 1) \cos (x)$.
+
+	On intègre par parties $\displaystyle\int_0^{\pi} f(x)\:\text{d}x$.
+
+	\textbf{Affirmation 2} :
+	\[\displaystyle\int_0^{\pi} f(x)\:\text{d}x =  - 4\pi\]
+
+	\item On considère l'inéquation suivante sur $]7 ; +\infty[$ :
+	\[\ln \left(2x^2 - 6x - 56\right) \geqslant \ln(4x - 8)\]
+
+	\textbf{Affirmation 3} :
+
+	L'ensemble des solutions de cette inéquation est l'intervalle $[8 ; +\infty[$.
+
+	\item On considère la suite $(u_n)$ définie par $u_0 = 1$ et, pour tout entier naturel $n$,
+	\[u_{n+1} = \dfrac{ 3u_n}{5u_n + 3}\]
+
+	On admet que $u_n \ne 0$ pour tout entier naturel $n$.
+
+	On considère la suite $(v_n)$ définie pour tout entier naturel $n$ par \quad $v_n = \dfrac{2}{u_n}$.
+
+	\textbf{Affirmation 4} :
+
+	La suite $(v_n)$ est une suite arithmétique.
+	\item On lance \np{3600} fois un dé équilibré à six faces numérotées de 1 à 6.
+
+	\textbf{Affirmation 5} :
+
+	La probabilité que le nombre d'apparitions du 6 soit strictement compris entre $450$ et $750$ est minorée par $0,97$.
+\end{enumerate}
+
+\needspace{20\baselineskip}
+\section*{Exercice 4 \hfill 5 points}
+
+L'espace est muni d'un repère orthonormé \Oijk{} d'unité 1 cm.
+
+\subsection*{Partie A}
+
+On considère les points de l'espace R$(1 ; 0 ; 6)$, S$(1 ; 3 ; 2)$, T$(\np{3,5} ; 7 ; 5)$ et A$(\np{-2,5} ; 8 ; \np{4,5})$.
+
+\begin{enumerate}
+	\item Démontrer que les points R, S et T ne sont pas alignés.
+
+	\item \begin{enumerate}
+		\item Démontrer que le vecteur $\vect{n} \begin{pmatrix}
+			-10 \\ 4 \\ 3	\end{pmatrix}$ est un vecteur normal au plan (RST).
+
+		\item En déduire une équation cartésienne du plan (RST).
+	\end{enumerate}
+	\item \begin{enumerate}
+		\item Vérifier que la point A n'appartient pas au plan (RST).
+
+		\item On note $d_1$ la droite passant par le point A et orthogonale au plan (RST).
+
+		Déterminer une représentation paramétrique de la droite $d_1$.
+
+		\item Soit le point H projeté orthogonal de A sur (RST).
+
+		Vérifier que ses coordonnées sont $(\np{2,5} ; 6 ; 3)$.
+	\end{enumerate}
+
+	\item \begin{enumerate}
+		\item Démontrer que le triangle RST est rectangle en S.
+
+		\item Vérifier que le volume du tétraèdre ARST est égal à $\dfrac{625}{24}$ cm\up{3}.
+
+		On rappelle que le volume du tétraèdre est donné par la formule :
+		\[ V= \frac{1}{3} \times \text{aire de la base} \times \text{hauteur}\]
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie B}
+
+
+Soit M$(x ; y ; z)$ un point de la droite $d_2$ de représentation paramétrique :
+
+$$\begin{cases}x=\np{-4,5} +s \\
+	y=4-4s \\
+	z=\np{5,5}-2s \end{cases},\: s \in \R$$
+
+\begin{enumerate}
+	\item Démontrer que $\mathrm{AM}^2 = 21s^2 + 24s + 21$.
+
+	\item Déterminer les coordonnées du point M de la droite $d_2$ pour lesquelles la distance AM est minimale.
+\end{enumerate}
+%---------------------------------------------------------
+% Fin du document
+%---------------------------------------------------------
+\end{document}

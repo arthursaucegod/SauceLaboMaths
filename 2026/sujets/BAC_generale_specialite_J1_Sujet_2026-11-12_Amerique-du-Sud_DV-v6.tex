@@ -1,0 +1,501 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : Denis Vergès
+% relecture :
+% figures TikZ :
+% figures pstricks :
+% modifications :
+% Remerciements : Johann Dolivet
+% version 4 : 2026-11-14
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+	\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécéssite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Terminale, Série spécialité J1},
+    pdftitle = {Baccalauréat épreuve de spécialité (terminale)  -- Voie générale -- Session 2026},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\small\color{black},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  tabsize=4
+}
+  % usage (exemple)
+  %\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+	% Réglage entête, pied de page
+	\rhead{\textbf{A. P{}. M. E. P{}.}}
+	\lhead{\small Sujet J1}
+	\lfoot{\small{Amérique du Sud}}
+	\rfoot{\small{12 novembre 2026}}
+	\pagestyle{fancy}
+
+	\thispagestyle{empty}
+
+
+	\begin{center}
+		{\Large \textbf{
+				\decofourleft~ Baccalauréat épreuve de spécialité ~\decofourright\\[7pt]
+				Sujet 1\\[7pt]
+				Voie générale -- Amérique du Sud -- 12 novembre 2026 }}
+		\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+	\end{center}
+
+	\section*{Exercice 1 \hfill 5 points}
+
+	Le comité de surveillance d'un centre hospitalier enquête sur les infections susceptibles d'être contractées par un patient au cours d'un séjour dans leur établissement. Le service dans lequel se trouve le patient a une influence sur le risque d'infection.
+
+	Il a obtenu les résultats suivants :
+
+	\begin{itemize}
+		\item 69\,\% des patients hospitalisés étaient dans le service de médecine et 6,8\,\% d'entre eux ont été atteints d'une infection.
+		\item 26\,\% des patients hospitalisés étaient dans le service de chirurgie et 7,5\,\% d'entre eux ont été atteints d'une infection.
+		\item Le reste des patients hospitalisés était dans le service de réanimation. Parmi eux, 24\,\% ont été atteints d'une infection.
+	\end{itemize}
+
+	\medskip
+
+	\textbf{PARTIE A}
+
+	\medskip
+
+	On choisit au hasard un patient de ce centre hospitalier.
+
+	On définit les évènements suivants :
+
+	\begin{itemize}
+		\item $M$ : \og Le patient est hospitalisé dans le service de médecine \fg
+		\item $C$ : \og Le patient est hospitalisé dans le service de chirurgie \fg
+		\item $R$ : \og Le patient est hospitalisé dans le service de réanimation \fg
+		\item $I$ : \og Le patient est atteint par une infection \fg
+	\end{itemize}
+
+	On note $\overline{S}$ l'évènement contraire de l'évènement $S$.
+
+	\medskip
+
+	\begin{enumerate}
+		\item Recopier et compléter l'arbre pondéré ci-dessous modélisant la situation de l'énoncé.
+
+		\begin{center}
+			\pstree[treemode=R,levelsep=3.5cm, treesep=0.6cm]{\TR{}}
+			{\pstree{~\TR{~$M~$}\ncput*{\ldots}}
+				{\TR{~$I$} \ncput*{\ldots}
+				\TR{~$\overline{I}$} \ncput*{\ldots}
+				}
+				\pstree{\TR{~$C~$}\ncput*{\ldots}}
+				{\TR{~$I$}\ncput*{\ldots}
+				\TR{~$\overline{I}$} \ncput*{\ldots}
+				}
+				\pstree{\TR{~$R~$}\ncput*{\ldots}}
+				{\TR{~$I$}\ncput*{\ldots}
+				\TR{~$\overline{I}$}\ncput*{\ldots}
+				}
+			}
+		\end{center}
+		\item Montrer que la probabilité que le patient soit atteint d'une infection est égale à \np{0,07842}.
+		\item On interroge au hasard un patient de ce centre hospitalier parmi les personnes qui n'ont pas contracté une infection.
+
+		Déterminer la probabilité qu'il soit hospitalisé dans le service de réanimation. En donner une valeur arrondie au millième.
+	\end{enumerate}
+
+	\medskip
+
+	\textbf{PARTIE B}
+
+	\medskip
+
+	On suppose dans cette partie que la probabilité qu'un patient hospitalisé soit atteint par une infection est $p = 0,078$.
+
+	Soit $n$ un entier naturel non nul. On appelle $X_n$ la variable aléatoire qui, à chaque échantillon de $n$ patients hospitalisés, donne le nombre d'entre eux atteints par une infection.
+
+	Le nombre de patients est suffisamment important pour assimiler le choix d'un échantillon de $n$ patients à un tirage avec remise.
+
+	\medskip
+
+	\begin{enumerate}
+		\item Justifier que la variable aléatoire $X_n$, suit une loi binomiale dont on précisera les paramètres.
+		\item On note $p_n$ la probabilité que dans un échantillon de $n$ patients, il y ait au moins un patient atteint d'une infection.
+		\begin{enumerate}
+			\item Donner l'expression en fonction de $n$ de la probabilité $p_n$.
+			\item Déterminer, en justifiant, la plus petite valeur de l'entier naturel $n$ telle que la probabilité $P_n$ est supérieure ou égale à 0,99.
+		\end{enumerate}
+		\item On s'intéresse à la variable aléatoire $R_n$ égale à la proportion de patients atteints par une infection dans un échantillon de $n$ personnes, où $n$ désigne un entier naturel strictement positif.
+
+		On a donc $R_n = \dfrac{X_n}{n}$.
+
+		On note $E\left(R_n\right)$ l'espérance et $V\left(R_n\right)$ la variance de la variable aléatoire $R_n$.
+		\begin{enumerate}
+			\item Justifier que $E\left(R_n\right) = 0,078$.
+			\item Énoncer l'inégalité de Bienaymé-Tchebychev.
+			\item On admet que $V\left(R_n\right) = \dfrac{\np{0,071916}}{n}$.
+
+			Montrer que : $P\left(|R_n - 0,078|\right) \geqslant  0,1) \leqslant \dfrac{7,2}{n}$.
+			\item Un laboratoire effectue des prélèvements sur un échantillon de $500$ patients hospitalisés dans ce centre. 20\,\% de ces prélèvements indiquent la présence d'une infection.
+
+			En exploitant l'inégalité précédente, justifier que cette situation peut être considérée comme exceptionnelle.
+		\end{enumerate}
+	\end{enumerate}
+
+\newpage
+	\section*{Exercice 2 \hfill 5 points}
+
+	L'espace est rapporté à un repère orthonormal \Oijk.
+
+	On considère les points  :
+	\[\text{A}(3 ; - 2 ; 2), \quad\text{B}(6 ; 1 ; 5 )\quad\text{ et }\quad \text{C}(6 ; -2 ; - 1).\]
+
+	\textbf{PARTIE A :}
+
+	\medskip
+
+	\begin{enumerate}
+		\item Justifier que le triangle ABC est rectangle en A .
+		\item Soit $P$ le plan d'équation cartésienne $x + y + z - 3 = 0$.
+
+		Montrer que A est un point du plan $P$.
+
+		On admet que ce plan est orthogonal à la droite (AB).
+		\item Soit $P'$ le plan orthogonal à la droite (AC) et passant par A.
+
+		Donner une équation cartésienne de $P'$.
+		\item Soit $(\Delta)$ la droite d'intersection des deux plans $P$ et $P'$.
+
+		Justifier qu'une représentation paramétrique de cette droite est :
+
+		\[\left\{\begin{array}{l c r}
+			x&=&t + 1\\
+			y&=&-  2t + 2\\
+			z&=&t
+		\end{array}\right.\quad \text{avec}\:\: t \in \R\]
+
+	\end{enumerate}
+
+	\medskip
+
+	\textbf{PARTIE B :}
+
+	\medskip
+
+	Soit D le point de coordonnées $(0 ; 4 ; -1)$.
+
+	\medskip
+
+	\begin{enumerate}
+		\item Montrer que la droite (AD) est orthogonale au plan (ABC).
+		\item Calculer le volume de la pyramide ABCD.
+
+		On rappelle que le volume $V$ d'une pyramide est donné par $V = \dfrac13 \times \mathcal{B} \times h$ où $\mathcal{B}$ est l'aire d'une base et $h$ la longueur de la hauteur relative à cette base.
+		\item En calculant de deux manières différentes le produit scalaire $\vect{\text{DB}} \cdot \vect{\text{DC}}$
+
+		montrer que :
+		\[\widehat{\text{BDC}} = \dfrac{\pi}{4},\]
+		\item Justifier que l'aire du triangle BDC est égale à 27.
+		\item En déduire la distance du point A au plan (BCD).
+	\end{enumerate}
+
+\needspace{10\baselineskip}
+	\section*{Exercice 3 \hfill 4 points}
+
+	\emph{Cet exercice est un questionnaire à choix multiples. Pour chacune des questions suivantes, une seule des quatre réponses proposées est exacte. Une réponse fausse, une réponse multiple ou l'absence de réponse à une question ne rapporte ni n'enlève de point.\\
+		Pour répondre, indiquer sur la copie le numéro de la question et la lettre de la réponse choisie.\\
+		Aucune justification n'est demandée.}
+
+	\begin{enumerate}
+		\item On donne ci-dessous, dans un repère orthonormé du plan, la courbe représentative de la fonction dérivée $f'$ d'une fonction $f$ définie et dérivable sur l'intervalle $[-3 ; 4]$.
+
+\begin{center}
+\psset{unit=1cm, arrowsize=3pt 3,comma}
+\def\xmin{-5}   \def\xmax{5} \def\ymin{-5}   \def\ymax{5}
+\begin{pspicture*}(\xmin,\ymin)(\xmax,\ymax)
+\psgrid[unit=0.5cm, subgriddiv=1,  gridlabels=0,  gridcolor=lightgray](-10,-10)(10,10)
+\psaxes[labelFontSize=\footnotesize, ticksize=-2pt 2pt, showorigin=false]{->}(0,0)(-4.99,-4.99)(\xmax,\ymax)
+\psset{showpoints=false, linecolor=blue, linewidth=1.3pt}
+\psbezier(-3,0)(-2.5,1.5)(-2.25,3)(-2,3)
+\psbezier(-2,3)(-1.75,3)(-1.5,1.5)(-1,0)
+\psbezier(-1,0)(-0.5,-1.5)(-0.5,-4)(0,-4)
+\psbezier(0,-4)(0.5,-4)(1.5,-0.5)(2,0)
+\psbezier(2,0)(2.25,0.25)(2.75,3)(3,3)
+\psbezier(3,3)(3.25,3)(3.5,2)(4,1)
+\uput[d](4.75,0){$x$} \uput[l](0,4.75){$y$} 
+\uput[ur](3.5,2.5){\blue $\mathcal{C}_{f'}$} 
+\end{pspicture*}
+
+%%Figure Tikz
+%		\begin{tikzpicture}[> = stealth]
+%			\draw [color = gray!75, line width = 0.5pt, xstep=0.5, ystep = 0.5] (-4.4,-4.5) grid (5,6);
+%			\draw[->,line width=0.8pt] (-4.4,0) -- (5,0);
+%					\foreach \x in {-4,...,-1,1,2,...,4}
+%					\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below] {\footnotesize $\np{\x}$};
+%			\draw[->,line width=0.8pt] (0,-4.5) -- (0,6);
+%					\foreach \y in {-4,...,-1,1,2,...,5}
+%					\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left] {\footnotesize $\np{\y}$};
+%					\draw[color=black] (-2pt,-2pt) node[below left] {\footnotesize 0};
+%			\draw[line width=1.2pt,color=red,smooth]
+%			(-3,0) ..controls (-2.75,1.1) and (-2.75,1.1) ..
+%			(-2.5,2) ..controls (-2.25,2.9) and (-2.1,3) ..
+%			(-2,3) ..controls (-1.9,3) and (-1.75,2.9) ..
+%			(-1.5,2) ..controls (-1.25,1.1) and (-1.25,0.9) ..
+%			(-1,0) ..controls (-0.75,-0.9) and (-0.4,-4) ..
+%			(0,-4) ..controls (0.7,-4) and (1.6,-0.4) ..
+%			(2,0) ..controls (2.4,0.4) and (2.7,3) ..
+%			(3,3) ..controls (3.3,3) and (3.5,1.5) .. (4,1) node[pos=0.3, right]{$\mathcal{C}_{f'}$};
+%		\end{tikzpicture}
+%%Fin figure Tikz
+		\end{center}
+
+		Par lecture graphique, déterminer l'affirmation correcte pour la fonction $f$ :
+
+		\begin{enumerate}
+			\item La fonction $f$ est convexe sur l'intervalle $[-2 ; -1]$
+			\item La fonction $f$ est concave sur l'intervalle $[-1 ; 2]$
+			\item La fonction $f$ est concave sur l'intervalle $[-2 ; 0]$
+			\item La fonction $f$ admet exactement deux points d'inflexion sur l'intervalle $[-3 ; 4]$
+		\end{enumerate}
+
+
+		\item Une école de rugby compte 20 joueurs. Les matchs auxquels peut participer cette école se jouent à 10. Combien d'équipes différentes cette école peut-elle former ?
+
+		\begin{enumerate}
+			\item $\ds\binom{20}{10}$
+			\item $20^{10}$
+			\item $20\times 19 \times 18\times \ldots \times 11$
+			\item $10^{20}$
+		\end{enumerate}
+
+		\needspace{10\baselineskip}
+		\item On considère la suite $(u_n)$ définie par $u_0 = 1$ et $u_{n+1}=\dfrac{3}{2}u_n+3$.
+
+		La fonction Python suivante, dont la ligne 4 est incomplète, doit renvoyer la plus petite valeur de l'entier $n$ tel que $u_n \geqslant 100$.
+
+			\begin{lstlisting}[style=python,xleftmargin=6cm,xrightmargin=6cm]
+def suite() :
+	u = 1
+	n = 0
+	while .......... :
+		u = 1.5*u + 3
+		n = n+1
+	return n
+			\end{lstlisting}
+
+
+		La ligne 4 doit être complétée par :
+
+		\begin{enumerate}
+			\item \texttt{u <= 100}
+			\item \texttt{u >= 100}
+			\item \texttt{u < 100}
+			\item \texttt{n <= 100}
+		\end{enumerate}
+
+		\item La solution de l'équation différentielle $y' + 3y = \dfrac{9}{2}$ qui vérifie $f(1) = 0$ est la fonction $f$ définie sur $\R$ par :
+
+		\begin{enumerate}
+			\item $f(x) = \dfrac32$
+			\item $f(x) = \e^{-3x} + \dfrac{3}{2}$
+			\item $f(x) = \dfrac{3}{2}\e^{3(1-x)} - \dfrac{3}{2}$
+			\item $f(x) = -\dfrac{3}{2}\e^{3(1-x)} + \dfrac{3}{2}$
+		\end{enumerate}
+	\end{enumerate}
+
+
+	\section*{Exercice 4 \hfill 6 points}
+
+	On considère la fonction $f$ définie sur l'intervalle $]0 ; +\infty[$ par
+	\[f(x) = x (2- \ln(x)).\]
+
+	On admet que cette fonction est dérivable sur l'intervalle $]0 ; +\infty[$ et on note $f'$ sa fonction dérivée.
+
+	On note $\mathcal{C}_f$ la courbe représentative de la fonction $f$ sur l'intervalle  $]0 ; +\infty[$.
+
+	\begin{flushleft}
+		\textbf{PARTIE A : Étude de fonction}
+	\end{flushleft}
+
+	\begin{enumerate}
+		\item
+		\begin{enumerate}
+			\item Déterminer les limites de la fonction $f$ en 0 et en $+\infty$.
+			\item Montrer que, pour tout $x$ appartenant à l'intervalle $]0~; ~+\infty[$, on a: $f'(x) = 1 - \ln(x)$
+			\item Étudier le sens de variation de la fonction $f$ sur l'intervalle $]0 ; +\infty[$.
+		\end{enumerate}
+
+		\item Justifier que $f(x) \leqslant  0$ pour $x \in \left [\e^2 ; +\infty \right [$.
+
+		\item
+		\begin{enumerate}
+			\item Justifier que l'équation $f(x) = - 1$ admet une unique solution $\alpha$ sur l'intervalle $ \left[\e^2 ; \e^{3} \right]$.
+			\item Donner, à l'aide de la calculatrice, un encadrement de $\alpha$ au dixième.
+			\item Montrer que : $\ln(\alpha) = 2 + \dfrac{1}{\alpha}$.
+		\end{enumerate}
+	\end{enumerate}
+
+	\begin{flushleft}
+		\textbf{PARTIE B : Étude d'une suite}
+	\end{flushleft}
+
+	Le but de cette partie est d'étudier la convergence de la suite $(u_n)$ définie par :
+
+	$u_0 = 0,1$ et pour tout entier naturel $n$ , $u_{n+1} = f(u_n)$.
+
+	On admet que la fonction $f$ est strictement croissante sur l'intervalle $]0~;~\e]$.
+
+	\medskip
+
+	\begin{enumerate}
+		\item Démontrer par récurrence que pour tout entier naturel $n$:
+		\[0,1 \leqslant u_n \leqslant \e\]
+
+		\item On admet que la suite $(u_n)$ est croissante. En déduire qu'elle converge.
+		\item On admet que la limite $L$ de cette suite vérifie l'équation $f(x) = x$.
+
+		Déterminer la valeur $L$.
+	\end{enumerate}
+
+	\begin{flushleft}
+		\textbf{PARTIE C : Calcul d'aire}
+	\end{flushleft}
+
+	On admet que la fonction $f$ est négative ou nulle sur l'intervalle $\left[\e^2 ; \alpha\right]$ où $\alpha$ est la valeur définie en \textbf{Partie A. 3.}.
+
+	On note $\mathcal{A}$ l'aire délimitée par la courbe $\mathcal{C}_f$, l'axe des abscisses et les droites d'équation $x = \e^2$ et $x= \alpha$.
+
+	\begin{enumerate}
+		\item À l'aide d'une intégration par partie, montrer que
+		\[\ds\int_{\e^{2}}^{\alpha} x\,\ln(x) \d x = \dfrac{\alpha^2 \left (2\,\ln\alpha - 1\right )-3\e^{4}}{4}\]
+
+		\item
+		\begin{enumerate}
+			\item  Justifier que:
+			$\mathcal{A} = \ds\int_{\e^2}^{\alpha} x\,\ln(x) \d x - \ds\int_{\e^2}^{\alpha} 2x \d x$.
+			\item En utilisant le résultat de la question \textbf{3. c.} dans la Partie \textbf{A}, montrer que
+			\[\mathcal{A} = \dfrac{\alpha\left (2-\alpha\right )+\e^{4}}{4}\]
+
+		\end{enumerate}
+	\end{enumerate}
+\end{document}

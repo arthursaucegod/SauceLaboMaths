@@ -1,0 +1,505 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : Sébastien Dibos
+% relecture : Denis Vergès
+% figures TikZ :
+% figures pstricks :
+% modifications :
+% Remerciements :
+% version 0 : 2026-11-15
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécessite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Terminale, Série spécialité J2},
+    pdftitle = {Baccalauréat épreuve de spécialité (terminale)  -- Voie générale -- Session 2026},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  tabsize=4
+}
+  % usage (exemple)
+  %\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}} 
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%---------------------------------------------------------
+% Réglage entête, pied de page
+%---------------------------------------------------------
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Sujet J1}
+\lfoot{\small{Nouvelle--Calédonie}}
+\rfoot{\small{19 novembre 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+
+
+%---------------------------------------------------------
+% Titre
+%---------------------------------------------------------
+\begin{center}
+{\Large \textbf{\decofourleft~ Baccalauréat épreuve de spécialité (terminale) ~\decofourright\\[8pt]  J1 -- Nouvelle--Calédonie -- 19 novembre 2026 }}
+\end{center}
+
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+
+%---------------------------------------------------------
+% code LaTeX de l'épreuve
+%---------------------------------------------------------
+
+
+
+
+
+\needspace{10\baselineskip}
+% saut de page si moins de 10 lignes disponibles
+
+\section*{Exercice 1 \hfill 4 points}
+
+Dans l'espace muni d'un repère orthonormé, on considère les points
+\[\text{A}(-3~;~0~;~-1),\qquad \text{B}(2~;~2~;~0),\qquad \text{C}\left(-1~;~\dfrac{1}{2}~;~3\right)\quad\text{et}\quad \text{D}(-6~;~0~;~-1).\]
+On note I le milieu du segment $[AB]$.
+
+On note $\mathcal{P}$ le plan orthogonal à la droite (AB) passant par le point I.
+
+\begin{enumerate}
+\item
+    \begin{enumerate}
+        \item Montrer que le point I a pour coordonnées $\left(-\dfrac{1}{2}~;~1~;~-\dfrac{1}{2}\right)$.
+        \item Montrer que le plan $\mathcal{P}$ admet pour équation $5x + 2y+ z+ 1 = 0$.
+        \item Les points C et D appartiennent-ils au plan $\mathcal{P}$ ? Justifier.
+    \end{enumerate}
+\item
+    \begin{enumerate}
+        \item Donner une représentation paramétrique de la droite $\Delta$ passant par le point D et orthogonale au plan $\mathcal{P}$.
+        \item On note H le projeté orthogonal du point D sur le plan $\mathcal{P}$.
+
+Déterminer les coordonnées du point H.
+        \item Calculer la distance du point D au plan $\mathcal{P}$.
+    \end{enumerate}
+\item On admet qu'une représentation paramétrique de la droite $(CI)$ est
+
+\[\left\{\begin{array}{r c r}
+x &=& -1+t\\
+y &=& \dfrac{1}{2}+t\\
+z &=& 3-7t
+\end{array}\right.\qquad (t\in\R).\]
+
+On considère la droite $(d)$ dont une représentation paramétrique est
+\[\left\{\begin{array}{rcr}
+x &=& -1+5s\\
+y &=& 2-12s\\
+z &=& -s
+\end{array}\right.\qquad (s\in\R).\]
+
+Montrer que les droites $(d)$ et (CI) se coupent orthogonalement.
+\end{enumerate}
+
+\newpage
+
+\section*{Exercice 2 \hfill 6 points}
+
+\begin{center}
+\emph{Les trois parties peuvent être traitées de façon indépendante.}
+\end{center}
+
+Un village organise une fête.
+
+\medskip
+
+\textbf{Partie A}
+
+Les organisateurs de la fête recherchent $3$ personnes pour tenir la buvette.
+
+$15$ villageois se portent volontaires pour cette mission.
+
+\begin{enumerate}
+\item Combien existe-t-il de manières de choisir les $3$ personnes qui tiendront la buvette parmi les $15$ villageois volontaires ?
+\item Parmi les $15$ villageois volontaires, il y a $5$ hommes et $10$ femmes.
+
+Les organisateurs souhaitent à présent que parmi les $3$ personnes qui tiendront la buvette, il y ait $1$ homme et $2$ femmes.
+
+En respectant le souhait des organisateurs, combien existe-t-il de manières de choisir les $3$ personnes qui tiendront la buvette parmi les $15$ villageois volontaires ?
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+Les participants à la fête peuvent habiter le village ou non, consommer une boisson ou non.
+
+On dispose des informations suivantes :
+\begin{itemize}
+\item $20~\%$ des participants à la fête habitent le village. Parmi eux, les trois quarts ont consommé une boisson ;
+\item la moitié des participants ont consommé une boisson.
+\end{itemize}
+
+On choisit au hasard un participant à la fête et on note les événements suivants :
+
+\begin{description}
+\item[ ] $V$ : \og le participant habite le village \fg{} ;
+\item[ ] $B$ : \og le participant consomme une boisson \fg.
+\end{description}
+
+\begin{enumerate}
+\item L'arbre pondéré ci-dessous représente la situation.
+
+Recopier cet arbre et compléter les pointillés.
+
+\begin{center}
+{\psset{treemode=R, treesep=0.8cm, nodesep=2.5pt, levelsep=2.5cm, nrot=:U}
+\pstree{\Tp}{%
+    \pstree{\TR{$V$}\naput{$\dots$}}{%
+            \TR{$B$}\naput{$\dots$}
+            \TR{$\overline{B}$}\nbput{$\dots$}}
+     \pstree{\TR{$\overline{V}$}\nbput{$\dots$}}{%
+            \TR{$B$}
+            \TR{$\overline{B}$}}}}
+    \end{center}
+
+\item Déterminer la probabilité que le participant habite le village et consomme une boisson.
+\item On note $P_{\overline{V}}(B)$ la probabilité que le participant consomme une boisson sachant qu'il n'habite pas le village.
+
+Montrer que $P_{\overline{V}}(B)=\dfrac{7}{16}$.
+\end{enumerate}
+
+\newpage
+
+\textbf{Partie C}
+
+\begin{enumerate}
+\item \begin{minipage}[t]{0.78\linewidth}
+Le \emph{jeu de l'anneau} consiste à lancer $5$ fois un anneau en direction d'un piquet. À chaque fois que l'anneau tombe sur le piquet, on dit que le lancer est \emph{réussi}.
+
+\smallskip
+
+On suppose que la probabilité qu'un lancer donné soit réussi est égale à $0,2$ et que les lancers sont indépendants les uns des autres.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\linewidth}
+\vspace{-2pt}
+\centering
+% Petit dessin du jeu de l'anneau
+\psset{unit=0.55cm}
+\begin{pspicture}(-1.5,-0.4)(1.5,3.1)
+\psellipse[fillstyle=solid,fillcolor=gray!60](0,0)(1.4,0.35)
+\psframe[linestyle=none,fillstyle=solid,fillcolor=gray!80](-0.12,0)(0.12,3)
+\psset{linewidth=1.2pt,linecolor=gray}
+\psellipse(0,0.35)(1,0.25)
+\psellipse(0,1.6)(1.1,0.25)
+\rput{15}(0,2.4){\psellipse(0,0)(1.1,0.22)}
+\end{pspicture}
+\end{minipage}
+
+\smallskip
+
+On note $N$ la variable aléatoire qui compte le nombre de lancers réussis.
+
+\begin{enumerate}
+\item Donner la loi suivie par la variable aléatoire $N$ et donner ses paramètres.
+\item Déterminer la probabilité $P(N = 3)$ en écrivant la formule qui permet d'obtenir le résultat.
+\item Lorsque le lancer est réussi, le joueur marque $10$ points, lorsqu'il est manqué, le joueur ne marque aucun point.
+
+On note $X$ la variable aléatoire qui compte le nombre de points marqués par le joueur sur l'ensemble des $5$ lancers.
+
+Montrer que l'espérance et la variance de la variable aléatoire $X$ sont $E(X)=10$ et $V(X)=80$.
+\end{enumerate}
+\item \begin{minipage}[t]{0.78\linewidth}
+Le \emph{jeu des quatre dés} consiste à lancer quatre dés équilibrés à six faces numérotées de $1$ à $6$. Le nombre de points marqués par le joueur est égal à la somme des chiffres affichés par les dés. Ainsi, si tous les dés affichent la face \og 4 \fg, le joueur marque $16$ points.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\linewidth}
+\vspace{-2pt}
+\centering
+% Petit dessin de quatre dés
+\psset{unit=0.42cm}
+\begin{pspicture}(0,0)(2.5,2.5)
+\multido{\rx=0.0+1.4}{2}{%
+\multido{\ry=0.0+1.4}{2}{%
+\psframe[framearc=0.25,fillstyle=solid,fillcolor=gray!15](\rx,\ry)(! \rx\space 1.1 add \ry\space 1.1 add)}}
+% dé 1 (haut gauche) : 3
+\qdisk(0.25,2.25){1.6pt}\qdisk(0.55,1.95){1.6pt}\qdisk(0.85,1.65){1.6pt}
+% dé 2 (haut droit) : 5
+\qdisk(1.65,2.25){1.6pt}\qdisk(2.25,2.25){1.6pt}\qdisk(1.95,1.95){1.6pt}
+\qdisk(1.65,1.65){1.6pt}\qdisk(2.25,1.65){1.6pt}
+% dé 3 (bas gauche) : 6
+\qdisk(0.3,0.25){1.6pt}\qdisk(0.3,0.55){1.6pt}\qdisk(0.3,0.85){1.6pt}
+\qdisk(0.8,0.25){1.6pt}\qdisk(0.8,0.55){1.6pt}\qdisk(0.8,0.85){1.6pt}
+% dé 4 (bas droit) : 4
+\qdisk(1.65,0.25){1.6pt}\qdisk(2.25,0.25){1.6pt}
+\qdisk(1.65,0.85){1.6pt}\qdisk(2.25,0.85){1.6pt}
+\end{pspicture}
+\end{minipage}
+
+\smallskip
+
+On note $Y$ la variable aléatoire qui compte le nombre de points marqués par le joueur pour ce jeu.
+
+Déterminer la probabilité $P(Y = 24)$.
+
+\item On admet que l'espérance et la variance de la variable aléatoire $Y$ sont
+
+\[E(Y) = 14\quad \text{et} \quad V(Y) = \dfrac{35}{3}.\]
+
+Un joueur joue successivement au \textit{jeu de l'anneau} puis au \textit{jeu des quatre dés}. Si, sur l'ensemble des deux jeux, le joueur marque au moins $44$ points, il gagne une peluche.
+
+En appliquant l'inégalité de Bienaymé-Tchebychev, démontrer que la probabilité que le joueur gagne une peluche est inférieure ou égale à $0,25$.
+\end{enumerate}
+
+\newpage
+
+\section{Exercice 3 \hfill 4 points}
+
+\emph{Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse. Justifier chaque réponse. Une réponse non justifiée ne rapporte aucun point.}
+
+\begin{center}
+Les quatre questions sont indépendantes.
+\end{center}
+
+\begin{enumerate}
+\item On considère l'équation différentielle
+\[(E)\qquad y'-y=0.\]
+On note $f$ la fonction solution de l'équation différentielle $(E)$ telle que $f(1)=1$.
+
+\medskip
+
+\textbf{Affirmation :} $f(0)=\e^{-1}$.
+
+\vspace{1.2cm}
+
+\item On considère la suite $(S_n)$ définie pour tout entier naturel $n$ non nul par
+
+\[S_n=\dfrac{1}{2}+\left(\dfrac{1}{2}\right)^2+\left(\dfrac{1}{2}\right)^3+\cdots+\left(\dfrac{1}{2}\right)^n.\]
+
+\textbf{Affirmation :} La suite $(S_n)$ diverge.
+
+\vspace{1.2cm}
+
+\item On considère la suite $(u_n)$ définie pour tout entier naturel $n$, par
+\[u_n=\dfrac{n+\cos n}{n+1}.\]
+
+\textbf{Affirmation :} La suite $(u_n)$ converge vers $1$.
+
+\vspace{1.2cm}
+
+\item On considère la suite $(v_n)$ définie par $v_0=6$ et, pour tout entier naturel $n$, par
+\[v_{n+1}=4v_n-6.\]
+
+\textbf{Affirmation :} Pour tout entier naturel $n$, on a $v_n = 2 + 4^{n+1}$.
+\end{enumerate}
+
+\newpage
+
+\section{Exercice 4 \hfill 6 points}
+
+On considère la fonction $f$ définie sur l'intervalle $]0~;~+\infty[$ par
+
+\[f(x) = 1+\dfrac{\ln(x)}{x}.\]
+
+On admet que la fonction $f$ est deux fois dérivable sur l'intervalle $]0~;~+\infty[$.
+
+On note $f'$ sa fonction dérivée et $f''$ sa fonction dérivée seconde.
+
+On note $\mathcal{C}_f$ la courbe de la fonction $f$ dans un repère orthonormé.
+
+\medskip
+
+\textbf{Partie A}
+
+\begin{enumerate}
+\item
+	\begin{enumerate}
+		\item Calculer la valeur exacte de $f(1)$ et de $f(\e)$.
+		\item Déterminer la limite de la fonction $f$ en $0$.
+		\item Justifier que la courbe $\mathcal{C}_f$ admet une asymptote horizontale dont on donnera une équation.
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item Montrer que, pour tout réel $x$ de l'intervalle $]0~;~+\infty[$, on a
+
+		\[f'(x)=\dfrac{1-\ln(x)}{x^2}.\]
+		
+		\item Dresser le tableau de variations de la fonction $f$ sur l'intervalle $]0~;~+\infty[$.
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item Montrer que, pour tout réel $x$ de l'intervalle $]0~;~+\infty[$ on a
+
+\[f''(x)=\dfrac{2\ln(x)-3}{x^3}.\]
+
+En déduire que, sur l'intervalle ]0~;~2], la fonction $f$ est concave.
+		\item On note $T$ la tangente à la courbe $\mathcal{C}_f$ au point d'abscisse $1$.
+
+Montrer qu'une équation de la tangente $T$ est $y = x$.
+		\item En déduire que, pour tout réel $x$ de l'intervalle ]0~;~2], on a $f(x)\leqslant x$.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\begin{minipage}[t]{0.5\linewidth}
+On note $\mathcal{A}$ l'aire, en unités d'aire, de la surface située entre la droite $\Delta$ d'équation $y = x$, la courbe $\mathcal{C}_f$, et les droites d'équation $x = 1$ et $x = 2$.
+
+\smallskip
+
+La figure ci-contre représente la situation.
+
+\begin{enumerate}
+\item On considère l'intégrale
+\[I= \displaystyle\int_1^2 \dfrac{\ln(x)}{x}\:\text{d}x.\]
+Montrer que $I=\dfrac{1}{2}\big(\ln(2)\big)^2$.
+\item En déduire la valeur exacte de l'aire $\mathcal{A}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}
+\centering
+\psset{unit=2cm,algebraic=true,labelFontSize=\scriptstyle,arrowsize=2pt 3}
+\begin{pspicture*}(-0.3,-0.35)(3.3,2.9)
+\psset{linewidth=0.3pt,linecolor=gray!60}
+\psline(1,0)(1,2.7)\psline(2,0)(2,2.7)\psline(3,0)(3,2.7)
+\psline(0,1)(3,1)\psline(0,2)(3,2)
+\psset{linewidth=0.8pt,linecolor=black}
+\pscustom[linestyle=none,fillstyle=hlines,hatchangle=45,hatchsep=2.5pt,hatchwidth=0.4pt]{%
+  \psplot{1}{2}{1+ln(x)/x}
+  \psline(2,2)(1,1)
+   \closepath}
+\psline(1,0)(1,1)
+\psline(2,1.34657)(2,2)
+\psaxes[showorigin=false,ticksize=-2pt 2pt]{->}(0,0)(0,0)(3.2,2.8)
+\uput[225](0,0){$\scriptstyle 0$}
+\psline[linewidth=1.2pt](0,0)(2.7,2.7)
+\uput[180](2.376,2.376){$\Delta$}
+\psplot[linewidth=1.2pt,plotpoints=200]{0.62}{3.1}{1+ln(x)/x}
+\uput[90](2.8,1.3677){$\mathcal{C}_f$}
+\rput(1.74,1.5){$\mathcal{A}$}
+\end{pspicture*}
+\end{minipage}
+\end{document}

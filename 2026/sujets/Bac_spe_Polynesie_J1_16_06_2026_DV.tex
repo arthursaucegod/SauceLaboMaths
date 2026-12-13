@@ -1,0 +1,395 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{xspace}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Merci 
+%Tapuscrit : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz}
+%\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+%\usepackage{tkz-tab}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.3cm, right=3.3cm, top=2cm, bottom=3cm]{geometry}
+\headheight5 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage{fancyvrb}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Polynésie Sujet 1 16 juin 2026},
+allbordercolors = white,
+pdfstartview=FitH}
+\renewcommand{\e}{\text{e}}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\renewcommand\arraystretch{1.}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Polynésie}}
+\rfoot{\small{16 juin 2026}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Polynésie 16 juin 2026~\decofourright\\[7pt] Jour 1\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\section*{Exercice 1 \hfill 5 points}
+
+\medskip
+
+Une école de surf travaille avec des planches en mousse pour les cours débutants, et d'autres en résine pour les cours de perfectionnement. Les planches en mousse représentent 80~\% du stock de l'école.
+
+La gérante observe qu'après chaque saison,
+\begin{itemize}[noitemsep]
+\item 75\,\% des planches en mousse sont en bon état et réutilisables la saison suivante. Les autres sont recyclées (et donc non réutilisables)~;
+\item 60\,\% des planches en résine sont en bon état, les autres sont soit consolidées, soit recyclées.
+\end{itemize}
+
+Après une saison, on choisit une planche au hasard et on s'intéresse aux évènements suivants~:
+\begin{itemize}[noitemsep]
+\item $M$ : \og La planche est en mousse \fg~;
+\item $B$ : \og La planche est en bon état \fg~;
+\item $R$ : \og La planche sera recyclée \fg~;
+\item $C$ : \og La planche sera consolidée \fg.
+\end{itemize}
+
+\subsection*{Partie A}
+
+\begin{enumerate}
+\item Recopier et compléter sur la copie l'arbre pondéré ci-dessous avec les données de l'énoncé.
+
+Il sera complété au fur et à mesure de l'exercice.
+
+\begin{center}
+%Début Tikz
+%\begin{tikzpicture}[
+%  level distance=2.8cm,
+%  level 1/.style={sibling distance=4.5cm},
+%  level 2/.style={sibling distance=1.6cm},
+%  edge from parent/.style={draw,-},
+%  every node/.style={font=\small}
+%]
+%\node (root) {}
+%  child {node (M) {$M$}
+%    child {node (MB) {$B$} edge from parent node[above] {}}
+%    child {node (MR) {$R$} edge from parent node[below] {}}
+%  }
+%  child {node (Mb) {$\overline{M}$}
+%    child {node (MbB) {$B$} edge from parent node[above] {}}
+%    child {node (MbR) {$R$} edge from parent node[midway] {}}
+%    child {node (MbC) {$C$} edge from parent node[below] {}}
+%  };
+%\end{tikzpicture}
+%Fin Tikz
+%Début PSTricks
+\pstree[levelsep=2.5,treesep=.7,treemode=R,nodesep=3pt]{\TR{}}
+{
+\pstree{\TR{$M$}}
+	{
+	\TR{$B$}%\taput{\ldots}
+	\TR{$R$}%\tbput{\ldots}
+	}
+	\pstree{\TR{$\overline{M}$}}
+	{
+	\TR{$B$}%\taput{\ldots}
+	\TR{$R$}%\tbput{\ldots}
+	\TR{$C$}%\tbput{\ldots}
+	}
+}
+%Fin  PSTricks
+\end{center}
+
+\item On sait que $P\left(\overline{M} \cap R\right) = 0,05$.
+\begin{enumerate}[label=\textbf{\alph*.}]
+\item Interpréter cette égalité dans le contexte de l'exercice.
+\item On a choisi une planche en résine. Démontrer que la probabilité que cette planche soit consolidée pour la saison suivante est $0,15$.
+\end{enumerate}
+\item La gérante affirme qu'après une saison, au moins $\dfrac{3}{4}$ des planches sont en bon état. A-t-elle raison~?
+\end{enumerate}
+
+\bigskip
+
+\subsection*{Partie B}
+
+La gérante du club de surf envisage de proposer à certains clients une remise pour la saison suivante.
+
+Pour cela, elle imagine le jeu suivant qui sera proposé à chaque client~:
+
+Une urne contient 5 boules noires et un nombre $n$ de boules rouges.
+
+Les boules sont indiscernables au toucher.
+
+Le client tire simultanément deux boules dans l'urne.
+
+Si les deux boules sont de même couleur, le client gagne une remise, sinon, il perd le jeu et n'obtient pas de remise.
+
+\begin{enumerate}
+\item Justifier que la probabilité $p$ de gagner une remise est~:
+\[
+p = \dfrac{\dbinom{5}{2} + \dbinom{n}{2}}{\dbinom{n+5}{2}}.
+\]
+\item En déduire que la probabilité $p$ peut s'écrire~:
+\[
+p = \dfrac{20 + n(n-1)}{(n+5)(n+4)}.
+\]
+\item La gérante souhaite s'assurer que la probabilité de gagner est inférieure à $\dfrac{1}{2}$.
+
+Déterminer pour cela l'ensemble des valeurs possibles du nombre $n$ de boules rouges qu'elle peut mettre dans l'urne.
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 2 \hfill 5 points}
+
+Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse.
+
+Chaque réponse doit être justifiée. Une réponse non justifiée ne rapporte aucun point.
+
+Dans cet exercice, les questions sont indépendantes les unes des autres.
+
+\begin{enumerate}
+\item Soit $f$ la fonction définie sur $\R$ par $f(x) = (x + 1)\e^{-x}$.
+
+\textbf{Affirmation 1~:} La limite de la fonction $f$ en $+\infty$ est $+\infty$.
+
+\item On considère la fonction $g$ définie sur $\R$ par $g(x) = x\e^x$.
+
+\textbf{Affirmation 2~:} La fonction $g$ est convexe sur l'intervalle $[-2~;~+\infty[$.
+
+\item \textbf{Affirmation 3~:} Une intégration par parties permet d'obtenir~:
+
+\[\displaystyle\int_{0}^{\pi} x\sin x\,\text{d}x = -\pi.\]
+
+\item On considère l'équation différentielle $(E)$ : $y' = 2y - 5$ et la fonction $h$ définie sur $\R$ par $h(x) = -\dfrac{3}{2}\e^{2x} + \dfrac{5}{2}$.
+
+\textbf{Affirmation 4~:} La fonction $h$ est la solution de $(E)$ qui vaut $1$ en $0$.
+
+\item On considère la fonction \texttt{mystere} définie ci-dessous en Python~:
+
+\begin{center}
+%Début Tikz
+%\begin{tikzpicture}
+%\node[draw, align=left, inner sep=8pt] {
+%\texttt{def mystere(n):}\\
+%\texttt{\quad f = 1}\\
+%\texttt{\quad for k in range(1, n+1):}\\
+%\texttt{\qquad f = f * k}\\
+%\texttt{\quad return f}
+%};
+%\end{tikzpicture}
+%Fin Tikz
+%Début PSTricks
+\begin{tabular}{|l|}\hline
+\texttt{def mystere(n):}\\
+\quad \texttt{ f = 1}\\
+\quad \texttt{ for k in range(1, n+1):}\\
+\quad \quad \texttt{f = f * k}\\
+\quad  \texttt{return f}\\ \hline
+\end{tabular}
+%Fin PSTricks
+\end{center}
+
+\textbf{Affirmation 5~:} Le nombre renvoyé lors de l'exécution de \texttt{mystere(5)} est $120$.
+\end{enumerate}
+
+%\newpage
+
+\section*{Exercice 3 \hfill 5 points}
+
+On considère la fonction $f$ définie sur $[0~;~+\infty[$ par~:
+
+\[f(x) = \ln(3x^2 + 1)\]
+
+On admet que la fonction $f$ est croissante sur $[0~;+\infty[$.
+
+\subsection*{Partie A}
+
+On considère la suite $(u_n)$ définie par~:
+
+\[u_0 = 2 \quad \text{et pour tout entier } n \geqslant 0,\quad u_{n+1} = \ln \left(3u_n^2 + 1\right).\]
+
+\begin{enumerate}
+\item Calculer $u_1$.
+\item La suite $(u_n)$ est représentée ci-dessous. Émettre des conjectures sur le sens de variation et la convergence de la suite $(u_n)$.
+
+\begin{center}
+%\begin{tikzpicture}
+%\begin{axis}[
+%  width=11cm, height=7cm,
+%  axis lines=middle,
+%  xmin=-0.5, xmax=13.5,
+%  ymin=-0.3, ymax=4.3,
+%  xtick={0,2,4,6,8,10,12},
+%  ytick={1,2,3,4},
+%  xlabel={$n$},
+%  ylabel={$u_n$},
+%  ticklabel style={font=\small},
+%  axis line style={-stealth},
+%  clip=false
+%]
+%\addplot[only marks, mark=*, mark size=1.6pt] coordinates {
+%(0,2) (1,2.565) (2,3.040) (3,3.336) (4,3.508) (5,3.604)
+%(6,3.658) (7,3.687) (8,3.704) (9,3.713) (10,3.718) (11,3.721)
+%(12,3.722) (13,3.723)
+%};
+%\end{axis}
+%\end{tikzpicture}
+%Fin Tikz
+%Début PSTricks
+\psset{xunit=0.8cm,yunit=1.6cm,arrowsize=2pt 3}
+\begin{pspicture*}(-0.7,-0.4)(13,4.5)
+\psgrid[gridlabels=0pt,subgriddiv=1,gridwidth=0.15pt]
+\psaxes[linewidth=1.25pt,Dx=2]{->}(0,0)(0,0)(13,4.5)
+\psdots(0,2)(1,2.565)(2,3.032)(3,3.353)(4,3.547)(5,3.657)(6,3.717)
+(7,3.748)(8,3.765)(9,3.773)(10,3.778)(11,3.780)(12,3.781)(13,3.782)
+\uput[u](12.8,0){$n$}\uput[r](0,4.4){$u_n$}
+\end{pspicture*}
+
+%Fin PSTricks
+\end{center}
+
+\item Démontrer par récurrence que pour tout entier naturel $n$~:
+
+\[2 \leqslant u_n \leqslant u_{n+1} \leqslant 4.\]
+
+\item En déduire que la suite $(u_n)$ est convergente.
+\end{enumerate}
+
+\subsection*{Partie B}
+
+On note $\ell$ la limite de la suite $(u_n)$.
+
+Le but de cette partie est de trouver une valeur approchée de la limite $\ell$.
+
+On considère la fonction $g$ définie et dérivable sur $[0~;~+\infty[$ par~:
+
+\[g(x) = \ln(3x^2+1) - x.\]
+
+\begin{enumerate}
+\item On note $g'$ la fonction dérivée de la fonction $g$.
+
+Démontrer que pour tout réel $x \in [0~;~+\infty[$,
+
+\[g'(x) = \dfrac{-3x^2 + 6x - 1}{3x^2 + 1}.\]
+
+\item Démontrer que la fonction $g$ est strictement décroissante sur $[2~;~4]$.
+\item Démontrer que l'équation $g(x) = 0$ admet une unique solution $\alpha$ sur $[2~;~4]$ et en donner une valeur approchée à $10^{-2}$ près.
+\item Justifier que $\ell = \alpha$.
+\end{enumerate}
+
+\bigskip
+
+
+\section*{Exercice 4 \hfill 5 points)}
+
+L'espace est muni d'un repère orthonormé \Oij.
+
+On considère les points A$(1~;2~;~-1)$, B$(0~;3~;~2)$, C$(-2~;4~;~0)$ et D$(8~;2~;~-11)$.
+
+\begin{enumerate}
+\item
+\begin{enumerate}[label=\textbf{\alph*.}]
+\item Démontrer que les points A, B et C définissent un plan.
+\item Démontrer que le vecteur $\vect{n}\begin{pmatrix}5\\8\\-1\end{pmatrix}$ est un vecteur normal au plan (ABC).
+\item En déduire qu'une équation cartésienne du plan (ABC) est $5x+ 8y - z - 22 = 0$.
+\item Vérifier que le point D n'appartient pas au plan $(ABC)$.
+\end{enumerate}
+
+\item
+	\begin{enumerate}[label=\textbf{\alph*.}]
+		\item On considère la droite $\Delta$, orthogonale au plan (ABC) et passant par D.
+
+Justifier qu'une représentation paramétrique de la droite $\Delta$ est~:
+\[
+\begin{cases}
+x = \phantom{-}8+ 5t\\
+y = \phantom{-}2+ 8t\\
+z = -11- t
+\end{cases}, \quad \text{avec } t \in \R.
+\]
+		\item On appelle E le point d'intersection de la droite $\Delta$ et du plan (ABC).
+
+Démontrer que le point E a pour coordonnées $\left(\dfrac{11}{2}~;~-2~;~-\dfrac{21}{2}\right)$.
+		\item En déduire la valeur exacte de la longueur DE, distance du point D au plan (ABC).
+	\end{enumerate}
+\item On note H le point de coordonnées $\left(-\dfrac{2}{3}~;\dfrac{10}{3}~;\dfrac{4}{3}\right)$.
+
+On admet qu'une représentation paramétrique de la droite (BC) est~:
+
+\[
+\begin{cases}
+x = \phantom{3}-2k\\
+y = 3+k\\
+z = 2-2k
+\end{cases}, \quad \text{avec } k \in \R.
+\]
+
+Avec un logiciel de calcul formel, on obtient les résultats suivants~:
+
+\begin{center}
+\begin{tabular}{|p{8.5cm}|}\hline
+\textbf{Entrée 1~:} $(-2/3-1)*(-2)+(10/3-2)*1+(4/3-(-1))*(-2)$\\
+\textbf{Sortie 1~:} $\rightarrow 0$\\
+\hline
+\textbf{Entrée 2~:} RésoudreSystème$(-2k=-2/3,\ 3+k=10/3,\ 2-2k=4/3)$\\
+\textbf{Sortie 2~:} $\rightarrow k = 1/3$\\
+\hline
+\textbf{Entrée 3~:} RacineCarrée$\big((-2/3-1)^2+(10/3-2)^2+(4/3+1)^2\big)$\\
+\textbf{Sortie 3~:} $\rightarrow$ RacineCarrée$(10)$\\
+\hline
+\textbf{Entrée 4~:} RacineCarrée$\big((-2-0)^2+(4-3)^2+(0-2)^2\big)$\\
+\textbf{Sortie 4~:} $\rightarrow 3$\\
+\hline
+\end{tabular}
+\end{center}
+
+	\begin{enumerate}[label=\textbf{\alph*.}]
+		\item En utilisant les deux premiers résultats obtenus avec la feuille de calculs ci-dessus, justifier que le point H est le projeté orthogonal du point A sur la droite (BC).
+		\item En exploitant les autres résultats obtenus avec la feuille de calculs ci-dessus, déterminer le volume du tétraèdre ABCD.
+
+On rappelle que le volume $\mathcal{V}$ d'un tétraèdre est donné par $\mathcal{V} = \dfrac{1}{3}\times\mathcal{B}\times h$, où $\mathcal{B}$ est l'aire d'une base du tétraèdre et $h$ la hauteur relative à cette base.
+	\end{enumerate}
+\end{enumerate}
+\end{document}

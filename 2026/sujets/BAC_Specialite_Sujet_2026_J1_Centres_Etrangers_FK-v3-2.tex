@@ -1,0 +1,425 @@
+\documentclass[10pt,a4paper,french]{article}
+
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+%\usepackage{fontspec}%%% Pour Xelatex
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+%%% chargement des packages utiles
+\usepackage{amsmath,amssymb}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{tabularray}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage[pstricks]{tablvar}
+\usepackage{esvect}
+\usepackage{babel}
+\usepackage[capsit]{frenchmath}
+\usepackage[np]{numprint}
+\usepackage{fancyhdr}
+\usepackage{fancyvrb}
+\usepackage{makeidx}
+\makeindex
+\usepackage{scratch3}
+
+%%% Auteurs
+%Merci à Emmanuel Magagnin pour la fourniture du sujet
+%Tapuscrit : François Kriegk
+%Relecture : François Hache et Arnaud Gazagnes
+%%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+%%% charge pst-plot, pst-node, pst-3d, pst-math et multido
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+%%% Définitions ou redéfinitions
+\newcommand{\euro}{\eurologo{}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vectt{\imath},~\vectt{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vectt{\imath},~\vectt{\jmath},~\vectt{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vectt{u},~\vectt{v}\right)$}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\e}{\mathrm{\,e\,}}%     le e de l'exponentielle
+%%% Taille de la zone d'écriture
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=3cm]{geometry}
+%%% Formatage du pdf
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {Terminale générale, spécialité},
+	pdftitle = {Baccalauréat -- Session 2026 -- Spécialité Mathématiques},
+	allbordercolors = white,
+	pdfstartview=FitH}
+%%% Redéfinitions
+\renewcommand{\d}{\mathrm{\,d}}%     le d de différentiation
+\renewcommand{\i}{\mathrm{\,i\,}}%   le i des complexes
+\providecommand{\up}{\textsuperscript}
+
+
+
+\begin{document}
+
+\setlength\parindent{0mm}
+
+%%% En-tête et pied de page
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Centres étrangers}}
+\rfoot{\small{10 juin 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{%
+	\decofourleft~Baccalauréat Centres Étrangers -- 10 juin 2026~\decofourright\\[7pt]%
+	Sujet 1\\[7pt]%
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+	ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\section*{\textsc{Exercice 1}  \hfill 5 points}
+La fédération internationale d'escrime établit des normes de fabrication sur les lames des armes des tireurs afin de garantir au maximum leur sécurité.
+
+
+Pour tester la conformité de l'acier employé, la lame est pliée puis redressée toutes les secondes jusqu'à la rupture.
+
+La lame est conforme si la rupture intervient après plus de cinq heures de test.
+
+\medskip
+
+Un équipementier d'escrime se fournit auprès de trois fabricants de lames.
+
+Son stock est composé de 60~\% de lames du fournisseur A, de 12~\% de lames du fournisseur B, le reste venant du fournisseur C.
+
+\medskip
+
+Une étude qualité a montré que :
+\begin{itemize}[label={\textbullet~}]
+	\item 90~\% des lames du fournisseur A étaient conformes;
+	\item 95~\% des lames du fournisseur B étaient conformes;
+	\item 85~\% des lames du fournisseur C étaient conformes.
+\end{itemize}
+
+\subsection*{Partie A}
+Un contrôle est déclenché sur une des lames vendues par l'équipementier.
+
+\medskip
+
+On considère les évènements suivants :
+\begin{itemize}[label={\textbullet~}]
+	\item $A$ : \og La lame testée provient du fournisseur A \fg{};
+	\item $B$ : \og La lame testée provient du fournisseur B \fg{};
+	\item $C$ : \og La lame testée provient du fournisseur C \fg{};
+	\item $T$: \og La lame testée est conforme \fg{}.
+\end{itemize}
+
+On note $\overline{T}$ l'évènement contraire de $T$.
+
+\begin{enumerate}
+	\item Recopier et compléter l'arbre de probabilité ci-dessous représentant la situation.
+
+	\begin{center}
+		%:-+-+-+- Engendré par : http://math.et.info.free.fr/TikZ/Arbre/
+		\begin{tikzpicture}[xscale=1,yscale=1]
+			% Styles (MODIFIABLES)
+			\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{etiquette}=[midway,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+			% Dimensions (MODIFIABLES)
+			\def\DistanceInterNiveaux{3}
+			\def\DistanceInterFeuilles{1}
+			% Dimensions calculées (NON MODIFIABLES)
+			\def\NiveauA{(0)*\DistanceInterNiveaux}
+			\def\NiveauB{(1)*\DistanceInterNiveaux}
+			\def\NiveauC{(2)*\DistanceInterNiveaux}
+			\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+			% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+			\node[noeud] (R) at ({\NiveauA},{(2.5)*\InterFeuilles}) {$$};
+			\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$A$};
+			\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$T$};
+			\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{T}$};
+			\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$B$};
+			\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$T$};
+			\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{T}$};
+			\node[noeud] (Rc) at ({\NiveauB},{(4.5)*\InterFeuilles}) {$C$};
+			\node[feuille] (Rca) at ({\NiveauC},{(4)*\InterFeuilles}) {$T$};
+			\node[feuille] (Rcb) at ({\NiveauC},{(5)*\InterFeuilles}) {$\overline{T}$};
+			% Arcs (MODIFIABLES : Styles)
+			\draw (R.east)--(Ra.west) node[etiquette] {$\dots$};
+			\draw (Ra.east)--(Raa.west) node[etiquette] {$\dots$};
+			\draw (Ra.east)--(Rab.west) node[etiquette] {$\dots$};
+			\draw (R.east)--(Rb.west) node[etiquette] {$\dots$};
+			\draw (Rb.east)--(Rba.west) node[etiquette] {$\dots$};
+			\draw (Rb.east)--(Rbb.west) node[etiquette] {$\dots$};
+			\draw (R.east)--(Rc.west) node[etiquette] {$\dots$};
+			\draw (Rc.east)--(Rca.west) node[etiquette] {$\dots$};
+			\draw (Rc.east)--(Rcb.west) node[etiquette] {$\dots$};
+		\end{tikzpicture}
+	\end{center}
+
+	\item Déterminer $P\big(A \cap \overline{T}\,\big)$ et interpréter ce résultat dans le contexte de l'exercice.
+
+	\item Démontrer que la probabilité que la lame testée soit conforme est de 0,892.
+
+	\item Sachant que la lame testée n'est pas conforme, déterminer la probabilité qu'elle provienne du fournisseur B. \emph{On donnera la valeur arrondie au millième.}
+\end{enumerate}
+
+\subsection*{Partie B}
+D'après la \textbf{partie A}, la probabilité qu'une lame de l'équipementier ne soit pas conforme est égale à 0,108.
+
+Lors d'une compétition d'escrime, l'équipementier apporte un échantillon de 75 lames provenant de son stock.
+
+On considère qu'il les a choisies au hasard et de manière indépendante.
+
+De plus son stock de lames est suffisamment grand pour que ce choix puisse être assimilé à un tirage avec remise.
+
+On désigne par $X$ la variable aléatoire égale au nombre de lames non conformes dans cet échantillon.
+
+\begin{enumerate}
+	\item On admet que la variable aléatoire $X$ suit une loi binomiale.
+
+	Préciser ses paramètres.
+
+	\item Calculer la probabilité que 6 lames exactement soient non conformes dans cet échantillon. \emph{On arrondira le résultat au millième.}
+
+	\item L'équipementier affirme que la probabilité qu'il y ait strictement plus de 8 lames non conformes dans cet échantillon est inférieure à 50~\%.
+
+	A-t-il raison ?
+\end{enumerate}
+
+\subsection*{Partie C}
+Soit $n$ un entier strictement positif désignant le nombre de compétitions durant lesquelles l'équipementier est présent.
+
+Il apporte à chaque fois un échantillon de 75 lames.
+
+Les variables aléatoires $X_{1}$, \ldots, $X_{n}$\,, que l'on considère indépendantes, donnent pour chaque échantillon le nombre de lames non conformes.
+
+\smallskip
+
+On pose \quad $M_{n}=\dfrac{X_{1}+X_{2}+\cdots+X_{n}}{n}$.
+
+\begin{enumerate}
+	\item Déterminer l'espérance $\mathrm{E}\left(M_{n}\right)$ et la variance $\mathrm{V}\left(M_{n}\right)$ de la variable aléatoire $M_{n}$\,.
+
+	\item Justifier l'inégalité suivante, pour tout entier naturel $n$ non nul :
+	\[P\left(\left|\strut M_{n}-8,1\right| \geqslant  2\right) \leqslant  \dfrac{\np{1,8063}}{n}.\]
+
+	\item Déterminer une valeur de l'entier $n$ à partir de laquelle \quad $P\left(\left|\strut M_{n}-8,1\right|<2\right) \geqslant  0,95$.
+
+	Interpréter ce résultat dans le contexte de l'exercice.
+\end{enumerate}
+
+\section*{\textsc{Exercice 2}  \hfill 5 points}
+\emph{Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse.\\
+Chaque réponse doit être justifiée. Une réponse non justifiée ne rapporte aucun point.\\ Dans cet exercice, les questions sont indépendantes les unes des autres.}
+
+\begin{enumerate}[itemsep=5mm]
+	\item On considère l'équation différentielle suivante où $y$ est une fonction de la variable réelle $x$ définie et dérivable sur $\R$.
+	\[(E): \quad y'+y=2 \cos (x)\]
+
+	\textbf{Affirmation 1 :} La fonction $f$ définie sur $\R$ par
+	\quad $f(x)=4 \e^{-x}+\cos (x)+\sin (x)$\quad
+	est solution de l'équation différentielle $(E)$.
+
+	\item On considère les fonctions $f$ et $g$ définies sur $\R$ par \quad $f(x)=2 x$ \quad et \quad $g(x)=\sin (x)$.
+
+	On note $\mathcal{C}_{f}$ la courbe représentative de la fonction $f$ dans un repère et $\mathcal{C}_{g}$ celle de la fonction $g$.
+
+	\textbf{Affirmation 2 :} Les courbes $\mathcal{C}_{f}$ et $\mathcal{C}_{g}$ ont un seul point d'intersection.
+
+	\item On considère la suite $(v_{n})$ définie pour tout entier naturel $n$ par :
+	\[v_{n}=\dfrac{2 n+\sin (n)}{n+1}\]
+	\textbf{Affirmation 3 :} La suite $\left(v_{n}\right)$ diverge.
+
+	\item On considère la suite $(u_{n})$ définie par $u_{1}=1$ et pour tout entier naturel $n$ supérieur ou égal à 1 :
+	\[u_{n+1}=u_{n}+2 n+1\]
+
+	\textbf{Affirmation 4 :} Pour tout entier naturel $n$ supérieur ou égal à 1 on a $u_{n}=n^{2}$.
+
+	\item On considère la suite $(u_{n})$ définie, pour tout entier naturel $n$, par $u_{n}=\e^{-n}$.
+
+	On pose, pour tout entier naturel $n$,\quad $S_{n}=u_{0}+u_{1}+u_{2}+\cdots+u_{n}$\,.
+
+	\textbf{Affirmation 5 :} $\lim\limits_{n \to +\infty} S_{n}=\dfrac{\e}{\e-1}$
+\end{enumerate}
+
+\section*{\textsc{Exercice 3}  \hfill 4 points}
+On considère le cube ABCDEFGH représenté ci-dessous.
+
+\begin{center}
+	\begin{tikzpicture}[x=(-14:30mm),y=(18:23mm),z=(90:36mm)]
+	\draw (0,0,0)node[below left]{A}--
+	(1,0,0)node[below right]{B}--
+	(1,1,0)node[right]{C}--
+	(1,1,1)node[right]{G}--
+	(0,1,1)node[above]{H}--
+	(0,0,1)node[above left]{E}-- cycle
+	(0,0,1) --(1,0,1)node[below right]{F}--(1,0,0)
+	(1,0,1) -- (1,1,1);
+	\draw[dashed] (0,1,0)node[below]{D}--(0,0,0)
+	(0,1,0)--(0,1,1) (0,1,0)--(1,1,0);
+	\foreach \coord/\lettre/\pos in {{(0.5,0,1)}/I/{below},{(0,0.5,1)}/J/{above left},{(0,0,0.5)}/K/{left}}
+	{\draw[shift={\coord}] (2pt,2pt)--(-2pt,-2pt) (2pt,-2pt)--(-2pt,2pt) (0,0)node[\pos]{\lettre} ;}
+\end{tikzpicture}
+\end{center}
+
+On munit l'espace du repère orthonormal $\left(\mathrm{A};\vectt{AB},\vectt{AD},\vectt{AE}\right)$.
+
+Soit I le milieu du segment [EF], J le milieu de [EH] et K le milieu de [AE].
+
+\begin{enumerate}
+	\item Donner les coordonnées des points I, J et K.
+
+	\item \begin{enumerate}
+		\item Déterminer la valeur du produit scalaire $\vectt{AI}\cdot\vectt{AJ}$.
+
+		\item En déduire la mesure de l'angle $\widehat{\mathrm{IAJ}}$ arrondie au dixième de degré.
+	\end{enumerate}
+
+	\item \begin{enumerate}
+		\item Démontrer que le vecteur $\vectt{KC}$ est un vecteur normal au plan (AIJ).
+
+		\item En déduire qu'une équation cartésienne du plan (AIJ) est \quad  \[x+y-\dfrac{1}{2}z=0\]
+	\end{enumerate}
+
+	\item Soit L le projeté orthogonal du point C sur le plan (AIJ).
+	\begin{enumerate}
+		\item Déterminer les coordonnées du point L.
+
+		\item En déduire que la distance du point C au plan (AIJ) est égale à $\dfrac{4}{3}$.
+	\end{enumerate}
+
+	\item Soit M un point de la droite (FG).
+
+	On admet que les coordonnées de M sont $(1 ; m ; 1)$ avec $m$ appartenant à $\R$.
+
+	\begin{enumerate}
+		\item Démontrer qu'une représentation paramétrique de la droite (IM) est
+		\[\begin{cases}
+			x=\dfrac{1}{2} s+\dfrac{1}{2} \\
+			y=m s \\
+			z=1
+		\end{cases} \quad \text{avec } s \in \R\]
+
+		\item Peut-on affirmer que les droites (IM) et (KC) sont coplanaires quelle que soit la valeur de $m$ ?
+	\end{enumerate}
+\end{enumerate}
+
+\section*{\textsc{Exercice 4}  \hfill 6 points}
+On considère la fonction $f$ définie sur l'intervalle $] 0 ; +\infty[$ par \quad \[f(x)=\dfrac{\ln (x)}{x^{2}}\]
+
+On note $\mathcal{C}_{f}$ sa courbe représentative dans un repère orthonormé du plan.
+
+On admet que la fonction $f$ est deux fois dérivable sur l'intervalle $]0 ; +\infty[$.
+
+On note $f'$ sa fonction dérivée et $f''$ sa fonction dérivée seconde.
+
+\subsection*{Partie A}
+\begin{enumerate}
+	\item \begin{enumerate}
+		\item Déterminer les limites de la fonction $f$ aux bornes de l'intervalle $] 0;+\infty[$.
+
+		\item Interpréter graphiquement les résultats obtenus.
+	\end{enumerate}
+
+	\item Pour tout réel strictement positif $x$, démontrer que \quad
+	\[f'(x)=\dfrac{1-2 \ln (x)}{x^{3}}\]
+
+	\item Dresser le tableau de variation de la fonction $f$ en précisant les limites et les valeurs exactes des éventuels extremums de la fonction.
+
+	\item Déterminer l'équation réduite de la droite $\Delta$, tangente à la courbe $\mathcal{C}_{f}$ au point A d'abscisse 1.
+
+	\item Vérifier que pour tout réel strictement positif $x$, on a \quad \[f''(x)=\dfrac{-5+6 \ln (x)}{x^{4}}\]
+
+	\item \begin{enumerate}
+		\item Étudier la convexité de la fonction $f$ en précisant les coordonnées des éventuels points d'inflexion.
+
+		\item En déduire que, pour tout réel $x$ appartenant à $\left]0 ; \e^{\frac{5}{6}}\right]$, on a \quad
+		\[x-1 \geqslant \dfrac{\ln (x)}{x^{2}}\]
+	\end{enumerate}
+
+	\item Justifier que, pour tout réel $x$ appartenant à $\left[\e^{\frac{5}{6}} ; +\infty\right[$, on a aussi
+	\[x-1 \geqslant  \dfrac{\ln (x)}{x^{2}}\]
+\end{enumerate}
+
+\subsection*{Partie B}
+On considère la suite $(I_{n})$ définie, pour tout entier naturel non nul $n$, par :
+\[I_{n}=\int_{1}^{n} \dfrac{\ln (x)}{x^{2}} \d x\]
+
+\begin{enumerate}
+	\item Donner une interprétation graphique de $I_{n}$ pour $n$ un entier naturel non nul.
+
+	\item Démontrer que la suite $(I_{n})$ est croissante.
+
+	\item On souhaite calculer une approximation de \quad $\ds \int_{1}^{10} f(x) \d x$ \quad en déterminant la somme des aires des rectangles tracés dans le graphique ci-dessous.
+
+	\begin{center}
+	\begin{tikzpicture}%compiler avec pgfplots
+		\begin{axis}[/pgf/number format/.cd, use comma,
+			x={10mm}, y={20cm},
+			%pour respecter la taille du sujet original : x={12mm}, y={25cm},
+			xmin = -0.9, xmax = 11.9,
+			ymin = -0.04, ymax = 0.28,
+			xtick distance=1,
+			ytick distance=0.05,
+			scaled ticks=false,
+			tick label style={/pgf/number format/fixed, /pgf/number format/precision=2,font=\footnotesize},
+			minor tick num = 0,
+			grid=major,axis lines=center]
+			\node[below left=2pt] at (axis cs: 0,0) {\footnotesize 0};
+			\node[red] at(axis cs: 10.5,0.035) {$ \mathcal{C}_f $};
+			\pgfplotsextra{
+				\foreach \x/\y in {1/0.184, 2/0.173, 3/0.122, 4/0.087, 5/0.064, 6/0.05, 7/0.04, 8/0.032, 9/0.027}
+				\draw[brown,thick,fill opacity=0.2,fill] (axis cs: \x,\y) rectangle (axis cs: {\x+1},0) ;
+			}
+			\draw[thick,blue,shift={(axis cs: 1.649,0.184)}] (3pt,3pt)--(-3pt,-3pt) (3pt,-3pt)--(-3pt,3pt) ;
+			\addplot [line width=1.2pt,color=teal,smooth,samples=100,domain= 0.8:12 ]{ln(x)/(x*x)};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+
+
+	Pour cela, on utilise le script suivant, écrit en langage Python.
+
+	\begin{center}
+		\begin{tblr}{colspec={X[6cm,font=\ttfamily]},hline{1,Z}={solid}, vlines}
+			from math import *\\
+			\\
+			S=1/(2*exp(1))\\
+			for i in range (2,10):\\
+			\quad S =...\\
+			print(S)\\
+		\end{tblr}
+	\end{center}
+
+	Recopier et compléter ce script afin qu'il réponde au problème posé.
+
+	\item À l'aide d'une intégration par parties, démontrer que pour tout entier naturel non nul $n$,
+	\[I_{n}=\dfrac{n-1-\ln (n)}{n}\]
+
+	\item Calculer la limite de la suite $(I_{n})$ quand $n$ tend vers $+\infty$.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,466 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : François Kriegk
+% relecture : Arnaud Gazagnes
+% figures TikZ : François Kriegk
+% figures pstricks :
+% modifications :
+% Remerciements : Emmanuel Magagnin pour la fourniture du sujet
+% version 0 : 2026-06-20
+%
+\documentclass[10pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+	\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécéssite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    %\usepackage[scaled=0.875]{helvet}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+%
+%
+% Taille de la zone d'écriture
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Terminale, spécialité J2},
+    pdftitle = {Baccalauréat épreuve de spécialité (terminale) -- Session 2026 -- générale},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath}, \vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath}, \vect{\jmath}, \vect{k}\right)$}
+\def\Ouv{$\left(\text{O} ; \vect{u}, \vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+% Réglage entête, pied de page
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Sujet}
+\lfoot{\small{Centre étrangers}}
+\rfoot{\small{11 juin 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+
+
+% Titre
+\begin{center}
+{\Large \textbf{
+		\decofourleft~ Baccalauréat épreuve de spécialité (terminale) ~\decofourright\\[10pt]
+		Sujet\\[10pt]
+		\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+		Voie générale -- spécialité J2 -- Centres étrangers -- 11 juin 2026 }}
+\end{center}
+
+\section*{\textsc{Exercice 1} \hfill 4 points}
+L'espace est muni d'un repère orthonormé \Oijk{}.
+
+On considère :
+
+\begin{itemize}[label=\textbullet~]
+	\item les points de l'espace A$(1 ; 0 ; 3)$, B$(2 ; 1 ;-1)$, C$(1 ; 1 ; 1)$ et H$(0 ; 2 ; 1)$;
+	\item le vecteur $\vect{n}\begin{pmatrix}4 \\ 4 \\ 2\end{pmatrix}$.
+\end{itemize}
+
+\begin{enumerate}
+	\item Démontrer que les points A, B et C définissent un plan de l'espace.
+
+	\item Démontrer que le vecteur $\vect{n}$ est un vecteur normal au plan (ABC).
+
+	\item Déterminer une équation cartésienne du plan (ABC).
+
+	\item Vérifier que le point H appartient au plan (ABC).
+
+	\item Déterminer la mesure en degré de l'angle $\widehat{\mathrm{BAH}}$.
+
+	\item Déterminer une représentation paramétrique de la droite $(d)$ orthogonale au plan (ABC) et passant par le point H.
+
+	\item Déterminer les coordonnées du point S$\left(x_{\mathrm{S}} ; y_{\mathrm{S}} ; z_{\mathrm{S}}\right)$ de la droite $(d)$ tel que :
+	\begin{itemize}[label=\textbullet~,left=1cm]
+		\item la distance entre le point S et le plan (ABC) est 6;
+		\item son abscisse $x_{\mathrm{S}}$ est positive.
+	\end{itemize}
+\end{enumerate}
+
+
+\section*{\textsc{Exercice 2}  \hfill 4 points}
+Parmi les habitants âgés d'au moins 15 ans vivant en France, on compte :
+
+\begin{itemize}[label=\textbullet~]
+	\item $21~\%$ de personnes de 15 à 29 ans;
+	\item $46~\%$ de personnes de 30 à 59 ans;
+	\item $33~\%$ de personnes d'au moins 60 ans.
+\end{itemize}
+
+On s'intéresse à l'utilisation d'un réseau social par les habitants âgés d'au moins 15 ans vivant en France. On a ainsi pu observer que :
+
+\begin{itemize}[label=\textbullet~]
+	\item $70~\%$ des personnes de 15 à 29 ans ont déjà publié sur ce réseau social;
+	\item $46~\%$ des personnes de 30 à 59 ans ont déjà publié sur ce réseau social;
+	\item $15~\%$ des personnes d'au moins 60 ans ont déjà publié sur ce réseau social.
+\end{itemize}
+
+On interroge une personne âgée d'au moins 15 ans vivant en France et on lui demande si elle a déjà publié sur ce réseau social.
+
+On note :
+
+\begin{itemize}[label=\textbullet~]
+	\item $J$ l'événement : \og la personne interrogée a entre 15 et 29 ans \fg{};
+	\item $M$ l'événement : \og la personne interrogée a entre 30 et 59 ans \fg{};
+	\item $S$ l'événement : \og la personne interrogée a au moins 60 ans \fg{};
+	\item $R$ l'événement: \og la personne interrogée a déjà publié sur ce réseau social \fg{}.
+\end{itemize}
+
+On note $\overline{R}$ l'événement contraire de l'événement $R$.
+
+Dans tout l'exercice, les valeurs approchées seront arrondies au millième.
+
+\subsection*{Partie A}
+\begin{enumerate}
+	\item Recopier et compléter l'arbre de probabilité.
+
+	%:-+-+-+- Engendré par : http://math.et.info.free.fr/TikZ/Arbre/
+	\begin{center}
+		% Racine à Gauche, développement vers la droite
+		\begin{tikzpicture}[xscale=1,yscale=1]
+			% Styles (MODIFIABLES)
+			\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{etiquette}=[midway,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+			% Dimensions (MODIFIABLES)
+			\def\DistanceInterNiveaux{3}
+			\def\DistanceInterFeuilles{1}
+			% Dimensions calculées (NON MODIFIABLES)
+			\def\NiveauA{(0)*\DistanceInterNiveaux}
+			\def\NiveauB{(1)*\DistanceInterNiveaux}
+			\def\NiveauC{(2)*\DistanceInterNiveaux}
+			\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+			% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+			\node[noeud] (R) at ({\NiveauA},{(2.5)*\InterFeuilles}) {$$};
+			\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$J$};
+			\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$R$};
+			\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{R}$};
+			\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$M$};
+			\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$R$};
+			\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{R}$};
+			\node[noeud] (Rc) at ({\NiveauB},{(4.5)*\InterFeuilles}) {$S$};
+			\node[feuille] (Rca) at ({\NiveauC},{(4)*\InterFeuilles}) {$R$};
+			\node[feuille] (Rcb) at ({\NiveauC},{(5)*\InterFeuilles}) {$\overline{R}$};
+			% Arcs (MODIFIABLES : Styles)
+			\draw (R.east)--(Ra.west);% node[etiquette] {$$};
+			\draw (Ra.east)--(Raa.west);% node[etiquette] {$$};
+			\draw (Ra.east)--(Rab.west);% node[etiquette] {$$};
+			\draw (R.east)--(Rb.west);% node[etiquette] {$$};
+			\draw (Rb.east)--(Rba.west);% node[etiquette] {$$};
+			\draw (Rb.east)--(Rbb.west);% node[etiquette] {$$};
+			\draw (R.east)--(Rc.west);% node[etiquette] {$$};
+			\draw (Rc.east)--(Rca.west);% node[etiquette] {$$};
+			\draw (Rc.east)--(Rcb.west);% node[etiquette] {$$};
+		\end{tikzpicture}
+	\end{center}
+	%:-+-+-+-+- Fin
+
+
+	\item Déterminer $P(M \cap R)$.
+
+	Interpréter le résultat dans le contexte de l'exercice.
+
+	\item On interroge au hasard une personne âgée d'au moins 15 ans vivant en France.
+
+	\begin{enumerate}
+		\item Calculer la probabilité qu'elle ait déjà publié sur ce réseau social.
+
+		\item On sait que cette personne a déjà publié sur ce réseau social.
+
+		Déterminer la probabilité qu'elle ait au moins 60 ans.
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie B}
+Au cours d'un sondage, on interroge successivement, au hasard et de manière indépendante, 100 personnes âgées d'au moins 15 ans vivant en France et on leur demande si elles ont déjà publié sur ce réseau social.
+
+La population du pays est suffisamment grande pour qu'on assimile le choix des personnes sondées à des tirages successifs avec remise.
+
+On note $X$ la variable aléatoire qui donne le nombre de personnes ayant déjà publié sur ce réseau social parmi ces 100 personnes interrogées.
+
+Dans cette partie, on admet que la probabilité qu'une personne âgée d'au moins 15 ans vivant en France ait déjà publié sur ce réseau social est 0,41.
+
+\begin{enumerate}
+	\item On admet que la variable aléatoire $X$ suit une loi binomiale.
+
+	Donner ses paramètres.
+
+	\item Calculer la probabilité qu'au moins la moitié des 100 personnes interrogées ait déjà publié sur ce réseau social.
+
+	\item Déterminer l'espérance de la variable aléatoire $X$ et interpréter le résultat dans le contexte de l'exercice.
+\end{enumerate}
+
+\subsection*{Partie C}
+On effectue le sondage décrit dans la \textbf{partie B} dans 150 villes françaises en respectant les mêmes conditions.
+
+On note $X_{1}$\,, $X_{2}$\,, \ldots\,, $X_{150}$ les variables aléatoires donnant le nombre de personnes ayant déjà publié sur ce réseau social parmi les 100 personnes interrogées dans chacune des 150 villes.
+
+On considère $Y$ la variable aléatoire définie par :
+\[Y=\dfrac{X_{1}+X_{2}+\cdots+X_{150}}{150}\]
+
+Démontrer que la probabilité que la variable aléatoire $Y$ soit strictement comprise entre 37 et 45 est strictement supérieure à $98~\%$.
+
+\newpage
+
+\section*{\textsc{Exercice 3} \hfill 6 points}
+\subsection*{Partie A}
+On note $f$ la fonction définie sur l'intervalle $\left[2 ;+\infty\right[$ par \[f(x)=\ln \left(3 x^{2}+2 x\right).\]
+
+On admet que la fonction $f$ est dérivable sur l'intervalle $\left[2 ; +\infty \right[$ et on note $f'$ sa fonction dérivée.
+
+\begin{enumerate}
+	\item Démontrer que la fonction $f$ est strictement croissante sur l'intervalle $[2 ;+\infty[$.
+
+	\item On note $g$ la fonction définie sur l'intervalle $[2 ;+\infty[$ par :
+	\[g(x)=f(x)-x\]
+
+	On admet que la fonction $g$ est strictement décroissante sur l'intervalle $[2 ;+\infty[$
+
+	et que $\lim\limits_{x \to +\infty} g(x)=-\infty$.
+
+	\begin{enumerate}
+		\item Démontrer que l'équation $g(x)=0$ admet une unique solution $\alpha$ sur l'intervalle $[2 ;+\infty[$.
+
+		\item Donner la valeur de $\alpha$ arrondie au centième.
+
+		\item En déduire le tableau de signes de la fonction $g$ sur l'intervalle $[2 ;+\infty[$.
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie B}
+Dans cette partie, les réponses pourront s'appuyer sur les résultats de la \textbf{partie A}.
+
+On définit une suite $(a_{n})$ par son premier terme $a_{0}>0$ et pour tout entier naturel $n$,
+\[a_{n+1}=\ln \left(3 {a_{n}}^{2}+2 a_{n}\right)\]
+
+On étudie le cas où \quad $2 \leqslant a_{0} \leqslant \alpha$, \quad où $\alpha$ est l'unique solution de l'équation $g(x)=0$.
+
+\begin{enumerate}
+	\item Démontrer que, pour tout entier naturel $n$, on a $2 \leqslant a_{n} \leqslant \alpha$.
+
+	\item Démontrer que la suite $(a_{n})$ est croissante.
+
+	\item Démontrer que la suite $(a_{n})$ converge.
+
+	\item Démontrer que la limite de la suite $(a_{n})$ est $\alpha$.
+\end{enumerate}
+
+\subsection*{Partie C}
+Dans cette partie, on prend $a_{0}=2$.
+
+La suite $(a_{n})$ est ainsi définie par $a_{0}=2$ et pour tout entier naturel $n$,
+\[a_{n+1}=\ln \left(3 {a_{n}}^{2}+2 a_{n}\right)\]
+
+On note $(b_{n})$ la suite définie par $b_{0}=10$ et pour tout entier naturel $n$,
+\[b_{n+1}=\ln \left(3 {b_{n}}^{2}+2 b_{n}\right)\]
+
+On admet que la suite $\left(b_{n}\right)$ est strictement décroissante et qu'elle converge vers $\alpha$.
+
+\begin{enumerate}
+	\item Justifier que, pour tout entier naturel $n$, on a \quad $a_{n} \leqslant b_{n}$.
+
+	\item On considère le script ci-dessous écrit en langage Python.
+
+	\begin{center}
+		\begin{tblr}{colspec = {X[6cm,font=\ttfamily]},vlines, hline{1,Z}={solid},rowsep={0pt}}
+			from math import *\\
+			def algo(p):\\
+			\quad a = 2\\
+			\quad b = 10\\
+			\quad n = 0\\
+			\quad while b - a > 10**(-p):\\
+			\quad \quad a = log(3*a**2 + 2*a)\\
+			\quad \quad b = log(3*b**2 + 2*b)\\
+			\quad \quad n = n + 1\\
+			\quad return (n,a)\\
+		\end{tblr}
+	\end{center}
+
+	On rappelle qu'en langage Python :
+
+	\begin{itemize}[label=\textbullet~]
+		\item la commande \texttt{log(c)} renvoie la valeur de $\ln (c)$;
+
+		\item la commande \texttt{a**2} renvoie la valeur de $a^{2}$.
+	\end{itemize}
+
+	\begin{enumerate}
+		\item Donner les valeurs renvoyées par l'instruction \texttt{algo(2)}.
+
+		\emph{On arrondira si besoin les valeurs au millième.}
+
+		\item Interpréter les valeurs renvoyées dans le contexte de l'exercice.
+	\end{enumerate}
+\end{enumerate}
+
+
+\section*{\textsc{Exercice 4} \hfill 6 points}
+\subsection*{Partie A}
+Sur le graphique ci-dessous, on a tracé trois courbes $\mathcal{C}_{1}$\,, $\mathcal{C}_{2}$ et $\mathcal{C}_{3}$\,.
+
+Les courbes correspondent aux représentations graphiques de trois fonctions définies sur $\R$ : une fonction $f$, sa dérivée $f'$ et sa dérivée seconde $f''$.
+
+\begin{center}
+	\begin{tikzpicture}%compiler avec pgfplots
+		\begin{axis}[x={17mm},y={70mm},
+			xmin= -0.4,  xmax= 6.1, ymin = -.6, ymax=1.15,
+			xtick distance=1, ytick distance=0.5,
+			tick label style={font=\footnotesize}, grid=major, axis lines =center]
+			\addplot [line width=1.2pt,color=red,smooth,samples=100,domain= 0:6.1,dotted]{exp(-x)*(x-1)*(x-2)};
+			\addplot [line width=1.2pt,color=teal,smooth,samples=100,domain= 0:6.1,dashed]{exp(-x)*(-x*x+5*x-5)};
+			\addplot [line width=1.2pt,color=blue,smooth,samples=100,domain= 0:6.1]{exp(-x)*(x*x-7*x+10)};
+			\node[below left=2pt] at (0,0) {{\footnotesize 0}};
+			\node[red] at(0.5,0.9) {$ \mathcal{C}_1 $};
+			\node[blue] at(1.4,0.95) {$ \mathcal{C}_2 $};
+			\node[teal] at(0.75,-0.45) {$ \mathcal{C}_3 $};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Associer chacune des fonctions $f$, $f'$ et $f''$ à sa courbe représentative. \emph{Aucune justification n'est attendue.}
+
+\newpage
+
+\subsection*{Partie B}
+On considère l'équation différentielle $(E)$ définie par $y'+y=(2 x-3) \e^{-x}$ où $y$ est une fonction de la variable réelle $x$.
+
+\begin{enumerate}
+	\item On considère la fonction $g$ définie sur $\R$ par
+	\[g(x)=\left(x^{2}-3 x\right) \e^{-x}\]
+
+	Démontrer que la fonction $g$ est une solution particulière de l'équation différentielle $(E)$.
+
+	\item Déterminer l'ensemble des solutions de l'équation différentielle \quad $y'+y=0$.
+
+	\item En déduire l'ensemble des solutions de l'équation différentielle $(E)$.
+
+	\item Déterminer la solution $f$ de l'équation différentielle $(E)$ telle que \quad $f(0)=2$.
+\end{enumerate}
+
+\subsection*{Partie C}
+On considère la fonction $f$ définie sur $\R$ par
+\[f(x)=\e^{-x}\left(x^{2}-3 x+2\right)\]
+
+et on note $\mathcal{C}_{f}$ sa courbe représentative dans un repère orthogonal.
+
+\begin{enumerate}
+	\item Étudier le signe de la fonction $f$ sur $\R$.
+
+	\item \begin{enumerate}
+		\item Déterminer la limite de la fonction $f$ en $-\infty$.
+
+		\item Déterminer la limite de la fonction $f$ en $+\infty$.
+	\end{enumerate}
+
+	\item On note I l'intégrale définie par :
+	\[I=\int_{0}^{1} f(x) \d x\]
+
+	\begin{enumerate}
+		\item À l'aide de deux intégrations par parties successives, démontrer que \quad $I=1-\dfrac{1}{\e}$.
+
+		\item Interpréter graphiquement ce résultat.
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie D}
+On considère un réel $a$.
+
+On note $\left(T_{a}\right)$ la tangente à la courbe $\mathcal{C}_{f}$ au point d'abscisse $a$.
+
+\begin{enumerate}
+	\item Démontrer que le point d'intersection de la tangente $(T_{a})$ et de l'axe des ordonnées a pour ordonnée
+	\[\left(a^{3}-4 a^{2}+2 a+2\right) \e^{-a}\]
+
+	\item Déterminer le nombre de tangentes à la courbe $\mathcal{C}_{f}$ passant par l'origine du repère.
+
+	Le candidat explicitera les étapes de la démarche utilisée.
+\end{enumerate}
+\end{document}

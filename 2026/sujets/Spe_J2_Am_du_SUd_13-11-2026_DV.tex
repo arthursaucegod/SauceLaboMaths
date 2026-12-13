@@ -1,0 +1,489 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : Denis Vergès
+% relecture : François Hache
+% figures TikZ : 
+% figures pstricks : 
+% modifications :
+% Remerciements :
+
+\documentclass[11pt,a4paper,french]{article}
+
+% Packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage{amsmath,amssymb}
+%\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{tabularray}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage{babel}
+\DecimalMathComma
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+\usepackage[np]{numprint}
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+\usepackage{eurosym}% pb de taille du symbole en compilation lualatex, remplacement par celui de fourier
+% Définitions
+%\newcommand{\euro}{\eurologo{}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\d}{\mathrm{\,d}}
+\newcommand{\e}{{\strut\mathrm{\,e}}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+\def\Oij{$\left(\text{O} ;\vect{\imath}\,,\,\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O} ; \vect{\imath}\,,\,\vect{\jmath}\,,\,\vect{k}\right)$}
+\def\Ouv{$\left(\text{O} ; \vect{u}\,,\,\vect{v}\right)$}
+\providecommand{\up}{\textsuperscript}
+%Enumérations
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+
+%%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+%%% Définitions ou redéfinitions
+\renewcommand{\euro}{\eurologo{}}
+% Taille de la zone d'écriture
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=3cm]{geometry}
+
+% Formatage du pdf
+%\usepackage[dvips]{hyperref}
+%\hypersetup{%
+%	pdfauthor = {APMEP},
+%	pdfsubject = {Terminale, specialite},
+%	pdftitle = {Baccalauréat épreuve de spécialité -- Session 2026 -- générale},
+%	allbordercolors = white,
+%	pdfstartview=FitH
+%}
+\setlength{\parindent}{0pt}
+\begin{document}
+% Réglage entête, pied de page
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Sujet J2}
+\lfoot{\small{Amérique du Sud}}
+\rfoot{\small{13 novembre 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+
+
+\begin{center}
+	{\Large \textbf{
+		\decofourleft~ Baccalauréat épreuve de spécialité ~\decofourright\\[7pt]
+		Sujet 2\\[7pt]
+		Voie générale -- Amérique du Sud -- 13 novembre 2026 }}
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\end{center}
+
+\section*{Exercice 1 \hfill 5 points}
+
+Un sac opaque contient dix boules indiscernables au toucher et numérotées de 0 à 9.
+
+\medskip
+
+Une partie d'un jeu consiste à tirer deux boules dans ce sac, successivement et sans remise, pour
+former un nombre à deux chiffres dont le premier chiffre est le numéro de la première boule tirée
+et le deuxième chiffre est le numéro de la deuxième boule tirée.
+
+Par exemple si l'on tire successivement la boule 6 puis la boule 2 le nombre formé est 62.
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+\begin{enumerate}
+\item Justifier que l'on peut former 90 nombres différents à l'aide de ce processus.
+\item Pour gagner à ce jeu il faut réaliser l'évènement $S$ : \og le nombre à deux chiffres ainsi formé contient deux chiffres tous deux inférieurs ou égaux à 5 \fg.
+	\begin{enumerate}
+		\item Combien de nombres gagnants sont possibles à l'issue de ce jeu ? Justifier.
+		\item On note $P(S)$ la probabilité de l'évènement $S$.
+		
+Montrer que $P(S) = \dfrac13$.
+	\end{enumerate}
+\item Parmi tous les nombres à deux chiffres que l'on peut former en jouant à ce jeu, combien ont
+au moins un des deux chiffres le composant qui soit supérieur ou égal à 8 ?
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+Un joueur joue successivement 5 parties de ce jeu, en remettant entre chaque partie les deux
+boules tirées dans le sac.
+
+On note alors $X$ la variable aléatoire égale au nombre de parties gagnées par ce joueur, c'est-à-
+dire le nombre de fois où il réalise l'évènement $S$.
+
+On rappelle que $P(S) = 3$.
+
+\medskip
+
+\begin{enumerate}
+\item On admet que la variable aléatoire $X$ suit une loi binomiale.
+
+Préciser les paramètres de cette loi.
+\item Déterminer, à $10^{-3}$. près, la probabilité que ce joueur gagne exactement deux parties.
+\item Déterminer l'espérance de $X$ et interpréter le résultat dans le contexte de l'exercice.
+\item Soit $n$ un entier naturel non nul.
+
+On considère ici que le joueur joue $n$ parties de ce jeu, en remettant entre chaque partie les
+deux boules tirées dans le sac, et on note $Y$ la variable aléatoire égale au nombre de parties
+gagnées par ce joueur.
+	\begin{enumerate}
+		\item Montrer que $P(Y \geqslant  1) = 1 - \left(\dfrac23\right)^n$.
+		\item Combien de parties ce joueur doit-il jouer au minimum pour que la probabilité qu'il en
+gagne au moins une, soit supérieure ou égale à 0,99 ?
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie C}
+
+\medskip
+
+\emph{Cette partie est indépendante des parties {\rm A} et }{\rm B}.
+
+On note Z la variable aléatoire qui à une partie de ce jeu associe le nombre à deux chiffres
+obtenu après une partie.
+
+Dans la suite on admet que : $E(Z) = 49,5$ et $V(Z) = 815$.
+
+\medskip
+
+\begin{enumerate}
+\item En utilisant l'inégalité de Bienaymé-Tchebychev montrer que l'on a :
+
+\[P(|Z - 49,5)| \geqslant 40) \leqslant 0,51\]
+
+\item En déduire que le nombre à deux chiffres obtenu à ce jeu a au moins 49\,\% de chances d'être
+compris entre 10 et 89.
+\end{enumerate}
+
+\section*{Exercice 2\hfill 5 points}
+
+Le but de cet exercice est d'étudier la suite $(u_n)$ définie par son premier terme $u_0 = 0$ et pour tout entier naturel $n$ , par :
+
+\[u_{n+1} = \ln \left(3 + \e^{u_n}\right) - a\]
+
+où $a$ est un entier.
+
+Dans la partie A on étudiera le cas $a = 0$ et dans la partie B le cas $a = 1$.
+
+On admet que la suite $(u_n)$ ainsi construite est bien définie.
+
+\medskip
+
+\textbf{Partie A}: cas $a = 0$
+
+\medskip
+
+Dans cette partie, la suite $(u_n)$ est définie par $u_0 = 0$ et pour tout entier naturel $n$, par :
+
+\[u_{n+1} = \ln \left(3 + \e^{u_n}\right)\]
+
+\begin{enumerate}
+\item Soit $(v_n)$ la suite définie pour tout entier naturel $n$, par : $v_n = \e^{u_n}$.
+	\begin{enumerate}
+		\item Déterminer la valeur de $v_0$.
+		\item Montrer que la suite $(v_n)$ est une suite arithmétique de raison 3.
+		\item  En déduire l'expression de $v_n$ en fonction de $n$, pour tout entier naturel $n$.
+	\end{enumerate}		
+\item 
+	\begin{enumerate}
+		\item Montrer que, pour tout entier naturel $n$ , on a :
+
+\[u_n = \ln(1 + 3n)\]
+
+		\item Déterminer la limite de la suite $(u_n)$.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}: cas $a = 1$
+
+\medskip
+
+La suite $(u_n)$ est ici définie par $u_0 = 0$ et pour tout entier naturel $n$ , par :
+
+\[u_{n+1} = \ln \left(3 + \e^{u_n}\right) - 1\]
+
+\begin{enumerate}
+\item Calculer $u_1$ et montrer que $u_2 = \ln \left(3 + \dfrac{45}{\e}\right) - 1$.
+\end{enumerate}
+
+On considère la fonction $f$ définie et dérivable sur l'intervalle [0~;~1] par :
+
+\[f(x) = \ln \left(3 + \e^x\right) - 1.\]
+
+On admet que la fonction $f$ est strictement croissante sur l'intervalle [0~;~1].
+
+\emph{Dans la suite de l'exercice on remarquera que pour tout entier naturel $n$ on a} : $u_{n+1} = f\left(u_n\right)$.
+
+\begin{enumerate}[resume]
+\item Montrer par récurrence que pour tout entier naturel $n$ on a : 
+
+\[0 \leqslant  u_n \leqslant  u_{n+1} \leqslant 1.\]
+
+\item Justifier que la suite $(u_n)$ est convergente.
+\item On note $\ell$ la limite de la suite $(u_n)$ et on admet que $\ell$ vérifie l'égalité $f(\ell) = \ell$.
+
+Montrer que $\ell = \ln \left(\dfrac{3}{\e - 1}\right)$.
+\item Le script en langage Python ci-dessous est le script d'une fonction seuil qui prend en entrée
+un nombre réel $d$ strictement positif et qui renvoie en sortie le premier indice $n$ tel que :
+
+\[u_n \geqslant \ell - d\]
+
+\begin{center}
+\begin{tabular}{|c| l|}\hline
+L1&from math import *\\ \hline
+L2& def seuil (d) :\\
+L3&\qquad N = 0\\
+L4&\qquad U = 0\\
+L5&\qquad L = log(3/(exp(1)-1))\\
+L6&\dotfill\\
+L7&\qquad\qquad U = log(3+exp(U))-1\\
+L8&\qquad\qquad N = N+1\\
+L9&\qquad  return N\\ \hline
+\end{tabular}
+\end{center}
+
+\emph{On rappelle que depuis la bibliothèque math en langage Python la fonction ln est notée log.}
+\medskip
+
+
+Parmi les quatre propositions ci-dessous, dire sans justification, laquelle doit être choisie à la
+ligne 6 du script afin que la fonction \texttt{seuil 1} retourne le résultat attendu.
+
+Proposition 1 : \og while U <= L + d : \fg
+
+Proposition 2 : \og while U > L + d : \fg
+
+Proposition 3 : \og while U < L - d : \fg
+
+Proposition 4 : \og while U >= L - d : \fg
+\end{enumerate}
+
+\section*{Exercice 3 \hfill 5 points}
+
+L'objectif de cet exercice est d'étudier l'évolution du nombre d'individus d'une espèce menacée
+présente dans un espace naturel.
+
+Dans la partie A de cet exercice, nous étudierons une fonction $f$ puis dans la partie B , nous
+étudierons l'évolution de cette espèce modélisée par cette fonction $f$.
+
+\medskip
+
+Considérons la fonction $f$ définie sur l'intervalle $[0~;~+\infty[$ par :
+
+\[f(t) = \dfrac{800}{1 + 7\e^{-0,3t}}\]
+
+On admet que cette fonction $f$ est dérivable sur l'intervalle $[0~;~+\infty[$ et on note $f'$ sa fonction dérivée.
+
+\medskip
+
+\textbf{Partie A}:
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer $\displaystyle\lim_{t \to + \infty} f(t).$
+\item 
+	\begin{enumerate}
+		\item Montrer que, pour tout réel $t$ de l'intervalle $[0~;~+\infty[$, on a :
+
+\[f'(t) = \dfrac{\np{1680}\e^{-0,3t}}{\left(1 + 7\e^{-0,3t} \right)^2}\]
+
+		\item Déduire les variations de la fonction $f$ sur l'intervalle $[0~;~+\infty[$.
+	\end{enumerate}		
+\item Montrer que l'ensemble des solutions positives de l'inéquation $f(t) > 500$ est l'intervalle :
+
+\[\left]\dfrac{\ln (35) - \ln (3)}{0,3}~;~+ \infty \right[\]
+0,3
+
+\item 
+	\begin{enumerate}
+		\item Considérons la fonction $F$ définie sur l'intervalle $[0~;~+\infty[$ par :
+
+\[F(t) = \dfrac{\np{8000}}{3} \times  \ln\left(\e^{0,3t} + 7\right)\]
+
+Montrer que $F$ est une primitive de la fonction $f$ sur l'intervalle $[0~;~+\infty[$.
+		\item Déterminer la valeur exacte de l'intégrale suivante :
+
+\[\displaystyle\int_0^{10} f(t)\:\text{d}t.  \]	
+	
+	\end{enumerate}			
+\item On admet que la fonction $f'$ est dérivable sur l'intervalle $[0~;~+\infty[$ et que sa fonction dérivée $f''$ est définie sur l'intervalle $[0~;~+\infty[$ par :
+
+\[f''(t) = \dfrac{ 504\e^{-0,3t}\left(7\e^{-0,3t} - 1\right)}{\left(1 + 7\e^{-0,3t} \right)^3}\]
+
+Montrer que la fonction $f$ est convexe sur l'intervalle $\left[0~;~\dfrac{10}{3}\ln (7)\right]$ puis concave sur l'intervalle $\left[\dfrac{10}{3}\ln (7)~;~+ \infty\right[$.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}:
+
+\medskip
+
+Au premier janvier 2025, on dénombre dans une réserve naturelle 100 individus d'une espèce
+menacée. À cette date, des décisions ont été prises par la direction de la réserve afin que l'espèce
+puisse se développer et voir sa population augmenter à l'avenir.
+
+Dans cette réserve naturelle, on modélise le nombre d'individus de cette espèce par $f(t)$ où $t$ est le temps écoulé en années après le premier janvier 2025 et la fonction $f$ est celle étudiée dans la partie \textbf{A}.
+
+Pour répondre aux questions de cette partie \textbf{B}, on pourra utiliser et admettre les résultats
+obtenus dans la partie \textbf{A}.
+
+Selon ce modèle :
+
+\medskip
+
+\begin{enumerate}
+\item La population de cette espèce va-t-elle finir par se stabiliser ? Si oui, vers quelle valeur ?
+\item Au cours de quelle année la population de cette espèce va-t-elle dépasser les $500$~individus ?
+\item Quelle sera la valeur moyenne du nombre d'individus de cette espèce dans cette réserve durant
+les dix premières années après le premier janvier 2025 ?
+
+Le résultat sera donné arrondi à l'unité près.
+\item Le directeur de la réserve naturelle communique sur les réseaux sociaux en affirmant que durant les 10 premières années à partir de janvier 2025, la vitesse de croissance du nombre d'individus de cette espèce menacée ne va pas cesser d'augmenter.
+
+L'affirmation du directeur est-elle cohérente avec ce modèle ?
+\end{enumerate}
+
+\section*{Exercice 4 \hfill 5 points}
+
+\emph{Cet exercice est un questionnaire à choix multiple.\\ Pour chaque question, une seule des quatre réponses proposées est exacte.\\ Le candidat indiquera sur sa copie le numéro de la question et la réponse choisie. \\Aucune justification n'est demandée. \\Une réponse fausse, une réponse multiple ou l'absence de réponse à une question ne rapporte ni n'enlève de point.\\
+Les cinq questions sont indépendantes.}
+
+\medskip
+
+\begin{enumerate}
+\item On rappelle que le volume d'un tétraèdre est donné par :
+
+\[\mathcal{V} = \dfrac13 \mathcal{B} \times h\]
+
+où $\mathcal{B}$ est l'aire d'une base du tétraèdre et $h$ est la mesure de sa hauteur relative à cette base.
+
+On considère le cube ABCDEFGH de côté de longueur 6 cm représenté ci-dessous :
+
+%%%%%%%%%%%%%  CUBE  %%%%%%
+\begin{center}
+\psset{unit=1cm}
+\begin{pspicture}(5.8,5.8)
+\psline(3.1,3.6)(3.1,0.2)(0.2,0.9)(0.2,4.3)(3.1,3.6)(5.2,4.4)%FBAEFG
+\psline(3.1,0.2)(5.2,1)(5.2,4.4)(2.3,5.1)(0.2,4.3)%BCGHE
+\pspolygon[fillstyle=solid,fillcolor=lightgray](4.15,0.6)(3.75,1.35)(5.2,4.4)%IJG
+\pspolygon[fillstyle=solid,fillcolor=black!60](4.15,0.6)(5.2,1)(5.2,4.4)%IGC
+\psline[linestyle=dashed](0.2,0.9)(2.3,1.7)(5.2,1)%ADC
+\psline[linestyle=dashed](2.3,1.7)(2.3,5.1)%DH
+\uput[l](0.2,0.9){A}\uput[d](3.1,0.2){B}\uput[r](5.2,1){C}\uput[ur](2.3,1.7){D}
+\uput[l](0.2,4.3){E}\uput[u](3.1,3.6){F}\uput[r](5.2,4.4){G}\uput[u](2.3,5.1){H}
+\uput[dr](4.15,0.6){I}\uput[ul](3.75,1.35){J}
+\end{pspicture}
+\end{center}
+
+Le point I est le milieu du segment [BC] et le point J est le milieu du segment [CD].
+
+Le volume du tétraèdre CIJG vaut :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.} 36 cm$^3$ &\textbf{b.} 9 cm$^3$ &\textbf{c.} 18 cm$^3$ &\textbf{d.} 27 cm$^3$
+\end{tabularx}
+\end{center}
+
+Pour les questions suivantes, l'espace est muni d'un repère orthonormé \Oijk.
+
+\item le plan $\mathcal{P}$ de vecteur normal $\vect{n}\begin{pmatrix}\phantom{-}1\\-2\\\phantom{-}3\end{pmatrix}$ et passant par le point K$(5~;~3~;~- 1)$ admet pour équation cartésienne :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{2}{X}}
+\textbf{a.} $x - 2y + 3z - 3 = 0$	&\textbf{b.} $x - 2y + 3z + 5 = 0$\\
+\textbf{c.} $x - 2y + 3z + 4 = 0$	&\textbf{d.} $5x + 3y - z - 35 = 0$
+\end{tabularx}
+\end{center}
+\item On considère les points R$(2~;~- 1~;~3)$, S(4~;~2~;~2 ) et T$(-2~;~3~;~1)$.
+
+La droite qui passe par le point T et qui est parallèle à la droite (RS) admet pour
+représentation paramétrique :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{2}{X}}
+\textbf{a.} $\left\{\begin{array}{l c l}
+x&=&- 2 + 2t\\
+y&=& \phantom{-}3 + 3t\\ 
+z&=& \phantom{-}1 + t
+\end{array}\right.\quad \text{avec} \:t \:\text{réel}$&
+\textbf{b.} $\left\{\begin{array}{l c l}
+x&=&- 2 + 2t\\
+y&=&\phantom{-}3 + 3t\\
+z&=&\phantom{-} 1 - t\end{array}\right.\quad \text{avec} \:t \:\text{réel}$\\
+\textbf{c.} $\left\{\begin{array}{l c l}
+x&=& - 2 + 2t\\
+y& =&\phantom{-} 3 - t\\
+z&=&\phantom{-} 1 + 3t\end{array}\right.\quad \text{avec} \:t \:\text{réel}$&
+\textbf{d.}$\left\{\begin{array}{l c l}
+x&=& \phantom{-}2 + 2t\\
+y& =& -1 + 3t \\
+z& =& \phantom{-}3 - t\end{array}\right.\quad \text{avec}\: t \:\text{réel}$
+\end{tabularx}
+\end{center}
+\item Soit $Q$ le plan d'équation cartésienne $2 x - y + 3z - 5 = 0$ et $D$ la droite qui admet pour
+représentation paramétrique : 
+
+$\left\{\begin{array}{l c l}
+x&=&-4+ 2k\\
+y&=&\phantom{-}6 + 7k\\
+z&=&\phantom{-}3 + \phantom{-}k
+\end{array}\right.\quad \text{avec} \:k\: \text{réel}$
+
+On a :
+
+\textbf{a.} La droite $D$ est strictement parallèle au plan Q .
+
+\textbf{b.} La droite $D$ est sécante au plan Q et lui est orthogonale.
+
+\textbf{c.} La droite $D$ est sécante au plan Q mais ne lui est pas orthogonale.
+
+\textbf{d.} La droite $D$ est incluse dans le plan Q.
+
+\item On considère les points M(0~;~1~;~2), N(3~;~0~;~2) et P(3~;~1~;~0).
+Une mesure en degré, arrondie au dixième près, de l'angle $\widehat{\text{MNP}}$ est :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.} 60,3\degres &\textbf{b.} 37,9\degres&\textbf{c.} 47,3\degres &\textbf{d.}d. 81,9\degres
+\end{tabularx}
+\end{center}
+\end{enumerate}
+\end{document}

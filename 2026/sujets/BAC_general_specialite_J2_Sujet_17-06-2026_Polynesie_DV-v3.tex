@@ -1,0 +1,437 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : 			Denis Vergès
+% relecture :
+% figures TikZ :
+% figures pstricks :
+% modifications :
+% Remerciements :
+% version 0 : 2026-07-17
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+	\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+	% Alternatives nécéssite (LuaLaTeX, XeLaTeX)
+    \usepackage{hyperref}
+	%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+	\usepackage[utf8]{inputenc}
+	\usepackage{fourier}
+	\usepackage{amsmath,amssymb}
+    \usepackage[dvips]{hyperref}
+    \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+    pdfauthor = {APMEP},
+    pdfsubject = {Terminale, Série spécialité J2},
+    pdftitle = {Baccalauréat épreuve de spécialité (terminale)  -- Voie générale -- Session 2026},
+    allbordercolors = white,
+    pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5},
+  tabsize=4
+}
+  % usage (exemple)
+  %\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Sujet}
+\lfoot{\small{Polynésie}}
+\rfoot{\small{17 juin 2026}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}\Large \bfseries
+	\decofourleft~ Baccalauréat épreuve de spécialité (terminale) ~\decofourright\\[10pt]
+	Voie générale -- spécialité J2 -- Polynésie -- 17 juin 2026
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}\\[10pt]
+	Sujet
+\end{center}
+
+
+\section*{Exercice 1 \hfill 5 points}
+Dans cet exercice, on s'intéresse à la part des filles et des garçons s'orientant vers des études scientifiques après avoir suivi un enseignement de spécialité mathématiques en terminale.
+
+Les parties A et B peuvent être traitées de façon indépendante.
+
+\subsection*{Partie A}
+
+Dans une académie donnée, la population est constituée d'élèves de terminale ayant choisi la spécialité mathématiques. On souhaite analyser leurs choix d'orientation, notamment vers les études supérieures en ingénierie.
+
+Les répartitions sont les suivantes :
+
+\begin{itemize}[noitemsep]
+	\item 40\,\% sont des filles ; 60\,\% sont des garçons ;
+	\item parmi les filles, 33,75\,\% envisagent des études d'ingénieur ;
+	\item parmi les garçons, 54,25\,\% envisagent des études d'ingénieur.
+\end{itemize}
+
+On interroge uniformément au hasard un élève de terminale ayant choisi la spécialité mathématiques de cette académie et on considère les évènements suivants :
+\begin{itemize}[noitemsep]
+	\item $F$ : \og L'élève est une fille \fg{} ;
+	\item $I$ : \og L'élève envisage des études d'ingénieur \fg.
+\end{itemize}
+
+Pour un évènement $E$ quelconque, on note $\overline{E}$ l'évènement contraire et $P(E)$ la probabilité de $E$.
+
+\begin{enumerate}
+	\item Représenter cette situation à l'aide d'un arbre pondéré.
+	\item Calculer la probabilité que l'élève choisi au hasard soit une fille envisageant des études d'ingénieur.
+	\item Démontrer que la probabilité que l'élève choisi au hasard envisage des études d'ingénieur est égale à $0,4605$.
+	\item L'élève interrogé envisage des études d'ingénieur. Quelle est la probabilité qu'il s'agisse d'une fille ?
+	
+\textit{Donner une valeur approchée du résultat à $10^{-3}$ près.}
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\subsection*{Partie B}
+
+Dans cette partie, on considère un entier naturel $n$ non nul.
+
+On interroge uniformément au hasard dans cette académie $n$ filles en terminale, qu'elles suivent ou non la spécialité mathématiques. On suppose que ce nombre de filles est suffisamment important pour assimiler ce prélèvement à des tirages indépendants avec remise.
+
+On note $X$ la variable aléatoire qui modélise le nombre de filles envisageant de devenir ingénieure qu'elle suive ou non la spécialité mathématiques.
+
+On admet que la probabilité qu'une fille souhaite devenir ingénieure est égale à $0,15$.
+
+\medskip
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}
+		\item Justifier que $X$ suit une loi binomiale.
+		\item Exprimer en fonction de $n$ l'espérance de $X$.
+	\end{enumerate}
+	\item En résolvant une inéquation, déterminer le plus petit nombre de lycéennes qu'il faut interroger pour que la probabilité de l'évènement \og Au moins une fille parmi celles interrogées souhaite devenir ingénieure \fg{} soit supérieure ou égale à $0,99$.
+	\item Dans cette question, on choisit un échantillon de $n = 29$ filles.
+
+	Déterminer la probabilité qu'au moins le quart des filles interrogées souhaite devenir ingénieure. \textit{Donner une valeur approchée du résultat à $10^{-3}$ près.}
+\end{enumerate}
+
+\subsection*{Partie C}
+
+On s'intéresse à dix académies françaises de tailles comparables numérotées de 1 à 10.
+
+On considère $X_1$ la variable aléatoire qui, à un échantillon de \np{1500} lycéennes de l'académie \no 1, associe le nombre de filles envisageant de devenir ingénieure.
+
+On définit de la même façon les variables aléatoires $X_2, \dots, X_{10}$ pour les académies 2 à 10.
+
+On admet que les variables aléatoires $X_1, X_2, \dots, X_{10}$ sont indépendantes entre elles et qu'elles admettent la même espérance égale à $225$ et la même variance égale à $191,25$.
+
+\smallskip
+
+On considère la variable aléatoire $S = X_1 + X_2 + \cdots + X_{10}$.
+
+\medskip
+
+\begin{enumerate}
+	\item Que représente la variable aléatoire $S$ pour les \np{15000} lycéennes interrogées sur l'ensemble des dix académies ?
+	\item Calculer l'espérance et la variance de $S$.
+	\item On considère l'ensemble des \np{15000} lycéennes formé par les échantillons issus des dix académies.
+
+	Argumenter pour dire si l'affirmation suivante est vraie, fausse ou si on ne peut pas savoir : \og La probabilité que le nombre total de filles envisageant de devenir ingénieure soit strictement compris entre \np{2000} et \np{2500} est supérieure à $0,95$ \fg.
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\section*{Exercice 2 \hfill 5 points}
+
+Dans cet exercice, les parties A et B sont indépendantes.
+
+\subsection*{Partie A}
+
+On considère la fonction $f$ définie pour tout $x \in [4 ; 10]$ par $f(x) = \ln(8x^3 - 1)$.
+
+On admet que la fonction $f$ est dérivable sur $[4 ; 10]$ et on note $f'$ sa fonction dérivée.
+
+\medskip
+
+\begin{enumerate}
+	\item Montrer pour tout $x \in [4 ; 10]$, on a :
+	\[f'(x) = \frac{24x^2}{(2x-1)(4x^2+2x+1)}.\]
+
+	\item
+	\begin{enumerate}
+		\item En déduire que $f$ est croissante sur $[4 ; 10]$.
+		\item Montrer que, pour tout $x \in [4 ; 10]$, on a :
+		\[4 \leqslant f(x) \leqslant 10.\]
+
+	\end{enumerate}
+	\item On définit la fonction $g$ définie pour tout $x \in [4 ; 10]$ par $g(x) = f(x) - x$.
+
+	On admet que $g$ est strictement décroissante sur son ensemble de définition.
+
+	\begin{enumerate}
+		\item Montrer que, sur l'intervalle $[4 ; 10]$, l'équation $g(x) = 0$ admet une unique solution $\alpha$.
+		\item Déterminer un encadrement à $10^{-3}$ près de $\alpha$.
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie B}
+
+On admet qu'on peut définir la suite $(u_n)$ par $u_0 = 5$ et pour tout entier naturel $n$, par $u_{n+1} = f(u_n)$, où $f$ est la fonction étudiée à la partie A.
+
+\begin{enumerate}
+	\item Donner une valeur approchée de $u_1$ à $10^{-1}$ près.
+	\item
+	\begin{enumerate}
+		\item Montrer, à l'aide d'un raisonnement par récurrence que, pour tout $n \in \mathbb{N}$, on a :
+		\[4 \leqslant u_n \leqslant u_{n+1} \leqslant 10.\]
+		\item En déduire que la suite $(u_n)$ converge.
+	\end{enumerate}
+	\item Montrer que la suite $(u_n)$ converge vers le nombre $\alpha$, défini dans la partie A.
+\end{enumerate}
+
+\subsection*{Partie C}
+\begin{minipage}[t]{0.6\linewidth}
+
+Dans cette partie, on admet que $8,4 \leqslant \alpha \leqslant 8,5$.
+
+On a créé, en langage Python, la fonction \texttt{alpha} suivante.
+
+On précise qu'en langage Python, l'instruction \texttt{log} correspond à $\ln$.
+
+\begin{enumerate}
+	\item On admet que \texttt{alpha(8.499)} renvoie la valeur 11.
+
+	Interpréter ce résultat dans le contexte de l'exercice.
+	\item Un utilisateur exécute \texttt{alpha(8.6)}.
+
+	Expliquer pourquoi aucune valeur n'est alors renvoyée.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\linewidth}
+\begin{lstlisting}[style=python,numbers=none]
+def f(x) :
+	return log(8*x**3 - 1)
+
+def alpha(a):
+	n = 0
+	u = 5
+	while u < a:
+		u = f(u)
+		n = n + 1
+	return n
+\end{lstlisting}
+
+\end{minipage}
+
+\needspace{10\baselineskip}
+\section*{Exercice 3 \hfill 5 points}
+
+Dans l'espace muni d'un repère orthonormal \Oijk, on considère les points :
+
+\hfill~ A$(-1 ; 1 ; 1)$,\quad B$(1 ; -6 ; -1)$ \quad et \quad C$(-5 ; 2 ; 3)$.\hfill~
+
+\begin{enumerate}
+	\item
+	\begin{enumerate}
+		\item Démontrer que les points A, B et C ne sont pas alignés.
+		\item Démontrer que le vecteur $\vect{n}\begin{pmatrix} 6 \\ -2 \\ 13 \end{pmatrix}$ est normal au plan (ABC).
+		\item En déduire que le plan (ABC) admet pour équation cartésienne :
+		\[6x - 2y + 13z - 5 = 0.\]
+	\end{enumerate}
+
+	\item On considère le plan $(P)$ d'équation cartésienne $8x - 2y - 4z + 18 = 0$.
+
+	On admet que deux plans sont perpendiculaires si leurs vecteurs normaux respectifs sont orthogonaux.
+
+	Démontrer que les plans (ABC) et $(P)$ sont perpendiculaires.
+	\item Soit $(d)$ une droite dont une représentation paramétrique est :
+	\[\begin{cases}
+		x = -4 + t \\
+		y = -11 + 6t \\
+		z = 2 - t
+	\end{cases}, \quad t \in \R.\]
+
+	Démontrer que la droite $(d)$ intersecte le plan (ABC) en un unique point qu'on nommera E, et qui a pour coordonnées E$(-3~;~-5~;~1)$.
+
+	\item Soit H$(-2~;~1~;~0)$.
+	\begin{enumerate}
+		\item Montrer que H est le projeté orthogonal de A sur $(d)$.
+		\item En déduire la distance du point A à la droite $(d)$.
+		\item Montrer que le triangle AHE est rectangle et que son aire est égale à $\sqrt{19}$ unités d'aire.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 4 \hfill 5 points}
+
+Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse.
+
+\emph{Justifier chaque réponse. Une réponse non justifiée ne rapporte aucun point.}
+
+\begin{enumerate}
+	\item On considère la fonction $f$ définie pour tout $x \in \mathbb{R}$ par $f(x) = x \e^{(x^2)}$.
+
+	\textbf{Affirmation 1} : $f$ est concave sur $]-\infty ; 0]$.
+
+	\item Un refuge spécialisé accueille 24 rapaces numérotés de 1 à 24. Le refuge travaille avec trois vétérinaires. Afin d'administrer un soin à tous les oiseaux, le directeur veut donc former trois groupes, numérotés de 1 à 3, constitués chacun de 8 rapaces.
+
+	\textbf{Affirmation 2} : Le nombre de façons de répartir les rapaces dans les groupes 1 à 3 est :
+	\[\frac{24!}{(8!)^3}.\]
+
+	\item Soit $f$ une fonction définie et dérivable sur $\mathbb{R}$, solution de l'équation différentielle :
+	\[y' = -y + 1 \text{ sur } \mathbb{R}.\]
+
+	\textbf{Affirmation 3} : La fonction $g$ définie pour tout $x \in \mathbb{R}$ par $g(x) = f(x) - 1$ vérifie
+	\[g' = -g.\]
+
+	\item La suite $(u_n)$ est définie pour tout entier naturel $n$ non nul par :
+	\[u_n = \frac{\sin(n)}{n}.\]
+
+	\textbf{Affirmation 4} : La suite $(u_n)$ n'admet pas de limite.
+
+	\item On a tracé ci-dessous la parabole d'équation $y = -x^2 + 4x + 1$ et la droite d'équation $y = x + 1$.
+
+	\begin{center}
+		%Début Tikz
+		\begin{tikzpicture}
+		\usepgfplotslibrary{fillbetween}
+		\begin{axis}[x={10mm}, y={10mm},
+		xmin=-1, xmax=5.5, ymin=-1.5, ymax=5.5,
+		axis lines=middle,
+		grid=both,
+		xtick distance= 1, ytick distance=1,
+		minor tick num = 1,
+		xtick={0,1,2,3,4,5}, ytick={-1,0,1,2,3,4,5}
+		]
+		\node[below left] at(axis cs: 0,0) {0};
+		\addplot[name path = Cf,black,samples=100,domain= 0:3]{-x^2+4*x+1};
+		\addplot[name path = Cg,black,samples=100,domain= 0:3]{x+1};
+		\addplot[fill=gray, fill opacity=0.3] fill between[of=Cf and Cg];
+		\addplot[red,domain=-1:5.5, samples=100,very  thick] {-x^2+4*x+1};
+		\addplot[teal,domain=-1:5.5, samples=2, thick] {x+1};
+		\end{axis}
+		\end{tikzpicture}
+		%Fin Tikz
+%		%Début PSTricks
+%		\psset{unit=1cm,arrowsize=2pt 3}
+%		\begin{pspicture*}(-1.1,-1.5)(5.5,5.5)
+%			\psaxes[linewidth=1.25pt,labelFontSize=\scriptstyle]{->}(0,0)(-1,-1.5)(5.5,5.5)
+%			\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{-0.5}{4.5}{4 x mul 1 add x dup mul sub}
+%			\psplot[plotpoints=500,linewidth=1.25pt,linecolor=blue]{-1}{5}{x  1 add}
+%			\pscustom[fillstyle=solid,fillcolor=lightgray]{\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{0}{3}{4 x mul 1 add x dup mul sub}\psline(3,4)(0,1)}
+%			\psgrid[gridlabels=0pt,subgriddiv=2,gridwidth=0.2pt,subgridwidth=0.1pt]
+%		\end{pspicture*}
+%		%Fin PSTricks
+	\end{center}
+
+	\textbf{Affirmation 5} : L'aire du domaine grisé est égale à $6,5$ unités d'aire.
+\end{enumerate}
+\end{document}
