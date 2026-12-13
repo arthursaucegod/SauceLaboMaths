@@ -1,0 +1,516 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet} 
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,makeidx}
+\usepackage[normalem]{ulem}
+\usepackage{fancybox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{lscape}
+\usepackage{dcolumn}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+\usepackage{pstricks,pst-plot,pst-tree,pstricks-add}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3cm]{geometry}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+% Tapuscrit Denis Vergès
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Corrigé -- TS Polynésie},
+pdftitle = {septembre 2019},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage[np]{numprint}
+\usepackage[frenchb]{babel}
+\frenchbsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Corrigé du baccalauréat S}
+\lfoot{\small{Polynésie}}
+\rfoot{\small septembre 2019}
+\pagestyle{fancy}
+\thispagestyle{empty}
+\begin{center}\textbf{Durée : 4 heures}
+
+\vspace{0,5cm}
+
+{\Large \textbf{\decofourleft~Corrigé du baccalauréat S (obligatoire) Polynésie ~\decofourright\\[5pt]septembre 2019}}
+\end{center}
+
+\vspace{0,5cm}
+
+\textbf{Exercice 1 \hfill  6 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+\emph{Les parties {\rm A} et {\rm B} peuvent être abordées de façon indépendante.}
+
+%Deux groupes de scientifiques, des spécialistes en environnement et des biologistes, étudient l'évolution d'une population de grenouilles autour d'un étang.
+%
+%\bigskip
+
+\textbf{Partie A - Étude d'un modèle discret d'évolution}
+
+\medskip
+
+%Le groupe de spécialistes en environnement étudie le taux de disponibilité des ressources nécessaires pour le développement de la population de grenouilles autour de l'étang. Ce taux dépend notamment du nombre de grenouilles présentes sur les lieux, de la quantité de nourriture à disposition, de l'espace disponible et de la qualité de l'environnement.
+%
+%Une étude, menée en 2018 par ce premier groupe de scientifiques, a permis d'estimer le taux de disponibilité des ressources à $0,9$ ; cela signifie que 90\,\% des ressources sont disponibles.
+%
+%On modélise le taux de disponibilité des ressources par la suite $\left(T_n\right)$ qui, à tout entier naturel $n$, associe le taux de disponibilité des ressources $n$ années après 2018. On a ainsi $T_0 = 0,9$.
+%
+%Le modèle choisi est tel que, pour tout entier naturel $n$, on a : $T_{n+1} = T_n - 0,1T_n^2$.
+%
+%\medskip
+
+\begin{enumerate}
+\item %Certains spécialistes en environnement estiment qu'en 2022, le taux de disponibilité des ressources sera proche de $0,4$. Cette affirmation est-elle conforme au modèle ? Pourquoi ?
+On a $T_0 = 0,9$, puis $T_1 = T_0 - 0,T_0^2 = 0,9 - 0,1 \times 0,81 = 0,9 - 0,081 = 0,819$ ;
+
+$T_2 = T_1 - 0,1 \times T_1^2 = \np{0,751924} \approx 0,752$ ; $T_3 = T_2 - 0,1 \times T_2^2 \approx 0,695$ et enfin $T_4 = T_3 - 0,1 \times T_3^2 \approx 0,647$.
+
+Donc l'estimation de 0,4 est loin du modèle.
+\item  %On définit la fonction $f$ sur l'intervalle [0~;~1] par $f(x) = x - 0,1x^2$. 
+
+%Ainsi, la suite $\left(T_n\right)$ vérifie pour tout entier naturel $n$,\; $T_{n+1} = f\left(T_n\right)$.
+	\begin{enumerate}
+		\item %Étudier les variations de la fonction $f$ sur l'intervalle [0~;~1].
+La fonction polynôme $f$ est dérivable sur [0~;~1] et sur cet intervalle :
+		
+$f'(x) = 1 - 2\times 0,1x = 1 - 0,2x$.
+
+Or $0\leqslant x \leqslant 1 \Rightarrow 0 \leqslant 0,2x \leqslant0,2 \Rightarrow - 0,2 \leqslant - 0,2x \leqslant 0 \Rightarrow 0,8 \leqslant 1 - 0,2x \leqslant 1$, ce qui montre que $f'(x) > 0$ sur [0~;~1] : la fonction $f$ est donc croissante sur [0~;~1] de $f(0) = 0$ à 
+
+$f(1) = 1 - 0,1 = 0,9$.
+		\item %Montrer que pour tout $n$ entier naturel, on a : $0 \leqslant  T_{n+1} \leqslant T_n \leqslant 1$.
+\emph{Initialisation} : on a vu que $0< 0,819 < 0,9 < 1$ ou $0 < T_1 < T_0 < 1$ : l'encadrement est vrai au rang $0$ ;
+
+\emph{Hérédité} : supposons que pour $n \in \N$, on ait :
+
+$0< T_{n+1} < T_n < 1$ ; par croissance de la fonction $f$ on a :
+
+$f(0) < f\left(T_{n+1} \right) < f\left(T_n \right) < f(1)$ ou $0 < T_{n+2} < T_{n+1} < 0,9$.
+
+On a donc $0 < T_{n+2} < T_{n+1} < 1$ : l'encadrement  est vrai au rang $n + 1$.
+
+L'encadrement est vrai au rang $0$, et s'il est vrai à un rang $n$ quelconque il est vrai au rang $n + 1$ : d'après le principe de récurrence, quel que soit le naturel $n$,\; $0 \leqslant T_{n+1} \leqslant T_n \leqslant 1$.
+		\item %La suite $\left(T_n\right)$ est-elle convergente ? Justifier la réponse.
+Le résultat précédent montre que :
+
+\begin{description}
+\item[ ] la suite $\left(T_n\right)$ est décroissante et
+\item[ ]  minorée par $0$,
+\end{description}
+ elle est donc convergente vers une limite $\ell \geqslant 0$.
+\item  %Le groupe de spécialistes en environnement affirme que, selon ce modèle, le taux de disponibilité des ressources peut être inférieur à $0,4$ au cours des vingt premières années qui suivent le début de l'étude et qu'il est capable de déterminer en quelle année, ce seuil serait atteint pour la première fois.
+		
+%Cette affirmation est-elle conforme au modèle ? Pourquoi ?
+La calculatrice donne $T_{14} \approx 0,385$ : les spécialistes ont donc raison. $T_{20} \approx 0,31$
+ 	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B - Étude d'un modèle continu d'évolution}
+
+\medskip
+
+%Le groupe de biologistes a choisi une autre option et travaille sur le nombre de grenouilles peuplant l'étang. Au 1\up{er} janvier 2018, il avait été dénombré $250$ grenouilles.
+%
+%Les biologistes estiment que le nombre de grenouilles présentes autour de l'étang peut être modélisé par la fonction $P$ définie sur l'intervalle $[0~;~+ \infty[$ par $P(t) = \dfrac{\np{1000}}{0,4 + 3,6\text{e}^{- 0,5t}}$ où $t$ est le temps, mesuré en années, écoulé depuis le
+%1\up{er} janvier 2018 (cette fonction découle d'un modèle continu, usuel en biologie, le modèle de Verhulst).
+%
+%\medskip
+
+\begin{enumerate}
+\item %Calculer $P'(t)$ où $P'$ est la fonction dérivée de $P$ puis étudier le signe de $P'(t)$ pour $t$ appartenant à l'intervalle $[0~;~+ \infty[$.
+Sur l'intervalle $[0~;~+ \infty[$, la fonction $P$ quotient de fonctions dérivables et de dénominateur strictement positif,  est dérivable et sur cet intervalle :
+
+$P'(t) = - \dfrac{- 0,5 \times 3,6\text{e}^{- 0,5t}\times \np{1000}}{\left(0,4 + 3,6\text{e}^{- 0,5t} \right)^2} = \dfrac{\np{1800}\text{e}^{- 0,5t}}{\left(0,4 + 3,6\text{e}^{- 0,5t} \right)^2}$.
+\item %Déterminer la limite de la fonction $P$ en $+ \infty$ puis dresser le tableau de variation de la fonction $P$ sur l'intervalle $[0~;~+\infty[$.
+On sait que $\displaystyle\lim_{t \to + \infty} \text{e}^{- 0,5t} = 0$, donc $\displaystyle\lim_{t \to + \infty}0,4 + 3,6\text{e}^{- 0,5t} = 0,4$ et enfin $\displaystyle\lim_{t \to + \infty}\dfrac{\np{1000}}{0,4} = \np{2500}$.
+
+$P'(t)$ est un quotient de nombres supérieurs à zéro, on a donc $P'(t) > 0$ sur $[0~;~+ \infty[$.
+
+La fonction $P$ est donc croissante sur $[0~;~+\infty[$ de $P(0) = \dfrac{\np{1000}}{0,4 + 3,6} = \dfrac{\np{1000}}{4} = 250$ à 
+
+$\displaystyle\lim_{t \to + \infty}P(t) = \np{2500}$.
+
+La fonction $P$ est strictement croissante, continue car dérivable sur $[0~;~+ \infty[$ de 250 à \np{2500}
+\item %Montrer qu'il existe une unique valeur $t_0 \in [0~;~+ \infty[$ telle que $P\left(t_0\right) = \np{2000}$. Déterminer cette valeur à $10^{-1}$ près.
+D'après le résultat précédent comme $250 < \np{2000} < \np{2500}$, il existe un réél unique  $t_0 \in [0~;~+ \infty[$ tel que $P\left(t_0\right) = \np{2000}$.
+
+La calculatrice donne : $P(7) \approx \np{1965}$ et $P(8) \approx \np{2146}$, donc $7 < t_0 < 8$ ; puis
+
+$P(7,1) \approx \np{1987}$ et $P(7,2) \approx \np{2007}$, donc $7,1 < t_0 < 7,2$.
+\item %Selon ce modèle, déterminer au cours de quelle année la population de l'étang aura dépassé pour la première
+%fois les 2000 grenouilles.
+On a trouvé à la question précédente qu'au bout d'un temps $t_0$ compris entre 7,1 et 7,2 années la population aura atteint les \np{2000} individus, donc durant l'année 2026.
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{Exercice 2 \hfill  5 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+\emph{Dans cet exercice, les probabilités demandées seront précisées à $10^{-4}$ près.}
+
+\medskip
+
+Lors d'une communication électronique, tout échange d'information se fait par l'envoi d'une suite de 0 ou de 1, appelés bits, et cela par le biais d'un canal qui est généralement un câble électrique, des ondes radio, ...
+
+Une suite de 8 bits est appelé un octet. Par exemple, $10010110$ est un octet.
+
+\bigskip
+
+\textbf{Partie A} 
+
+\medskip
+
+On se place dans le cas où l'on envoie, sur le canal, successivement 8 bits qui forment un octet.
+
+On envoie un octet au hasard. On suppose la transmission de chaque bit indépendante de la transmission des bits précédents. On admet que la probabilité qu'un bit soit mal transmis est égale à $0,01$.
+
+On note $X$ la variable aléatoire égale au nombre de bits mal transmis dans l'octet lors de cette communication.
+
+\medskip
+
+\begin{enumerate}
+\item %Quelle est la loi de probabilité suivie par la variable aléatoire $X$ ? Justifier.
+La variable aléatoire $X$ suit une loi binomiale de paramètres $n = 8$ et de probabilité $0,01$.
+\item %Déterminer la probabilité qu'exactement deux bits de l'octet soient mal transmis.
+On a $P(X = 2) = \binom{8}{2} \times 0,01^2 \times (1 - 0,01)^{8-2} = 28 \times 0,01^2 \times 0,99^6 \approx \np{0,00263}$ soit \np{0,0026} à $10^{-4}$ près.
+\item %Que peut-on penser de l'affirmation suivante : \og La probabilité que le nombre de bits mal transmis de l'octet soit au moins égal à trois est négligeable \fg{} ? Argumenter.
+On a $P(X = 0) = 0,01^0 \times 0,99^8 \approx \np{0,9227}$ et $P(X = 1) = 8 \times 0,01 \times 0,99^7 \approx \np{0,0746}$.
+
+Donc $P(X \geqslant 3) = 1 - (P(X = 0) + P(X = 1) + P(X = 2)) \approx  1 - (\np{0,9227} + \np{0,0746} + \np{0,0026} ) = 1 - \np{0,
+9999}$ soit \np{0,0001} ce qui est effectivement négligeable.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B} 
+
+\medskip
+
+%Les erreurs de transmission des bits sont liées à la présence de bruits parasites sur le canal de communication comme l'illustre la figure ci-dessous :
+%
+%\begin{center}
+%\begin{tabularx}{\linewidth}{*{2}{>{\centering \arraybackslash}X}}
+%\textbf{Transmission idéale de 0 puis 1}&\textbf{Transmission réelle, bruitée, de 0 puis 1}\\
+%\includegraphics[width=6cm]{Poly_sept_2019_1}&\includegraphics[width=6cm]{Poly_sept_2019_2}\\
+%\end{tabularx}
+%\end{center}
+%
+%On admet que l'information d'un bit reçu, incluant le bruit, peut être modélisée à l'aide d'une variable aléatoire continue qui suit une loi normale dont l'espérance est liée à la valeur du bit envoyé.
+%
+%On envoie un bit de valeur 1. On admet que l'information reçue d'un bit de valeur 1 peut être modélisée par une variable aléatoire $R$ qui suit la loi normale d'espérance $1$ et d'écart-type $0,3$.
+%
+%On considère que le bit reçu n'est pas correctement interprété lorsque la valeur de $R$ est inférieure ou égale à $0,4$.
+%
+%Calculer la probabilité que le bit reçu ne soit pas correctement interprété.
+
+On sait que $P(R \leqslant 0,4) = P(R \leqslant 1) - P(0,4 \leqslant R\leqslant 1) = 0,5 - P(0,4 \leqslant R\leqslant 1)$.
+
+La calculatrice donne $P(R \leqslant 0,4) \approx \np{0,228}$ (un peu plus de 2\,\%).
+
+\bigskip
+
+\textbf{Partie C} 
+%
+%\medskip
+%
+%Afin de détecter si un ou plusieurs bits de l'octet sont mal transmis, on utilise un protocole de détection d'erreur. Il consiste à ajouter, à la fin de l'octet à transmettre, un bit, appelé bit de parité et qui est transmis après les huit bits de l'octet.
+%
+%\medskip
+%
+%On s'intéresse désormais à la transmission de l'octet suivi de son bit de parité.
+%
+%Une étude statistique a permis d'obtenir que :
+%
+%\begin{itemize}
+%\item la probabilité que les huit bits (octet) soient transmis sans erreur vaut $0,922$ ;
+%\item la probabilité que les huit bits (octet) soient transmis avec exactement une erreur vaut $0,075$ ;
+%\item si les huit bits (octet) ont été transmis sans erreur, la probabilité que le bit de parité soit envoyé sans erreur vaut $0,99$ ;
+%\item si les huit bits (octet) ont été transmis avec exactement une erreur, la probabilité que le bit de parité ait été envoyé sans erreur vaut $0,9$ ;
+%\item si les huit bits (octet) ont été transmis avec au moins deux erreurs, la probabilité que le bit de parité soit envoyé sans erreur vaut $0,99$.
+%\end{itemize}
+%
+%\smallskip
+%
+%On choisit au hasard un octet suivi de son bit de parité. On considère les évènements suivants :
+%
+%\begin{itemize}
+%\item $Z$ : \og les huit bits de l'octet sont transmis avec aucune erreur\fg;
+%\item $E$ : \og les huit bits de l'octet sont transmis avec exactement une erreur\fg ;
+%\item $D$ : \og les huit bits de l'octet sont transmis avec au moins deux erreurs\fg ;
+%\item $B$ : \og le bit de parité est transmis sans erreur \fg.
+%\end{itemize}
+%
+%\medskip
+
+\begin{enumerate}
+\item %Compléter l'arbre pondéré de l'annexe 1 à rendre avec la copie.
+Voir à la fin.
+\item  %Quelle est la probabilité que l'octet soit transmis avec une erreur exactement et que le bit de parité soit transmis sans erreur ?
+La probabilité demandée est $P(E \cap B) = P(E) \times P_E(B) = 0,075 \times 0,9 = \np{0,0675}$.
+\item  %Calculer la probabilité de l'évènement B.
+D'après la loi des probabilités totales :
+
+$P(B) = P(Z \cap B) + P(E \cap B) + P(D \cap B) = 0,922 \times 0,99 + 0,074 \times 0,9 + 0,003 \times 0,99 = \np{0,98325}$ soit \np{0,9833} à $10^{-4}$ près.
+\end{enumerate}
+
+\newpage
+
+\textbf{Exercice 3 \hfill  4 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+%\emph{Pour chacune des quatre affirmations suivantes, indiquer si elle est vraie ou fausse, en justifiant la réponse.\\
+%Une réponse non justifiée n'est pas prise en compte.}
+%
+%\medskip
+
+\begin{enumerate}
+\item %On considère le nombre complexe $z = 1 + \text{i}\sqrt{3}$.
+
+\smallskip
+
+\textbf{Affirmation 1} : %Le nombre complexe $z^2$ est un réel positif.
+$z^2 = \left(1 + \text{i}\sqrt{3} \right)^2 = 1 - 3 + 2\text{i}\sqrt{3} = - 2 + 2\text{i}\sqrt{3} $ qui n'est pas un réel.
+
+\textbf{Affirmation 2} : %L'argument du nombre complexe $z^{\np{2019}}$ vaut 0 modulo $2\pi$.
+On a $|z|^2 = 1 + 3 = 4 = 2^2$, d'où $|z| = 2$. On peut en factorisant 2 écrire :
+
+$z = 2\left( \dfrac{1}{2} + \text{i}\dfrac{\sqrt{3}}{2}\right) = 2\left( \cos \dfrac{\pi}{3} + \text{î}\sin \dfrac{\pi}{3}\right) = 2 \text{e}^{\text{i}\frac{\pi}{3}}$.
+
+Il suit que  : $z^{\np{2019}} = \left[ 2 \text{e}^{\text{i}\frac{\pi}{3}} \right]^{\np{2019}} = 2^{\np{2019}} \text{e}^{\text{i}\frac{\np{2019}\pi}{3}} = \text{e}^{673\text{i}\pi}$.
+
+Or $673\pi = 672\pi + \pi$ donc un argument de $z^{\np{2019}}$ est $\pi$ à $2\pi$ près.
+
+L'affirmation est fausse.
+\end{enumerate}
+
+%Dans ce qui suit, le plan complexe est muni d'un repère orthonormé direct \Ouv.
+
+\begin{enumerate}[resume]
+\item On considère dans $\C$ l'équation $2z^2 - 3z + 5 = 0$.
+
+\smallskip
+
+\textbf{Affirmation 3} : %Cette équation admet deux solutions dont les images sont symétriques par rapport à l'origine du repère.
+On a $\Delta = 9 - 4 \times 2 \times 5 = 9 - 40 = - 31$ : cette équation a deux solutions complexes :
+
+$z_1 - \dfrac{3 + \text{i}\sqrt{39}}{4}$\; \text{et }\; $z_1 - \dfrac{3 - \text{i}\sqrt{39}}{4}$ : les images de ces deux complexes sont symétriques autour de l'axe des abscisses. L'affirmation est fausse.
+\item  %À tout point $M$ d'affixe $z$ du plan complexe, on associe le point $M'$ d'affixe $z'$  définie par :
+
+\[z' = \overline{z}(1- z).\]
+
+\textbf{Affirmation 4} : %Il existe une infinité de points $M$ confondus avec leur point image $M'$.
+$M = M' \iff z' = z = \overline{z}(1- z) $.
+
+Avec $z = x + \text{i}y$, d'où $\overline{z} = x  - \text{i}y$, on obtient :
+
+$z' = z \iff x + \text{i}y = ( x - \text{i}y)( 1 - x - \text{i}y) \iff x + \text{i}y = x(1 - x)  - y^2 + \text{i}[- xy + y(x - 1)]$.
+
+En identifiant les parties réelles et imaginaires on obtient respectivement :
+
+$\left\{\begin{array}{l c l}
+x&=&x(1 - x) - y^2\\
+y&=&- xy + y(x - 1)
+\end{array}\right.$
+
+La première équation donne $x^2 + y^2 = 0$, équation qui n'est vérifiée que par le couple (0~;~0).
+
+La deuxième équation donne $y = -xy  + xy - y$ soit : $ 2y = 0$ d'où $y = 0$.
+
+Les deux conditions devant être réalisées, le seul point confondu avec son image est l'origine O. L'affirmation est fausse.
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{Exercice 4 \hfill  5 points}
+
+\textbf{Pour les candidats n'ayant pas suivi l'enseignement de spécialité}
+
+\medskip
+
+%Sur la figure donnée en \textbf{annexe 2 à rendre avec la copie}, on considère le cube ABCDEFGH de côté 6~cm dans le repère orthonormé $\left(\text{A},~\vect{\imath},~\vect{\jmath}, \vect{k}\right)$, l'unité étant le cm.
+%
+%On admet que le point I a pour coordonnées (6~;~0~;~3) dans ce repère.
+%
+%On appelle L le milieu du segment [FG].
+%
+%On appelle $P$ le plan défini par les trois points E, I et L.
+%
+%On rappelle que le volume du tétraèdre est donné par la formule  $V = \dfrac{\text{aire de la base} \times  \text{hauteur}}{3}$.
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item %Montrer que le vecteur $\vect{n}\begin{pmatrix}1\\-2\\2\end{pmatrix}$ est un vecteur normal au plan $P$.
+		On a $\vect{\text{EI}}\begin{pmatrix}6\\0\\- 3\end{pmatrix}$ et $\vect{\text{EL}}\begin{pmatrix}6\\3\\0\end{pmatrix}$ ; ces deux vecteurs ne sont pas colinéaires et on a :
+		
+$\vect{\text{EI}}\cdot \vect{n} = 6 - 6 + 0 = 0$ et $\vect{\text{EL}}\cdot \vect{n} = 6 - 6 + 0 = 0$.
+
+Le vecteur $\vect{n}$	normal à deux vecteurs non colinéaires du plan $P$ est normal à ce plan.
+		\item %Déterminer une équation cartésienne du plan $P$.
+D'après le résultat précédent :
+		
+$M(x~;~y~;~z) \in P \iff 1x - 2y + 2z = d$, avec $d \in \R$.
+		
+Or E$(0~;~0~;~6) \in (P) \iff 12 = d$.
+
+Conclusion : une équation cartésienne du plan $P$ est :
+
+$M(x~;~y~;~z) \in P \iff x - 2y - 2z =  12$.	
+\end{enumerate}
+\item %Justifier que le volume du tétraèdre FELI est $9$~cm$^3$.
+le triangle EFI est clairement rectangle en F, avec EF = 6 et FI = 3.
+
+L'aire du triangle EFI est donc égale à : $\dfrac{6 \times 3}{2} = 9$~cm$^2$.
+
+Comme FL = 3, le volume du tétraèdre FELI est donc égale à :
+
+$\dfrac{9 \times 3}{3} = 9$~cm$^3$.
+\item 
+	\begin{enumerate}
+		\item %Soit $\Delta$ la perpendiculaire au plan $P$ passant par le point F. Justifier que la droite $\Delta$ admet pour
+%représentation paramétrique : $\left\{\begin{array}{l c l}
+%x&=&\phantom{-2}t+6\\		y&=& -2t\\ z &=&\phantom{-}2t + 6
+%\end{array}\right.$ avec $t \in \R$.
+On a vu que le vecteur $\vect{n}$ est un vecteur normal au plan $P$ ; c'est donc un vecteur directeur de la droite $\Delta$ qui contient F. Tout point $M(x~;~y~;~z) \in \Delta \iff \vect{\text{F}M} = t\vect{n}$ qui se traduit par le système :
+
+$\left\{\begin{array}{l c l}
+x - 6&=&1t\\
+y - 0&=&- 2t\\
+z- 6&=&- 2t
+\end{array}\right. \iff \left\{\begin{array}{l c l}
+x&=&\phantom{-2}t+6\\		y&=& -2t\\ z &=&\phantom{-}2t + 6
+\end{array}\right.$ avec $t \in \R$.
+		\item %Montrer que l'intersection de la droite $\Delta$ et du plan $P$ est le point K$\left(\frac{16}{3}~;~\frac{4}{3}~;~\frac{14}{3}\right)$.
+		Un point $M(x~;~y~;~z)$ est commun à la droite $\Delta$ et au plan $P$ si set seulement si ses coordonnées vérifient le système :
+		
+$\left\{\begin{array}{l c l}
+x&=&\phantom{-2}t+6\\
+y&=& -2t\\
+z &=&\phantom{-}2t + 6\\
+x - 2y - 2z &=&  12
+\end{array}\right.
+$.
+
+En remplaçant $s$, $y$ et $z$ dans la dernière équation :
+
+$t + 6 - 2(- 2t) + 2(2t + 6) = - 12 \iff t + 6 + 4t + 4t + 12 =  12 \iff 9t = - 6 \iff t = - \dfrac{6}{9} = - \dfrac{2}{3}$.
+
+D'où $x = t + 6 = - \dfrac{2}{3} + 6 = \dfrac{- 2 + 18}{3} = \dfrac{16}{3}$ ; $y = - 2 \times \left(- \dfrac{2}{3} \right) = \dfrac{4}{3}$ ; $z = 6 + 2\times \left(- \dfrac{2}{3} \right) = 6 - \times \left(- \dfrac{4}{3} \right) = \dfrac{14}{3}$.
+
+Donc K$\left(\dfrac{16}{3}~;~\dfrac{4}{3}~;~\dfrac{14}{3} \right)$.
+ 	\end{enumerate}
+\item %Calculer l'aire en cm$^2$ du triangle ELI.
+Le tétraèdre FELI vu à la question \textbf{2.} de base le triangle ELI a pour hauteur [FK].
+
+Donc $V(\text{FELI}) = \dfrac{\mathcal{A}(\text{ELI})\times \text{FK}}{3}$.
+
+Or $V(\text{FELI}) = 9$~cm$^3$ et FK$^2 = \left(\dfrac{16}{3} - 6 \right)^2 + \left(\dfrac{4}{3} - 0 \right)^2 + \left(\dfrac{14}{3} - 6\right)^2 = \dfrac{4}{9} + \dfrac{16}{9} + \dfrac{16}{9}  = \dfrac{36}{9} = 4$, d'où FK $ = 2$.
+
+On a donc $9 = \dfrac{\mathcal{A}(\text{ELI})\times 2}{3}$, d'où $\mathcal{A}(\text{ELI}) = \dfrac{27}{2} = 13,5~$cm$^3$.
+\item %Tracer sur le graphique fourni en \textbf{annexe 2 à rendre avec la copie}, la section du cube ABCDEFGH par le plan parallèle au plan $P$ passant par le point G et en donner la nature précise sans justification.
+I et L étant les milieux respectifs de [FB] et [FG] la droite (BG) est parallèle à la droite (IL).
+
+M étant le milieu de [EH] la droite (GM) est parallèle à la droite (LE).
+
+N étant le milieu de [EA] la droite (MN) est parallèle à la droite (LI).
+
+La section est donc le quadrilatère (BGMN) et (MN) étant parallèle à (BG) ce quadrilatère est un trapèze.
+\end{enumerate}
+	
+\newpage
+\begin{center}
+
+\textbf{Annexe 1 de l'exercice 2 à rendre avec la copie}
+
+\vspace{1cm}
+
+\pstree[treemode=R,nodesep=0pt,nodesepB=1.5pt]{\TR{}}
+{\pstree{\TR{$Z$~~} \taput{0,922}}
+	{\TR{$B$} \taput{0,99}
+	\TR{$\overline{B}$} \tbput{\blue 0,01}
+	}
+\pstree{\TR{$E$~~} \taput{\blue 0,074}}
+	{\TR{$B$} \taput{0,9}
+	\TR{$\overline{B}$} \tbput{\blue 0,1}
+	}
+\pstree{\TR{$D$~~} \tbput{\blue 0,003}}
+	{\TR{$B$} \taput{\blue 0,99 }
+	\TR{$\overline{B}$} \tbput{\blue 0,01}
+	}	
+}
+
+
+\vspace{1.5cm}
+
+\textbf{Annexe 2 de l'exercice 4 : Pour les candidats n'ayant pas suivi l'enseignement de spécialité}
+
+\textbf{À rendre avec la copie}
+
+\vspace{1.cm}
+
+\psset{unit=1cm}
+\begin{pspicture}(9,9)
+\pspolygon[fillstyle=solid,fillcolor=lightgray](0.5,1.8)(3.2,6.7)(7.65,8.05)(6.3,5.6)%BGMN
+\psline(0.5,1.8)(3.2,0.5)(9,1.2)(9,7.4)(3.2,6.7)(3.2,0.5)%BCDHGC
+\psline(9,7.4)(6.3,8.7)(0.5,8)(0.5,1.8)%HEFB
+\psline(3.2,6.7)(0.5,8)%FG
+\psline[linestyle=dashed](0.5,1.8)(6.3,2.5)(9,1.2)%BAD
+\psline[linestyle=dashed](6.3,2.5)(6.3,8.7)%AE
+\psdots(0.5,1.8)(3.2,0.5)(9,1.2)(9,7.4)(3.2,6.7)(3.2,0.5)(6.3,8.7)(0.5,8)(6.3,2.5)(1.85,7.35)(0.5,4.9)(7.65,8.05)(6.3,5.6)
+\multido{\n=0.500+0.967,\na=1.800+0.117}{6}{\psdots(\n,\na)}
+\multido{\na=2.50+1.03}{6}{\psdots(6.3,\na)}
+\multido{\n=6.30+0.45,\na=2.500+-0.217}{6}{\psdots(\n,\na)}
+\uput[ur](6.3,2.5){A} \uput[l](0.5,1.8){B} \uput[d](3.2,0.5){C}
+\uput[ur](9,1.2){D} \uput[u](6.3,8.7){E} \uput[u](0.5,8){F} 
+\uput[u](3.2,6.7){G} \uput[ur](9,7.4){H} \uput[l](0.5,4.9){I}  
+\uput[ur](1.85,7.35){L} \uput[ur](7.65,8.05){M}\uput[r](6.3,5.6){N}
+\psline[linewidth=1.75pt]{->}(6.3,2.5)(5.333,2.383)
+\psline[linewidth=1.75pt]{->}(6.3,2.5)(6.75,2.283)
+\psline[linewidth=1.75pt]{->}(6.3,2.5)(6.3,3.53)
+\psline(6.3,8.7)(1.85,7.35)(0.5,4.9)%ELI
+\psline[linecolor=blue](0.5,1.8)(3.2,6.7)(7.65,8.05)%BGM
+\psline[linecolor=blue,linestyle=dashed](7.65,8.05)(6.3,5.6)(0.5,1.8)%MNB
+\uput[d](5.5,2.4){$\vect{\imath}$}\uput[ur](6.3,1.6){$\vect{\jmath}$}\uput[l](6.3,2.9){$\vect{k}$}
+
+\end{pspicture}
+\end{center}
+\end{document}

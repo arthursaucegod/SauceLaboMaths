@@ -1,0 +1,847 @@
+\documentclass[10p,leqno]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath}
+\usepackage{fancybox}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx,array}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{pst-plot,pst-tree,pstricks,pst-node}
+\usepackage{pst-eucl}
+\usepackage{pstricks-add}
+\usepackage{tkz-tab}
+\usepackage{amssymb}
+%Tapuscrit : Denis Vergès
+%Corrigé : Valentin Doli
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\renewcommand{\i}{\text{i}}
+\def\e{\mathrm{e}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\barre}[1]{\overline{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\newcommand\alert[1]{{\magenta #1}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+%%%%% commandes personnelles 
+\newcommand{\ssi}{\Leftrightarrow} 
+\newcommand{\SSI}{{\blue~~\Longleftrightarrow~}}
+\newcommand{\norme}[1]{\left\|{\vect{#1}}\right\|}
+\newcommand{\norm}[1]{\left\|{#1}\right\|}
+\newcommand{\abs}[1]{\left\vert #1\right\vert}
+\newcommand{\Abs}[1]{\\left\vert #1\right\vert}
+\newcommand{\limi}[2]{\lim\limits_{#1\rightarrow #2}}
+\newcommand{\limg}[2]{\lim\limits_{\underset{\scriptstyle #1<#2}{\scriptstyle 
+#1\rightarrow #2}}}
+\newcommand{\limd}[2]{\lim\limits_{\underset{\scriptstyle #1>#2}{\scriptstyle 
+#1\rightarrow #2}}}
+\newcommand{\dx}{\mathrm{d}}
+\newcommand{\integrale}[4]{\int_{#3}^{#4}#1\,\dx#2} 
+\newcommand{\Integrale}[4]{\displaystyle\int_{#3}^{#4}#1\,\dx#2} 
+
+\makeindex
+\usepackage{fancyhdr}
+\usepackage[dvips,colorlinks=true,pdfstartview=FitV,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat S},
+pdftitle = {Baccalauréat S - 18 juin 2019},
+allbordercolors = white,
+pdfstartview=FitH
+} 
+\usepackage[frenchb]{babel}
+\usepackage[np]{numprint}
+\renewcommand{\labelitemi}{$\blacktriangleright$}
+\renewcommand{\labelitemii}{$\bullet$}
+\renewcommand{\labelitemiii}{$\star$}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small{Baccalauréat S}}
+\lfoot{\small{Antilles--Guyane}}
+\rfoot{\small{18 juin 2019}}
+\pagestyle{fancy}
+\thispagestyle{empty} 
+\begin{center}
+{\Large\textbf{\decofourleft~Corrigé du baccalauréat S Antilles-Guyane 18 juin 2019 
+~\decofourright}}
+\end{center}
+
+\def\labelitemi{$\bullet$}
+
+\textbf{\textsc{Exercice 1} \hfill 6 points}
+
+\smallskip
+
+\textsc{Commun à tous les candidats}
+
+\bigskip
+
+\textbf{Partie A}
+
+\medskip
+
+Soit $a$ et $b$ des nombres réels. On considère une fonction $f$ définie sur $[0~;~+\infty[$ par
+
+\[f(x) = \dfrac{a}{1 + \text{e}^{-bx}}.\]
+
+La courbe $\mathcal{C}_f$ représentant la fonction $f$ dans un repère orthogonal est donnée
+ci-dessous.
+
+La courbe $\mathcal{C}_f$ passe par le point A(0~;~0,5).
+La tangente à la courbe $\mathcal{C}_f$ au point A passe par le point B(10~;~1).
+
+\begin{center}
+\psset{xunit=0.675cm,yunit=5cm,comma=true}
+\begin{pspicture}(-1,-0.1)(20,1,2)
+\psaxes[linewidth=1.25pt,Dy=0.1]{->}(0,0)(0,0)(20,1.2)
+\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=blue]{0}{20}{1 1 2.71828 x 0.2 mul neg exp add div}
+\psplot[plotpoints=2000,linewidth=1.25pt]{0}{14}{x 0.05 mul 0.5 add}
+\psdots(10,1)\uput[ul](10,1){B}
+\uput[u](17,0.95){\blue $\mathcal{C}_f$}
+\end{pspicture}
+\end{center}
+
+\medskip
+
+\begin{enumerate}
+\item Justifier que $a = 1$.
+\\
+\textcolor{blue}{La courbe de $f$ passe par $A(0~;~0.5)$ donc en calculant $\displaystyle f(0)=\frac{a}{1+\text{e}^{- b \times 0}} = \frac{a}{2}$ et sachant que ce nombre vaut $0,5$, on obtient $a=1$.}
+
+On obtient alors, pour tout réel $x \geqslant 0$,
+
+\[f(x) = \dfrac{1}{1 + \text{e}^{-bx}}.\]
+
+\item  On admet que la fonction $f$ est dérivable sur $[0~;~+\infty[$ et on note $f'$ sa fonction dérivée.
+
+Vérifier que, pour tout réel $x \geqslant 0$
+
+\[f'(x) = \dfrac{b\text{e}^{-bx}}{\left(1 + \text{e}^{-bx}\right)^2}.\]
+
+\textcolor{blue}{$f$ est de la forme $\displaystyle \frac{1}{v}$ donc a pour dérivée $\displaystyle -\frac{v'}{v^2}$, avec $v(x)=1+e^{-bx}$ et $v'(x)=-be^{-bx}$. On obtient ainsi le résultat voulu en appliquant la formule de dérivation précédente.}
+
+\item  En utilisant les données de l'énoncé, déterminer $b$.
+
+\textcolor{blue}{La droite $(AB)$ est la tangente en $A(0~;~0,5)$. Elle a pour coefficient directeur $m$ égal à la dérivée de $f$ en $0$, à savoir $m = f'(0) = \dfrac{b}{4}$.}
+
+\textcolor{blue}{Par ailleurs, le coefficient directeur de cette droite peut se calculer par la formule $\displaystyle m = \frac{y_ B- y_A}{x_B - x_A}=\frac{1-0,5}{10-0}=0,05$.} 
+
+\textcolor{blue}{Ainsi, $\dfrac{b}{4} = 0,05 \iff b = 4 \times 0,05 =0,2$. Finalement $f(x) = \dfrac{1}{1 + \text{e}^{-0,2x}}$.}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+La proportion d'individus qui possèdent un certain type d'équipement dans une
+population est modélisée par la fonction $p$ définie sur $[0~;~+\infty[$ par
+
+\[p(x) = \dfrac{1}{1 + \text{e}^{-0,2x}}.\]
+
+Le réel $x$ représente le temps écoulé, en année, depuis le 1\up{er} janvier 2000.
+
+Le nombre $p(x)$ modélise la proportion d'individus équipés après $x$ années.
+
+Ainsi, pour ce modèle, $p(0)$ est la proportion d'individus équipés au 1\up{er} janvier 2000 et $p(3,5)$ est la proportion d'individus équipés au milieu de l'année 2003.
+
+\medskip
+
+\begin{enumerate}
+\item Quelle est, pour ce modèle, la proportion d'individus équipés au 1er janvier
+2010? On en donnera une valeur arrondie au centième.
+
+\textcolor{blue}{Cette proportion est $p(10)=\displaystyle \frac{1}{1+e^{-2}} \approx 0,88.$}
+\item 
+	\begin{enumerate}
+		\item Déterminer le sens de variation de la fonction $p$ sur $[0~;~+\infty[$.
+		
+\textcolor{blue}{D'après la partie A, $p$ est dérivable et sa dérivée est, en prenant $b=0,2$, 
+\\
+\[p'(x)= \dfrac{0,2 \text{e}^{-0,2x}}{\left(1 + \text{e}^{-0,2x}\right)^2}\]
+Pour tout réel $x$ positif, on a $0,2 \text{e}^{-0,2x} > 0$ donc $p'(x) > 0$ sur $[0~;~+\infty[$. Ainsi, $p$ est strictement croissante sur $[0~;~+\infty[$.
+}
+
+		\item Calculer la limite de la fonction $p$ en $+\infty$.
+
+\textcolor{blue}{
+$\lim\limits_{x \to +\infty} 1 + \text{e}^{-0,2x} = 1$ par propriété de l'exponentielle et composée de fonctions. Ainsi, on a, par quotient de limites $$\lim\limits_{x \to +\infty} p(x) = 1$$
+}
+
+		\item Interpréter cette limite dans le contexte de l'exercice.
+
+\textcolor{blue}{Dans le contexte de l'énoncé, plus les années $x$ s'écoulent, plus la proportion $p(x)$ de personnes équipées augmentera jusqu'à atteindre les $100\%$. Ceci se traduit par la limite de la question précédente.}
+
+ 	\end{enumerate}
+\item  On considère que, lorsque la proportion d'individus équipés dépasse 95\,\%, le
+marché est saturé.
+	
+Déterminer, en expliquant la démarche, l'année au cours de laquelle cela se produit.
+
+\textcolor{blue}{On cherche en quelle année $x$ la proportion $p(x)$ dépassera les $95\,\%$. Il suffit de trouver le plus petit entier $x$ satisfaisant $p(x) > 0,95$. Or, on a \begin{align*}
+p(x) > 0,95 &\Longleftrightarrow  \dfrac{1}{1 + \text{e}^{-0,2x}} > 0,95 \\
+&\Longleftrightarrow 0,95(1 + \text{e}^{-0,2x} ) < 1 \\
+&\Longleftrightarrow 0,95\text{e}^{-0,2x} < 0,05  \\
+&\Longleftrightarrow \text{e}^{-0,2x} < \dfrac{0,05}{0,95}\\
+&\Longleftrightarrow \text{e}^{-0,2x} < \dfrac{5}{95}\\
+&\Longleftrightarrow \text{e}^{-0,2x} < \dfrac{1}{19}\\
+&\Longleftrightarrow -0,2x < \ln \dfrac{1}{19} \hspace{2cm}  \text{la fonction ln est strictement croissante}\\
+&\Longleftrightarrow -0,2 x < -\ln(19) \\
+&\Longleftrightarrow x > \frac{\ln(19)}{0,2} \approx 14,7 \hspace{2cm} \text{on divise par} -0,2 < 0. \\
+\end{align*}
+Ainsi, la saturation se produira au cours de l'année $x = 15$, donc en $2015$.
+\\
+{\small Remarque : on pourrait procéder par \og tâtonnements \fg, et voir que ça marche à partir de $x=15$, mais il faut tout de même l'expliquer par l'inéquation $p(x) > 0,95$.}
+}
+
+\item On définit la proportion moyenne d'individus équipés entre 2008 et 2010 par
+
+\[m = \dfrac{1}{2}\displaystyle\int_8^{10} p(x)\:\text{d}x.\]
+	
+	\begin{enumerate}
+		\item Vérifier que, pour tout réel $x \geqslant 0$,
+
+\[p(x) = \dfrac{\text{e}^{0,2x}}{1 + \text{e}^{0,2x}}.\]
+
+\textcolor{blue}{En multipliant $p(x)$ par $1=\displaystyle \frac{e^{0,2x}}{e^{0,2x}}$, on a $$p(x)=\dfrac{1}{1 + \text{\text{e}}^{-0,2x}} \times 1 =  \dfrac{1}{1 + \text{e}^{-0,2x}} \times \frac{\text{e}^{0,2x}}{\text{e}^{0,2x}} =  \dfrac{\text{e}^{0,2x}}{\big(1 + \text{e}^{-0,2x}\big) \text{e}^{0,2x}} = \dfrac{\text{e}^{0,2x}}{1 + \text{e}^{0,2x}} $$ 
+}
+
+		\item  En déduire une primitive de la fonction $p$ sur $[0~;~+\infty[$.
+
+\textcolor{blue}{$$p(x)=\dfrac{\text{e}^{0,2x}}{1 + \text{e}^{0,2x}} = \dfrac{\textcolor{red}{\Big( \frac{1}{0,2} \times 0,2 \Big) \times} \text{e}^{0,2x}}{1 + \text{e}^{0,2x}} = \frac{1}{0,2} \times \dfrac{0,2 \text{e}^{0,2x}}{1 + \text{e}^{0,2x}} = 5 \times \dfrac{0,2 \text{e}^{0,2x}}{1 + \text{e}^{0,2x}}$$ 
+est donc de la forme $\displaystyle \alpha \frac{u'}{u}$ avec $u(x)=1 + \text{e}^{0,2x} > 0$ et $\alpha=\displaystyle \frac{1}{0,2}=5$, donc une primitive de $p$ est donnée par la fonction $$P(x)=5 \times \ln(1 + \text{e}^{0,2x}).$$
+}
+		\item  Déterminer la valeur exacte de $m$ et son arrondi au centième.
+
+\textcolor{blue}{
+\[m=\dfrac{1}{2}\displaystyle\int_8^{10} p(x)\:\text{d}x = \frac{1}{2} \Big[ P(x) \Big]_8^{10} = \frac{1}{2} \times 5 \times \Big( \ln(1 + \text{e}^{2}) - \ln(1 + \text{e}^{1,6}) \Big) = \frac{5}{2} \ln \Big( \frac{1+e^2}{1+e^{1,6}} \Big) \approx 0,86.\]
+}
+	\end{enumerate}
+\end{enumerate}
+
+\vspace{0,25cm}
+
+\textbf{\textsc{Exercice 2} \hfill 5 points}
+
+\smallskip
+
+\textsc{Commun à tous les candidats}
+
+\medskip
+
+\emph{Les deux parties de cet exercice sont indépendantes.}
+
+\medskip
+
+Alex et Élisa, deux pilotes de drones, s'entraînent sur un terrain constitué d'une
+partie plane qui est bordée par un obstacle.
+
+On considère un repère orthonormé \Oijk, une unité correspondant à dix
+mètres. Pour modéliser le relief de la zone, on définit six points O, P, Q, T, U et V par
+leurs coordonnées dans ce repère :
+
+\[\text{O}(0~;~0~;~0), \ \text{P}(0~;~10~;~0), \ \text{Q}(0~;~11~;~1), \ \text{T}(10~;~11~;~1), \ \text{U}(10~;~10~;~0) \ \text{et V}(10~;~0~;~0)\]
+
+La partie plane est délimitée par le rectangle OPUV et l'obstacle par le
+rectangle PQTU.
+
+\psset{unit=1cm,arrowsize=2pt 3}
+\begin{center}
+\begin{pspicture}(15,6)
+\psline{->}(2.05,1)(2.05,6)
+\psline{->}(0.98,3)(7.4,0)
+\psline{->}(0,2.18)(10.5,3.64)%Oy
+\pspolygon[fillstyle=solid,fillcolor=gray](2,2.5)(6.33,0.5)(13.8,1.5)(9.3,3.5)
+\pspolygon[fillstyle=solid,fillcolor=lightgray](9.3,3.5)(13.8,1.5)(14.5,2.4)(10,4.4)
+\rput(8,2.1){Partie plane}\rput(11.5,3.2){Obstacle}
+\psdots(2.05,1)(2.05,2.5)(2.05,4)(2.05,5.5)(3.52,2.69)(4.99,2.88)(6.46,3.07)(7.83,3.26)(9.3,3.45)(3.12,2)(4.19,1.5)(5.26,1)(6.33,0.5)(7.4,0)
+\uput[l](2.05,1){$-2$}\uput[l](2.05,2.5){$0$}\uput[l](2.05,4){$2$}\uput[l](2.05,5.5){$4$}%z
+\uput[u](3.52,2.69){$2$}\uput[u](4.99,2.88){$4$}\uput[u](6.46,3.07){$6$}
+\uput[u](7.83,3.26){$8$}\uput[u](9.3,3.45){$10$}\uput[u](10.5,3.64){$y$}%y
+\uput[d](2.05,1){$0$}
+\uput[d](3.12,2){$2$}\uput[d](4.19,1.5){$4$}\uput[d](5.26,1){$6$}
+\uput[d](6.33,0.5){$8$}\uput[d](7.4,0){$10$}%x
+\uput[d](2.05,2.5){O}\uput[l](2.05,5.8){$z$}
+\psline{->}(0,2.18)(10.5,3.64)\uput[d](7.1,0.2){$x$}
+\end{pspicture}
+\end{center}
+
+Les deux drones sont assimilables à deux points et on suppose qu'ils suivent des
+trajectoires rectilignes:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] le drone d'Alex suit la trajectoire portée par la droite (AB) avec A(2~;~4~;~0,25) et B(2~;~6~;~0,75) ;
+\item[$\bullet~~$] le drone d'Élisa suit la trajectoire portée par la droite (CD) avec C(4~;~6~;~0,25) et D(2~;~6~;~0,25).
+\end{itemize}
+\setlength\parindent{0mm}
+
+\bigskip
+
+\textbf{Partie A : Étude de la trajectoire du drone d'Alex}
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer une représentation paramétrique de la droite (AB).
+\\
+\textcolor{blue}{
+Un vecteur directeur de cette droite est $\overrightarrow{u}=\overrightarrow{AB}(0~;~2~;~0,5)$. Cette droite passe par $A$ par exemple. On trouve ainsi une représentation paramétrique de $(AB)$ donnée, pour $t$ réel, par $$
+\begin{cases}
+x = x_A + t(x_B-x_A) \\
+y = y_A + t(y_B-y_A) \\
+z = z_A + t(z_B-z_A) \\
+\end{cases}
+\Longleftrightarrow
+\begin{cases}
+x = 2 \\
+y = 4 + 2t \\
+z = 0,25 + 0,5 t \\
+\end{cases}
+$$
+}
+
+\item 
+	\begin{enumerate}
+		\item Justifier que le vecteur $\vect{n}(0~;~1~;~-1)$ est un vecteur normal au plan (PQU).
+\\
+\textcolor{blue}{
+$\overrightarrow{PQ}(0~;~1~;~1)$ et $\overrightarrow{PU}(10~;~0~;~0)$ ne sont pas colinéaires, et on a
+\begin{align*}
+&\overrightarrow{PQ} \cdot \overrightarrow{n} = 0 \times 0 + 1 \times 1 + 1 \times (-1) = 0  \\ 
+&\overrightarrow{PU} \cdot \overrightarrow{n} = 10 \times 0 + 0 \times 1 + 0 \times (-1) = 0
+\end{align*}
+\\
+Ainsi, $\overrightarrow{n}$ est orthogonal à deux vecteurs non colinéaires du plan (PQU), donc $\overrightarrow{n}$ est normal au plan (PQU).
+}
+
+		\item En déduire une équation cartésienne du plan (PQU).
+
+\textcolor{blue}{$\overrightarrow{n}$ est normal au plan (PQU) donc ce plan admet une équation du type $0 \times x + 1 \times y + (-1) \times z + d = 0$, c'est-à-dire du type $y - z+ d = 0$ avec $d$ à déterminer.\\ 
+Or, $P(0~;~10~;~0)$ appartient à ce plan donc ses coordonnées vérifient l'équation, d'où $10 - 0 + d = 0 \Longleftrightarrow d = -10.$. Ainsi, une équation cartésienne de (PQU) est $$y-z-10=0.$$
+}
+	\end{enumerate}
+\item  Démontrer que la droite (AB) et le plan (PQU) sont sécants au point I de coordonnées $\left(2~;~\dfrac{37}{3}~;~\dfrac{7}{3}\right)$.
+\\
+\textcolor{blue}{(AB) de vecteur directeur $\overrightarrow{u}=\overrightarrow{AB}(0 ; 2 ; 0.5)$ et le plan (PQU) de vecteur normal $\overrightarrow{n}(0~;~1~;~-1)$ sont sécants si et seulement si $\overrightarrow{u} \cdot \overrightarrow{n} \neq 0$, ce qui est le cas ici. Ils sont donc sécants en un point $I(x~;~y~;~z)$.
+\\
+Par ailleurs, un point $I(x;y;z)$ appartient à l'intersection de la droite (AB) et du plan (PQU) si et seulement si il satisfait l'équation paramétrique de (AB) et l'équation cartésienne de (PQU) si et seulement si 
+\begin{align*}
+\begin{cases}
+x = 2 \\
+y = 4 + 2t \\
+z = 0,25 + 0,5 t \\
+y-z-10=0
+\end{cases}
+\Longleftrightarrow
+\begin{cases}
+x = 2 \\
+y = 4 + 2t \\
+z = 0,25 + 0,5 t \\
+4+2t-(0,25+0,5t)-10=0
+\end{cases}
+\Longleftrightarrow
+\begin{cases}
+x = 2 \\
+y = 4 + 2t \\
+z = 0,25 + 0,5 t \\
+1,5t-6,25=0
+\end{cases}
+\Longleftrightarrow
+\begin{cases}
+x = 2 \\
+y =  \frac{37}{3} \\
+z =  \frac{7}{3} \\
+t= \frac{25}{6}
+\end{cases}
+\end{align*}\\
+Ainsi, la droite (AB) et le plan (PQU) sont sécants au point I de coordonnées $\left(2~;~\dfrac{37}{3}~;~\dfrac{7}{3}\right)$.
+}
+
+\item  Expliquer pourquoi, en suivant cette trajectoire, le drone d'Alex ne rencontre pas l'obstacle.
+
+\textcolor{blue}{Les points se situant sur l'obstacle PQTU ont une cote comprise entre 0 et 1. Or, le point $I$, intersection des droites (AB), décrivant la trajectoire du drone d'Alex, et du plan (PQU), dont l'obstacle est le rectangle PQTU, a une cote de $\displaystyle \frac{7}{3} > 2$, donc ne peut se situer sur le rectangle PQTU. Ainsi, en suivant cette trajectoire, le drone d'Alex ne rencontre pas l'obstacle.}
+
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B : Distance minimale entre les deux trajectoires}
+
+\medskip
+
+Pour éviter une collision entre leurs deux appareils, Alex et Élisa imposent une
+distance minimale de 4 mètres entre les trajectoires de leurs drones.
+
+L'objectif de cette partie est de vérifier si cette consigne est respectée.
+
+Pour cela, on considère un point $M$ de la droite (AB) et un point $N$ de la droite (CD).
+
+Il existe alors deux réels $a$ et $b$ tels que $\vect{\text{A}M} = a \vect{\text{AB}}$ et $\vect{\text{C}N} = b \vect{\text{CD}}$.
+
+On s'intéresse donc à la distance $MN$.
+
+\medskip
+
+\begin{enumerate}
+\item Démontrer que les coordonnées du vecteur $\vect{MN}$ sont $(2 - 2b~;~2 - 2a~;~- 0,5a)$.
+
+\textcolor{blue}{Par la relation de Chasles, on a :
+\begin{align*}
+\overrightarrow{MN} &= \overrightarrow{MA} + \overrightarrow{AC} + \overrightarrow{CN} \\
+&= - \overrightarrow{AM} + \overrightarrow{AC} + \overrightarrow{CN} \\
+&= -a \overrightarrow{AB} + \overrightarrow{AC} + b \overrightarrow{CD} \\
+&= -a(0~;~2~;~0,5) + (2~;~2~;~0) + b(-2~;~0~;~0) \\
+&= (2-2b~;~2 - 2a~;~-0,5a)
+\end{align*}}
+
+\item  On admet que les droites (AB) et (CD) ne sont pas coplanaires. On admet également que la distance $MN$ est minimale lorsque la droite $(MN)$ est perpendiculaire à la fois à la droite (AB) et à la droite (CD).
+
+Démontrer alors que la distance $MN$ est minimale lorsque $a = \frac{16}{17}$ et $b = 1$.
+
+\textcolor{blue}{
+D'après ce qui est dit dans l'énoncé, la distance MN est minimale si et seulement si (MN) et (AB) sont perpendiculaires \textbf{et} (MN) et (CD) sont perpendiculaires. Ceci équivaut à $\overrightarrow{MN}$ et $\overrightarrow{AB}$ orthogonaux \textbf{et} $\overrightarrow{MN}$ et $\overrightarrow{CD}$ orthogonaux, ce qui équivaut encore à $\overrightarrow{MN} \cdot \overrightarrow{AB} = 0$ \textbf{et} $\overrightarrow{MN} \cdot \overrightarrow{CD} = 0$, ce qui équivaut au système 
+$$\begin{cases}
+2(2-2a)-0,5 \times 0,5a = 0 \\
+-2 ( 2-2b) = 0
+\end{cases}
+\Longleftrightarrow
+\begin{cases}
+4-4,25a=0 \\
+2-2b=0
+\end{cases}
+\Longleftrightarrow
+\begin{cases}
+a=\frac{4}{4,25}=\frac{16}{17} \\
+b=1
+\end{cases}
+$$
+}
+
+\item  En déduire la valeur minimale de la distance $MN$ puis conclure.
+
+\textcolor{blue}{La distance $MN$ est minimale lorsque $a = \frac{16}{17}$ et $b = 1$, et on a donc $\overrightarrow{MN}\big(0;\frac{2}{17},\frac{-8}{17} \big)$. Ainsi, la distance minimale $MN$ est donnée par  
+\[MN = \sqrt{\big(0\big)^2+\left(\frac{2}{17}\right)^2+\left(\frac{-8}{17}\right)^2} = \frac{2 \sqrt{17}}{17}.\]}
+
+\textcolor{blue}{Or $\frac{2 \sqrt{17}}{17} \approx \np{0,485071}$.}
+
+\textcolor{blue}{L'unité étant égale à 1 décamètre la distance minimale est donc environ $4,85 > 4$ : la consigne est respectée.}
+ \end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{\textsc{Exercice 3} \hfill 4 points}
+
+
+\textbf{Commun à tous les candidats}
+
+\medskip
+
+Pour chacune des quatre affirmations suivantes, indiquer si elle est vraie ou fausse,
+en justifiant la réponse.
+
+\smallskip
+
+\emph{Il est attribué un point par réponse exacte correctement justifiée. Une réponse non
+justifiée ne rapporte aucun point. Une absence de réponse n'est pas pénalisée.}
+
+\medskip
+
+Le plan complexe est muni d'un repère orthonormé direct \Ouv.
+
+On considère le nombre complexe $c = \dfrac{1}{2}\text{e}^{\text{i}\frac{\pi}{3}}$  et les points S et T d'affixes  respectives $c^2$ et $\dfrac{1}{c}$.
+
+\medskip
+
+\begin{enumerate}
+\item \textbf{Affirmation 1 :}
+Le nombre $c$ peut s'écrire $c = \dfrac{1}{4}\left(1 - \text{i}\sqrt{3}\right)$.
+
+\textcolor{blue}{\textbf{FAUSSE}. 
+\\
+On peut utiliser la forme trigonométrique de $\text{e}^{\text{i}\frac{\pi}{3}}=\cos(\frac{\pi}{3})+\text{i} \sin(\frac{\pi}{3}) = \frac{1}{2} + \frac{\sqrt{3}}{2} \text{i}$, d'où 
+\[c=\dfrac{1}{2}\left( \frac{1}{2} + \frac{\sqrt{3}}{2} \text{i} \right) = \dfrac{1}{4}\left(1 + \text{i}\sqrt{3}\right) \neq \dfrac{1}{4} \left(1 - \text{i}\sqrt{3}\right).\]
+\\
+Remarques : 
+\\
+1) on aurait pu le constater en remarquant que l'argument de $c$ est $\displaystyle \frac{\pi}{3}$ donc pour un tel angle, sa partie imaginaire (et sa partie réelle sont) est positive(s).
+\\
+2) Il est aussi possible (mais c'est plus long) d'écrire la forme exponentielle de $\dfrac{1}{4}\left(1 - \text{i}\sqrt{3}\right)$ et de vérifier que l'on ne retombe pas sur $c$.
+\\
+N'oubliez pas qu'on peut vérifier nos calculs à la calculatrice, en passant de la forme exponentielle à la forme algébrique (ou l'inverse) : \textbf{RUN MAT // OPTN // CPLX (F3) // ...}}
+
+\item \textbf{Affirmation 2 :}
+Pour tout entier naturel $n$,\: $c^{3n}$ est un nombre réel.
+
+\textcolor{blue}{\textbf{VRAIE}.
+\\
+Pour tout entier naturel $n$, on a \[c^{3n} = \Big( \frac{1}{2}\text{e}^{\text{i} \frac{\pi}{3}} \Big)^{3n} = \Big( \frac{1}{2} \Big)^{3n} \times  \Big( \text{e}^{\text{i} \frac{\pi}{3} } \Big)^{3n} =  \Big( \dfrac{1}{2} \Big)^{3n} \times \text{e}^{\text{i} n \times \pi} =  \Big( \dfrac{1}{2} \Big)^{3n} \times (-1)^n  \in \mathbb{R}\] puisque $\text{e}^{i \pi} = -1$ (relation d'Euler).
+}
+
+\item \textbf{Affirmation 3 :}
+Les points O, S et T sont alignés.
+
+\textcolor{blue}{\textbf{VRAIE.}
+\\
+On calcule par exemple l'angle $(\overrightarrow{OT},\overrightarrow{OS})$ via 
+\\
+\[\frac{z_S-z_O}{z_T-z_O} = \frac{c^2-0}{\frac{1}{c}-0} = c^2 \times  c = c^3 = \Big( \frac{1}{2} \Big)^3 \times \Big( e^{ \text{i} \frac{\pi}{3} } \Big)^3  = - \frac{1}{8}.\]
+Ainsi, puisque ce rapport est réel, on en déduit que les points $O, S, T$ sont alignés.}
+
+\item \textbf{Affirmation 4 :}
+Pour tout entier naturel non nul $n$,
+\[|c| + \left|c^2 \right| + \ldots + \left|c^n \right| = 1 - \left(\dfrac{1}{2} \right)^n.\]
+
+\textcolor{blue}{\textbf{VRAIE.}
+\\
+La forme exponentielle de $c$, on a pour tout entier naturel $k$, $|c|^k=\displaystyle \Big( \frac{1}{2} \Big)^k$.
+\\
+Ainsi, on a par somme des $n$ premiers termes d'une suite géométrique de raison $\displaystyle \frac{1}{2}$ et de premier terme $|c|=\displaystyle \frac{1}{2}$, 
+\\
+on obtient \[|c| + \left|c^2 \right| + \ldots + \left|c^n \right| = 1 - \left(\dfrac{1}{2} \right)^n = \frac{1}{2} \times \frac{1-\Big(\frac{1}{2}\Big)^n}{1-\frac{1}{2}} = 1-\Big(\frac{1}{2}\Big)^n \]
+}
+\end{enumerate}
+
+\vspace{0,5cm}
+
+
+\textbf{\textsc{Exercice 4} \hfill 6 points}
+
+\smallskip
+
+\textsc{Candidats n'ayant pas suivi l'enseignement de spécialité}
+
+\bigskip
+
+\emph{Les trois parties de cet exercice sont indépendantes.}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+Lors d'une soirée, une chaîne de télévision a retransmis un match. Cette chaîne a
+ensuite proposé une émission d'analyse de ce match.
+
+On dispose des informations suivantes:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] 56\,\% des téléspectateurs ont regardé le match;
+\item[$\bullet~~$] un quart des téléspectateurs ayant regardé le match ont aussi regardé
+l'émission;
+\item[$\bullet~~$] 16,2\,\% des téléspectateurs ont regardé l'émission.
+\end{itemize}
+\setlength\parindent{0mm}
+
+On interroge au hasard un téléspectateur. On note les évènements:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] $M$ : \og le téléspectateur a regardé le match\fg{} ;
+\item[$\bullet~~$] $E$ : \og le téléspectateur a regardé l'émission \fg.
+\end{itemize}
+\setlength\parindent{0mm}
+
+\smallskip
+
+On note $x$ la probabilité qu'un téléspectateur ait regardé l'émission sachant qu'il n'a
+pas regardé le match.
+
+\medskip
+
+\begin{enumerate}
+\item Construire un arbre pondéré illustrant la situation.
+\\
+\textcolor{blue}{
+\begin{center}
+\pstree[treemode=R,nodesepA=0pt,nodesepB=3pt]{\TR{}}
+{\pstree{\TR{$M$~~}\naput{$0,56$}}
+	{\TR{$E$}\naput{$0,25$}
+	\TR{$\overline{E}$}\nbput{$0,75$}
+	}
+\pstree{\TR{$\overline{M}$~~}\nbput{$0,44$}}
+	{\TR{$E$}\naput{$x$}
+	\TR{$\overline{E}$}\nbput{$1-x$}
+	}
+}
+\end{center}
+}
+
+\item Déterminer la probabilité de $M \cap E$.
+
+\textcolor{blue}{$p(M \cap E) = 0,56 \times 0,25 = 0,14.$}
+
+\item  
+	\begin{enumerate}
+		\item Vérifier que $p(E) = 0,44x + 0,14$.
+
+\textcolor{blue}{D'après la formule des probabilités totales, on a $P(E)=p(M \cap E) + p\left(\overline{M} \cap E\right) = 0,56 \times 0,25 + 0,44 \times x = 0,14 + 0,44x$.}
+
+		\item En déduire la valeur de $x$.
+
+\textcolor{blue}{D'après l'énoncé, on sait que $p(E)=0,162$ car $16,2\%$ des téléspectateurs ont regardé l'émission. On a donc 
+\[0,14+0,44x=0,162 \Longleftrightarrow x=\frac{0,162-0,14}{0,44} = 0,05.\]
+Ainsi, il y a $5\,\%$ des téléspectateurs ayant regardé l'émission sachant qu'ils n'ont pas regardé le match.}
+
+ 	\end{enumerate}
+\item  Le téléspectateur interrogé n'a pas regardé l'émission. Quelle est la probabilité, arrondie à $10^{-2}$, qu'il ait regardé le match ?
+
+\textcolor{blue}{On cherche $p_{\overline{E}}(M)$. D'après la formule des probabilités conditionnelles, on a \[p_{\overline{E}}(M) = \frac{p\left(M \cap \overline{E}\right)}{p\left(\overline{E}\right)} = \frac{0,56 \times 0,75}{1 - 0,162} \approx 0,50.\]
+}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+Pour déterminer l'audience des chaînes de télévision, un institut de sondage recueille, au moyen de boîtiers individuels, des informations auprès de milliers de foyers français.
+
+Cet institut décide de modéliser le temps passé, en heure, par un téléspectateur devant la télévision le soir du match, par une variable aléatoire $T$ suivant la loi normale d'espérance $\mu = 1,5$ et d'écart-type $\sigma = 0,5$.
+
+\medskip
+
+\begin{enumerate}
+\item Quelle est la probabilité, arrondie à $10^{-3}$, qu'un téléspectateur ait passé entre une heure et deux heures devant sa télévision le soir du match ?
+
+\textcolor{blue}{Grâce à la calculatrice, on obtient $p(1 \le T \le 2) \approx 0,683.$, en prenant Lower=1, Upper=2, $\sigma=0,5$ et $\mu=1,5$.}
+
+\item Déterminer l'arrondi à $10^{-2}$ du réel $t$ tel que $P(T \geqslant t) = 0,066$. Interpréter le résultat.
+
+\textcolor{blue}{
+$$ P(T \geqslant t) = 0,066 \Longleftrightarrow P\Big(\frac{T-1,5}{0,5} \geqslant \frac{t-1,5}{0,5}\Big) = 0,066 $$
+\\
+Ainsi, la variable aléatoire $\displaystyle Z=\frac{T-1,5}{0,5}$ suit une loi normale $\mathcal{N}(0;1)$. En utilisant la fonction inverse normale avec Tail : Right, Area : $0,066$, $\sigma=1$ et $\mu=0$, on obtient l'équation $\displaystyle \frac{t-1,5}{0,5} \approx 1,5063$, d'où $t = 0,5 \times1,5063+1,5 \approx 2,25$.
+\\
+\emph{Remarque} : Ici, on pouvait aussi, sans passer par un changement de variable pour se ramener à une loi normale $\mathcal{N}(0~;~1)$, utiliser directement la fonction inverse normale avec Tail : Right, Area : $0,066$, $\sigma=0,5$ et $\mu=1,5$, ce qui donnait directement $t \approx 2,2532...$. C'est plus simple et plus rapide, mais la démonstration précédente est tout de même à connaître pour toutes les preuves où on ne connait pas simultanément $\mu$ et $\sigma$.
+}
+\\
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie C}
+
+\medskip
+
+La durée de vie d'un boîtier individuel, exprimée en année, est modélisée par une variable aléatoire notée $S$ qui suit une loi exponentielle de paramètre $\lambda$ strictement positif. On rappelle que la densité de probabilité de $S$ est la fonction $f$ définie sur
+$[0~;~ +\infty[$ par
+
+\[f(x) = \lambda\text{e}^{-\lambda x}.\]
+
+L'institut de sondage a constaté qu'un quart des boîtiers a une durée de vie comprise entre un et deux ans.
+
+L'usine qui fabrique les boîtiers affirme que leur durée de vie moyenne est supérieure à trois ans.
+
+L'affirmation de l'usine est-elle correcte ? La réponse devra être justifiée.
+
+\textcolor{blue}{D'après l'énoncé, on sait que $\displaystyle P(1 \le S \le 2) = 0,25$. On cherche à savoir si $\displaystyle E(S)=\frac{1}{\lambda} > 3$.
+\\
+Or, 
+\begin{align*}
+P(1 \le S \le 2) = 0,25 &\Longleftrightarrow P(S \geqslant 1) - P(S \geqslant 2) = 0,25 \\
+&\Longleftrightarrow \text{e}^{-\lambda} - \text{e}^{-2\lambda} = 0,25 \\ 
+&\Longleftrightarrow  0,25 - \text{e}^{-\lambda} + \big(\text{e}^{-\lambda} \big)^2 = 0 \\
+&\Longleftrightarrow X^2-X + 0,25=0 \hspace{2cm} \text{en posant} \ X= \text{e}^{-\lambda}
+\end{align*}
+\\
+Cette équation admet l'unique solution \[X=\frac{1}{2} \Longleftrightarrow \text{e}^{-\lambda} = \frac{1}{2} \Longleftrightarrow -\lambda = \ln\big(\frac{1}{2}\big) = -\ln(2) \Longleftrightarrow \lambda = \ln(2).\]
+\\
+Ainsi, on en déduit que $\displaystyle E(S)=\frac{1}{\ln(2)} \approx 1,44 < 3$. L'affirmation est donc fausse.
+}
+
+\vspace{0,5cm}
+
+\textbf{\textsc{Exercice 4} \hfill 6 points}
+
+\smallskip
+
+\textsc{Candidats ayant suivi l'enseignement de spécialité}
+
+\bigskip
+
+On étudie l'évolution quotidienne des conditions météorologiques d'un village sur une
+certaine période. On suppose que, pour un jour donné, il existe trois états
+météorologiques possibles : \og ensoleillé \fg, \og nuageux sans pluie\fg{} et \og pluvieux \fg.
+
+On sait que:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] si le temps est ensoleillé un jour donné, la probabilité qu'il le soit encore le lendemain est $0,5$ et celle qu'il soit pluvieux est $0,1$ ;
+\item[$\bullet~~$] si le temps est nuageux sans pluie un jour donné, la probabilité qu'il le soit
+encore le lendemain est $0,2$ et celle qu'il soit pluvieux est $0,7$ ;
+\item[$\bullet~~$] si le temps est pluvieux un jour donné, la probabilité qu'il le soit encore le
+lendemain est $0,6$ et celle qu'il soit ensoleillé $0,2$.
+\end{itemize}
+\setlength\parindent{0mm}
+
+Pour tout entier naturel $n$, on note les évènements:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] $A_n$ : \og le temps est ensoleillé au bout de $n$ jours\fg{} ;
+\item[$\bullet~~$] $B_n$: \og le temps est nuageux sans pluie au bout de $n$ jours\fg ;
+\item[$\bullet~~$] $C_n$: \og le temps est pluvieux au bout de $n$ jours\fg.
+\end{itemize}
+\setlength\parindent{0mm}
+
+\smallskip
+
+Pour tout entier naturel $n$, on note respectivement $a_n$, $b_n$ et $c_n$ les probabilités des
+évènements $A_n$,  $B_n$ et $C_n$. Ainsi, pour tout entier naturel $n$,\: $a_n + b_n + c_n = 1$.
+
+On suppose qu'initialement, le temps est ensoleillé.
+
+On a donc $a_0 = 1$, $b_0 = 0$ et $c_0 = 0$.
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Démontrer que, pour tout entier naturel $n$,\: $a_{n+1} = 0,5a_n + 0,1b_n + 0,2c_n$.
+\\
+\textcolor{blue}{
+\begin{center}
+\pstree[treemode=R,nodesepA=3pt,nodesepB=2pt]{\TR{}}
+{\pstree{\TR{$A_n$~~}\naput{$a_n$}}
+	{\TR{$A_{n+1}$}\naput{0,5}
+	\TR{$B_{n+1}$}\nbput{0,4}
+	\TR{$C_{n+1}$}\nbput{0,1}
+	}
+\pstree{\TR{$B_n$~~}\nbput{$b_n$}}
+	{\TR{$A_{n+1}$}\naput{0,1}
+	\TR{$B_{n+1}$}\nbput{0,2}
+	\TR{$C_{n+1}$}\nbput{0,7}
+	}
+\pstree{\TR{$C_n$~~}\nbput{$c_n$}}
+	{\TR{$A_{n+1}$}\naput{0,2}
+	\TR{$B_{n+1}$}\nbput{0,2}
+	\TR{$C_{n+1}$}\nbput{0,6}
+	}
+}
+\end{center}
+\noindent Ainsi, par la formule des probabilités totales, on a, pour tout entier naturel $n$,  \begin{align*}
+p\left(A_{n+1}\right)=p\left(A_n \cap A_{n+1}\right) + p\left(B_n \cap A_{n+1}\right) + p\left(C_n \cap A_{n+1}\right) &\Longleftrightarrow a_{n+1} = 0,5 a_n + 0,1 b_n + 0,2 c_n
+\end{align*}
+}		
+		\item Démontrer que, pour tout entier naturel $n$, $a_{n+1} = 0,3a_n - 0,1b_n + 0,2$.
+
+\textcolor{blue}{On sait que $a_n+b_n+c_n=1 \Longleftrightarrow c_n = 1 - a_n - b_n$. En remplaçant cette dernière égalité dans l'équation de la question précédente, on obtient, pour tout entier naturel $n$, 
+\begin{align*}
+a_{n+1} = 0,5 a_n + 0,1 b_n + 0,2 c_n &\Longleftrightarrow a_{n+1} = 0,5 a_n + 0,1 b_n + 0,2 \times (1 - a_n - b_n ) \\
+&\Longleftrightarrow a_{n+1} = 0,3a_n - 0,1b_n + 0,2
+\end{align*}
+}
+
+\noindent On admet que, pour tout entier naturel $n$, $b_{n+1} = 0,2a_n + 0,2$.
+	\end{enumerate}
+\item On considère les matrices
+	
+\[M = \begin{pmatrix}0,3& -0,1\\0,2&0\end{pmatrix},\quad  U_n = \begin{pmatrix}a_n\\b_n\end{pmatrix},\quad R \begin{pmatrix}0,2\\0,2\end{pmatrix}.\]
+
+	\begin{enumerate}
+		\item Justifier que pour tout entier naturel $n$, \:$U_{n+1} = MU_n + R$.
+
+\textcolor{blue}{
+On calcule le produit matricielle $$MU_n+R = \begin{pmatrix}0,3& -0,1\\0,2&0\end{pmatrix}  \begin{pmatrix}a_n\\b_n\end{pmatrix} + \begin{pmatrix}0,2\\0,2\end{pmatrix} = \begin{pmatrix}0,3a_n-0,1b_n+0,2\\0,2a_n+0,2\end{pmatrix} = \begin{pmatrix}a_{n+1}\\b_{n+1}\end{pmatrix}= U_{n+1}$$
+}
+
+		\item Soit $Y = \begin{pmatrix}\alpha\\\beta \end{pmatrix}$ tel que $Y = MY + R$. Démontrer que $\alpha = \beta = 0,25$.
+
+\textcolor{blue}{
+$$Y = MY + R \Longleftrightarrow \begin{pmatrix}\alpha\\\beta \end{pmatrix} = \begin{pmatrix}0,3& -0,1\\0,2&0\end{pmatrix} \begin{pmatrix}\alpha\\\beta \end{pmatrix} + \begin{pmatrix}0,2\\0,2\end{pmatrix} \Longleftrightarrow \begin{cases} \alpha = 0,3 \alpha - 0,1 \beta + 0,2 \\ \beta = 0,2 \alpha + 0,2 \end{cases} \Longleftrightarrow \cdots \Longleftrightarrow \begin{cases} \alpha = 0,25 \\ \beta = 0,25 \end{cases}$$
+}
+
+ 	\end{enumerate}
+\item Pour tout entier naturel $n$, on pose $V_n = U_n - Y$.
+	\begin{enumerate}
+		\item En utilisant la question 2., vérifier que, pour tout entier naturel $n$,\: $V_{n+1} = MV_n$.
+
+\textcolor{blue}{Pour tout entier naturel $n$, on a $$V_{n+1}  \ = \ U_{n+1}-Y \ = \ MU_n+R-Y  \ = \ MU_n-MY  \ = \ M(U_n-Y)  \ = \ M V_n$$
+\noindent car $Y=MY+R \Longleftrightarrow R-Y=-MY$ et en utilisant deux fois la relation $V_n = U_n - Y$.}
+
+		\item Démontrer par récurrence que, pour tout entier $n$ strictement positif, $V_n = M^nV_0$.
+
+\textcolor{blue}{
+\textbf{Initialisation :} Plutôt que de faire des gros calculs matriciels, utilisons les relations précédemment démontrées et ce qu'on nous donne. Pour $n=1$, on a 
+\begin{align*}
+M^1 V_0 = M V_0 = M (U_0 - Y) = M U_0 - MY = MU_0 - (Y-R) = MU_0+R-Y.
+\end{align*}
+\noindent et 
+\begin{align*}
+V_1 = U_1 - Y = MU_0 + R - Y.
+\end{align*}
+\\
+Ces deux relations nous donnent $V_1 = M^1 V_0$, donc la propriété est satisfaite pour $n=1$.
+\\
+\textbf{Hérédité : } Supposons la propriété établie à un certain rang $n \geqslant 0$, c'est-à-dire $V_n = M^n V_0$ (\textbf{H.R.}). Montrons que cette propriété reste vraie au rang $n+1$ (But : $V_{n+1}=M^{n+1} V_0$).
+\\
+\[V_{n+1} \ = \ M V_n \ \overset{(\textbf{H.R})}{=} \ M M^n V_0 \ = \ M^{n+1} V_0\]
+\\
+Ainsi la propriété est héréditaire.
+\\
+La relation est vraie au rang 1 et si elle est vraie au rang $n \geqslant 1$, elle est vraie au rang $n + 1$ : d'après le principe de récurrence la relation est vraie pour tout naturel supérieur ou égal à 1 : $V_n = M^nV_0$.
+}
+
+	\end{enumerate}
+\item On admet que, pour tout entier naturel strictement positif $n$,
+
+\[M^n = \begin{pmatrix}2 \times 0,2^n - 0,1^n& 0,1^n - 0,2^n\\
+ 2 \times 0,2^n - 2 \times 0,1^n & 2 \times 0,1^n - 0,2^n\end{pmatrix}.\]
+	\begin{enumerate}
+		\item Déterminer l'expression de $a_n$ en fonction de l'entier strictement positif $n$.
+
+\textcolor{blue}{Puisque $V_n = M^n V_0$, on en déduit que $U_n = M^n V_0 + Y = M^n(V_0-Y)+Y$, ce que l'on réécrit par 
+\[\begin{pmatrix}
+ a_n \\ b_n
+\end{pmatrix} = \begin{pmatrix}2 \times 0,2^n - 0,1^n& 0,1^n - 0,2^n\\
+ 2 \times 0,2^n - 2 \times 0,1^n & 2 \times 0,1^n - 0,2^n\end{pmatrix} \Big[ \begin{pmatrix} 1 \\ 0 \end{pmatrix} - \begin{pmatrix}
+ 0,25 \\ 0,25
+\end{pmatrix} \Big] + \begin{pmatrix}
+ 0,25 \\ 0,25
+\end{pmatrix}\]
+De ceci, on en déduit que, pour tout entier naturel $n$, $a_n =1,75 \times 0,2^n - 0,1^n + 0,25.$}
+
+\item Déterminer la limite de la suite $\left(a_n\right)$.
+
+\textcolor{blue}{Puisque $\lim\limits_{n \to +\infty} 0,2^n \ = \ 0 \ = \ \lim\limits_{n \to +\infty} 0,1^n$, par somme de limites, on en déduit que 
+\[\lim\limits_{n \to +\infty} a_n = 0,25\]}
+
+\item On admet que, pour tout entier naturel $n$,\: $c_n = 0,5 + 3 \times 0,1^n - 3,5 \times 0,2^n$.
+
+La probabilité que le temps soit pluvieux au bout de $n$ jours peut-elle dépasser $0,5$ ?
+
+\textcolor{blue}{
+$c_n > 0,5 \Longleftrightarrow 3 \times 0,1^n - 3,5 \times 0,2^n > 0 
+\Longleftrightarrow \Big( \frac{0,1}{0,2} \Big)^n > \frac{3,5}{3} 
+\Longleftrightarrow n \ln\Big( \frac{0,1}{0,2} \Big) > \ln\Big( \frac{3,5}{3} \Big)$ par croissance de la fonction logarithme.
+\\
+Or, $\ln\Big( \frac{0,1}{0,2} \Big) = -\ln(2) < 0$ et $ \ln\Big( \frac{3,5}{3} \Big) = \ln(7)-\ln(6) > 0$, donc $\displaystyle c_n > 0,5 \Longleftrightarrow n < \frac{\ln(7)-\ln(6)}{-\ln(2)} < 0$ : ceci est impossible car $n$ est un entier naturel, donc positif.
+\\
+Ainsi, la probabilité que le temps soit pluvieux au bout de $n$ jours ne peut pas dépasser $0,5$.
+}
+
+	\end{enumerate}
+\end{enumerate}
+\end{document}
