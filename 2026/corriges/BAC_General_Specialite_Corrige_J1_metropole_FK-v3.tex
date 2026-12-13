@@ -1,0 +1,733 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : François Kriegk
+% relecture : Valérie Tamboise
+% figures TikZ : François Kriegk
+% figures pstricks : François Hache
+% modifications :
+% Remerciements :
+\documentclass[10pt,a4paper,french]{article}
+% Packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage{amsmath,amssymb}
+%\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{tabularray}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage{babel}
+\DecimalMathComma
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+\usepackage[np]{numprint}
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+\usepackage{eurosym}% pb de taille du symbole en compilation lualatex, remplacement par celui de fourier
+% Définitions
+%\newcommand{\euro}{\eurologo{}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+\newcommand{\ds}{\displaystyle}
+\renewcommand{\d}{\mathrm{\,d}}
+\newcommand{\e}{{\strut\mathrm{\,e}}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+\def\Oij{$\left(\text{O} ;\vect{\imath}\,,\,\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O} ; \vect{\imath}\,,\,\vect{\jmath}\,,\,\vect{k}\right)$}
+\def\Ouv{$\left(\text{O} ; \vect{u}\,,\,\vect{v}\right)$}
+\providecommand{\up}{\textsuperscript}
+%Enumérations
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+
+%%% pour PsTricks
+\usepackage{pst-bezier}%% AVANT les autres PST
+\usepackage{pstricks-add}
+\usepackage{pst-func,pst-tree,pst-circ}
+\usepackage{pst-eucl}
+%%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+%%% Définitions ou redéfinitions
+\renewcommand{\euro}{\eurologo{}}
+% Taille de la zone d'écriture
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=3cm]{geometry}
+
+% Formatage du pdf
+%\usepackage[dvips]{hyperref}
+%\hypersetup{%
+	%	pdfauthor = {APMEP},
+	%	pdfsubject = {Terminale, specialite},
+	%	pdftitle = {Baccalauréat épreuve de spécialité -- Session 2026 -- générale},
+	%	allbordercolors = white,
+	%	pdfstartview=FitH
+	%}
+\setlength{\parindent}{0pt}
+\begin{document}
+% Réglage entête, pied de page
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Corrigé}
+\lfoot{\small{Métropole}}
+\rfoot{\small{16 juin 2026}}
+\pagestyle{fancy}
+
+\thispagestyle{empty}
+
+
+\begin{center}
+	{\Large \textbf{
+		\decofourleft~ Baccalauréat épreuve de spécialité ~\decofourright\\[7pt]
+		Corrigé du sujet 1\\[7pt]
+		Voie générale -- Métropole -- 16 juin 2026 }}
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\end{center}
+
+\section*{Exercice 1 (5 points)}
+	\subsection*{Partie A}
+
+	\begin{enumerate}
+		\item \begin{enumerate}
+			\item Comme on choisit au hasard une famille, on est en situation d'équiprobabilité, et les proportions sont assimilables à des probabilités.
+
+			Comme 75\,\% des familles réservent une cabine, cela se traduit par :\quad $P(C)=0,75$.
+
+			\item Voici l'arbre complété avec les valeurs disponibles dans l'énoncé, et les probabilité des événements contraires donnés dans l'énoncé :
+
+		\hfill~
+		%figure en tikz
+		\begin{tikzpicture}[xscale=1,yscale=1,baseline={(Raa.base)}]
+			% Styles (MODIFIABLES)
+			\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+			\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+			% Dimensions (MODIFIABLES)
+			\def\DistanceInterNiveaux{2.5}
+			\def\DistanceInterFeuilles{0.7}
+			% Dimensions calculées (NON MODIFIABLES)
+			\def\NiveauA{(0)*\DistanceInterNiveaux}
+			\def\NiveauB{(1)*\DistanceInterNiveaux}
+			\def\NiveauC{(2)*\DistanceInterNiveaux}
+			\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+			% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+			\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+			\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$V$};
+			\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$C$};
+			\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{C}$};
+			\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{V}$};
+			\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$C$};
+			\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{C}$};
+			% Arcs (MODIFIABLES : Styles)
+			\draw (R.east)--(Ra.west) node[etiquette] {$0,3$};
+			\draw (Ra.east)--(Raa.west) node[etiquette] {$0,8$};
+			\draw (Ra.east)--(Rab.west) node[etiquette] {$0,2$};
+			\draw (R.east)--(Rb.west) node[etiquette] {$0,7$};
+			\draw (Rb.east)--(Rba.west);% node[etiquette] {$$};
+			\draw (Rb.east)--(Rbb.west);% node[etiquette] {$$};
+		\end{tikzpicture}
+%		%% Figure en pstricks
+%		\pstree[treemode=R,nodesepA=0pt,nodesepB=4pt,levelsep=2cm,treesep=1cm]{\TR{}}
+%		{
+%			\pstree[nodesepA=4pt]{\TR{$V$}\naput{$0,3$}}
+%			{
+%				\TR{$C$}\naput{$0,8$}
+%				\TR{$\overline{C}$}\nbput{$0,2$}
+%			}
+%			\pstree[nodesepA=4pt]{\TR{$\overline{V}$}\nbput{$0,7$}}
+%			{
+%				\TR{$C$}\naput{}
+%				\TR{$\overline{C}$}\nbput{}
+%			}
+%		}
+		\hfill~
+		\end{enumerate}
+
+		\item La probabilité qu'une famille réserve un emplacement pour un véhicule et une cabine est :
+
+		$P(V \cap C) = P(V) \times P_{V}(C) = 0,3 \times 0,8 = 0,24$.
+
+		\item La probabilité qu'une famille réserve un emplacement pour un véhicule, sachant qu'elle a réservé une cabine est :\quad $ P_{C}(V)$.
+
+		$ P_{C}(V) = \dfrac{P(C \cap V)}{P(C)} = \dfrac{0,24}{0,75} = \dfrac{24}{75} = 0,32$.
+
+		\item Les évènements $V$ et $\overline{V}$ forment une partition de l'univers.
+
+		D'après la loi des probabilités totales, on en déduit :
+
+		$P\big(C\big) = P\big(C \cap V\big) + P\big(C \cap \overline{V}\,\big) \iff P\big(C \cap \overline{V}\,\big) = P\big(C\big) - P\big(C \cap V\big)$.
+
+		En remplaçant par les valeurs connues : \quad $P\big(C \cap \overline{V}\,\big) = 0,75 - 0,24 = 0,51$.
+
+		Finalement, en revenant à la question posée :\quad $P_{\overline{V}}(C) = \dfrac{P\big(\,\overline{V} \cap C\big)}{P\big(\,\overline{V}\big)} = \dfrac{0,51}{0,7} = \dfrac{51}{70} \approx 0,729$
+
+		$P_{\overline{V}}(C) \approx 0,73$ à $10^{-2}$ près.
+
+		Dans le contexte de l'exercice, cela signifie qu'environ 73\,\% des familles n'ayant pas réservé d'emplacement pour un véhicule ont réservé une cabine.
+	\end{enumerate}
+
+	\subsection*{Partie B}
+
+	\begin{enumerate}
+		\item On va donner les calculs pour l'espérance et la variance de $X$ :
+
+		$\begin{aligned}
+			\mathrm{E}(X)&= x_1 \times P(X = x_1) +x_2 \times P(X = x_2) +x_3 \times P(X = x_3) +x_4 \times P(X = x_4)\\
+				&=0 \times 0,19 + 70 \times 0,06 + 100 \times 0,51 + 170  \times 0,24\\
+				&= 0 + 4,2 + 51 + 40,8 = 96.
+		\end{aligned}$
+
+		$\begin{aligned}
+			\mathrm{V}(X) & = \big(x_1-\mathrm{E}(X)\big)^2  \times P(X = x_1) + \big(x_2-\mathrm{E}(X)\big)^2 \times P(X = x_2) + \dots %\big(x_3-\mathrm{E}(X)\big)^2 \times P(X = x_3)
+			 + \big(x_4-\mathrm{E}(X)\big)^2 \times P(X = x_4)\\
+			&=(0 - 96)^2 \times 0,19 + (70-96)^2 \times 0,06 + (100 - 96)^2 \times 0,51 + (170-96)^2  \times 0,24\\
+			&= \np{1751,04} + 40,56 + 8,16 + \np{1314,24}=\np{3114}
+		\end{aligned}$
+
+		On trouve bien les deux valeurs annoncées dans l'énoncé.
+
+		\item \begin{enumerate}
+			\item $X + Y$ est la variable aléatoire qui donne la somme du prix des suppléments et du prix des extras, sans réduction.
+
+			Comme la compagnie propose une remise de 40\,\% sur ces extras et suppléments, cela signifie que les familles vont payer un prix qui aura été multiplié par :\quad $1 - \dfrac{40}{100} = 0,6$
+
+			Ainsi, la variable aléatoire donnant le montant total des suppléments et extras, après réduction est bien : \quad $Z = 0,6(X + Y)$.
+
+			\item Par linéarité de l'espérance :\quad $\mathrm{E}(Z)= 0,6 \big(\mathrm{E}(X) + \mathrm{E}(Y)\big) = 0,6\big(96 + 104\big) = 0,6 \times 200 = 120$
+
+			Comme les variables aléatoires $X$ et $Y$ sont indépendantes, on a :\quad $\mathrm{V}(X + Y) = \mathrm{V}(X) + \mathrm{V}(Y)$.
+
+			Par propriété de la variance :
+
+			$\mathrm{V}(Z)=0,6^2 \times \mathrm{V}(X + Y) = 0,36\big(\mathrm{V}(X) + \mathrm{V}(Y)\big) = 0,36 \times (\np{3114} + \np{1686}) = 0,36 \times \np{4800} = \np{1728}$.
+		\end{enumerate}
+
+		\item \begin{enumerate}
+			\item $M_{n}$ est la moyenne empirique de l'échantillon de taille $n$.
+
+			Par linéarité de l'espérance, on a :
+
+			$\mathrm{E}\big(M_{n}\big) = \dfrac{1}{n} \big(\mathrm{E}(Z_1) + \mathrm{E}(Z_2) + \dots + \mathrm{E}(Z_n)\big) = \dfrac{1}{n}\big(120 + 120 + \dots + 120\big) = \dfrac{120n}{n} = 120$.
+
+			Comme les variables aléatoires sont indépendantes :
+
+			$\mathrm{V}\big(M_{n}\big) = \left(\dfrac{1}{n}\right)^2 \times \big(\mathrm{V}(Z_1) + \mathrm{V}(Z_2) + \dots + \mathrm{V}(Z_n)\big) = \dfrac{1}{n^2}\big(\np{1728} + \np{1728} + \dots + \np{1728}\big) = \dfrac{\np{1728}n}{n^2} = \dfrac{\np{1728}}{n}$.
+
+			\emph{Remarque :} en disant explicitement que $M_n$ est la moyenne empirique d'un échantillon de taille $n$ de variables aléatoires indépendantes suivant la loi de probabilité de $Z$, on peut aussi dire, par propriété que :
+			\quad
+			$\mathrm{E}\big(M_{n}\big) = \mathrm{E}(Z)= 120$ \quad et \quad $\mathrm{V}\big(M_{n}\big) = \dfrac{\mathrm{V}(Z)}{n}= \dfrac{\np{1728}}{n}$.
+
+			\item On a :\quad $\begin{aligned}[t]
+				P\big(114 < M_n < 126\big)
+					&= P\big(114 - 120 < M_n - 120 < 126 - 120\big) \\
+					&= P\big(-6 < M_n - \mathrm{E}(M_n) < 6\big)\quad \text{ car } \mathrm{E}(M_n)= 120\\
+					&= P\big(\big|M_n - \mathrm{E}(M_n)\big| < 6\big)\\
+					&= 1 - P\big(\big|M_n - \mathrm{E}(M_n)\big| \geqslant 6\big) \quad \text{ via l'évènement contraire}
+			\end{aligned}$
+
+			D'après l'inégalité de Bienaymé-Tchebychev, pour tout réel $t$ strictement positif :
+
+			$P\big(\big|M_n - \mathrm{E}(M_n)\big| \geqslant t\big) \leqslant \dfrac{\mathrm{V}(M_n)}{t^2}$.
+
+			Notamment, pour $t = 6$ :
+
+			$P\big(\big|M_n - \mathrm{E}(M_n)\big| \geqslant 6\big) \leqslant \dfrac{~~\dfrac{\np{1728}}{n}~~}{6^2}$.
+
+			Or :\quad $\dfrac{~~\dfrac{\np{1728}}{n}~~}{6^2} = \dfrac{\np{1728}}{36n} = \dfrac{48}{n}$.
+
+			On a donc :\quad $\begin{aligned}[t]
+				P\big(\big|M_n - \mathrm{E}(M_n)\big| \geqslant 6\big) \leqslant \dfrac{48}{n}
+					&\iff 1 - P\big(\big|M_n - \mathrm{E}(M_n)\big| \geqslant 6\big) \geqslant 1 - \dfrac{48}{n} \\
+					&\iff P\big(114 < M_n < 126\big) \geqslant 1 - \dfrac{48}{n}
+			\end{aligned}$
+
+			Ainsi, \quad $1 - \dfrac{48}{n} \geqslant 0,85 \implies \mathrm{P}\big(114<M_{n}<126\big) \geqslant 0,85$.
+
+			Résolvons :\quad $ \begin{aligned}[t]
+				1 - \dfrac{48}{n} \geqslant 0,85
+					&\iff 0,15 \geqslant \dfrac{48}{n}\\
+					&\iff 0,15 n \geqslant 48\quad \text{car } n \in \N^{*} \quad\text{ donc } n>0\\
+					&\iff n \geqslant \dfrac{48}{0,15}\quad \text{car } 0,15>0\\
+					&\iff n \geqslant 320\\
+			\end{aligned}$
+
+			Les solutions de cette inéquation sont les entiers supérieurs ou égaux à 320.
+
+			Le plus petit entier permettant d'affirmer $\mathrm{P}\big(114<M_{n}<126\big) \geqslant 0,85$ est donc 320.
+
+			Dans le contexte de l'exercice, cela signifie que l'affirmation \og le coût moyen payé par les familles pour les suppléments et extras, après réduction de 40\,\% est strictement compris entre 114 et 126 euros\fg{} est vraie au risque de 15\,\% (ou avec une confiance de 85\,\%) à partir de 320 familles à bord du bateau.
+
+		\end{enumerate}
+	\end{enumerate}
+
+
+\newpage
+\section*{Exercice 2 (4 points)}
+	\begin{enumerate}
+		\item \begin{enumerate}
+			\item \textbf{Affirmation 1 : Vraie.}
+
+			Par lecture de l'équation cartésienne du plan on peut affirmer que $\vect{n}\begin{pmatrix}-1\\1\\-5\end{pmatrix}$ est un vecteur normal au plan $(\mathcal{P})$.
+
+			La droite (AB) est dirigée par le vecteur $\vectt{AB}$, de coordonnées : \quad $\begin{pmatrix} x_{\mathrm{B}} - x_{\mathrm{A}} \\ y_{\mathrm{B}} - y_{\mathrm{A}} \\ z_{\mathrm{B}} - z_{\mathrm{A}} \end{pmatrix} $
+
+			soit :\quad $\vectt{AB} \begin{pmatrix} 2 - 3\\1-0\\3-2 \end{pmatrix} $ \quad et donc :\quad $\vectt{AB} \begin{pmatrix} -1\\1\\-5 \end{pmatrix} $.
+
+			Comme $\vectt{AB} = \vect{n}$, le vecteur directeur de la droite (AB) est donc normal au plan $(\mathcal{P})$.
+
+			Par définition, la droite (AB) est donc orthogonale au plan $\mathcal{P}$.
+
+			Le milieu du segment [AB] est le point I, et ses coordonnées vérifient :
+
+			$\mathrm{I}\left(\dfrac{x_{\mathrm{A}} + x_{\mathrm{B}}}{2} ; \dfrac{y_{\mathrm{A}} + y_{\mathrm{B}}}{2} ; \dfrac{z_{\mathrm{A}} + z_{\mathrm{B}}}{2}\right) $\quad soit \quad $\mathrm{I} \left(\dfrac{3+2}{2} ; \dfrac{0+1}{2} ; \dfrac{2-3}{2}\right) $\quad et finalement \quad $\mathrm{I}(2,5 ; 0,5 ; -0,5)$.
+
+			Vérifions si les coordonnées de I vérifient l'équation du plan $(\mathcal{P})$ :
+
+			$-x_{\mathrm{I}}+y_{\mathrm{I}}-5 z_{\mathrm{I}}-0,5= -2,5 +  0,5 -5 \times (-0,5) - 0,5 = -2,5 +0,5 + 2,5 - 0,5 = 0$
+
+			I est donc un point du plan $(\mathcal{P})$.
+
+			Le plan $(\mathcal{P})$ est bien orthogonal à la droite (AB), et passe par le milieu du segment [AB]
+
+			(autrement dit, c'est le plan médiateur du segment [AB]).
+
+			\item \textbf{Affirmation 2 : Fausse.}
+
+			La droite (AB) est dirigée par le vecteur $\vectt{AB} \begin{pmatrix} -1\\1\\-5 \end{pmatrix} $.
+
+			Par lecture de sa représentation paramétrique, on peut dire que $(d)$ est dirigée par $\vect{u}\begin{pmatrix} 1\\-1\\-2 \end{pmatrix}$.
+
+			Les deux vecteurs ont des coordonnées clairement non proportionnelles, donc ils ne sont pas colinéaires.
+
+			Les droites (AB) et $(d)$ ne sont donc pas parallèles (ni strictement, ni confondues).
+
+			Elles peuvent donc être sécantes, ou non coplanaires.
+
+			Pour trancher, cherchons à établir si elles ont un point commun.
+
+			Une représentation paramétrique de (AB) est :\quad $\begin{cases}
+				x = x_{\mathrm{A}} + x_{\vectt{AB}}\times s\\
+				y = y_{\mathrm{A}} + y_{\vectt{AB}}\times s\\
+				z = z_{\mathrm{A}} + z_{\vectt{AB}}\times s\\
+			\end{cases}\quad \text{ où } s \in \R$
+
+			Soit, en remplaçant par les valeurs connues : \quad $\begin{cases}
+				x = 3 - s\\ y = s \\ z = 2 - 5s
+			\end{cases}\quad \text{ où } s \in \R$
+
+			Le point de paramètre $t$ sur $(d)$ est confondu avec le point de paramètre $s$ sur (AB) si et seulement si $(s ; t)$ est solution du système :
+
+			$\begin{aligned}
+				\begin{cases}
+					3-s = t\\
+					s = -1,5 - t\\
+					2 -5s = 2 - 2t
+				\end{cases}
+				&\iff \begin{cases}
+					3-s = t\\
+					s = -1,5 - (3 - s)\\
+					2 -5s = 2 - 2(3 - s)
+				\end{cases}\\
+				&\iff \begin{cases}
+					3-s = t\\
+					s = -1,5 - 3 + s\\
+					2 -5s = 2 - 6 + 2s
+				\end{cases}\\
+%				&\iff \begin{cases}
+%					3-s = t\\
+%					0 = -4,5\\
+%					2 -5s = 2 - 6 + 2s
+%				\end{cases}\\
+			\end{aligned} $
+
+			Les équations du système sont incompatibles (la deuxième équation est équivaut à $0 = -4,5$).
+
+			Le système n'a pas de solution.
+
+			Il n'y a donc aucun point commun entre les droites (AB) et $(d)$, qui sont donc non coplanaires, et pas sécantes.
+
+			\item \textbf{Affirmation 3 : Vraie}
+
+			On a :\quad $\vectt{CA} \begin{pmatrix} 1,5\\3\\3 \end{pmatrix} $\quad et \quad $\vectt{CB} \begin{pmatrix} 0,5\\4\\-2 \end{pmatrix} $.
+
+			Comme ce sont des coordonnées dans un repère orthonormé, on utilise la formule analytique du produit scalaire :\quad $\vectt{CA}\cdot\vectt{CB} = 1,5 \times 0,5 + 3 \times 4 + 3 \times (-2) = 0,75 + 12 - 6 = 6,75$.
+
+			Par ailleurs, on peut calculer les longueurs CA et CB :
+
+			$\mathrm{CA} = \sqrt{1,5^2 + 3^2 + 3^2} = \sqrt{20,25} = 4,5$.\quad $\mathrm{CB} = \sqrt{0,5^2 + 4^2 + (-2)^2} = \sqrt{20,25} = 4,5$.
+
+			On remarque donc (même si c'est hors sujet) que le triangle ACB est isocèle en C.
+
+			En utilisant la définition trigonométrique du produit scalaire, on a :
+
+			$\vectt{CA}\cdot\vectt{CB} = \mathrm{CA} \times \mathrm{CB} \times \cos\left(\widehat{\mathrm{ACB}}\right)$.
+
+			En remplaçant les valeurs connues, on a :\quad $6,75 = 4,5 \times 4,5 \times \cos\left(\widehat{\mathrm{ACB}}\right)$,
+
+			ce qui équivaut à \quad $\cos\left(\widehat{\mathrm{ACB}}\right) = \dfrac{6,75}{4,5^2} = \dfrac{1}{3}$.
+
+			On en déduit :\quad $\widehat{\mathrm{ACB}} = \arccos\left(\dfrac{1}{3}\right) \approx 70,53$\,\textdegree.
+
+			On a donc bien $\widehat{\mathrm{ACB}} \approx 70,5$\,\textdegree, à $10^{-1}$ près.
+		\end{enumerate}
+
+		\item \textbf{Affirmation 4 : Vraie.}
+
+		\begin{itemize}[label=\textbullet~]
+			\item Titouan doit, pour ouvrir sa porte, trouver les quatre symboles différents de son code, et les saisir dans un ordre quelconque.
+
+			Il s'agit donc d'une combinaison (pas de répétition des éléments, l'ordre ne compte pas) de quatre éléments, dans un ensemble de cardinal 8 (huit symboles sur le digicode).
+
+			$\ds \binom{8}{4} = 70$.
+
+			Titouan a donc 70 codes différents possibles, chacun ayant donc une probabilité de $\dfrac{1}{70}$, puisque tous les choix des codes sont équiprobables.
+			\item Clotilde, elle, doit saisir trois symboles différents, mais en tenant compte de l'ordre.
+
+			Il s'agit donc d'un arrangement (pas de répétition, l'ordre compte) de trois éléments dans un ensemble de cardinal 8.
+
+			$ \dfrac{8!}{(8-3)!} = \dfrac{8!}{5!} = 8\times 7 \times 6 = 336$.
+
+			Clotilde a donc 336 codes différents possibles, tous ayant une probabilité de $\dfrac{1}{336}$.
+		\end{itemize}
+
+		Comme \quad $\dfrac{1}{70} > \dfrac{1}{336}$\quad la probabilité que Titouan ouvre sa porte est bien supérieur à la probabilité que Clotilde ouvre la sienne.
+	\end{enumerate}
+
+\newpage
+
+\section*{Exercice 3 (6 points)}
+	\subsection*{Partie A : Phase de chauffage}
+		\begin{enumerate}
+			\item On a une équation différentielle de la forme \quad $y' = a y + b$,\quad où $a$ et $b$ sont des réels non nuls.
+
+			La solution particulière constante de l'équation $(E)$ est :\quad $t \longmapsto \dfrac{-b}{a}$.
+
+			Or \quad $\dfrac{-0,91}{-0,035} = 26$.
+
+			La solution particulière constante de $(E)$ sur $[0 ; +\infty[$ est donc :\quad $t \longmapsto 26$.
+
+			Par propriété, les solutions générales de $(E)$ sur $[0 ; +\infty[$ sont de la forme :\quad $t \longmapsto C\e^{-0,035t} + 26$,
+
+			où $C$ est un réel quelconque.
+
+			\item La fonction $T$ est donc une de ces solutions, donc on connaît sa forme générale, établie ci-avant.
+
+			Pour déterminer la constante $C$, on va utiliser la condition initiale :\quad $T(0) = 18$.
+
+			$\begin{aligned}
+				T(0) = 18
+					&\iff C\e^{-0,035\times 0} + 26 = 18\\
+					&\iff C\e^{0} = 18 - 26\\
+					&\iff C\times 1 = -8\\
+					&\iff C = -8\\
+			\end{aligned}$
+
+			Cela confirme bien que, pour tout nombre réel $t$ appartenant à l'intervalle $[0 ;+\infty[$, on a :
+			\[ T(t)=26-8 \e^{-0,035 t}.\]
+
+			\item Selon ce modèle, le temps au bout duquel la pièce atteindra la température de 20\,\textdegree{}C est la solution de l'équation :\quad $T(t) = 20$.
+
+			Résolvons cette équation : \quad$\begin{aligned}[t]
+				T(t) = 20
+					&\iff 26 - 8\e^{-0,035t} = 20\\
+					&\iff -8\e^{-0,035t} = - 6\\
+					&\iff \e^{-0,035t} = 0,75\\
+					&\iff -0,035t = \ln(0,75)\\
+					&\iff t = \dfrac{\ln(0,75)}{-0,035}
+				\end{aligned}$
+
+			$\dfrac{\ln(0,75)}{-0,035} \approx 8,22$.
+
+			Le temps est exprimé en dizaine de minutes. 8,22 dizaines de minutes, correspondent, à la minute près à 82 minutes, soit 1 heure et 22 minutes.
+
+			À la minute près, il faut donc 1 heure et 22 minutes pour que la température atteigne les 20\,\textdegree{}C.
+
+			\item Pour les équations différentielles de la forme \quad $y' = ay + b$ \quad avec un coefficient $a$ strictement négatif (ce qui est le cas ici, $a = -0,035$), on sait par propriété que les courbes de fonctions vont admettre comme asymptote horizontale au voisinage de $+\infty$ la droite représentant la solution particulière constante, soit ici la droite d'équation $y = 26$.
+
+			De plus, on sait aussi que les solutions sont strictement monotones.
+
+			Or, ici, on a\quad $T(0) = 18 < \lim\limits_{t \to +\infty}T(t) = 26$
+
+			donc la fonction $T$ est strictement monotone et ne peut pas être décroissante : elle est croissante (logique, en phase de chauffage, la température monte).
+
+			$T$ est donc une fonction strictement croissante, tendant vers 26 : elle est donc majorée par 26.
+
+			Si une panne du système de chauffage l'empêche de s'éteindre lorsque la température de la pièce atteint 20\,\textdegree{}C, la température de la pièce ne pourra donc pas dépasser 26\,\textdegree{}C, et donc encore moins 28\,\textdegree{}C.
+
+			\emph{Remarque :} On peut aussi, plus simplement dire que la fonction exponentielle est à valeurs strictement positives et donc, pour tout réel $t$ positif :
+
+			$\begin{aligned}
+				\e^{-0,035t} > 0
+					&\implies -8\e^{-0,035t} < 0\quad \text{car } -8<0\\
+					&\implies 26 -8\e^{-0,035t} < 26\\
+					&\implies T(t) < 26
+			\end{aligned}$
+
+			Et donc la température est majorée par 26\,\textdegree{}C, ce qui permet de conclure aussi.
+		\end{enumerate}
+
+	\subsection*{Partie B: Phase de refroidissement}
+		\begin{enumerate}
+			\item D'après la relation de récurrence, appliquée avec $n = 0$ :
+
+			$u_{1}=u_{0 + 1} = 0,965u_0 + 0,35 + 0,07\e^{-0,1\times 0} = 0,965 \times 20 + 0,35 + 0,07\times 1 = 19,3 + 0,35 + 0,07 = 19,72$.
+
+			\item Pour tout entier naturel $n$, on pose $P_n$ l'affirmation :\quad \og $u_{n}>10$\fg{}.
+
+			\begin{itemize}[label=\textbullet~]
+				\item \textbf{Initialisation :} Pour $n= 0$, on a $u_0 = 20 > 10$.
+
+				L'affirmation $P_0$ est vraie.
+
+				\item \textbf{Hérédité :} soit $n$ un entier naturel ($n \geqslant 0$), on suppose que pour cet entier $n$, l'affirmation $P_n$ est vraie.
+
+				$\begin{aligned}
+					P_n \text{ est vraie}
+						&\implies u_n > 10\\
+						&\implies 0,965 u_n > 9,65 \quad \text{car } \quad 0,965 > 0\\
+						&\implies 0,965 u_n + 0,35 > 9,65 + 0,35\\
+						&\implies 0,965 u_n + 0,35 > 10\\
+						&\implies 0,965 u_n + 0,35 + 0,07\e^{-0,1n}> 10\quad \text{car } \quad 0,07\e^{-0,1n} > 0\\
+						&\implies u_{n+1} > 10\\
+						&\implies P_{n+1} \text{ est vraie}
+				\end{aligned}$
+				\item \textbf{Conclusion :} la propriété $P_0$ est vraie, et pour $n$ entier naturel, elle est héréditaire, donc par principe de récurrence :
+
+				Pour tout entier naturel $n$, $P_n$ est vraie, c'est-à-dire :\quad $u_n > 10$.
+			\end{itemize}
+
+			Autrement dit la suite $(u_n)$ est strictement minorée par 10.
+
+			\item La suite est décroissante (admis) et minorée par 10, donc d'après le théorème de convergence monotone, la suite $(u_{n})$ est convergente vers une limite supérieure ou égale à 10, notée $\ell$.
+
+			\item \begin{enumerate}
+				\item On a donc :\quad $\lim\limits_{n \to +\infty} u_n = \ell$.
+
+				La suite de terme général $(u_{n+1})$, avec les mêmes termes, mais décalés d'un rang, aura la même limite $\ell$.
+
+				Mais comme pour tout $n$ naturel, on a:\quad $u_{n+1} = 0,965u_n + 0,35 + 0,07\e^{-0,1n}$, on a aussi :
+
+				\begin{itemize}[label=\textbullet~]
+					\item Par limite du produit et de la somme : $\lim\limits_{n \to +\infty} 0,965u_n + 0,35 = 0,965\ell + 0,35$;
+					\item $\lim\limits_{n \to +\infty} -0,1n = -\infty$\quad et donc, par composition :\quad $\lim\limits_{n \to +\infty} \e^{-0,1n} = \lim\limits_{y \to -\infty} \e^{y} = 0$;
+				\end{itemize}
+
+				Ainsi, par limite de la somme :\quad $\lim\limits_{n \to +\infty} 0,965u_n + 0,35 +0,07\e^{-0,1n} = 0,965\ell + 0,35$.
+
+				Soit \quad $\lim\limits_{n \to +\infty} u_{n+1} = 0,965\ell + 0,35$.
+
+				Or on a aussi \quad $\lim\limits_{n \to +\infty} u_{n+1} = \ell$.
+
+				Par unicité de la limite, on doit donc avoir :\quad $\ell = 0,965\ell + 0,35$.
+
+				La limite $\ell $ est donc solution de l'équation \quad $x=0,965 x+0,35$.
+
+				\emph{Remarque :} ici, on a l'esprit du théorème du point fixe, mais on ne peut pas l'appliquer directement, car la relation de récurrence de la suite $(u_n)$ fait intervenir à la fois le terme précédent, mais aussi son indice.
+
+				Il n'y a donc pas une fonction $f$ unique qui permettrait d'écrire $u_{n+1} = f(u_n)$, cette fonction dépendant aussi de $n$.
+
+				\item Résolvons l'équation :\quad $\begin{aligned}[t]
+					x = 0,965x + 0,35
+						&\iff x - 0,965x = 0,35\\
+						&\iff 0,035x = 0,35\\
+						&\iff x = \dfrac{0,35}{0,035}\\
+						&\iff x = 10
+				\end{aligned}$
+
+				L'équation n'a qu'une solution, 10, donc la suite tend vers 10.
+
+				Dans le contexte de l'exercice, cela signifie qu'avec une durée sans chauffage très longue, la température de la pièce se rapproche de et se stabilise aux environs de 10\,\textdegree{}C.
+			\end{enumerate}
+
+			\item \begin{enumerate}
+				\item Le programme va utiliser la variable \texttt{n} pour stocker les indices et \texttt{u} pour stocker le terme correspondant de la suite $(u_n)$.
+
+				Tant que le terme est supérieur strictement à 18, alors la température ne nécessite pas de remettre en route le chauffage, et donc on calcule le terme et l'indice suivant.
+
+				Cela donne :
+
+				\begin{center}
+				\begin{tblr}[T]{vline{1,3}={solid}, hline{1,Z}={solid},colspec={X[r,3mm] X[8cm,font=\ttfamily]},rowsep=0pt,column{1}={bg=gray9}}
+					1.& def marche() :\\
+					2.& \quad n = 0\\
+					3.& \quad u = 20\\
+					4.& \quad while u > 18 :\\
+					5.& \quad \quad u = 0.965*u+0.35 + 0.07*exp(-0.1*n)\\
+					6.& \quad \quad n = n+1\\
+					7.& \quad return n\\
+				\end{tblr}
+				\end{center}
+
+				\emph{Remarque :} pour que ce programme fonctionne, il faut d'abord invoquer la fonction exponentielle, fournie par la librairie \texttt{math}, avec la ligne \texttt{from math import exp}.
+
+				\item On explore à la calculatrice les premiers termes de la suite.
+
+				On constate que $u_8 \approx 17,87$ quand les termes précédents sont tous strictement supérieurs à 18.
+
+				La fonction va renvoyer 8, donc il faudra huit dizaines de minutes (arrondi par excès) pour que le système de chauffage se remettra en marche.
+			\end{enumerate}
+		\end{enumerate}
+
+%\newpage
+
+\section*{Exercice 4 (5 points)}
+
+	\subsection*{Partie A}
+
+	\begin{enumerate}
+		\item D'après l'énoncé, le point A$(0 ; 1)$ est sur la courbe représentative de $f$.
+
+		On a donc :\quad $\begin{aligned}[t]
+			f(0) = 1
+				&\iff a + \dfrac{b\ln(0 + 1)}{0 + 1} = 1\\
+				&\iff a + \dfrac{b\ln(1)}{1}= 1\\
+				&\iff a = 1 \quad \text{car } \ln(1) = 0
+		\end{aligned}$
+
+		On a donc bien $a=1$.
+
+		\item \begin{enumerate}
+			\item La valeur de $f'(0)$ est le coefficient directeur de la tangente au point d'abscisse 0, c'est-à-dire de la tangente $T_{\mathrm{A}}$.
+
+			Cette tangente passe par A et par B$(1 ; 5)$.
+
+			Son coefficient directeur est donc :\quad $\dfrac{5 - 1}{1 - 0} = 4$.
+
+			On a donc $f'(0) = 4$.
+
+			\item Sur l'intervalle $[0 ; 2]$, au moins, la fonction $f$ est manifestement concave.
+
+			Ainsi, on aura $f''$ à valeurs négatives sur au moins $[0 ; 2]$.
+
+			Notamment, on a $f''(1)$ négatif.
+		\end{enumerate}
+
+		\item \begin{enumerate}
+			\item $f$ est dérivable sur son ensemble de définition.
+
+			Soit $x$ appartenant à $]-1 ;+\infty[$ :
+
+			On peut dire que :\quad $x \longmapsto \ln(x + 1)$\quad a pour dérivée, par composition : \quad $x \longmapsto \dfrac{1}{x+1}$.
+
+			Ainsi pour $x$ appartenant à $]-1 ;+\infty[$ :
+
+			$f'(x)=0 + \dfrac{b \times \dfrac{1}{x+1}\times (x+1) - 1 \times b\ln(x+1)}{(x+1)^2}
+			=\dfrac{b - b\ln(x+1)}{(x+1)^2} =
+			\dfrac{b\big(1-\ln (x+1)\big)}{(x+1)^{2}}$
+
+			\item D'après la question \textbf{2. a.}, on a $f'(0) = 4$.
+
+			$\begin{aligned}
+				f'(0) = 4
+					&\iff \dfrac{b\big(1-\ln (0+1)\big)}{(0+1)^{2}} = 4\\
+					&\iff \dfrac{b\big(1 - \ln(1)\big)}{1^2} = 4\\
+					&\iff b(1 - 0) = 4\\
+					&\iff b = 4
+			\end{aligned}$
+
+			On en déduit que \quad $b = 4$.
+		\end{enumerate}
+	\end{enumerate}
+
+	\subsection*{Partie B}
+
+	\begin{enumerate}
+		\item D'après la propriété des croissances comparées :\quad $\lim\limits_{y \to +\infty} \dfrac{\ln(y)}{y} = 0$.
+
+		Or :\quad $\lim\limits_{x \to +\infty} x+ 1 = + \infty$\quad donc, avec $y = x+1$, par composition, on en déduit :\quad $\lim\limits_{x \to +\infty} \dfrac{\ln(x+1)}{x+1} = 0$.
+
+		Par limite de la somme et du produit :\quad $\lim\limits_{x \to +\infty} f(x) = \lim\limits_{x \to +\infty} 1 + 4\times \dfrac{\ln(x+1)}{x+1} = 1 + 4\times 0 = 1$.
+
+		$f$ a une limite finie égale à 1, quand $x$ tend vers $+\infty$.
+
+		Par définition, la droite d'équation \quad $y=1$ \quad est asymptote à la courbe représentative de la fonction~$f$ au voisinage de $+\infty$.
+
+		\item Résolvons :\quad $\begin{aligned}[t]
+			1-\ln (x+1)>0
+				&\iff 1 > \ln(x+1)\\
+				&\iff \e^{1} > x+1 \quad \text{car la fonction exp est strictement croissante sur }\R\\
+				&\iff \e - 1 > x
+		\end{aligned}$
+
+		Sur $]-1 ;+\infty[$, l'ensemble des solutions de l'équation est $]-1 ; \e - 1[$.
+
+		\item On a les limites de $f$ aux bornes de son ensemble de définition, l'une calculée à la question \textbf{1.}, l'autre admise.
+
+		D'après la question \textbf{3. a.} de la \textbf{partie A}, on a, pour tout $x$ réel strictement supérieur à 1:
+
+		$f'(x) = \dfrac{4\big(1 - \ln(x+1)\big)}{(x+1)^2} = \dfrac{4}{(x+1)^2} \times \big(1 - \ln(x+1)\big)$.
+
+		Or :\quad $\forall x \in ]-1 ; +\infty[,\quad \dfrac{4}{(x+1)^2} > 0$
+
+		Pour tout $x$ strictement supérieur à 1, le signe du nombre dérivé $f'(x)$ est donc donné par le signe de l'expression \quad$1 - \ln(x+1)$.
+
+		On a établi ce signe à la question précédente.
+
+		Le changement de variations de $f$ interviendra donc pour $x = \e - 1$.
+
+		$f(\e - 1) = 1 + \dfrac{4\ln(\e - 1 + 1)}{\e - 1 + 1} = 1 + \dfrac{4\ln(\e)}{\e}= 1 + \dfrac{4}{\e} = 1 + 4\e^{-1}$.
+
+		On a donc le tableau de variation complet de la fonction $f$ :
+
+		\begin{center}
+			\begin{tikzpicture}
+			\tkzTabInit[lgt=3,espcl=4]{$x$/0.7, signe de $f'(x)$/0.7, variations de $f$/2.5}
+			{$-1$,$\e -1$, $+\infty$}
+			\tkzTabLine{d,+,z,-,}
+			\tkzTabVar{D-/$-\infty$,+/$1 + 4\e^{-1}$,-/$1$}
+		\end{tikzpicture}
+		\end{center}
+
+		\item $\e$ est inférieur à 3, donc $\e - 1$ est inférieur à 2 (on a : $\e - 1 \approx 1,72$).
+
+		Sur l'intervalle $[2 ; +\infty[$, $f$ est continue (car dérivable) et strictement décroissante.
+
+		De plus 1,5 est une valeur intermédiaire entre \quad $f(2) = 1 + \dfrac{4\ln(3)}{3} \approx 2,46$ \quad et \quad$\lim\limits_{x \to +\infty} f(x) = 1$.
+
+		D'après le corollaire au théorème des valeurs intermédiaires appliqué aux fonctions strictement monotones (dit aussi théorème de la bijection), l'équation \quad $f(x)=1,5$ \quad admet une unique solution dans l'intervalle $[2 ; +\infty[$.
+
+		À la calculatrice, on obtient 25,1 comme valeur approchée arrondie à $10^{-1}$ de cette solution.
+
+		\item \begin{enumerate}
+			\item Posons $u$ définie sur $]-1 ; +\infty[$ par :\quad $u : x \longmapsto \ln(x+1)$.
+
+			On a :\quad $u' : x \longmapsto \dfrac{1}{x+1}$.
+
+			On reconnaît donc, pour tout $x$ dans $[0 ; 2]$ :\quad $\dfrac{\ln(x+1)}{x+1} = \ln(x+1) \times \dfrac{1}{x+1} = u(x) \times u'(x)$.
+
+			On en déduit :
+			$\begin{aligned}[t]
+				\int_{0}^{2} \dfrac{\ln (x+1)}{x+1} \d{}x
+					&= \left[\dfrac{1}{2}\big(\ln(x+1)\big)^2\right]_{0}^{2}\\
+					&= \left(\dfrac{1}{2}\big(\ln(2+1)\big)^2\right) - \left(\dfrac{1}{2}\big(\ln(0+1)\big)^2\right)\\
+					&= \dfrac{1}{2}\big(\ln 3\big)^{2} - \dfrac{1}{2}\big(\ln 1\big)^{2}\\
+					&=\dfrac{1}{2}\big(\ln 3\big)^{2} \quad \text{car } \ln(1) = 0
+			\end{aligned}$
+
+			\item Comme la fonction $f$ est une fonction continue et positive sur $[0 ; 2]$, l'aire, en unité d'aire, du domaine délimité par l'axe des abscisses, la courbe représentative de la fonction $f$, l'axe des ordonnées et la droite d'équation \quad $x=2$ correspond à :\quad $\ds \mathcal{A} = \int_{0}^{2} f(x) \d x$.
+
+			$\begin{aligned}
+				\ds \mathcal{A} = \int_{0}^{2} f(x) \d x
+					& = \int_{0}^{2} \left(1 + \dfrac{4\ln(x+1)}{x+1}\right) \d x\\
+					& = \int_{0}^{2} 1\d x + 4 \int_{0}^{2} \dfrac{\ln(x+1)}{x+1} \d x \quad \text{par linéarité de l'intégrale}\\
+					& = 2 + 4 \times \dfrac{1}{2}\big(\ln 3\big)^{2} \quad \text{d'après la question précédente}\\
+					& = 2 + 2\big(\ln 3\big)^{2}
+			\end{aligned}$
+
+			En unité d'aire, l'aire demandée est donc $2 + 2\big(\ln 3\big)^{2}$
+		\end{enumerate}
+	\end{enumerate}
+\end{document}

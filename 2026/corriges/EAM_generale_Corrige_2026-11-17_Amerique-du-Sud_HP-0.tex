@@ -1,0 +1,824 @@
+% Préambule APMEP - Annales
+% Auteurs
+% tapuscrit : 			Hubert Proton
+% relecture :			
+% figures TikZ :
+% figures pstricks :
+% modifications :
+% Remerciements :
+% version 1 : 2026-11-18
+%
+\documentclass[12pt,a4paper,french]{article}
+
+% Packages
+%%% codage et police utilisée
+\usepackage[T1]{fontenc}
+\RequirePackage{iftex}
+\iftutex % moteur utf-8 lualatex, xelatex
+\usepackage{fourier-otf} % remplace fourier pour moteur utf8 (LuaLaTeX, XeLaTeX)
+% Alternatives nécéssite (LuaLaTeX, XeLaTeX)
+\usepackage{hyperref}
+%\usepackage{fontspec}% pour utiliser des fontes système
+\else % pour les autres moteurs latex, pdflatex
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage{amsmath,amssymb}
+\usepackage[dvips]{hyperref}
+\renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+% tableaux
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{tabularray}
+% texte et composition
+\usepackage{textcomp}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%
+\usepackage{fancyhdr}
+\usepackage{makeidx}
+\makeindex
+% pour le symbole €
+\usepackage{eurosym}
+\DeclareRobustCommand{\officialeuro}{%
+	\ifmmode\expandafter\text\fi
+	{\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\AtBeginDocument{\renewcommand{\euro}{\officialeuro}}
+% couleurs étendues
+\usepackage{xcolor}
+% pour les listes
+\usepackage{enumitem}
+% Enumérations réglage par défaut
+\setlist[itemize]{label=\textbullet,leftmargin=5mm,labelwidth=3mm,labelsep=2mm,align=left}
+\setlist[enumerate]{labelindent=0pt, leftmargin=5mm, labelsep=2mm, labelwidth=3mm,labelsep=2mm, align= left}
+\setlist[enumerate,1]{label = \textbf{\arabic*.}}
+\setlist[enumerate,2]{label = \textbf{\alph*.}}
+\setlist[enumerate,3]{label = \textbf{\roman*.}}
+% pour l'ajustement des boites (figures…)
+\usepackage{adjustbox}
+% pour ne pas commencer un exercice en fin de page
+\usepackage{needspace}
+%
+% Taille de la zone d'écriture
+\usepackage[left=1.5cm,right=1.5cm,top=3cm,bottom=3cm]{geometry}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0mm}
+%
+% Formatage du pdf
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {Première, Série avec spécialité},
+	pdftitle = {Épreuve anticipée de mathématiques (première)  -- Voie générale -- Session 2026},
+	allbordercolors = white,
+	pdfstartview=FitH
+}
+% Pour scratch (code)
+\usepackage{scratch3}
+% Pour le code Python
+\usepackage{listings}
+\lstdefinestyle{python}{
+	language=Python,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue}\bfseries,
+	commentstyle=\color{gray}\itshape,
+	stringstyle=\color{orange},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	breaklines=true,
+	frame=single,
+	backgroundcolor=\color{gray!5},
+	tabsize=4
+}
+% usage (exemple)
+%\begin{lstlisting}[style=python]
+%def seuil():
+%    n = 1
+%    p = 0.5
+%    while p < 0.6 :
+%       n = n + 1
+%       p = p*7/15 + 1/3
+%    return n
+%\end{lstlisting}
+
+
+% Pour une visualisation de type tableur
+\usepackage{pas-tableur}
+%
+%% pour PsTricks
+%\usepackage{pst-bezier}%% AVANT les autres PST
+%\usepackage{pstricks-add}
+%\usepackage{pst-func,pst-tree,pst-circ}
+%\usepackage{pst-eucl}
+%% pour TikZ
+\usepackage{tikz,pgfplots,pgf,tkz-tab,tikzpagenodes}
+\usetikzlibrary{calc,patterns,decorations,arrows.meta,patterns.meta,arrows}
+\pgfplotsset{compat=1.18,/pgf/number format/.cd,use comma}
+\usepackage{icomma} % gestion des espaces autour des virgules
+\DeclareMathSymbol{;}{\mathbin}{operators}{"3B}% pour un espacement correct du ; en mode maths
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Définitions
+%
+% notation en mode mathématique et hors mode mathématique
+\newcommand{\R}{\ensuremath{\mathbb{R}}} 
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\D}{\ensuremath{\mathbb{D}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+%
+\providecommand{\up}{\textsuperscript}
+%
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+%
+\def\Oij{$\left(\text{O};\vect{\imath},\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O};\vect{\imath},\vect{\jmath},\vect{k}\right)$}
+\def\Ouv{$\left(\text{O};\vect{u},\vect{v}\right)$}
+%
+\newcommand{\ds}{\displaystyle}
+%
+\renewcommand{\d}{\mathrm{\,d}}
+\renewcommand{\i}{\mathrm{\,i\,}}
+\newcommand{\e}{\mathrm{\,e\,}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+	
+	%---------------------------------------------------------
+	% Réglage entête, pied de page
+	%---------------------------------------------------------
+	\rhead{\textbf{A. P{}. M. E. P{}.}}
+	\lhead{\small Corrigé candidats de spécialité}
+	\lfoot{\small{Amérique du Sud}}
+	\rfoot{\small{17 novembre 2026}}
+	\pagestyle{fancy}
+	
+	\thispagestyle{empty}
+	
+	
+	%---------------------------------------------------------
+	% Titre
+	%---------------------------------------------------------
+	\begin{center}
+		{\Large \textbf{\decofourleft~ Épreuve anticipée de mathématiques (première) ~\decofourright\\[10pt]Corrigé\\[10pt]Voie générale -- Série avec spécialité -- Amérique du Sud -- 17 novembre 2026 }}
+	\end{center}
+	
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+	
+	%---------------------------------------------------------
+	% code LaTeX de l'épreuve
+	%---------------------------------------------------------
+	\section*{\hfill~ PREMIÈRE PARTIE : AUTOMATISMES - QCM (6 pts)\hfill~}
+	
+	
+	\subsection*{Question 1}
+%	Une valeur exacte de \mbox{$\dfrac56-\dfrac13$} est :
+	
+	% texte de la question 1
+	
+	\mbox{$\dfrac56-\dfrac13=\dfrac56-\dfrac26=\dfrac36=\dfrac12$}, \textbf{réponse B}.
+%	\medskip
+%	% réponses proposées
+%	\noindent
+%	% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%	\begin{tblr}{colspec = {*4{X[c]}}}% en option ,hlines,vlines
+%		\textbf{A.}\quad  \mbox{$\dfrac{5}{18}$}
+%		& 
+%		\textbf{B.}\quad  \mbox{$\dfrac12$}
+%		& 
+%		\textbf{C.}\quad \mbox{$\dfrac43$}
+%		& 
+%		\textbf{D.}\quad  \mbox{$\dfrac52$}
+%		\\
+%	\end{tblr}
+	
+	\subsection*{Question 2}
+	
+	
+	% texte de la question 2
+%	On développe \mbox{$(2x+3)^2$}. Le résultat est :
+	C'est une identité remarquable!
+	
+	\mbox{$(2x+3)^2=(2x)^2+2\times2x\times3+3^2=4x^2+12x+9$}, \textbf{réponse D}.
+%	\medskip
+%	% réponses proposées
+%	\noindent
+%	% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%	\begin{tblr}{colspec = {*4{X[c]}}}% en option ,hlines,vlines
+%		\textbf{A.}\quad  \mbox{$2x^2+12x+9$}
+%		& 
+%		\textbf{B.}\quad  \mbox{$4x^2+6x+9$}
+%	&
+%		\textbf{C.}\quad \mbox{$4x^2+9$}
+%		& 
+%		\textbf{D.}\quad  \mbox{$4x^2+12x+9$}
+%		\\
+%	\end{tblr}
+	
+	\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+
+		
+	\subsection*{Question 3}
+	
+%	Soit $f$ une fonction définie sur \mbox{$\bigl[-4;5\bigr]$} de représentation graphique \mbox{$\mathcal{C}_f$} dans le repère ci-contre.
+%	
+%	On note \mbox{$\mathcal{S}$} l'ensemble des solutions de l'inéquation \mbox{$f(x)<3$.}
+%	
+%	On a alors, avec la précision permise par le graphique :
+%	% texte de la question 3
+%		% réponses proposées
+	\mbox{$f(x)<3$} lorsque \mbox{$\mathcal{C}_f$} est \underline{en-dessous} de la droite d'équation \mbox{$y=3$}.
+	
+	C'est une inégalité \underline{stricte}, donc les intervalles sont ouverts aux bornes, sauf en $-4$.
+	
+	Donc \mbox{$\mathcal{S}=\bigl[-4;-2\bigr[\cup\bigl]1;5\bigr[$}, \textbf{réponse C}.
+		
+\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+		\begin{adjustbox}{max width=1\linewidth,max totalheight=255mm}
+		\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+		\clip(-5.2,-2.8)rectangle(6.5,5.8);
+
+	\draw[blue!30,thick](-5.2,-2.8)grid[](6.5,5.8);
+	\draw[->, >=latex, blue, line width=0.3mm](-5.2,0)--(6.5,0);
+	\draw[->, >=latex, blue, line width=0.3mm](0,-2.8)--(0,5.8);
+	\foreach \i in {-4,-3,...,-1,1,2,...,6}{\draw(\i,-0.3)node{$\i$}(-0.3,\i)node{$\i$};}
+	\draw(-0.3,-0.3)node{$0$};	
+	\draw[red, line width=0.5mm]plot[smooth, domain=-4:5](\x,{1/45*(\x+2)*(\x-1)*(\x-5)*(\x+6)+3});		
+	\draw[red](-2.8,2.5)node{\mbox{$\mathcal{C}_f$}};
+	\draw[red, fill=red](-4,-1)circle(0.07)(5,3)circle(0.07);
+	\draw[ green, line width=1mm](-5.2,3)--(6.5,3);
+	\draw[dashed,green, line width=1mm](-2,3)--(-2,0)(1,3)--(1,0)(5,3)--(5,0);
+		\end{tikzpicture}
+	\end{adjustbox} 
+
+\end{minipage}
+
+%	\noindent
+%% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%\begin{tblr}{colspec = {*2{X[l]}}}% en option ,hlines,vlines
+%	\textbf{A.}\quad \mbox{$\mathcal{S}=\bigl[-4;-2\bigr]\cup\bigl[1;5\bigr]$}
+%	&
+%	\textbf{B.}\quad \mbox{$\mathcal{S}=\bigl]1;5\bigr[$}
+%	\\
+%	\textbf{C.}\quad \mbox{$\mathcal{S}=\bigl[-4;-2\bigr[\cup\bigl]1;5\bigr[$}
+%	&
+%	\textbf{D.}\quad \mbox{$\mathcal{S}=\bigl]-2;1\bigr[$}
+%	\\
+%\end{tblr}
+%
+%\medskip
+		
+\subsection*{Question 4}
+	
+%	Dans un repère orthonormé, on considère les points \mbox{R~$(1;2025)$} et \mbox{S~$(2026;2)$}.
+%	
+%	Le coefficient directeur de la droite (RS) vaut :
+	% texte de la question 4
+	Le coefficient directeur de la droite (RS) vaut \mbox{$\dfrac{y_\text{S}-y_\text{R}}{x_\text{S}-x_\text{R}}=\dfrac{2-2025}{2026-1}=-\dfrac{2023}{2025}$}, \textbf{réponse C}.
+	
+%	\medskip
+%	% réponses proposées
+%	\noindent
+%	% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%	\begin{tblr}{colspec = {*4{X[c]}}}% en option ,hlines,vlines
+%		\textbf{A.}\quad  \mbox{$-\dfrac{2025}{2023}$}
+%		& 
+%		\textbf{B.}\quad  $-1$
+%		& 
+%		\textbf{C.}\quad \mbox{$-\dfrac{2023}{2025}$}
+%		& 
+%		\textbf{D.}\quad  \mbox{$\dfrac{2023}{2025}$}
+%		\\
+%	\end{tblr}
+	
+	\subsection*{Question 5}
+	
+	
+	% texte de la question 5
+%Le prix d'un article est diminué de 20\,\% puis augmenté de 25\,\%. Globalement :
+Le prix a été multiplié par \np{0.8}, puis par \np{1.25}, or \mbox{$\np{0.8}\times\np{1.25}=1$}, donc ce prix est inchangé, \textbf{réponse D}.
+%\medskip
+%	% réponses proposées
+%\noindent
+%	% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%	\begin{tblr}{colspec = {*2{X[l]}}}% en option ,hlines,vlines
+%		\textbf{A.}\quad  Il augmente de 5\%.
+%		& 
+%		\textbf{B.}\quad  Il diminue de 5\%.
+%		\\ 
+%		\textbf{C.}\quad Il augmente de 10\%.
+%		& 
+%		\textbf{D.}\quad  Il reste inchangé.
+%		\\
+%	\end{tblr}
+%	\needspace{10\baselineskip}
+	\subsection*{Question 6}
+	
+%	Soit $R$ le polynôme du second degré défini par \mbox{$R(x)=\dfrac14
+%		(5+x)(2x-1)$}.
+%		Alors la représentation graphique de $R$ dans un repère est :
+	% texte de la question 6
+	Le coefficient de $x^2$ est 2, strictement positif, donc la parabole est ouverte vers le haut. 
+	
+	Elle coupe l'axe des abscisses en $-5$ et en $\dfrac12$, c'est donc la \textbf{réponse C}.
+	
+%	\medskip
+%	% réponses proposées
+%	\noindent
+%	% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%	\begin{tblr}{colspec = {*2{X[c]}}}% en option ,hlines,vlines
+%		\textbf{A.}\quad  
+%		
+%		
+%		\begin{adjustbox}{max width=1\linewidth,max totalheight=55mm}
+%			\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+%						\clip(-7,-4.2)rectangle(3,4.5);
+%				
+%				\draw[blue!30,thick](-7,-4.2)grid[step=2](3,4.5);
+%				\draw[->, >=latex, blue, line width=0.3mm](-7,0)--(3,0);
+%				\draw[->, >=latex, blue, line width=0.3mm](0,-4.2)--(0,4.5);
+%				\foreach \i in {-6,-4,-2,2,4,6}{\draw(\i,-0.3)node{$\i$}(-0.3,\i)node{$\i$};}
+%				\draw(-0.3,-0.3)node{$0$};	
+%				\draw[red, line width=0.3 mm]plot[domain=-6.5:2,smooth](\x,{-0.25*(\x+5)*(2*\x-1)});
+%			\end{tikzpicture}
+%		\end{adjustbox} 
+%		& 
+%		\textbf{B.}\quad  
+%		
+%		
+%		\begin{adjustbox}{max width=1\linewidth,max totalheight=55mm}
+%			\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+%				\clip(-3,-4.2)rectangle(7,4.5);
+%				
+%				\draw[blue!30,thick](-3,-4.2)grid[step=2](7,4.5);
+%				\draw[->, >=latex, blue, line width=0.3mm](-3,0)--(7,0);
+%				\draw[->, >=latex, blue, line width=0.3mm](0,-4.2)--(0,4.5);
+%				\foreach \i in {-6,-4,-2,2,4,6}{\draw(\i,-0.3)node{$\i$}(-0.3,\i)node{$\i$};}
+%				\draw(-0.3,-0.3)node{$0$};	
+%				\draw[red, line width=0.3 mm]plot[domain=-2:7,smooth](\x,{-0.25*(\x-5)*(2*\x+1)});
+%			\end{tikzpicture}
+%		\end{adjustbox} 
+%		
+%		\\ 
+%		\textbf{C.}\quad 
+%		
+%		
+%		\begin{adjustbox}{max width=1\linewidth,max totalheight=55mm}
+%			\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+%				\clip(-7,-4.2)rectangle(3,4.5);
+%				
+%				\draw[blue!30,thick](-7,-4.2)grid[step=2](3,4.5);
+%				\draw[->, >=latex, blue, line width=0.3mm](-7,0)--(3,0);
+%				\draw[->, >=latex, blue, line width=0.3mm](0,-4.2)--(0,4.5);
+%				\foreach \i in {-6,-4,-2,2,4,6}{\draw(\i,-0.3)node{$\i$}(-0.3,\i)node{$\i$};}
+%				\draw(-0.3,-0.3)node{$0$};	
+%				\draw[red, line width=0.3 mm]plot[domain=-6.5:2,smooth](\x,{0.25*(\x+5)*(2*\x-1)});
+%			\end{tikzpicture}
+%		\end{adjustbox} 
+%		
+%		& 
+%		\textbf{D.}\quad  
+%		
+%		
+%			\begin{adjustbox}{max width=1\linewidth,max totalheight=55mm}
+%			\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+%				\clip(-3,-4.2)rectangle(7,4.5);
+%				
+%				\draw[blue!30,thick](-3,-4.2)grid[step=2](7,4.5);
+%				\draw[->, >=latex, blue, line width=0.3mm](-3,0)--(7,0);
+%				\draw[->, >=latex, blue, line width=0.3mm](0,-4.2)--(0,4.5);
+%				\foreach \i in {-6,-4,-2,2,4,6}{\draw(\i,-0.3)node{$\i$}(-0.3,\i)node{$\i$};}
+%				\draw(-0.3,-0.3)node{$0$};	
+%				\draw[red, line width=0.3 mm]plot[domain=-2:7,smooth](\x,{0.25*(\x-5)*(2*\x+1)});
+%			\end{tikzpicture}
+%		\end{adjustbox} 
+%		
+%		\\
+%	\end{tblr}
+%	\medskip
+%	\needspace{10\baselineskip}
+%	\textbf{Pour les questions 7 et 8 suivantes, on utilisera les données suivantes pour répondre aux questions:}
+%	
+%	Au sein d'un lycée de 600 élèves, chaque élève peut suivre une seule option facultative au maximum : Latin ou Cinéma. On donne les effectifs des différents groupes en fonction de leur niveau de classe dans le tableau suivant :
+%	
+%	\begin{center}
+%		\begin{tblr}{hline{1}={2-Z}{solid},hline{2-Z}={solid},
+%				vline{1}={2-Z}{solid},vline{2-Z}={solid},
+%				colspec={X[2.5cm,l]X[3cm,c]X[3cm,c]X[3cm,c]},cells={m},row{1}={font=\bfseries},column{1}={font=\bfseries},width=0.9\linewidth}
+%			& Seconde & Première&Terminale \\
+%			Latin & 15 &20&22 \\
+%			Cinéma & 25 & 22&28 \\
+%			Pas d'option &140&138&190
+%		\end{tblr}
+%	\end{center}
+%	
+	\subsection*{Question 7}
+	
+%	La proportion d'élèves du lycée qui suivent l'option Cinéma est :
+	% texte de la question 7
+	Il y a en tout 600 élèves, dont \mbox{$25+22+28=75$} suivent l'option cinéma. 10\% de 600, c'est 60, donc la seule réponse possible est \np{12.5}\%, \textbf{réponse B}.
+	
+%	\medskip
+%	% réponses proposées
+%	\noindent
+%	% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%	\begin{tblr}{colspec = {*4{X[c]}}}% en option ,hlines,vlines
+%		\textbf{A.}\quad  10\,\%
+%		& 
+%		\textbf{B.}\quad  \np{12.5}\,\%
+%		& 
+%		\textbf{C.}\quad 25\,\%
+%		& 
+%		\textbf{D.}\quad  75\,\%
+%		\\
+%	\end{tblr}
+%	
+	\subsection*{Question 8}
+	
+%	On définit les évènements :
+%	
+%	$C$ : \og{}L'élève suit l'option Cinéma\fg{} et $S$ : \og{}L'élève est en classe de Seconde\fg{}.
+%	
+%	On choisit au hasard un élève de l'établissement.
+%	
+%	On note \mbox{$P_S(C)$} la probabilité qu'un élève suive l'option Cinéma sachant qu'il est en classe de Seconde. On peut alors affirmer que \mbox{$P_S(C)$} vaut :
+%	% texte de la question 8
+	Il y a \mbox{$15+25+140=180$} élèves de Seconde, dont 25 suivent l'option cinéma.
+	
+	Donc \mbox{$P_S(C)=\dfrac{25}{180}=\dfrac{5\times5}{5\times36}=\dfrac{5}{36}$}, \textbf{réponse A}.
+	
+%	\medskip
+%	% réponses proposées
+%	\noindent
+%	% par défaut 4 colonnes, à adapter (pour 2) en ajoutant \ au bon endroit
+%	\begin{tblr}{colspec = {*4{X[c]}}}% en option ,hlines,vlines
+%		\textbf{A.}\quad  \mbox{$\dfrac{5}{36}$}
+%		& 
+%		\textbf{B.}\quad  \mbox{$\dfrac{1}{20}$}
+%		& 
+%		\textbf{C.}\quad \mbox{$\dfrac13$}
+%		& 
+%		\textbf{D.}\quad  \mbox{$\dfrac{5}{28}$}
+%		\\
+%	\end{tblr}
+%	
+%	
+		\needspace{10\baselineskip}
+	\section*{\hfill~ DEUXIÈME PARTIE (14 pts)\hfill~}
+	
+
+	% saut de page si moins de 10 lignes disponibles
+	\section*{Exercice 1 (5 points)}
+	
+%	
+%	On s'intéresse dans cet exercice à l'évolution de la population du grand hamster d'Alsace dans son milieu naturel.
+%	
+%	Si rien n'est fait, une étude a démontré que le nombre de hamsters dans ce milieu devrait baisse de 5\% chaque année.
+%	
+%	En 2025, on avait recensé \np{3200} individus.
+%	
+%	\begin{minipage}[t]{0.7\linewidth}\vspace{0mm}
+%		\begin{center}
+%			\textbf{Partie A}
+%		\end{center}
+		\begin{enumerate}
+			\item 
+%			D'après l'étude, combien y aurait-il de hamsters dans ce milieu en 2026 ?
+			La population diminue de 5\%, ce qui revient à dire que le nombre de hamsters est multiplié par \np{0.95}. Il y aura donc selon ce modèle \np{3040}~hamsters en 2026.
+			\item
+%			On définit \mbox{$(u_n)$} la suite qui représente le nombre de hamsters qu'il y aurait en \mbox{$2025+n$} d'après l'étude.
+			\begin{enumerate}
+				\item 
+%				Quelle est la nature de cette suite ?
+				Diminuer une quantité de 5\% revient à la multiplier par \np{0.95}.
+				
+				\mbox{$(u_n)$} est donc une suite géométrique, de raison \np{0.95} et de premier terme \mbox{$u_0=\np{3200}$.}
+				\item
+%				Donner l'expression de $u_n$ en fonction de $n$, pour tout $n$ entier naturel.
+L'expression explicite de \mbox{$(u_n)$} est donc, pour tout $n$ entier naturel, \mbox{$u_n=\np{3200}\times\np{0.95}^n$}
+				\item 
+%				Donner le calcul permettant selon ce modèle de prévoir le nombre de hamsters dans ce milieu en 2040.
+				Pour l'année 2040, on a donc \mbox{$n=15$}.
+				
+				Donc la population prévue de hamsters serait en 2040 de \mbox{$\np{3200}\times\np{0.95}^{15}$}
+%				\textit{On ne demande pas d'effectuer ce calcul.}
+			\end{enumerate}
+		\end{enumerate}
+%	\end{minipage}\hspace{0.05\linewidth}\begin{minipage}[t]{0.2\linewidth}\vspace{0mm}
+%\fcolorbox{black}{white}{%
+%	\begin{minipage}[t]{1\linewidth}\vspace{0cm}
+%
+%			Aide aux calculs
+%			
+%			\mbox{$\np{0.05}\times\np{3200}=\np{160}$}
+%			
+%						\mbox{$\np{0.5}\times\np{3200}=\np{1600}$}
+%						
+%									\mbox{$\np{1.05}\times\np{3200}=\np{3360}$}
+%									
+%												\mbox{$\np{0.95}\times\np{3200}=\np{3040}$}
+%	\end{minipage}
+%}\par \vspace{0.2cm}
+%
+%	\end{minipage}
+	
+	\begin{center}
+		\textbf{Partie B}
+	\end{center}
+%	
+%	Une association, qui cherche à préserver la biodiversité de ce milieu, décide de réintroduire chaque année 300 hamsters adultes.
+%	
+%	On admet que, pour tout $n$ entier naturel, le nombre de hamsters de \mbox{$2025+n$} dans ce milieu est modélisé par la suite \mbox{$(v_n)$} définie par :
+%	\begin{center}
+%		\mbox{$v_0=\np{3200}$} et \mbox{$v_{n+1}=\np{0.95}\times v_n+300$}
+%	\end{center}
+	\begin{enumerate}
+		\item 
+		\begin{enumerate}
+			\item 
+%			Calculer \mbox{$v_1$}.
+Par rapport au modèle précédent, il y a donc 300 hamsters supplémentaires en 2026, 
+
+donc \mbox{$v_1=\np{3040}+300=\np{3340}$}.
+			\item
+%			On admet que \mbox{$v_2=\np{3473}$}.
+%			
+%			Quel calcul permet d'obtenir ce résultat ?
+On calcule \mbox{$v_2=\np{0.95}\times\np{3340}+300$}
+		\end{enumerate}
+		\item
+%		La suite \mbox{$(v_n)$} est-elle géométrique ?
+%		
+%		Justifier votre réponse.
+On constate que \mbox{$\dfrac{v_1}{v_0}=\dfrac{\np{3340}}{\np{3200}}\approx\np{1.044}$}, et que \mbox{$\dfrac{v_2}{v_1}=\dfrac{\np{3473}}{\np{3340}}\approx\np{1.040}$}.
+
+Donc, \mbox{$\dfrac{v_1}{v_0}\neq\dfrac{v_2}{v_1}$} : la suite \mbox{$(v_n)$} n'est donc pas géométrique.
+	
+%	\fcolorbox{black}{white}{%
+%		\begin{minipage}[t]{1\linewidth}\vspace{0cm}
+%			{Aide aux calculs (arrondis au millième)}
+%			
+%		\begin{multicols}{4}
+%			\mbox{$\dfrac{\np{3200}}{\np{3473}}\approx\np{0.921}$}
+%			
+%				\mbox{$\dfrac{\np{3340}}{\np{3200}}\approx\np{1.044}$}
+%				
+%					\mbox{$\dfrac{\np{3473}}{\np{3340}}\approx\np{1.040}$}
+%					
+%						\mbox{$\dfrac{\np{3473}}{\np{3200}}\approx\np{1.085}$}
+%					
+%					\end{multicols}
+%	
+%	\medskip		
+%			
+%			
+%		\end{minipage}}
+%	
+%\begin{minipage}[t]{0.5\linewidth}\vspace{0mm}
+		\item 	
+%	\`{A} l'aide du tableau ci-contre, conjecturer la limite de la suite \mbox{$(v_n)$} et interpréter cette conjecture dans le contexte de l'exercice.
+On conjecture que la limite de la suite \mbox{$(v_n)$} est \np{6000}.
+
+Cela signifie qu'à (très) long terme, la population de hamsters se stabilisera à environ \np{6000} individus, selon ce modèle.
+%\end{minipage}\hspace{0.05\linewidth}
+%\begin{tblr}{
+%		colspec={X[1.5cm,c]X[4cm,c]},cells={m},hlines,vlines}
+%	$n$&Valeur de $v_n$ arrondie à l'unité\\
+%	0&\np{3200}\\
+%		1&\np{3304}\\
+%		2&\np{3473}\\
+%		3&\np{3599}\\
+%		4&\np{3719}\\
+%		5&\np{3833}\\
+%		10&\np{4324}\\
+%		50&\np{5785}\\
+%		100&\np{5983}\\
+%		140&\np{5998}\\
+%		150&\np{5999}\\
+%\end{tblr}
+\item
+%Une personne de l'association utilise la fonction ci-dessous écrite en langage Python.	
+La fonction calcule, à partir de la valeur initiale, la population de hamsters chaque année.
+
+Elle cesse ce calcul lorsque la population devient supérieure ou égale à l'argument de la fonction, ici \np{5000}.
+
+Ce résultat signifie que, selon le modèle, la population de hamsters dépassera \np{5000} individus à partir de 2046
+%
+%\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+%	La commande \texttt{stop(5000)} renvoie la valeur 21.
+%	
+%	Interpréter ce résultat dans le contexte de l'exercice.
+%\end{minipage}\hspace{0.05\linewidth}\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+%\fcolorbox{black}{white}{%
+%	\begin{minipage}[t]{0.7\linewidth}\vspace{0cm}
+%\ttfamily\footnotesize
+%\ifdefined\ind
+%  \renewcommand{\ind}[1]{
+%	\pgfmathsetmacro{\indent}{int(#1*4)}
+%	\par%\textcolor{red}{\arabic{lignprg}}\stepcounter{lignprg}
+%	\hspace{\indent mm}
+%}
+%\else
+% \newcommand{\ind}[1]{
+%	\pgfmathsetmacro{\indent}{int(#1*4)}
+%	\par%\textcolor{red}{\arabic{lignprg}}\stepcounter{lignprg}
+%	\hspace{\indent ex}
+%}
+%\fi
+%\ind{0}def stop(S) :
+%\ind{1}n = 0
+%\ind{1}v=3200
+%\ind{1}while v<S:
+%\ind{2}v=0.95*v+300
+%\ind{2}n=n+1
+%\ind{1}return n 
+%		
+%	\end{minipage}
+%}\par \vspace{0.2cm}
+%
+%\end{minipage}\hspace{0.05\linewidth}
+%
+%
+	\end{enumerate}
+	\needspace{10\baselineskip}
+	% saut de page si moins de 10 lignes disponibles
+	\section*{Exercice 2 (9 points) \og{}Le pendentif d'or\fg{}.}
+%	
+%	
+%	\textbf{L'exercice est constitué de deux parties indépendantes.}
+%	
+%\begin{minipage}[t]{0.65\linewidth}\vspace{0mm}
+%		Un créateur souhaite façonner un pendentif en or dont le croquis est représenté ci-contre. Il est composé de deux parties :
+%	\begin{itemize}
+%		\item un rectangle en or en partie haute;
+%		\item un demi-disque en partie basse dont seul le secteur angulaire central sera constitué d'or.
+%	\end{itemize}
+%
+%\end{minipage}\hspace{0.05\linewidth}\begin{minipage}[t]{0.25\linewidth}\vspace{-8mm}
+%\begin{adjustbox}{max width=1\linewidth,max totalheight=255mm}
+%	\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+%		\draw[brown, line width=1mm,fill=brown!30](-5,0)
+%rectangle(5,6);
+%\draw[brown, fill=brown!30, line width=1mm](0:0)--(-53:5)arc(-53:-127:5)--cycle;
+%\draw[brown, line width=1mm](0,0) circle(5);
+%\draw[brown, line width=1mm](0,6.5)circle(0.5);
+%
+%	\end{tikzpicture}
+%\end{adjustbox} 
+%\end{minipage}
+
+\begin{center}
+	\textbf{partie A}
+\end{center}
+%
+%\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+%Il a tracé dans le repère orthonormé ci-contre, le schéma de son bijou en respectant les proportions voulues (une unité de longueur ne correspond pas à 1~cm).
+%	
+%	On admet que les points A, B, C et D ont pour coordonnées respectives \mbox{A~$(-3;-4)$}, \mbox{B~$(3;-4)$}, \mbox{C~$(5;0)$} et \mbox{D~$(5;6)$}. Le quadrilatère CDEF est un rectangle.
+%\end{minipage}\hspace{0.05\linewidth}\begin{minipage}[t]{0.45\linewidth}\vspace{0mm}
+%\begin{adjustbox}{max width=1\linewidth,max totalheight=255mm}
+%	\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+%			\clip(-6.2,-5.2)rectangle(6.2,6.8);			\draw[blue!30,thick](-6.2,-5.2)grid[](6.2,6.8);
+%		\draw[->, >=latex, blue, line width=0.5mm](-6.2,0)--(6.2,0);
+%		\draw[->, >=latex, blue, line width=0.5mm](0,-5.2)--(0,6.8);
+%		\foreach \i in {-6,-5,...,-1,1,2,...,6}{\draw(\i,-0.3)node{$\i$}(-0.3,\i)node{$\i$};}
+%		\draw(-0.3,-0.3)node{$0$};	
+%		\draw[red](0.5,0.5)node{\textbf{O}};
+%		\draw[red, line width=0.5mm](0,0)circle(5);
+%				\draw[red, line width=0.5mm](0,0)--(-3,-4)node[below left]{\textbf{A}}(0,0)--(3,-4)node[below right]{\textbf{B}};
+%				\draw[red, line width=0.5mm](-5,0)node[above left]{\textbf{F}}--(-5,6)node[left]{\textbf{E}}--(5,6)node[right]{\textbf{D}}--(5,0)node[above right]{\textbf{C}};
+%	\end{tikzpicture}
+%\end{adjustbox} 
+%\end{minipage}
+
+\begin{enumerate}
+	\item 
+%	Justifier que le point A appartient bien au cercle de centre O et de rayon 5.
+	On connaît les coordonnées de A. \mbox{$\text{OA}=\sqrt{(-3-0)^2+(-4-0)^2}=5$}, donc A appartient bien au cercle de centre O et de rayon 5.
+	\item
+%	On admet que la droite (AD) a pour équation \mbox{$5x-4y-1=0$}.
+%	
+%	Donner, sans justification, les coordonnées d'un vecteur directeur et d'un vecteur normal de cette droite.
+	Un vecteur directeur de (AD) est donc \mbox{$\vect{AD}$} qui a pour coordonnées \mbox{$\left(\begin{array}{c}8 \\ 10\end{array}\right)$}.
+	
+	Tout vecteur orthogonal à \mbox{$\vect{AD}$}, par exemple \mbox{$\vectt{n}$} de coordonnées \mbox{$\left(\begin{array}{c}-5 \\ 4\end{array}\right)$} est un vecteur normal de (AD); en effet \mbox{$\vect{n}\cdot\vect{AD}=-5\times8+4\times10=0$}.
+	\item
+%	Pour l'aider à construire son bijou, l'artisan s'interroge sur la position des points A, O, B et D.
+	\begin{enumerate}
+		\item 
+%		Les points A, O et D sont-ils alignés ? Justifier.
+		O n'appartient pas à la droite (AD) puisque \mbox{$5\times0-4\times0-1\neq0$}, donc A, O et D ne sont pas alignés.
+		\item 
+%		Les droites (AD) et (OB) sont-elles perpendiculaires ? Justifier.
+		Les coordonnées de \mbox{$\vect{OB}$} sont \mbox{$\left(\begin{array}{c}3 \\ -4\end{array}\right)$}.
+		
+		On peut donc calculer \mbox{$\vect{AD}\cdot\vect{OB}=8\times3+10\times(-4)=-16$} : le produit scalaire est différent de $0$, les deux vecteurs ne sont pas orthogonaux, et les droites (AD) et (OB) ne sont donc pas perpendiculaires.
+	\end{enumerate}
+	\item
+%	Afin de pouvoir calculer la surface d'or à façonner, le bijoutier a besoin de connaître la mesure du secteur angulaire central, c'est à dire de \mbox{$\widehat{\text{AOB}}$}.
+	\begin{enumerate}
+		\item 
+%		Calculer le produit scalaire \mbox{$\vect{\text{OA}}\cdot\vect{\text{OB}}$}.
+		On a déjà les coordonnées de \mbox{$\vect{OB}$}, celles de \mbox{$\vect{OA}$} sont \mbox{$\left(\begin{array}{c}-3 \\ -4\end{array}\right)$}, et donc \mbox{$\vect{OA}\cdot\vect{OB}=-3\times3+(-4)\times(-4)=7$}.
+			\needspace{10\baselineskip}
+		\item
+%		Déterminer une valeur approchée arrondie au degré près de l'angle \mbox{$\widehat{\text{AOB}}$}.
+		On sait que \mbox{$\vect{OA}\cdot\vect{OB}=\text{OA}\times\text{OB}\times\cos(\widehat{\text{AOB}})$}. Puisque A et B appartiennent au cercle de centre O et de rayon 5, on a donc \mbox{$OA=OB=5$}, et par conséquent \mbox{$\cos(\widehat{\text{AOB}})=\dfrac{7}{25}$}.
+		
+		Le secteur angulaire \mbox{$\widehat{\text{AOB}}$} mesure donc environ 74°.
+		
+%		On s'aidera du tableau de valeurs ci-dessous :
+%		
+%		\begin{center}
+%\begin{tblr}{
+%colspec={X[7cm,l]*5{X[1.6cm,c]}},cells={m},hlines,vlines}
+%Valeur du cosinus&\mbox{$-\dfrac{19}{25}$}&\mbox{$\dfrac{7}{25}$}&\mbox{$\dfrac{13}{25}$}&\mbox{$\dfrac35$}&\mbox{$\dfrac{24}{25}$}\\
+%Angle géométrique correspondant arrondi au degré près&$139\degres$&$74\degres$&$59\degres$&$53\degres$&$16\degres$\\
+%\end{tblr}
+%			
+%		\end{center}
+	\end{enumerate}
+\end{enumerate}
+
+\begin{center}
+	\textbf{Partie B - \'{E}tude du coût de production minimal}
+\end{center}
+%
+%Le bijoutier peut produire entre 0 et 60 pendentifs par mois.
+%
+%On admet que l'on peut modéliser le \textbf{coût unitaire} de production d'un pendentif par la fonction $f$ définie sur \mbox{$\bigl]0;6\bigr]$} par :
+%
+%\begin{center}
+%	\mbox{$f(x)=(x-6)\e^{\np{0.2}x}+8$}
+%\end{center}
+%
+%où $x$ est exprimé en dizaine de pendentifs et $f(x)$ en milliers d'euros.
+%
+%Par exemple : \mbox{$f(3)\approx \np{2.534}$} signifie que pour une production de 30 pendentifs, chacun des pendentifs a coûté \np{2534}~euros pour sa production.
+%
+%Quel que soit le nombre d'unités produites, chaque pendentif sera mis en vente au prix unitaire de \np{8500}~\euro{}.
+%
+\begin{enumerate}
+	\item 
+%	Dans cette question, on admet que le bijoutier produit 60 pendentifs.
+	\begin{enumerate}
+		\item 
+%		Quel sera alors le coût unitaire d'un pendentif ?
+		Si le bijoutier produit 60 pendentifs, on a donc $x=6$, et le coût unitaire de production est donné par \mbox{$f(6)=(6-6)\e^{\np{1.2}}+8=8$}. 
+		
+		Pour une production de 60 pendentifs, le coût unitaire est de \np{8000}~euros par pendentif.
+		\item
+%		Si le bijoutier vend l'ensemble de sa production, combien gagnerait-il une fois les coûts de production déduits ?
+		Le bijoutier aurait donc un bénéfice de \mbox{$\np{8500}-\np{8000}=500$} euros par pendentif, soit de \mbox{$60\times500=\np{30000}$} euros au total.
+	\end{enumerate}
+	\item
+%	On admet que $f$ est dérivable sur \mbox{$\bigl]0~;~6\bigr]$} et on appelle $f'$ la dérivée de $f$.
+%	
+%	Montrer que, pour tout réel $x$ appartenant à \mbox{$\bigl]0~;~6\bigr]$}, on a:
+			On utilise la formule \mbox{$\Bigl(u~v\Bigr)~'=u~'~v+v~'~u$,} avec \mbox{$u(x)=x-6$} donc \mbox{$u~'(x)=1$} et \mbox{$v(x)=\e^{\np{0.2}x}$} donc \mbox{$v~'(x)=\np{0.2}\e^{\np{0.2}x}$}.
+			
+			On a donc \mbox{$f'(x)=\e^{\np{0.2}x}+(x-6)\times\np{0.2}\e^{\np{0.2}x}=(1+\np{0.2}x-\np{0.2}\times6)\e^{\np{0.2}x}$}.
+			
+			Donc \mbox{$f'(x)=(\np{0.2}x-\np{0.2})\e^{\np{0.2}x}=\np{0.2}(x-1)\e^{\np{0.2}x}$}
+%	\begin{center}
+%		\mbox{$f'(x)=\np{0.2}(x-1)\e^{\np{0.2}x}$}
+%	\end{center}
+	\item
+%	\'{E}tudier le signe de $f'(x)$ pour tout $x$ dans l'intervalle \mbox{$\bigl]0~;~6\bigr]$} et en déduire les variations de $f$ sur \mbox{$\bigl]0;6\bigr]$}.
+	L'exponentielle est toujours positive, donc le signe de $f'$ ne dépend que du signe de $x-1$, qui est négatif pour $x<1$ et positif si $1<x<6$.
+	
+	On peut donc construire le tableau de variations de $f$.
+	
+	\begin{adjustbox}{max width=1\linewidth,max totalheight=255mm}
+		\begin{tikzpicture}[xscale=1,yscale=1,rotate=0,every node/.style={scale=1,rotate=0}]
+			\tkzTabInit[]
+			{$x$/0.85,$f~'(x)$/.85,$f(x)$/2.5}
+			% ensemble de définition de la fonction, et valeurs remarquables, séparées par des ,
+			{$0$,$1$,$6$}		
+			\tkzTabLine{d,-,0,+, }
+			\tkzTabVar{+C/$$,-/$8-5\e^{\np{0.2}}$,+/8}			
+			
+		\end{tikzpicture}
+	\end{adjustbox} 
+	\item
+	\begin{enumerate}
+		\item
+%		 Quel nombre de pendentifs doit fabriquer le bijoutier pour que le coût unitaire soit le plus faible possible ?
+Le bijoutier doit donc fabriquer exactement 10 pendentifs pour le coût unitaire soit minimal.
+		\item 
+%		Préciser alors la valeur exacte de ce coût unitaire minimal.
+La valeur exacte de ce coût unitaire se calcule en utilisant \mbox{$f(1)=(1-6)\e^{\np{0.2}}+8$}.
+
+Le coût unitaire est alors de \mbox{$\np{1000}\times(8-5\e^{\np{0.2}})$} euros.
+	\end{enumerate}
+\end{enumerate}
+	%---------------------------------------------------------
+	% Fin du document
+	%---------------------------------------------------------
+\end{document}
