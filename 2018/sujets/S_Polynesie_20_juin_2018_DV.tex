@@ -1,0 +1,567 @@
+%!TEX encoding = UTF-8 Unicode
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{diagbox}
+\usepackage{eucal}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{mathrsfs}
+\usepackage{enumerate}
+\usepackage{textcomp} 
+\everymath{\displaystyle}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Denis Vergès
+% Merci à Yves IV fidèle pour le sujet
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text,pst-solides3d,pstricks-add}
+\usepackage{pst-eucl}
+\usepackage{pstricks-add}
+\usepackage{graphicx}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3cm]{geometry}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\barre}[1]{\overline{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\renewcommand{\baselinestretch}{1.2}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat S},
+pdftitle = {Polynésie - 20 juin 2018},
+allbordercolors = white,
+pdfstartview=FitH} 
+\usepackage[frenchb]{babel}
+\usepackage[np]{numprint}
+\begin{document}
+\setlength\parindent{0mm}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat S}
+\lfoot{\small{Polynésie}}
+\rfoot{\small{20 juin 2018}}
+\pagestyle{fancy}
+\thispagestyle{empty} 
+
+\begin{center} {\Large{\textbf{\decofourleft~Baccalauréat S Polynésie 20 juin 2018~\decofourright}}}
+\end{center}
+
+\vspace{0,5cm}
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+ 
+\textbf{Commun à tous les candidats}
+
+\medskip
+
+\textbf{Rappel de connaissances :}
+
+\medskip
+
+L'intervalle de fluctuation asymptotique au seuil de 95\,\% est donné par la formule
+
+\[\left[p- 1,96\dfrac{\sqrt{p(1 - p)}}{\sqrt{n}}~;~p + 1,96\dfrac{\sqrt{p(1 + p)}}{\sqrt{n}}\right]\]
+
+où $n$ désigne la taille de l'échantillon et $p$ la proportion des individus possédant le caractère étudié dans cette population. Les conditions de validité de cet intervalle sont les suivantes :
+
+\[n \geqslant 30,\: np \geqslant 5,\: n(1 - p) \geqslant 5.\]
+
+La municipalité d'une grande ville dispose d'un stock de DVD qu'elle propose en location aux usagers des différentes médiathèques de cette ville.
+
+Afin de renouveler son offre de location, la municipalité décide de retirer des DVD de son stock.
+
+Parmi les DVD retirés, certains sont défectueux, d'autres non.
+
+Parmi les 6\,\% de DVD défectueux sur l'ensemble du stock, 98\,\% sont retirés.
+
+On admet par ailleurs que parmi les DVD non défectueux, 92\,\% sont maintenus dans le stock; les autres sont retirés.
+
+\medskip
+
+\textbf{Les trois parties sont indépendantes.}
+
+\bigskip
+
+\textbf{Partie A}
+
+\medskip
+
+On choisit un DVD au hasard dans le stock de la municipalité.
+
+On considère les évènements suivants:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] $D$ : \og le DVD est défectueux \fg{} ;
+\item[$\bullet~~$] $R$ : \og le DVD est retiré du stock \fg.
+\end{itemize}
+\setlength\parindent{0mm}
+
+On note $\overline{D}$ et $\overline{R}$ les évènements contraires respectifs des évènements $D$ et $R$.
+
+\medskip
+
+\begin{enumerate}
+\item Démontrer que la probabilité de l'évènement $R$ est $0,134$.
+\item Une association caritative contacte la municipalité dans l'objectif de récupérer l'ensemble des DVD qui sont retirés du stock. Un responsable de la ville affirme alors que parmi ces DVD retirés, plus de la moitié est composée de DVD défectueux.
+
+Cette affirmation est-elle vraie ?
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+Une des médiathèques de la ville se demande si le nombre de DVD défectueux qu'elle possède
+n'est pas anormalement élevé. Pour cela, elle effectue des tests sur un échantillon de $150 $~DVD de son propre stock qui est suffisamment important pour que cet échantillon soit assimilé à un tirage successif avec remise. Sur cet échantillon, on détecte $14$ DVD défectueux.
+
+Peut-on rejeter l'hypothèse selon laquelle, dans cette médiathèque, 6\,\% des DVD sont défectueux ?
+
+\bigskip
+
+\textbf{Partie C}
+
+\medskip
+
+Une partie du stock de DVD de la ville est constituée de DVD de films d'animation destinés au jeune public. On choisit un film d'animation au hasard et on note $X$ la variable aléatoire qui donne la durée, en minutes, de ce film. $X$ suit une loi normale d'espérance $\mu = 80$ min et d'écart-type $\sigma$.
+
+De plus, on estime que $P(X \geqslant 92) = 0,10$.
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer le réel $\sigma$ et en donner une valeur approchée à $0,01$.
+\item Un enfant regarde un film d'animation dont il ne connaît pas la durée. Sachant qu'il en a déjà vu une heure et demie, quelle est la probabilité que le film se termine dans les cinq minutes qui suivent ?
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{\textsc{Exercice 2} \hfill 6 points}
+ 
+\textbf{Commun  à tous les candidats}
+
+\medskip
+
+Dans cet exercice, on s'intéresse au volume d'une ampoule basse consommation.
+
+\bigskip
+
+\textbf{Partie A - Modélisation de la forme de l'ampoule}
+
+\medskip
+
+Le plan est muni d'un repère orthonormé \Oij.
+
+On considère les points A$(-1~;~1)$, B(0~;~1), C(4~;~3), D(7~;~0), E$(4~;~-3)$, F$(O~;~-1)$ et G$(- 1~;~- 1)$.
+
+On modélise la section de l'ampoule par un plan passant par son axe de révolution à l'aide de la figure ci-dessous :
+\begin{center}
+\psset{unit=1cm,algebraic=true}
+\begin{pspicture*}(-2,-3.5)(8,3.5)
+\psgrid[gridlabels=0pt,subgriddiv=1,gridwidth=0.3pt]
+\psaxes[linewidth=1pt,Dx=10,Dy=10](0,0)(-2,-3.5)(8,3.5)
+\psaxes[linewidth=1.5pt,Dx=10,Dy=10]{->}(0,0)(1,1)
+\uput[d](0.5,0){$\vect{\imath}$}
+\uput[l](0,0.5){$\vect{\jmath}$}
+\psline(-1,1)(0,1)\psline(-1,-1)(0,-1)
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{2-cos(x*3.141659/4)}
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{cos(x*3.141659/4)-2}
+\psarc[linewidth=1pt](4,0){3}{-90}{90}
+\psdots(-1,1)(0,1)(4,3)(7,0)(4,-3)(0,-1)(-1,-1)
+\uput[dl](0,0){\small O}\uput[ul](-1,1){\small A}\uput[ur](0,1){\small B}\uput[u](4,3){\small C}
+\uput[ur](7,0){\small D}\uput[d](4,-3){\small E}\uput[dr](0,-1){\small F}\uput[d](-1,-1){\small G}
+\end{pspicture*}
+\end{center}
+
+\medskip
+
+La partie de la courbe située au-dessus de l'axe des abscisses se décompose de la manière suivante:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] la portion située entre les points A et B est la représentation graphique de la fonction constante
+$h$ définie sur l'intervalle $[-1~;~0]$ par $h(x) = 1$ ;
+\item[$\bullet~~$] la portion située entre les points B et C est la représentation graphique d'une fonction $f$ définie sur l'intervalle [0~;~4] par $f(x) = a + b \sin \left(c + \frac{\pi}{4} x\right)$, où $a$, $b$ et $c$ sont des réels non nuls
+fixés et où le réel $c$ appartient à l'intervalle $\left[0~;~\frac{\pi}{2}\right]$ ;
+\item[$\bullet~~$] la portion située entre les points C et D est un quart de cercle de diamètre [CE].
+\end{itemize}
+\setlength\parindent{0mm}
+
+La partie de la courbe située en-dessous de l'axe des abscisses est obtenue par symétrie par rapport à l'axe des abscisses.
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item On appelle $f'$ la fonction dérivée de la fonction $f$. Pour tout réel $x$ de l'intervalle [0~;~4], déterminer $f'(x)$.
+		\item On impose que les tangentes aux points B et C à la représentation graphique de la fonction $f$ soient parallèles à l'axe des abscisses. Déterminer la valeur du réel $c$.
+	\end{enumerate}
+\item  Déterminer les réels $a$ et $b$.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B - Approximation du volume de l'ampoule}
+
+\medskip
+
+Par rotation de la figure précédente autour de l'axe des abscisses, on obtient un modèle de l'ampoule.
+
+Afin d'en calculer le volume, on la décompose en trois parties comme illustré ci-dessous:
+
+\begin{center}
+\psset{unit=1cm,algebraic=true}
+\begin{pspicture*}(-2,-4)(8,3.5)
+%\psgrid[gridlabels=0pt,subgriddiv=1,gridwidth=0.3pt]
+\psline(-1,1)(0,1)\psline(-1,-1)(0,-1)
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{2-cos(x*3.141659/4)}
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{cos(x*3.141659/4)-2}
+\psarc[linewidth=1pt](4,0){3}{-90}{90}
+\psdots(-1,1)(0,1)(4,3)(7,0)(4,-3)(0,-1)(-1,-1)
+\uput[dl](0,0){\small O}\uput[ul](-1,1){\small A}\uput[ur](0,1){\small B}\uput[u](4,3){\small C}
+\uput[ur](7,0){\small D}\uput[d](4,-3){\small E}\uput[dr](0,-1){\small F}\uput[d](-1,-1){\small G}
+\pscustom[fillstyle=solid,fillcolor=lightgray]{
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{2-cos(x*3.141659/4)}
+\psplot[linewidth=1pt,plotpoints=3000]{4}{0}{cos(x*3.141659/4)-2}}
+\pscustom[fillstyle=crosshatch]{
+\psline(4,3)(4,-3)\psarc[linewidth=1pt](4,0){3}{-90}{90}}
+\psframe[fillstyle=hlines](-1,-1)(0,1)
+\rput(3,-3.75){Vue dans le plan (BCE)}
+\psaxes[linewidth=1pt,Dx=10,Dy=10](0,0)(-2,-3.5)(8,3.5)
+\psaxes[linewidth=1.5pt,Dx=10,Dy=10]{->}(0,0)(1,1)
+\uput[d](0.5,0){$\vect{\imath}$}
+\uput[l](0,0.5){$\vect{\jmath}$}
+\end{pspicture*}
+\end{center}
+
+\medskip
+
+On rappelle que:
+
+\setlength\parindent{9mm}
+\begin{itemize}
+\item[$\bullet~~$] le volume d'un cylindre est donné par la formule $\pi r^2 h$ où $r$ est le rayon du disque de base et $h$ est la hauteur ;
+\item[$\bullet~~$] le volume d'une boule de rayon $r$ est donné par la formule $\dfrac{4}{3}\pi r^3$.
+\end{itemize}
+\setlength\parindent{0mm}
+
+On admet également que, pour tout réel $x$ de l'intervalle [0~;~4], $f(x) = 2 - \cos \left(\frac{\pi}{4}x\right)$.
+
+\medskip
+
+\begin{enumerate}
+\item Calculer le volume du cylindre de section le rectangle ABFG.
+\item Calculer le volume de la demi-sphère de section le demi -disque de diamètre [CE].
+\item Pour approcher le volume du solide de section la zone grisée BCEF, on partage le segment [OO$'$] en $n$ segments de même longueur $\dfrac{4}{n}$ puis on construit $n$ cylindres de même hauteur $\dfrac{4}{n}$.
+	\begin{enumerate}
+		\item \textbf{Cas particulier :} dans cette question uniquement on choisit $n = 5$.
+		
+Calculer le volume du troisième cylindre, grisé dans les figures ci-dessous, puis en donner
+la valeur arrondie à $10^{-2}$.
+
+\begin{center}
+\psset{unit=1cm,algebraic=true}
+\begin{pspicture*}(-2,-4)(8,3.5)
+%\psgrid[gridlabels=0pt,subgriddiv=1,gridwidth=0.3pt]
+\psaxes[linewidth=1pt,Dx=10,Dy=10](0,0)(-2,-3.5)(8,3.5)
+\psline(-1,1)(0,1)\psline(-1,-1)(0,-1)
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{2-cos(x*3.141659/4)}
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{cos(x*3.141659/4)-2}
+\psarc[linewidth=1pt](4,0){3}{-90}{90}
+\psdots(-1,1)(0,1)(4,3)(7,0)(4,-3)(0,-1)(-1,-1)
+\uput[dl](0,0){\small O}
+\uput[dr](4,0){\small O$'$}
+\uput[ur](0,1){\small B}\uput[u](4,3){\small C}
+\uput[ur](7,0){\small D}\uput[d](4,-3){\small E}\uput[dr](0,-1){\small F}
+%\uput[d](-1,-1){\small G}
+\psframe[fillstyle=solid,fillcolor=lightgray](0,-1)(0.8,1)
+\psframe[fillstyle=solid,fillcolor=lightgray](0.8,-1.2)(1.6,1.2)
+\psframe[fillstyle=solid,fillcolor=gray](1.6,-1.7)(2.4,1.7)
+\psframe[fillstyle=solid,fillcolor=lightgray](2.4,-2.3)(3.2,2.3)
+\psframe[fillstyle=solid,fillcolor=lightgray](3.2,-2.8)(4,2.8)
+\rput(3,-3.8){Vue dans le plan (BCE)}
+\psline(-1,-1)(-1,1)\psline(4,3)(4,-3)
+\psaxes[linewidth=1.25pt,Dx=10,Dy=10]{->}(0,0)(1,1)
+\uput[d](0.5,0){$\vect{\imath}$}
+\uput[l](0,0.5){$\vect{\jmath}$}
+\end{pspicture*}
+\end{center}
+
+\medskip
+
+\begin{center}
+\psset{unit=1cm,algebraic=true}
+\begin{pspicture*}(-2,-4)(8,3.5)
+%\psgrid
+\psline(-1,1)(0,1)\psline(-1,-1)(0,-1)
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{2-cos(x*3.141659/4)}
+\psplot[linewidth=1pt,plotpoints=3000]{0}{4}{cos(x*3.141659/4)-2}
+\psarc[linewidth=1pt](4,0){3}{-90}{90}
+\rput(3,-3.8){Vue dans l'espace}
+\psline(-1,-1)(-1,1)
+\psframe[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](3.2,-2.8)(4,2.8)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](3.2,0)(0.3,2.8)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](4,0)(0.3,2.8)
+\psframe[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](2.4,-2.3)(3.2,2.3)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](2.4,0)(0.3,2.3)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](3.2,0)(0.3,2.3)
+\psframe[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](0.8,-1.2)(1.6,1.2)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](0.8,0)(0.3,1.2)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](1.6,0)(0.3,1.2)
+\psframe[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](0,-1)(0.8,1)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](0,0)(0.3,1)
+\psellipse[fillstyle=solid,fillcolor=lightgray,linewidth=0pt](0.8,0)(0.3,1)
+\psframe[fillstyle=solid,fillcolor=gray,linewidth=0pt](1.6,-1.7)(2.4,1.7)
+\psellipse[fillstyle=solid,fillcolor=gray,linewidth=0pt](1.6,0)(0.3,1.7)
+\psellipse[fillstyle=solid,fillcolor=gray,linewidth=0pt](2.4,0)(0.3,1.7)
+\end{pspicture*}
+\end{center}
+
+		\item \textbf{Cas général :} dans cette question, $n$ désigne un entier naturel quelconque non nul.
+
+On approche le volume du solide de section BCEF par la somme des volumes des $n$ cylindres
+ainsi créés en choisissant une valeur de $n$ suffisamment grande.
+
+Recopier et compléter l'algorithme suivant de sorte qu'à la fin de son exécution, la variable $V$ contienne la somme des volumes des $n$ cylindres créés lorsque l'on saisit $n$.
+
+\begin{center}
+\begin{tabularx}{0.45\linewidth}{|l X|}\hline
+1&$V \gets 0$\\
+2& Pour $k$ allant de \ldots à \ldots :\\
+3& \hspace{0.5cm}| $V \gets \ldots$\\
+4& Fin Pour\\ \hline
+\end{tabularx}
+\end{center}
+	\end{enumerate}
+\end{enumerate}
+\vspace{0,5cm}
+
+\textbf{\textsc{Exercice 3} \hfill 4 points}
+ 
+\textbf{Commun  à tous les candidats}
+
+\medskip
+
+On considère la fonction $f$ définie sur l'intervalle $[0~;~ +\infty[$ par $f(x) = k\text{e}^{-kx}$  où $k$ est un nombre réel strictement positif.
+
+On appelle $\mathcal{C}_f$ sa représentation graphique dans le repère orthonormé \Oij.
+
+On considère le point A de la courbe $\mathcal{C}_f$ d'abscisse 0 et le point B de la courbe $\mathcal{C}_f$ d'abscisse 1.
+
+Le point C a pour coordonnées (1~;~0).
+
+
+\begin{center}
+\psset{unit=3cm}
+\begin{pspicture}(-0.2,-0.1)(2.2,2)
+\psaxes[linewidth=1.pt,Dx=10,Dy=10](0,0)(0,0)(2.2,2)
+\psaxes[linewidth=1.5pt,Dx=10,Dy=10]{->}(0,0)(1,1)
+
+\pscustom[fillstyle=hlines]{
+\psplot[plotpoints=3000,linewidth=1.25pt,linecolor=blue]{0}{1}{1.5 2.71828 1.5 x mul exp div}
+\psline(1,0.335)(0,0)}
+\rput(0.3,0.4){$\mathcal{D}$}
+\rput(0.2,1.5){\blue $\mathcal{C}_f$}
+\uput[d](0.5,0){$\vect{\imath}$}
+\uput[l](0,0.5){$\vect{\jmath}$}
+\psdots(0,1.5)(1,0.335)(1,0)%ABC
+\uput[l](0,1.5){A}\uput[u](1,0.335){B}\uput[d](1,0){C}\uput[dl](0,0){O}
+\psline(1,0.335)(1,0)
+\psplot[plotpoints=3000,linewidth=1.25pt,linecolor=blue]{0}{2.2}{1.5 2.71828 1.5 x mul exp div}
+\end{pspicture}
+\end{center}
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer une primitive de la fonction $f$ sur l'intervalle $[0~;~ +\infty[$.
+\item Exprimer, en fonction de $k$, l'aire du triangle OCB et celle du domaine $\mathcal{D}$ délimité par l'axe des ordonnées, la courbe $\mathcal{C}_f$ et le segment [OB].
+\item Montrer qu'il existe une unique valeur du réel $k$ strictement positive telle que l'aire du domaine $\mathcal{D}$ vaut le double de celle du triangle OCB.
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{\textsc{Exercice 4} \hfill 5 points}
+ 
+\textbf{Candidats n'ayant pas suivi l'enseignement de spécialité}
+
+\medskip
+
+Un lapin se déplace dans un terrier composé de trois galeries, notées A, B et C, dans chacune desquelles il est confronté à un stimulus particulier.
+
+À chaque fois qu'il est soumis à un stimulus, le lapin reste dans la galerie où il se trouve ou change de galerie. Cela constitue une étape.
+
+\smallskip
+
+Soit $n$ un entier naturel.
+
+On note $a_n$ la probabilité de l'évènement : \og le lapin est dans la galerie A à l'étape $n$ \fg.
+On note $b_n$ la probabilité de l'évènement : \og le lapin est dans la galerie B à l'étape $n $\fg.
+On note $c_n$ la probabilité de l'évènement : \og le lapin est dans la galerie C à l'étape $n $\fg.
+
+À l'étape $n = 0$, le lapin est dans la galerie A.
+
+Une étude antérieure des réactions du lapin face aux différents stimuli permet de modéliser ses déplacements par le système suivant :
+
+\[\renewcommand\arraystretch{1.5}\left\{\begin{array}{l c r}
+a_{n+1}&=&\frac{1}{3}a_n + \frac{1}{4} b_n \phantom{+ \frac{2}{3}c_n}\\
+b_{n+1}&=&\frac{2}{3}a_n + \frac{1}{2} b_n + \frac{2}{3}c_n\\
+c_{n+1}&=&\frac{1}{4}b_n + \frac{1}{3} c_n
+\end{array}\right.\]
+
+\medskip
+
+L'objectif de cet exercice est d'estimer dans quelle galerie le lapin a la plus grande probabilité de se trouver à long terme.
+
+\bigskip
+
+\textbf{Partie A}
+
+\medskip
+
+À l'aide d'un tableur, on obtient le tableau de valeurs suivant:
+
+\begin{center}
+\begin{tabularx}{0.75\linewidth}{|c|*{4}{>{\centering \arraybackslash}X|}}\hline
+	&A 	&B &C &D\\ \hline
+1 	&$n$&$a_n$ &$b_n$ 	&$c_n$\\ \hline
+2 	&0	& 1    &0		&0\\ \hline
+3	&1	&0,333 &0,667 	&0\\ \hline
+4 	&2 	&0,278 &0,556 	&0,167\\ \hline
+5 	&3 	&0,231 &0,574 	&0,194\\ \hline
+6 	&4 	&0,221 &0,571 	&0,208\\ \hline
+7 	&5 	&0,216 &0,572 	&0,212\\ \hline
+8 	&6 	&0,215 &0,571 	&0,214\\ \hline
+9 	&7 	&0,215 &0,571 	&0,214\\ \hline
+10 	&8 	&0,214 &0,571 	&0,214\\ \hline
+11 	&9 	&0,214 &0,571 	&0,214\\ \hline
+12 	&10 &0,214 &0,571 	&0,214\\ \hline
+\end{tabularx}
+\end{center}
+
+\medskip
+
+\begin{enumerate}
+\item Quelle formule faut-il entrer dans la cellule C3 et recopier vers le bas pour remplir la colonne C ?
+\item  Quelle conjecture peut-on émettre ?
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+\begin{enumerate}
+\item On définit la suite $\left(u_n\right)$, pour tout entier naturel $n$, par $u_n = a_n - c_n$.
+	\begin{enumerate}
+		\item Démontrer que la suite $\left(u_n\right)$ est géométrique en précisant sa raison.
+		\item Donner, pour tout entier naturel $n$, l'expression de $u_n$ en fonction de $n$.
+	\end{enumerate}
+\item  On définit la suite $\left(v_n\right)$ par $v_n = b_n - \dfrac{4}{7}$ pour tout entier naturel $n$.
+	\begin{enumerate}
+		\item Expliquer pourquoi pour tout entier naturel $n$,\: $a_n + b_n + c_n = 1$ et en déduire que pour tout
+entier naturel $n$,\: $v_{n+1} = - \dfrac{1}{6}v_n$.
+		\item En déduire, pour tout entier naturel $n$, l'expression de $v_n$ en fonction de $n$.
+	\end{enumerate}
+\item  En déduire que pour tout entier naturel $n$, on a :
+
+\[
+a_{n} = \dfrac{3}{14} +\dfrac{1}{2}\left(\dfrac{1}{3}\right)^n + \dfrac{2}{7}\left(- \dfrac{1}{6}\right)^n, \quad b_{n} = \dfrac{4}{7} - \dfrac{4}{7}\left(- \dfrac{1}{6}\right)^n \quad \text{et} \quad c_{n} = \dfrac{3}{14} -\dfrac{1}{2}\left(\dfrac{1}{3}\right)^n + \dfrac{2}{7}\left(- \dfrac{1}{6}\right)^n.\]
+
+\item  Que peut-on en déduire sur la position du lapin après un très grand nombre d'étapes ?
+\end{enumerate}
+\vspace{0,5cm}
+
+\textbf{\textsc{Exercice 4} \hfill 5 points}
+ 
+\textbf{Candidats ayant  suivi l'enseignement de spécialité}
+
+\medskip
+
+Un atome d'hydrogène peut se trouver dans deux états différents, l'état stable et l'état excité. À chaque nanoseconde, l'atome peut changer d'état.
+
+\bigskip
+
+\textbf{Partie A - Étude d'un premier milieu}
+
+\medskip
+
+Dans cette partie, on se place dans un premier milieu (milieu 1) où, à chaque nanoseconde, la probabilité qu'un atome passe de l'état stable à l'état excité est $0,005$, et la probabilité qu'il passe de l'état excité à l'état stable est $0,6$.
+
+On observe un atome d'hydrogène initialement à l'état stable.
+
+On note $a_n$ la probabilité que l'atome soit dans un état stable et $b_n$ la probabilité qu'il se trouve dans un état excité, $n$ nanosecondes après le début de l'observation.
+
+On a donc $a_0 = 1$ et $b_0 = 0$.
+
+On appelle $X_n$ la matrice ligne $X_n = \begin{pmatrix}a_n& b_n\end{pmatrix}$.
+
+L'objectif est de savoir dans quel état se trouvera l'atome d'hydrogène à long terme.
+
+\medskip
+
+\begin{enumerate}
+\item Calculer $a_1$ puis $b_1$ et montrer que $a_2 = \np{0,993025}$ et $b_2 = \np{0,006975}$.
+\item Déterminer la matrice $A$ telle que, pour tout entier naturel $n$,\: $X_{n+1} = X_n A$.
+
+$A$ est appelée matrice de transition dans le milieu 1.
+
+On admet alors que, pour tout entier naturel $n$,\: $X_n = X_0A^n$.
+
+\item On définit la matrice $P$ par $P = \begin{pmatrix}1&-1\\ 1&120\end{pmatrix}$.
+
+On admet que $P$ est inversible et que
+\[P^{-1} = \dfrac{1}{121}\begin{pmatrix}120&1\\- 1&1\end{pmatrix}.\]
+
+Déterminer la matrice $D$ définie par $D = P^{-1} AP$.
+\item Démontrer que, pour tout entier naturel $n$,\: $A^n = P D^n P^{-1}$.
+\item On admet par la suite que, pour tout entier naturel $n$,
+
+\[A^n = \dfrac{1}{121}\begin{pmatrix}120 + 0,395^n&1 - 0,395^n\\120\left(1 - 0,395^n\right)&1 + 120 \times 0,395^n\end{pmatrix}.\]
+
+En déduire une expression de $a_n$ en fonction de $n$.
+\item Déterminer la limite de la suite $\left(a_n\right)$. Conclure.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B - Étude d'un second milieu}
+
+\medskip
+
+Dans cette partie, on se place dans un second milieu (milieu 2), dans lequel on ne connaît pas la probabilité que l'atome passe de l'état excité à l'état stable. On note $a$ cette probabilité supposée constante. On sait, en revanche, qu'à chaque nanoseconde, la probabilité qu'un atome passe de l'état stable à l'état excité est $0,01$.
+
+\medskip
+
+\begin{enumerate}
+\item Donner, en fonction de $a$, la matrice de transition $M$ dans le milieu 2.
+\item Après un temps très long, dans le milieu 2, la proportion d'atomes excités se stabilise autour de 2\,\%.
+
+On admet qu'il existe un unique vecteur $X$, appelé état stationnaire, tel que $XM = X$, et que $X = \begin{pmatrix}0,98& 0,02\end{pmatrix}$.
+
+Déterminer la valeur de $a$.
+\end{enumerate}
+\end{document}
