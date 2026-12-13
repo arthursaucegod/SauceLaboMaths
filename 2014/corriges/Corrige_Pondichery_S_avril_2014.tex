@@ -1,0 +1,862 @@
+%!TEX encoding = UTF-8 Unicode
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{textcomp} 
+\newcommand{\euro}{\eurologo{}}
+% Tapuscrit : Denis Vergès 
+% Corrigé : François Hache
+\usepackage{ulem}
+\usepackage{tabularx}
+\usepackage{dcolumn}
+\usepackage{textcomp}
+\usepackage[dvips]{color}
+\usepackage{pstricks,pst-plot,pst-text,pst-tree,pstricks-add}
+\usepackage{colortbl}
+\usepackage[left=3cm, right=3cm, top=3cm, bottom=3cm]{geometry}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O},~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O},~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O},~\vect{u},~\vect{v}\right)$}
+\usepackage{fancyhdr} 
+\usepackage{graphicx}
+%%%%   Commandes perso FH
+\newcommand{\ds}{\displaystyle}	% displaystyle
+\newcommand{\cg}{\texttt{]}}	% crocher gauche
+\newcommand{\cd}{\texttt{[}}	% crochet droit
+\renewcommand{\d}{\,\text{d}}	% le d de différentiation
+\newcommand{\e}{\,\text{e}\,}	% le e de l'exponentielle
+\renewcommand{\i}{\text{\,i\,}}	% le i des complexes
+\newcommand{\pg}{\geqslant}		% plus grand ou égal
+\newcommand{\pp}{\leqslant}		% plus petit ou égal
+\newcommand{\ssi}{\Leftrightarrow}% équivalent
+\newcommand{\limit}[2]{\lim\limits_{#1 \to #2}}% limite
+\newcommand{\integ}[2]{\displaystyle\int_{#1}^{\,#2}}% intégrale
+%\newcommand{\t}[1]{\text{#1}}
+\newcommand*{\point}[4]{
+\psdots(#1,#2)
+\uput[#3](#1,#2){#4}
+}
+% permet de placer un point et de marquer son nom en même temps
+% abscisse ordonnée emplacement et nom
+\usepackage{fancyhdr}
+
+\usepackage{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Corrigé du baccalauréat S},
+pdftitle = {Pondichéry 8 avril 2014},
+allbordercolors = white,
+pdfstartview=FitH
+}  
+\usepackage[frenchb]{babel}
+\DecimalMathComma% pas d'espace après la virgule en mode mathématique
+\usepackage[np]{numprint}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Corrigé du baccalauréat S}
+\lfoot{\small{Pondichéry}}
+\rfoot{\small{8 avril 2014}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du baccalauréat S Pondichéry  8 avril 2014~\decofourright}}
+\end{center}
+
+\vspace{0,25cm}
+
+%\textbf{\textsc{Exercice 1} \hfill 4 points}
+\subsection*{\textsc{Exercice 1} \hfill 4 points} 
+ 
+ 
+\textbf{Commun  à tous les candidats}
+
+%\medskip
+%
+%Dans cet exercice, sauf indication contraire, les résultats seront arrondis au centième.
+%
+%\medskip
+ 
+\begin{enumerate}
+\item La durée de vie, exprimée en années, d'un moteur pour automatiser un portail fabriqué par une entreprise A est une variable aléatoire $X$ qui suit une loi exponentielle de paramètre $\lambda$, où $\lambda$ est un réel strictement positif. 
+
+D'après le cours: $P(X \in \cd a\:; b \cg)=\ds\int_{a}^{b} \lambda \e^{-\lambda t} \d t = \left [ - \e^{-\lambda t}\right ]_a^b = \e^{-\lambda a} - \e^{-\lambda b}$ où $a>0$ et $b>0$.
+
+Donc pour $t>0$, $P(X \pp t) = \e^0-\e^{-\lambda t} = 1-\e^{-\lambda t}$.
+
+$P(X \leqslant 2) = 0,15 \iff 1-\e^{-\lambda \times 2} = 0,15 \iff 0,85 = \e^{-2\lambda} \iff \ln(0,85) = -2\lambda \iff
+\dfrac{\ln(0,85)}{-2} = \lambda$
+
+$\phantom{P(X \leqslant 2) = 0,15}  \iff \lambda = -\dfrac{\ln(0,85)}{2}$
+
+\end{enumerate}
+
+Dans la suite de l'exercice on prendra $0,081$ pour valeur de $\lambda$. 
+
+%Déterminer la valeur exacte du réel $\lambda$.
+%
+%\medskip
+%
+%
+%\medskip
+
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item  
+	\begin{enumerate}
+		\item Pour $t>0$: $P(X \geqslant t) = 1-P(X < t) = 1-P(X \pp t) = 1-\left ( 1 -\e^{-\lambda t}\right ) = \e^{-\lambda t}$.
+		
+Donc $P(X \geqslant 3) = \e^{-3\times 0,081} \approx 0,78$		 
+		\item% Montrer que pour tous réels positifs $t$ et $h,\: P_{x \geqslant t}(X \geqslant t + h) = P(X \geqslant  h)$. 
+Pour tous réels positifs $t$ et $h$: $P(X\pg t)=\e^{-\lambda t}$ et $P(X\pg t+h)=\e^{-\lambda (t+h)}$\\[5pt]
+$P_{X\pg t}(X\pg t+h) 
+ = \dfrac{P\left[ (X\pg t) \cap (X \pg t+h) \right]}{P(X \pg t)}
+ = \dfrac{P(X \pg t+h)}{P(X\pg t)}$
+ 
+$\phantom{P_{X>t}(X>t+h)} = \dfrac{\e^{-\lambda (t+h)}}{\e^{-\lambda t}} 
+ = \dfrac{\e^{-\lambda t} \times \e^{-\lambda h} }{\e^{-\lambda t}} =  \e^{-\lambda h} = P(X \pg h)$
+
+		\item Le moteur a déjà fonctionné durant 3 ans. 
+
+La probabilité pour qu'il fonctionne encore 2 ans est $P_{X\pg 3}(X \pg 3+2)$.
+		
+D'après le cours: $P_{X\pg 3}(X \pg 3+2) = P(X\pg 2) = 1-P(X < 2)=1-0,15 = 0,85$.
+
+		\item% Calculer l'espérance de la variable aléatoire $X$ et donner une interprétation de ce résultat.
+
+D'après le cours, pour une variable aléatoire suivant une loi exponentielle de paramètre $\lambda$, l'espérance de $X$ est $E(X)=\dfrac{1}{\lambda}$.
+
+Donc $E(X)= \dfrac{1}{0,081} \approx 12,35$.
+
+Ce qui veut dire que la durée moyenne de vie d'un moteur est de $12,35$ années.
+
+
+	\end{enumerate} 
+
+\item% \textbf{Dans la suite de cet exercice, on donnera des valeurs arrondies des résultats à\:} \boldmath $10^{-3}$\unboldmath
+  
+L'entreprise A annonce que le pourcentage de moteurs défectueux dans la production est égal à 1\,\%. Afin de vérifier cette affirmation 800 moteurs sont prélevés au hasard. 
+
+Pour une proportion $p$ et un échantillon de taille $n$, l'intervalle de fluctuation asymptotique au seuil de 95\,\% est:
+
+\hfill $\left[ p- 1,96 \dfrac{\ds \sqrt{p\left(1-p\right)}}{\ds \sqrt{n}}\:; p + 1,96\dfrac{\ds \sqrt{p\left(1-p\right)}}{\ds\sqrt{n}} \right]$\hfill\, 
+
+sous les trois conditions: $n \pg 30$, $np \pg 5$ et $n(1-p)\pg 5$.
+
+\medskip
+
+L'échantillon de l'enquête est de taille $n=800$ et l'entreprise annonce que le pourcentage de moteurs défectueux est égal à 1\,\% donc $p=0,01$.
+
+Regardons si les trois conditions sont vérifiées:\\
+$n=800 \pg 30$, $np=800 \times 0,01=8\pg 5$ et $n(1-p)=800\times 0,99 = 792 \pg 5$.
+
+\medskip
+
+L'intervalle est:
+$I = \left[ 0,01 - 1,96 \dfrac{\ds \sqrt{0,01\left(1-0,01\right)}}{\ds \sqrt{800}}~;~ 0,01 + 1,96\dfrac{\ds\sqrt{0,01\left(1-0,01\right)}}{\ds\sqrt{800}} \right] \approx \cd 0,003\:; 0,017\cg$.
+
+\medskip
+
+On constate que 15 moteurs sont détectés défectueux sur 800, ce qui fait une proportion de 
+
+$\dfrac{15}{800 \rule[-5pt]{0pt}{12pt}}= \np{0,01875}$;
+or $\np{0,01875} \not\in I$ donc le résultat de ce test remet en question l'annonce de l'entreprise~A.
+
+\end{enumerate}
+
+\vspace{0,5cm}
+
+%\textbf{\textsc{Exercice 2} \hfill 4 points}
+\subsection*{\textsc{Exercice 2} \hfill 4 points}
+ 
+\textbf{Commun  à tous les candidats}
+
+%\medskip
+%
+%Pour chacune des propositions suivantes, indiquer si elle est vraie ou fausse et justifier la réponse choisie. 
+%
+%Il est attribué un point par réponse exacte correctement justifiée. 
+%
+%Une réponse non justifiée n'est pas prise en compte. 
+%
+%Une absence de réponse n'est pas pénalisée.
+%
+%\medskip
+ 
+\begin{enumerate}
+\item \textbf{Proposition 1}:
+toute suite positive croissante tend vers $+ \infty$. 
+
+C'est faux car tout suite croissante majorée est convergente donc a une limite finie (c'est le théorème de la croissance majorée). Donc on peut trouver une suite positive croissante qui converge, par exemple la suite $(u_n)$ définie pour tout entier naturel $n$, par $u_n=2-\dfrac{1}{n+1}$.
+
+\textbf{Proposition fausse.}
+
+\item  $g$ est la fonction définie sur $\left]- \dfrac{1}{2}~;~+ \infty\right[$ par 
+$g(x) = 2x \ln (2x + 1)$.
+ 
+\textbf{Proposition 2}:
+sur $\left]- \dfrac{1}{2}~;~+ \infty\right[$, l'équation $g(x) = 2x$ a une unique solution : $\dfrac{\text{e} -  1}{2}$.
+ 
+%$g(x)=0 \iff 2x \ln(2x+1) = 2x \iff 2x\left (\ln(2x+1) - 1\right ) = 0 \iff 2x=0 \text{ ou } \ln(2x+1) - 1=0 \iff x=0 \text{ ou } \ln(2x+1)=1 \iff x=0 \text{ ou } 2x + 1=\e \iff x=0 \text{ ou } x=\dfrac{\e - 1}{2}$
+
+$g(x)=2x\ln(2x+1)$ donc $g(0)=0$; l'équation $g(x)=2x$ admet donc pour solution $x=0$ donc: \textbf{proposition fausse.}
+
+\medskip
+ 
+\textbf{Proposition 3}: 
+le coefficient directeur de la tangente à la courbe représentative de la fonction $g$ au point d'abscisse $\dfrac{1}{2}$ est :  $1 + \ln 4$. 
+
+Le coefficient directeur de la tangente à la courbe au point d'abscisse $\dfrac{1}{2}$  est $g'\left (\dfrac{1}{2}\right )$.
+
+$g'(x)=2\ln(2x+1) + 2x \times \dfrac{2}{2x+1}$ donc $g'\left(\dfrac{1}{2}\right )=2\ln 2 + 1$; or $2\ln 2 = \ln 2^2=\ln 4$ donc le coefficient directeur de la tangente est égal à $1+\ln 4$.
+
+\textbf{Proposition vraie.}
+
+\item  L'espace est muni d'un repère orthonormé \Oijk.
+ 
+$\mathcal{P}$ et $\mathcal{R}$ sont les plans d'équations respectives : $2x + 3y - z - 11 = 0$ et 
+$x + y + 5z - 11 = 0$.
+ 
+\textbf{Proposition 4}: les plans $\mathcal{P}$ et $\mathcal{R}$ se coupent perpendiculairement. 
+
+Le plan $\mathcal P$ d'équation $2x+3y-z-11=0$ a pour vecteur normal $n_{\mathcal P}(2\:; 3\:; -1)$.
+
+Le plan $\mathcal R$ d'équation $x+y+5z-11=0$ a pour vecteur normal $n_{\mathcal R}(1\:; 1\:; 5)$.
+
+Le produit scalaire de ces deux vecteurs est $2\times 1 + 3 \times 1 + (-1)\times 5 = 0$ donc les deux vecteurs sont orthogonaux et donc les deux plans $\mathcal P$ et $\mathcal R$ se coupent perpendiculairement.
+
+\textbf{Proposition vraie.}
+\end{enumerate} 
+
+%\vspace{0,5cm}
+
+%\textbf{\textsc{Exercice 3} \hfill 5 points}
+\subsection*{\textsc{Exercice 3} \hfill 5 points}
+ 
+\textbf{Candidats n'ayant pas suivi la spécialité }
+
+\medskip
+
+Le plan complexe est muni d'un repère orthonormé \Ouv.
+ 
+Pour tout entier naturel $n$, on note $A_{n}$ le point d'affixe $z_{n}$ défini par : 
+$z_{0} = 1\quad  \text{et}\quad  z_{n+1} = \left(\dfrac{3}{4} + \dfrac{\sqrt{3}}{4}\text{i}\right)z_{n}$
+
+On définit la suite $\left(r_{n}\right)$ par $r_{n} = \left|z_{n}\right|$ pour tout entier naturel $n$.
+
+\medskip
+ 
+\begin{enumerate}
+\item% Donner la forme exponentielle du nombre complexe $\dfrac{3}{4} + \dfrac{\sqrt{3}}{4}\text{i}$. 
+
+$\left| \dfrac{3}{4} + \dfrac{\sqrt{3}}{4}\text{i} \right|= \ds\sqrt{\left(\dfrac{3}{4}\right )^2+ \left(\dfrac{\ds\sqrt 3}{4}\right )^2}=
+\ds\sqrt{\dfrac{9}{16}+\dfrac{3}{16}} = \ds\sqrt{\dfrac{12}{16}} = \ds\sqrt{\dfrac{3}{4}}= \dfrac{\ds\sqrt 3}{2}$
+
+$\dfrac{3}{4} + \dfrac{\sqrt{3}}{4}\text{i} = \dfrac{\ds\sqrt 3}{2}\left ( \dfrac{\dfrac{3}{4}}{\dfrac{\sqrt 3}{2}} + \dfrac{\dfrac{\sqrt 3}{4}}{\dfrac{\sqrt 3}{2}}\text{i} \right ) = \dfrac{\sqrt 3}{2}\left(\dfrac{3}{4}\times \dfrac{2}{\sqrt 3} + \dfrac{\sqrt 3}{4} \times \dfrac{2}{\sqrt 3} \text{i} \right ) = \dfrac{\sqrt 3}{2}\left ( \dfrac{\sqrt 3}{2} + \dfrac{1}{2} \text{i}\right )$
+
+Or $\cos \dfrac{\pi}{6} = \dfrac{\sqrt 3}{2}$ et $\sin \dfrac{\pi}{6} = \dfrac{1}{2}$.
+
+Donc le nombre complexe $\dfrac{3}{4} + \dfrac{\sqrt{3}}{4}\text{i}$ a pour module $\dfrac{\sqrt 3}{2}$ et pour argument $\dfrac{\pi}{6}$ donc sa forme exponentielle est $\dfrac{\sqrt 3}{2} \e^{\i\frac{\pi}{6}}$.
+\item 
+	\begin{enumerate}
+		\item% Montrer que la suite $\left(r_{n}\right)$ est géométrique de raison $\dfrac{\sqrt{3}}{2}$.
+$r_{n+1}= \left | z_{n+1} \right| = \left | \left ( \dfrac{3}{4} + \dfrac{\sqrt 3}{4}\text{i}\right ) z_n \right | 
+= \left | \dfrac{3}{4} + \dfrac{\sqrt 3}{4}\text{i}\right | \times \left | z_n \right |
+= \dfrac{\sqrt 3}{2} r_n$
+
+Donc la suite $(r_n)$ est géométrique de raison $q=\dfrac{\sqrt 3}{2}$ et de premier terme $r_0 = \left |z_0 \right| = 1$. 
+		\item% En déduire l'expression de $r_{n}$ en fonction de $n$. 
+La suite $(r_n)$ est géométrique donc, pour tout $n$, $r_n=r_0 \times q^n$, donc $r_n=\left (\dfrac{\sqrt 3}{2}\right)^n$.
+
+		\item% Que dire de la longueur O$A_{n}$ lorsque $n$ tend vers $+ \infty$ ?
+$OA_n = \left |z_n\right | = r_n = \left (\dfrac{\sqrt 3}{2}\right )^n$ 		
+
+$(r_n)$ est une suite géométrique de raison $\dfrac{\sqrt 3}{2}$; or $-1 < \dfrac{\sqrt 3}{2\rule[-5pt]{0pt}{12pt}} < 1$ donc la suite $(r_n)$ converge vers 0.
+La longueur $OA_n$ tend donc vers 0 quand $n$ tend vers $+\infty$.		
+	\end{enumerate} 	
+\item% On considère l'algorithme suivant :
+%
+%\begin{center}
+%\begin{tabularx}{0.65\linewidth}{|l|X|}\hline 
+%Variables& $n$ entier naturel\\  
+%&$R$ réel\\ 
+%&$P$ réel strictement positif\\ \hline 
+%Entrée& Demander la valeur de $P$\\ \hline  
+%Traitement &$R$ prend la valeur 1\\ 
+%&$n$ prend la valeur 0\\ 
+%&Tant que $R > P$\\ 
+%&\hspace{0,5cm}$n$ prend la valeur $n + 1$\\ 
+%&\hspace{0,5cm}$R$ prend la valeur $\dfrac{\sqrt{3}}{2}R$\\ 
+%&Fin tant que\\ \hline 
+%Sortie &Afficher $n$\\ \hline
+%\end{tabularx}
+%\end{center} 
+%
+	\begin{enumerate}
+		\item% Quelle est la valeur affichée par l'algorithme pour $P = 0,5$ ? 
+On fait tourner l'algorithme donné dans le texte en prenant pour $P$ la valeur $0,5$:
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.5}
+\def\sp{\hspace*{0.5cm}}
+$\begin{array}{|l|*4{c|}}
+\cline{2-5}
+\multicolumn{1}{c|}{} & \sp n \sp  & \sp R \sp & \sp P \sp & \sp R>P \sp\\
+ \hline
+\text{Initialisations} & 0 & 1 & 0,5 & \text{Vrai}\\
+\hline
+\text{Traitement} & 1 & 0,866 & 0,5 & \text{Vrai} \\[-5pt]
+ & 2 & 0,75 & 0,5 & \text{Vrai} \\[-5pt]
+ & 3 & \np{0,6495} & 0,5 & \text{Vrai}\\[-5pt]
+ & 4 & \np{0,5625} & 0,5 & \text{Vrai}\\[-5pt]
+ & 5 & 0,487 & 0,5 & \text{Faux}\\
+\hline
+\text{Sortie} & \multicolumn{4}{|c}{\text{Afficher }5}\\
+\hline
+\end{array}$
+}
+\end{center}
+
+La valeur affichée par l'algorithme pour $P = 0,5$ est 5.
+		\item% Pour $P = 0,01$ on obtient $n = 33$. Quel est le rôle de cet algorithme ?
+Cet algorithme s'arrête dès que $R \pp P$ et affiche alors $n$, c'est-à-dire qu'il affiche la plus petite valeur de $n$ pour laquelle $R$ donc $r_n = OA_n$ est inférieur ou égal à $P$. 
+
+On peut donc dire que $OA_{32} > 0,01$ et que $OA_{33} \pp 0,01$.		
+
+Vérification à la calculatrice: $r_{32}\approx \np{0,01002}$ et $r_{33} \approx \np{0,00868}$.
+	\end{enumerate} 
+\item 
+	\begin{enumerate}
+		\item% Démontrer que le triangle O$A_{n}A_{n+1}$ est rectangle en $A_{n+1}$. 
+On considère le triangle $OA_nA_{n+1}$.
+
+$OA_n=r_n$ donc $(OA_n)^2=r_n^2$
+
+$OA_{n+1} = r_{n+1}=\dfrac{\sqrt 3}{2}r_n$ donc $(OA_{n+1})^2=\dfrac{3}{4}r_n^2$
+
+$A_nA_{n+1}=\left | z_{n+1} - z_n \right | = \left | \left ( \dfrac{3}{4} + \dfrac{\sqrt 3}{4}\text{i} \right ) z_n - z_n \right | = \left | \left (\dfrac{3}{4} + \dfrac{\sqrt 3}{4}\text{i} - 1 \right ) z_n \right |
+= \left | -\dfrac{1}{4} + \dfrac{\sqrt 3}{4}\text{i} \right | \times \left |z_n \right |$
+ 
+$\phantom{A_nA_{n+1}}= \ds\sqrt{ \left (-\dfrac{1}{4}\right )^2 + \left (\dfrac{\sqrt 3}{4} \right )^2} \times r_n
+= \ds\sqrt{\dfrac{1}{16} + \dfrac{3}{16}} r_n
+= \ds\sqrt{\dfrac{4}{16}}r_n = \dfrac{1}{2}r_n$
+donc $(A_nA_{n+1})^2=\dfrac{1}{4}r_n^2$
+
+$(A_nA_{n+1})^2+(OA_{n+1})^2 = \dfrac{1}{4}r_n^2+ \dfrac{3}{4}r_n^2 = r_n^2= (OA_n)^2$
+
+D'après la réciproque du théorème de Pythagore, le triangle $OA_nA_{n+1}$ est rectangle en $A_{n+1}$.
+		\item On admet que $z_{n} = r_{n}\e^{\i\frac{n\pi}{6}}$.
+		 
+%Déterminer les valeurs de $n$ pour lesquelles $A_{n}$ est un point de l'axe des ordonnées. 
+Le point $A_n$, d'affixe $z_n$, appartient à l'axe des ordonnées si et seulement si son argument est $\dfrac{\pi}{2}$ ou $\dfrac{3\pi}{2}$ modulo $2\pi$, c'est-à-dire $\dfrac{\pi}{2}$ modulo $\pi$, donc il peut s'écrire $\dfrac{\pi}{2}+k\pi$ où $k \in \Z$.
+
+Le nombre $z_n$ a pour argument $\dfrac{n\pi}{6}$; 
+$\dfrac{n\pi}{6} = \dfrac{\pi}{2} + k\pi \iff
+n = 3 + 6k$.
+
+Mais $n$ est un entier naturel donc $k$ doit être strictement positif donc appartenir à $\N$. 
+
+Donc si $n$ s'écrit $3 + 6k$ avec $k\in \N$, alors le point $A_n$ appartient à l'axe des ordonnées.
+
+		\item% Compléter la figure donnée en annexe, à rendre avec la copie, en représentant les points $A_{6}, A_{7}, A_{8}$ et $A_{9}$.
+		 
+%Les traits de construction seront apparents.
+
+Le point $A_6$ a pour affixe $z_6$ qui a pour argument $\dfrac{6\pi}{6} = \pi$; ce point est donc sur l'axe des abscisses.
+Comme le triangle $OA_5A_6$ est rectangle en $A_6$, on trace le cercle de diamètre $\cd OA_5 \cg$; le point $A_6$ est à l'intersection de ce cercle et de l'axe des abscisses.
+
+Le point $A_7$ a pour affixe $z_7$ qui a pour argument $\dfrac{7\pi}{6}$; donc les points $A_1$, $O$ et $A_7$ sont alignés. Le point $A_7$ se trouve donc à l'intersection du cercle de diamètre $\cd OA_6 \cg$ et de la droite $(OA_1)$.
+
+Etc. (Voir figure en annexe)
+
+Remarque: les points $A_3$ et $A_9$ appartiennent à l'axe des ordonnées, ce qui correspond bien à la réponse trouvée à la question \textbf{4. b.}
+	\end{enumerate} 
+\end{enumerate}
+
+%\vspace{0,5cm}
+
+%\textbf{\textsc{Exercice 3} \hfill 5 points}
+\subsection*{\textsc{Exercice 3} \hfill 5 points}
+ 
+\textbf{Candidats ayant  suivi la spécialité }
+%
+%\medskip
+%
+%Chaque jeune parent utilise chaque mois une seule marque de petits pots pour bébé. Trois marques X, Y et Z se partagent le marché. Soit $n$ un entier naturel.
+% 
+%\begin{tabular}{l l}
+%On note :& $X_{n}$ l'évènement \og la marque X est utilisée le mois $n$ \fg,\\ 
+%&$Y_{n}$ l'évènement \og la marque Y est utilisée le mois $n$ \fg,\\ 
+%&$Z_{n}$ l'évènement \og la marque Z est utilisée le mois $n$ \fg.
+%\end{tabular}
+% 
+%Les probabilités des évènements $X_{n}$, $Y_{n}$, $Z_{n}$ sont notées respectivement $x_{n}$, $y_{n}$, $z_{n}$.
+% 
+%La campagne publicitaire de chaque marque fait évoluer la répartition.
+%
+%Un acheteur de la marque X le mois $n$, a le mois suivant :
+%
+%\setlength\parindent{8mm}
+%\begin{description}
+%\item[ ] 50\,\% de chance de rester fidèle à cette marque,
+%\item[ ] 40\,\% de chance d'acheter la marque Y, 
+%\item[ ] 10\,\% de chance d'acheter la marque Z.
+%\end{description}
+%\setlength\parindent{0mm}
+% 
+%Un acheteur de la marque Y le mois $n$, a le mois suivant :
+% 
+%\setlength\parindent{8mm}
+%\begin{description}
+%\item[ ]30\,\% de chance de rester fidèle à cette marque,
+%\item[ ]50\,\% de chance d'acheter la marque X, 
+%\item[ ]20\,\% de chance d'acheter la marque Z.
+%\end{description}
+%\setlength\parindent{0mm}
+% 
+%Un acheteur de la marque Z le mois $n$, a le mois suivant : 
+%
+%\setlength\parindent{8mm}
+%\begin{description}
+%\item[ ]70\,\% de chance de rester fidèle à cette marque,
+%\item[ ]10\,\% de chance d'acheter la marque X, 
+%\item[ ]20\,\% de chance d'acheter la marque Y.
+%\end{description}
+%\setlength\parindent{0mm}
+%
+%\medskip
+ 
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item% Exprimer $x_{n+1}$ en fonction de $x_{n}, y_{n}$ et $z_{n}$.
+D'après le texte, les acheteurs de la marque X le mois $n+1$ sont formés de 50\,\% des acheteurs de X le mois $n$ donc $0,5x_n$, de 50\,\% des acheteurs de Y le mois $n$ donc $0,5y_n$, et de 10\,\% des acheteurs de Z le mois $n$ donc $0,1z_n$; on a donc $x_{n+1}=0,5 x_n + 0,5 y_n + 0,1 z_n$.
+		 
+On admet que: 
+$y_{n+1} = 0,4x_{n} + 0,3y_{n} + 0,2z_{n}$ et que $z_{n+1} = 0,1x_{n} + 0,2y_{n} + 0,7 z_{n}$.
+		\item% Exprimer $z_{n}$ en fonction de $x_{n}$ et $y_{n}$. En déduire l'expression de $x_{n+1}$ et $y_{n+1}$ en fonction de $x_{n}$ et $y_{n}$.
+
+D'après le texte, on peut dire que pour tout $n$, $x_n + y_n + z_n=1$ donc $z_n=1-x_n-y_n$.
+
+$x_{n+1}= 0,5 x_n + 0,5 y_n + 0,1 z_n = 0,5 x_n + 0,5 y_n + 0,1(1 - x_n - y_n)$
+
+$\phantom{x_{n+1}} = 0,5 x_n + 0,5 y_n + 0,1 -0,1 x_n - 0,1 y_n = 0,4 x_n + 0,4 y_n + 0,1$
+
+$y_{n+1} = 0,4 x_n + 0,3 y_n + 0,2 z_n = 0,4 x_n + 0,3 y_n + 0,2(1-x_n -y_n)$
+
+$\phantom{y_{n+1}} = 0,4x_n +0,3 y_n + 0,2 -0,2 x_n -0,2 y_n = 0,2 x_n + 0,1 y_n + 0,2$
+	\end{enumerate} 
+\item On définit la suite $\left(U_{n}\right)$ par $U_{n} = \begin{pmatrix}x_{n}\\y_{n}\end{pmatrix}$ pour tout entier naturel $n$. 
+
+On admet que, pour tout entier naturel $n,\: U_{n+1} = A \times U_{n} + B$ où $A = \begin{pmatrix}0,4&0,4\\0,2&0,1\end{pmatrix}$	et $B = \begin{pmatrix}0,1\\0,2\end{pmatrix}$.
+
+Au début de l'étude statistique (mois de janvier 2014 : $n = 0$), on estime que $U_{0} = \begin{pmatrix}0,5\\0,3\end{pmatrix}$. 
+
+%On considère l'algorithme suivant :
+%
+%\begin{center}
+%\begin{tabularx}{0.85\linewidth}{|m{4cm}|X|}\hline 
+%Variables& $n$ et $i$ des entiers naturels.\\
+%		&$A$, $B$ et $U$ des matrices\\ \hline   
+%Entrée et initialisation&Demander la valeur de $n$ \\   
+%		&$i$ prend la valeur $0$\\ 
+%		&$A$ prend la valeur $\begin{pmatrix}0,4&0,4\\0,2&0,1\end{pmatrix}$\\ 
+%		&$B$ prend la valeur $\begin{pmatrix}0,1\\0,2\end{pmatrix}$\\ 
+%		&U prend la valeur $\begin{pmatrix}0,5\\0,3\end{pmatrix}$\\ \hline 
+%Traitement &Tant que i < n\\ 
+%		&\hspace{0,4cm}$U$ prend la valeur $A \times U + B$\\ 
+%		&\hspace{0,4cm}$i$ prend la valeur $i + 1$\\
+%		&Fin de Tant que \\ \hline 
+%Sortie 	&Afficher $U$\\ \hline
+%\end{tabularx}
+%\end{center}  
+	\begin{enumerate}
+		\item% Donner les résultats affichés par cet algorithme pour $n = 1$ puis pour $n = 3$. 
+
+En faisant tourner l'algorithme donné dans le texte, pour $n=1$ on entre une fois dans la boucle \textsc{tant que}; on va donc appliquer une fois l'instruction \og{}$U$ prend la valeur $A \times U + B$\fg{}.
+
+La valeur de $U$ en entrée de boucle est $U_0=\begin{pmatrix}0,5\\0,3\end{pmatrix}$, donc la valeur affichée en sortie est:
+ 
+{\centering $U_1 = A\times U_0 + B =
+\begin{pmatrix}0,4&0,4\\0,2&0,1\end{pmatrix} \times
+\begin{pmatrix}0,5\\0,3\end{pmatrix}
++
+\begin{pmatrix}0,1\\0,2\end{pmatrix}
+=
+\begin{pmatrix}0,42\\0,33\end{pmatrix}$ \par }
+
+Pour $n=3$, l'algorithme calcule successivement $U_1$ puis
+
+$U_2 = A\times U_1 + B =
+\begin{pmatrix}0,4&0,4\\0,2&0,1\end{pmatrix} \times
+\begin{pmatrix}0,42\\0,33\end{pmatrix}
++
+\begin{pmatrix}0,1\\0,2\end{pmatrix}
+=
+\begin{pmatrix}0,4\\0,317\end{pmatrix}$ puis
+
+$U_3 = A\times U_2 + B =
+\begin{pmatrix}0,4&0,4\\0,2&0,1\end{pmatrix} \times
+\begin{pmatrix}0,4\\0,317\end{pmatrix}
++
+\begin{pmatrix}0,1\\0,2\end{pmatrix}
+=
+\begin{pmatrix}\np{0,3868}\\ \np{0,3117} \end{pmatrix}$ 
+
+L'affichage obtenu pour $n=3$ est $\begin{pmatrix}\np{0,3868}\\ \np{0,3117} \end{pmatrix}$.
+
+		\item% Quelle est la probabilité d'utiliser la marque X au mois d'avril ? 
+Le mois de janvier correspond à $n=0$, donc le mois d'avril correspond à $n=3$. 
+
+La matrice $U_3$ est la matrice 
+$\begin{pmatrix} x_3\\ y_3\end{pmatrix} = \begin{pmatrix} \np{0,3868}\\ \np{0,3117} \end{pmatrix}$
+
+Donc la probabilité d'utiliser la marque X au mois d'avril est $x_3=\np{0,3868}$.
+	\end{enumerate}
+\end{enumerate}
+Dans la suite de l'exercice, on cherche à déterminer une expression de $U_{n}$ en fonction de $n$. 
+
+On note $I$ la matrice $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ et $N$ la matrice $I - A$.
+
+\begin{enumerate}
+\setcounter{enumi}{2}		 
+\item On désigne par $C$ une matrice colonne à deux lignes. 
+	\begin{enumerate}
+		\item% Démontrer que $C = A \times C + B$ équivaut à $N \times C = B$.  
+
+$I$ est la matrice unité d'ordre 2 donc $I \times C = C$.
+
+$C = A \times C + B \iff I\times C - A \times C = B \iff (I-A) \times C = B \iff N\times C = B$
+		\item On admet que $N$ est une matrice inversible et que $N^{-1} = \begin{pmatrix}\dfrac{45}{23}&\dfrac{20}{23}\\[8pt]\dfrac{10}{23}&\dfrac{30}{23}\end{pmatrix}$. 
+
+$N\times C = B \iff C = N^{-1}\times B \iff 
+C = \begin{pmatrix}\dfrac{45}{23}&\dfrac{20}{23}\\[8pt]\dfrac{10}{23}&\dfrac{30}{23}\end{pmatrix} \times \begin{pmatrix} 0,1\\0,2 \end{pmatrix}
+\iff 
+C = \begin{pmatrix}\dfrac{45}{23}&\dfrac{20}{23}\\[8pt]\dfrac{10}{23}&\dfrac{30}{23}\end{pmatrix} \times 
+\begin{pmatrix} \dfrac{1}{10}\\[8pt]\dfrac{2}{10} \end{pmatrix}
+\iff\\[10pt]
+C = \begin{pmatrix}\dfrac{45}{23} \times \dfrac{1}{10} + \dfrac{20}{23} \times \dfrac{2}{10}\\[8pt]\dfrac{10}{23} \times \dfrac{1}{10} + \dfrac{30}{23} \times \dfrac{2}{10}\end{pmatrix}
+\iff
+C = \begin{pmatrix}\dfrac{45}{230} + \dfrac{40}{230} \\[8pt]\dfrac{10}{230}  + \dfrac{60}{230} \end{pmatrix}
+\iff
+C = \begin{pmatrix}\dfrac{85}{230} \\[8pt]\dfrac{70}{230} \end{pmatrix}
+\iff
+C = \begin{pmatrix}\dfrac{17}{46} \\[8pt]\dfrac{7}{23} \end{pmatrix}
+$
+
+	\end{enumerate}
+	
+\item On note $V_{n}$ la matrice telle que $V_{n} = U_{n} - C$ pour tout entier naturel $n$.
+
+	\begin{enumerate}
+
+		\item% Montrer que, pour tout entier naturel $n,\: V_{n+1} = A \times  V_{n}$. 
+$V_{n+1}= U_{n+1} - C = A \times U_{n} + B - C$; or la matrice $C$ est définie par $C= A\times C + B$. 
+
+Donc $V_{n+1} = A \times U_{n} + B - A\times C - B = A\times (U_n - C) = A\times V_n$ 
+
+		\item On admet que $U_{n} = A^n \times \left(U_{0} - C\right) + C$.
+
+\begin{tabular}{@{}| l @{\ } p{11cm}}
+Remarque: &
+ce résultat s'obtient en partant de l'égalité $V_{n+1}=A\times V_n$ ; on pourrait démontrer par récurrence que, pour tout $n$, $V_n = A^n\times V_0$ ce qui équivaut à $U_n-C = A^n \times (U_0 - C)$ ou encore $U_n=A^n\times (U_0-C) + C$. 
+\end{tabular}
+
+Le mois de janvier correspond à $n=0$ donc le mois de mai correspond à $n=4$.		 
+Les probabilités d'utiliser les marques X, Y et Z au mois de mai sont respectivement $x_4$, $y_4$ et $z_4$. 
+
+On cherche donc $U_4$ qui donnera $x_4$ et $y_4$; puis on calculera $z_4=1-x_4-y_4$.
+
+À la calculatrice, on trouve:
+$U_4=A^4 \times (U_0-C) +C =
+\begin{pmatrix}
+\np{0,3794}\\
+\np{0,30853}
+\end{pmatrix}$
+
+De plus, $1- \np{0,3794} - \np{0,30853} = \np{0,31207}$.
+
+Donc les probabilités d'utiliser les marques X, Y et Z au mois de mai sont respectivement $x_4=\np{0,3794}$, $y_4=\np{0,30853}$ et $z_4=\np{0,31207}$. 
+	\end{enumerate}
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\subsection*{\textsc{Exercice 4} \hfill 7 points}
+ 
+\textbf{Commun  à tous les candidats}
+
+%\medskip
+
+\subsubsection*{Partie A}
+  
+$f$ est une fonction définie et dérivable sur $\R$ et $f'$ est la fonction dérivée de la fonction $f$.
+ 
+Dans le plan muni d'un repère orthogonal, on nomme $\mathcal{C}_{1}$ la courbe représentative de la fonction $f$ et $\mathcal{C}_{2}$ la courbe représentative de la fonction $f'$;
+A$\:(0~;~2)\in \mathcal{C}_{1}$ et B$\:(0~;~1)\in \mathcal{C}_{2}$.
+ 
+%Le point A de coordonnées (0~;~2) appartient à la courbe $\mathcal{C}_{1}$.
+% 
+%Le point B de coordonnées (0~;~1) appartient à la courbe $\mathcal{C}_{2}$.
+
+%\medskip 
+\begin{enumerate}
+
+\item% Dans les trois situations proposées dans le texte, on a dessiné la courbe représentative $\mathcal{C}_{1}$ de la fonction $f$. %Sur l'une d'entre elles, la courbe $\mathcal{C}_{2}$ de la fonction dérivée $f'$ est tracée convenablement.
+
+La fonction $f$ est décroissante puis croissante, donc la fonction dérivée doit être négative puis positive, ce qui élimine la situation 3.
+
+%Le minimum de la fonction $f$ est atteint pour une valeur de $x$ strictement comprise entre $-1$ et 0; la dérivée doit donc s'annuler pour cette valeur ce qui élimine la situation 2.
+
+Si la fonction dérivée est représentée par une droite comme dans la situation 2, c'est que la fonction $f$ est une fonction du second degré; donc sa représentation graphique possède un axe de symétrie vertical. Ce n'est pas le cas donc on peut éliminer la situation 2.
+
+La bonne situation est donc la situation 1. 
+
+%
+%\begin{center}
+%\begin{tabular}{l r}
+%\psset{xunit=0.7cm,yunit=0.35cm}
+%\begin{pspicture*}(-3,-3)(5,11)
+%\def\pshlabel#1{\footnotesize $#1$}
+%\def\psvlabel#1{\footnotesize $#1$}
+%\psaxes[linewidth=1.5pt]{->}(0,0)(-3,-2.9)(5,10)
+%\psaxes[linewidth=1.5pt](0,0)(-3,-2.9)(5,10)
+%\psgrid[gridlabels=0,subgriddiv=1,gridwidth=0.2pt]
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=cyan]{-3}{5}{x 2 mul 1 add  2.71828 x neg exp add}
+%%\pscurve[linewidth=1.25pt,linecolor=blue](-2.5,8)(-2,4.4)(-1.5,2.5)(-1,1.7)(-0.75,1.6)(-0.5,1.65)(0,2)(1,3.3)(2,5.15)(3,7)(4,9) \uput[ur](-2.5,8){$\mathcal{C}_{1}$}
+%\pscurve[linewidth=1.25pt,linecolor=red](-1.5,-2.2)(-1,-0.8)(0,1)(1,1.6)(2,1.85)(3,1.95)(4,2)(4.5,1.98)\uput[d](3,2){$\mathcal{C}_{2}$}
+%\rput(1,10.5){Situation 1 }\uput[dl](0,0){O}
+%\end{pspicture*}& 
+%\psset{xunit=0.7cm,yunit=0.35cm}
+%\begin{pspicture*}(-3,-3)(5,11)
+%\def\pshlabel#1{\footnotesize $#1$}
+%\def\psvlabel#1{\footnotesize $#1$}
+%\psaxes[linewidth=1.5pt]{->}(0,0)(-3,-2.9)(5,10)
+%\psaxes[linewidth=1.5pt](0,0)(-3,-2.9)(5,10)
+%\psgrid[gridlabels=0,subgriddiv=1,gridwidth=0.2pt]
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=cyan]{-3}{5}{x 2 mul 1 add  2.71828 x neg exp add}
+%%\pscurve[linewidth=1.25pt,linecolor=blue](-2.5,8)(-2,4.4)(-1.5,2.5)(-1,1.7)(-0.75,1.6)(-0.5,1.65)(0,2)(1,3.3)(2,5.15)(3,7)(4,9) \uput[ur](-2.5,8){$\mathcal{C}_{1}$}
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=red]{-3}{4.5}{x 1 add}
+%\rput(1,10.5){Situation 2 ($\mathcal{C}_{2}$ est une droite)}
+%\uput[dr](4,5){$\mathcal{C}_{2}$}\uput[dl](0,0){O}
+%\end{pspicture*}
+%\end{tabular}
+%
+%\psset{unit=0.7cm}
+%\begin{pspicture*}(-3,-1)(4.5,11)
+%\def\pshlabel#1{\footnotesize $#1$}
+%\def\psvlabel#1{\footnotesize $#1$}
+%\psaxes[linewidth=1.5pt]{->}(0,0)(-3,-0.9)(4.5,10)
+%\psaxes[linewidth=1.5pt](0,0)(-3,-0.9)(4.5,10)
+%\psgrid[gridlabels=0,subgriddiv=1,gridwidth=0.2pt]
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=cyan]{-3}{5}{x 2 mul 1 add  2.71828 x neg exp add} \uput[ur](-2.5,8){$\mathcal{C}_{1}$}
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=red]{-3}{5}{x 2 mul   2.71828 x neg exp add}
+%%\pscurve[linewidth=1.25pt,linecolor=red](-2.5,7)(-2,3.4)(-1.5,1.5)(-1,0.7)(-0.75,0.6)(-0.5,0.65)(0,1)(1,2.3)(2,4.15)(3,6)(4,8) 
+%\uput[dr](3,6){$\mathcal{C}_{2}$}
+%\rput(1,10.5){Situation 3}
+%\uput[dl](0,0){O}
+%\end{pspicture*} 
+%\end{center}
+
+\item% Déterminer l'équation réduite de la droite $\Delta$ tangente à la courbe $\mathcal{C}_{1}$ en A. 
+La droite $\Delta$ tangente à la courbe $\mathcal C_1$ en A d'abscisse 0, a pour équation $y= f'(0)(x-0)+f(0)$.
+
+$f(0)$ est l'ordonnée de A donc $f(0)=2$; $f'(0)$ est l'ordonnée du point B donc $f'(0)=1$.
+
+L'équation réduite de la tangente est donc: $y=x+2$.
+
+\item On sait que pour tout réel $x$, $f(x) = \text{e}^{-x} + ax + b$ où $a$ et $b$ sont deux nombres réels. 
+
+	\begin{enumerate}
+		\item% Déterminer la valeur de $b$ en utilisant les renseignements donnés par l'énoncé. 
+$f(0)=2 \iff \e^{0} + 2\times 0 + b = 2 \iff 1 + b = 2 \iff b = 1$
+		\item% Prouver que $a = 2$.
+$b=1$ donc $f(x) = \e^{-x} + ax + 1$ donc 
+
+$f'(x)= - \e^{-x} + a$; or $f'(0)=1 \iff -\e^{0}+a = 1 \iff - 1 + a = 1 \iff a = 2$
+
+Donc $f(x)=\e^{-x}+2x+1$
+	\end{enumerate}	 
+\item% Étudier les variations de la fonction $f$ sur $\R$. 
+On a vu que $f'(x)=-\e^{-x}+a$ et comme $a=2$, $f'(x)=-\e^{-x}+2$.
+
+$f'(x) > 0 \iff - \e^{-x} + 2 > 0 \iff 2 > \e^{-x} \iff \ln 2 > - x \iff - \ln 2 < x$
+
+\begin{tabular}{@{} l @{\hspace*{1cm}\textbullet \hspace*{0.3cm}} l}
+Donc: & la fonction $f$ est strictement décroissante sur $\cg -\infty\:; -\ln 2 \cg$; \\
+ & la fonction $f$ admet un minimum pour $x=-\ln 2$;\\
+ & la fonction $f$ est strictement croissante sur $\cd -\ln 2\:; +\infty\cd$.
+\end{tabular}
+\item% Déterminer la limite de la fonction $f$ en $+ \infty$.
+On sait que $\ds\lim_{x \to +\infty} \e^{-x} = 0$ et que $\ds\lim_{x \to +\infty} 2x+1=+\infty$ donc, par somme, $\ds\lim_{x \to +\infty} f(x) = +\infty$.
+\end{enumerate}
+
+%\bigskip
+ 
+\subsubsection*{Partie B}
+
+\medskip
+ 
+Soit $g$ la fonction définie sur $\R$ par $g(x) = f(x) - (x + 2)$.
+
+%\medskip 
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item% Montrer que la fonction $g$ admet $0$ comme minimum sur $\R$. 
+$g'(x)=f'(x)-1 = -\e^{-x}+2-1 = -\e^{-x}+1$.
+
+$g'(x)>0 \iff -\e^{-x}+1 >0 \iff 1 > \e^{-x} \iff \ln 1 > -x \iff x>0$
+
+Donc $g$ est strictement décroissante sur $\R_{-}$, et strictement croissante sur $\R_{+}$; la fonction $g$ admet donc un minimum en $x=0$. Ce minimum vaut $g(0)=f(0)-(0+2) = 2-2 = 0$.
+		\item% En déduire la position de la courbe $\mathcal{C}_{1}$ par rapport à la droite $\Delta$.
+D'après la question précédente, pour tout réel $x$:
+$g(x) \pg 0$ donc $f(x)-(x+2)\pg 0 \iff f(x) \pg x+2$ ce qui veut dire que la courbe $\mathcal C_1$ est au-dessus de la droite $\Delta$ sur $\R$. 
+	\end{enumerate} 
+
+%\end{enumerate}
+%		 
+%La figure 2 ci-dessous représente le logo d'une entreprise. Pour dessiner ce logo, son créateur s'est servi de la courbe $\mathcal{C}_{1}$ et de la droite $\Delta$, comme l'indique la figure 3 ci-dessous. Afin d'estimer les coûts de peinture, il souhaite déterminer l'aire de la partie colorée en gris.
+%
+%\begin{center}
+%\begin{tabular}{l l}
+%\psset{xunit=0.8cm,yunit=0.8cm}
+%\begin{pspicture*}(-2,-1)(5,6)
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=cyan]{-2}{2}{x 2 mul 1 add  2.71828 x neg exp add}
+%\pspolygon(-2,0)(2,4)(2,5.135)(-2,4.389)
+%\rput(1,10.5){figure 2}
+%\psline(-2,0)(2,0)(2,4)
+%\pscustom[fillstyle=solid,fillcolor=lightgray]{
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=cyan]{-2}{2}{x 2 mul 1 add  2.71828 x neg exp add}
+%\psline(2,4)(-2,0)}
+%\end{pspicture*}&\psset{xunit=0.8cm,yunit=0.8cm}
+%\begin{pspicture*}(-2.5,-1)(3.5,6)
+%\psaxes[linewidth=1.5pt,Dx=20,Dy=20](0,0)(-2.5,-1)(3.5,6)
+%\psaxes[linewidth=1.5pt,Dx=20,Dy=20]{->}(0,0)(1,1)
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=cyan]{-2}{2}{x 2 mul 1 add  2.71828 x neg exp add}
+%\uput[ur](-1.8,3.3){$\mathcal{C}_{1}$}
+%\uput[dr](1.3,3.5){$\Delta$}
+%\uput[d](0.5,0){$\vect{\imath}$}\uput[l](0,0.5){$\vect{\jmath}$}
+%\uput[dl](0,0){O}
+%\psline(-2,0)(2,0)(2,4)
+%\uput[d](-2,0){D}\uput[d](2,0){E}\uput[ul](-2,4.389)G \uput[ur](2,5.135){F}
+%\pspolygon(-2,0)(2,4)(2,5.135)(-2,4.389)
+%\rput(1,10.5){figure 3}
+%\pscustom[fillstyle=solid,fillcolor=lightgray]{
+%\psplot[plotpoints=5000,linewidth=1.25pt,linecolor=cyan]{-2}{2}{x 2 mul 1 add  2.71828 x neg exp add}
+%\psline(2,4)(-2,0)}
+%\end{pspicture*}
+%\end{tabular}
+%\end{center}
+% 
+%Le contour du logo est représenté par le trapèze DEFG où :
+% 
+%- D est le point de coordonnées $(-2~;~0)$,
+% 
+%- E est le point de coordonnées (2~;~0),
+% 
+%- F est le point d'abscisse 2 de la courbe $\mathcal{C}_{1}$,
+% 
+%- G est le point d'abscisse $- 2$ de la courbe $\mathcal{C}_{2}$.
+% 
+%La partie du logo colorée en gris correspond à la surface située entre la droite $\Delta$, la courbe $\mathcal{C}_{1}$, la droite d'équation $x = - 2$ et la droite d'équation $x = 2$.
+%
+%\begin{enumerate}
+%\setcounter{enumi}{1}
+
+\item% Calculer, en unités d'aire, l'aire de la partie du logo colorée en gris (on donnera la valeur exacte puis la valeur arrondie à $10^{-2}$ du résultat). 
+On a vu que la courbe $\mathcal C_1$ était au dessus de la droite $\Delta$ sur $\R$ donc c'est vrai sur $\cd -2\:; 2\cg$.
+
+De plus, la courbe $\mathcal C_1$ et la droite $\Delta$ sont toutes les deux au-dessus de l'axe des abscisses sur l'intervalle $\cd -2\:~;~2\cg$.
+
+L'aire de la partie grisée est égale à la différence de l'aire sous la courbe $\mathcal C_1$ entre $x=-2$ et $x=2$, et l'aire sous la droite entre $x=-2$ et $x=2$.
+
+Autrement dit cette aire est égale à
+$\ds\int_{-2}^2 f(x) \text{d} x - \ds\int_{-2}^2 (x+2) \text{d} x = 
+\ds\int_{-2}^2 [f(x)-(x+2)] \text{d} x =
+\ds\int_{-2}^2 g(x) \text{d} x
+$
+
+$g(x)=\e^{-x}+2x + 1 - x - 2 = \e^{-x} + x - 1$ ; 
+
+donc $g$ a pour primitive la fonction $G$ telle que $G(x)=-\e^{-x} + \dfrac{x^2}{2}-x$.
+
+$\ds\int_{-2}^2 g(x) \:\text{d}x = G(2)-G(-2)=\left[ -\e^{-x} + \dfrac{x^2}{2}-x \right]_{-2}^2 = \left (-\e^{-2} + \dfrac{2^2}{2}-2 \right ) - \left ( -\e^{-(-2)} +\dfrac{(-2)^2}{2} -(-2)\right )$
+
+$\hphantom{\ds\int_{-2}^2 g(x) \:\text{d}x} = - \e^{-2} + 2 - 2 + \e^2 - 2 - 2 = \e^2 - \e^{-2} - 4$
+
+$\hphantom{\ds\int_{-2}^2 g(x) \:\text{d}x} \approx 3,25$ unités d'aire.
+
+\end{enumerate} 
+
+\newpage
+\begin{center}
+{\large \textbf{ANNEXE EXERCICE 3 NON SPÉCIALITÉ}}
+
+\vspace{1cm}
+ 
+%À compléter et à rendre avec la copie 
+
+\vspace{1.5cm}
+
+\psset{unit=8cm}
+\begin{pspicture*}(-0.6,-0.4)(1.1,0.8)
+\psaxes[linewidth=1.5pt,Dx=20,Dy=20](0,0)(-0.6,-0.4)(1.1,0.8)
+\psline[showpoints=true](1;0)(0.866;30)(0.75;60)(0.6495;90)(0.5625;120)(0.487139;150)
+%\psline(1;0)(0.866;30)(0;0)(0.75;60)(0.866;30)
+%\psline(0.75;60)(0.6495;90)(0;0)(0.5625;120)(0.6495;90)
+%\psline(0.5625;120)(0.487139;150)(0;0)
+\uput[ur](1;0){$A_{0}$} 
+\psline(0,0)(0.866;30) \uput[ur](0.866;30){$A_{1}$} 
+\psline(0,0)(0.75;60) \uput[ur](0.75;60){$A_{2}$} 
+\uput[ur](0.6495;90){$A_{3}$} 
+\psline(0,0)(0.5625;120) \uput[ul](0.5625;120){$A_{4}$} 
+\psline(0,0)(0.487139;150) \uput[ul](0.487139;150){$A_{5}$} 
+\uput[dr](0,0){O}
+\psline[arrowsize=3pt 4]{->}(0,0)(1,0) 
+
+% construction des points supplémentaires
+\psset{linestyle=dashed, dash=2pt 2pt, linecolor=red}
+{\red
+\pscircle(0.243569;150){0.243569}
+\pscircle(0.210937;180){0.210937}
+\pscircle(0.18267;210){0.18267}
+\pscircle(0.1582;240){0.1582}
+\psline(0,0)(0.866;210)
+\psline(0,0)(0.75;240)
+\psline[showpoints=true,linestyle=solid](0.487139;150)(0.421875;180)(0.36535;210)(0.3164;240)(0.274;270)
+\uput[dl](0.421875;180){$A_{6}$} 
+\uput[d](0.36535;210){$A_{7}$} 
+\uput[dr](0.3164;240){$A_{8}$} 
+\uput[dr](0.274;270){$A_{9}$} 
+}
+\end{pspicture*}
+\end{center}
+
+
+
+\end{document}
