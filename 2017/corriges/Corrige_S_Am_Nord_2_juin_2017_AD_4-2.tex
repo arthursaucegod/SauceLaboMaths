@@ -1,0 +1,1046 @@
+\documentclass[11pt,a4paper,answers,fancyhdr]{exam} % remplacer answers par noanswers pour ne pas afficher les solutions
+%\documentclass[a4paper ,11pt]{article} 
+\usepackage{color}
+\renewcommand{\solutiontitle}{\noindent\textbf{\blue \underline{Solution} : }\noindent}
+\shadedsolutions
+\definecolor{SolutionColor}{rgb}{0.95,0.9,1}
+\framedsolutions
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt} 
+\usepackage{amsmath,amssymb,makeidx} 
+\usepackage{fancybox}
+\usepackage{tabularx}
+\usepackage{graphicx}  
+\usepackage[normalem]{ulem} 
+\usepackage{pifont}
+\usepackage{array} 
+\usepackage{textcomp}
+\usepackage{lscape} 
+\newcommand{\euro}{\eurologo{}} 
+\usepackage{pst-plot,pst-text,pst-tree,pst-node} 
+\newcommand{\R}{\mathbb{R}} 
+\newcommand{\N}{\mathbb{N}} 
+\newcommand{\D}{\mathbb{D}} 
+\newcommand{\Z}{\mathbb{Z}} 
+\newcommand{\Q}{\mathbb{Q}} 
+\newcommand{\C}{\mathbb{C}} %\usepackage[body={13.4cm,23.5cm}]{geometry}
+\usepackage[left=1cm, right=1cm , top=1cm , bottom=2.5cm]{geometry}
+
+\newcommand{\vect}[1]{\mathchoice% 
+{\overrightarrow{\displaystyle\mathstrut#1\,\,}}% 
+{\overrightarrow{\textstyle\mathstrut#1\,\,}}% 
+{\overrightarrow{\scriptstyle\mathstrut#1\,\,}}% 
+{\overrightarrow{\scriptscriptstyle\mathstrut#1\,\,}}} 
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}} 
+\renewcommand{\labelenumi}{\textbf{\theenumi.}} 
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}} 
+\renewcommand{\labelenumii}{\textbf{\theenumii.}} 
+\def\Oij{$\left(\text{O},~\vect{\imath},~\vect{\jmath}\right)$} 
+\def\Oijk{$\left(\text{O},~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$} 
+\def\Ouv{$\left(\text{O},~\vect{u},~\vect{v}\right)$} 
+%\usepackage{fancyhdr} 
+\usepackage[frenchb]{babel} 
+\DecimalMathComma
+%\usepackage[np]{numprint}
+%** surlignage en jaune ***
+\newcommand{\sur}[1]{\fcolorbox{yellow}{yellow}{#1}}
+\usepackage{pstricks,pst-plot,pst-text,pst-tree,pst-eps,pst-fill,pst-node,pst-math,pst-eucl}
+%\input tabvar
+%\usepackage[firstpage]{draftwatermark}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\newcommand{\surj}[1]{\fcolorbox{yellow}{yellow}{#1}}
+\newcommand{\surr}[1]{\fcolorbox{red}{red}{#1}}
+\newcommand{\surv}[1]{\fcolorbox{green}{green}{#1}}
+\usepackage[np]{numprint}
+\usepackage{tabularx}
+\usepackage{fp}
+\usepackage{multido}
+
+\newcommand{\binomiale}[2]{\hookrightarrow \mathcal{B}\left(#1~;~#2 \right) }
+\newcommand{\expo}[1]{\hookrightarrow \mathcal{E}\left(#1 \right) }
+\newcommand{\normale}[2]{\hookrightarrow \mathcal{N}\left(#1~;~#2^2 \right) }
+
+\newcommand{\para}{$\slash{}\slash{}$}
+
+\newcommand{\Lim}[3]{$\displaystyle \lim_{#1 \to #2} #3~$}
+\newcommand{\Limg}[3]{$\displaystyle \lim_{\substack{#1 \to #2\\#1~<~#2}} #3~$}
+\newcommand{\Limd}[3]{$\displaystyle \lim_{\substack{#1 \to #2\\#1~>~#2}} #3~$}
+
+\newcounter{numexos}%Création d'un compteur qui s'appelle numexos
+\setcounter{numexos}{0}%initialisation du compteur
+\newcommand{\exercice}[2]{%Création d'une macro ayant un paramètre
+\vspace{0.5cm}
+\addtocounter{numexos}{1}%chaque fois que cette macro est appelée, elle ajoute 1 au compteur numexos
+{{\LARGE \textbf{Exercice\,\thenumexos}\,:}}\,{\large #1}\,\hfill {\LARGE #2}%Met en rouge Exercice et la valeur du compteur appelée par \thenumeexos
+\vspace{0.5cm}
+}
+\newcommand{\pg}{\geqslant}			%plus grand ou égal
+\newcommand{\pp}{\leqslant}			%plus petit ou égal
+\newcommand{\ssi}{\Leftrightarrow}	% équivalent
+\renewcommand{\d}{\,\text{d}} 		%le d de différentiation
+\newcommand{\e}{\,\text{e}}			%le e de l'exponentielle
+\renewcommand{\i}{\text{\,i}}		%le i des complexes
+\newcommand{\ds}{\displaystyle}		%displaystyle
+\newcommand{\cg}{\texttt{]}}		%crochet gauche
+\newcommand{\cd}{\texttt{[}}		%crochet droit
+\newcommand{\entetecor}[4]{%
+                  
+\rhead{#3}
+\chead{\shadowbox{Corrigé du baccalauréat S  #1 du #2}}
+\lfoot{Baccalauréat 2017}%Corrigé de #1 du #2}
+\rfoot{A. Detant}
+\setcounter{page}{1}
+\cfoot{page \thepage ~sur~ \pageref{LastPage}}
+           % \rfoot{#3}
+\newgeometry{left=1.5cm, right=1.5cm , top=2cm , bottom=2.5cm}             
+                  }
+
+\newcommand{\integ}[4]{$\displaystyle \int_{#1}^{#2}~#3~\text{d}#4~$}                  
+\newcommand{\equi}{\Longleftrightarrow}
+\newcommand{\imp}{\Longrightarrow}
+                  
+\setlength\parindent{0mm}
+                 
+                  
+\begin{document}
+%\SetWatermarkText{Lycée Henri IV}
+%\SetWatermarkScale{0.6}
+%\entete{9}{vendredi 13 mai 2016}{TS 2}{2 heures}{B}
+\entetecor{Amérique du nord}{2 juin 2017}{TS}{}
+
+\titlespacing*{\subsubsection}
+{0pt}%␣retrait␣à␣gauche
+{0ex plus 0ex minus 0ex}%␣espace␣avant
+{0ex plus 0ex}%␣espace␣après
+[0pt]%␣retrait␣à␣droite
+
+\textbf{Exercice 1 \hfill  5 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+\emph{Dans tout l'exercice, les valeurs seront, si nécessaire, approchées au millième.\\
+Les parties {\rm A} et {\rm B} sont indépendantes.}
+
+\textbf{\bigskip}
+
+\textbf{Partie A}
+
+\medskip
+
+Dans le cadre de son activité, une entreprise reçoit régulièrement des demandes de devis. Les
+montants de ces devis sont calculés par son secrétariat. Une étude statistique sur l'année écoulée
+conduit à modéliser le montant des devis par une variable aléatoire $X$ qui suit la loi normale d'espérance $\mu = \np{2900}$~euros et d'écart-type $\sigma = \np{1250}$~euros.
+
+\medskip
+
+\begin{enumerate}
+\item Si on choisit au hasard une demande de devis reçue par l'entreprise, quelle est la probabilité
+que le montant du devis soit supérieur à \np{4000}~euros ?
+
+\begin{solution}
+On cherche $P\left(X\geqslant \np{4000} \right)$
+
+D'après la calculatrice  on a $P\left(X\geqslant \np{4000} \right)\approx 0,189$
+
+\end{solution}
+
+
+\item Afin d'améliorer la rentabilité de son activité, l'entrepreneur décide de ne pas donner suite à 10\,\% des demandes. Il écarte celles dont le montant de devis est le moins élevé. Quel doit être
+le montant minimum d'un devis demandé pour que celui-ci soit pris en compte ? Donner ce
+montant à l'euro près.
+
+\begin{solution}
+On cherche le réel $x$ tel que $P(X\leqslant x)= 0,10$
+
+À l'aide de la calculatrice on trouve $x\approx \np{1298}$
+
+Donc pour être accepté, un devis devra être d'un montant supérieur ou égal à $\np{1298}$ euros
+
+\end{solution}
+
+\end{enumerate}
+
+\textbf{\bigskip}
+
+\textbf{Partie B}
+
+\medskip
+
+Ce même entrepreneur décide d'installer un logiciel anti-spam, Ce logiciel détecte les messages
+indésirables appelés spams (messages malveillants, publicités, etc.) et les déplace dans un fichier
+appelé \og dossier spam \fg. Le fabricant affirme que 95\,\% des spams sont déplacés. De son côté, l'entrepreneur
+sait que 60\,\% des messages qu'il reçoit sont des spams. Après installation du logiciel, il
+constate que 58,6\,\% des messages sont déplacés dans le dossier spam.
+Pour un message pris au hasard, on considère les évènements suivants :
+
+\smallskip
+
+\setlength\parindent{8mm}
+\begin{itemize}
+\item[$\bullet~~$]$D$ : \og le message est déplacé \fg{} ;
+\item[$\bullet~~$]$S$ : \og le message est un spam \fg.
+\end{itemize}
+\setlength\parindent{0mm}
+
+
+\medskip
+
+\begin{enumerate}
+\item Calculer $P(S \cap D)$.
+
+\begin{solution}
+L'énoncé donne $P_S(D)=0,95$ et $P(S)=0,6$
+
+donc $P(S \cap D)=P_S(D) \times P(S)=0,57$
+
+\end{solution}
+
+
+\item On choisit au hasard un message qui n'est pas un spam. Montrer que la probabilité qu'il soit
+déplacé est égale à $0,04$.
+
+\begin{solution} On cherche $P_{\overline{S}}(D)$. 
+L'énoncé donne $P(D)=0,586$.
+
+Comme $S$ et $\overline{S}$ forment une partition de l'univers alors d'après les probabilités totales on a :
+
+$P(D)=P(S \cap D)+P\left( \overline{S} \cap D\right) $ soit $P\left( \overline{S} \cap D\right)=P(D)-P(S \cap D)=0,586-0,57=0,016$
+
+donc $P_{\overline{S}}(D)\times P\left(\overline{S} \right)=P\left( \overline{S} \cap D\right)=0,016$
+ or $P\left(\overline{S} \right)=1-P(S)=0,4$
+
+On a donc bien $P_{\overline{S}}(D)=\dfrac{P\left( \overline{S} \cap D\right)}{P\left(\overline{S} \right)}=\dfrac{0,016}{0,4}=0,04$
+  
+\end{solution}
+
+\item On choisit au hasard un message non déplacé. Quelle est la probabilité que ce message soit
+un spam ?
+
+\begin{solution}
+On cherche $P_{\overline{D}}(S)$.
+
+$P_{\overline{D}}(S)=\dfrac{P\left( \overline{D} \cap S\right)}{P\left(\overline{D} \right)}=\dfrac{P_S\left(\overline{D} \right)\times P(S) }{1-P(D)}=\dfrac{\left( 1-P_S(D)\right) \times 0,6}{0,414}=\dfrac{0,03}{0,414}=\dfrac{5}{69}\approx \np{0,0725}$
+\end{solution}
+
+\item Pour le logiciel choisi par l'entreprise, le fabricant estime que 2,7\,\% des messages déplacés vers le dossier spam sont des messages fiables. Afin de tester l'efficacité du logiciel, le secrétariat prend la peine de compter le nombre de messages fiables parmi les messages déplacés.
+Il trouve 13 messages fiables parmi les 231 messages déplacés pendant une semaine.
+
+Ces résultats remettent-ils en cause l'affirmation du fabricant?
+
+\begin{solution}
+La proportion théorique supposée de messages fiables parmi les déplacés est $p=0,027$.
+
+La taille de l'échantillon étudié est $n=231$.
+
+On a $n \geqslant 30$, $np\approx 6 \geqslant 5$ et $n(1-p)\approx 225 \geqslant 5$, on peut donc bâtir l'intervalle de fluctuation asymptotique au seuil de 95\%
+
+$I=\left[p-1,96\times \dfrac{\sqrt{p(1-p)}}{\sqrt{n}}~;~p+1,96\times \dfrac{\sqrt{p(1-p)}}{v} \right]$
+
+$p-1,96\times \dfrac{\sqrt{p(1-p)}}{\sqrt{n}}\approx 0,0061$ et $p+1,96\times \dfrac{\sqrt{p(1-p)}}{\sqrt{n}}\approx 0,0479$
+
+La fréquence observée de messages fiables parmi les déplacées est $f=\dfrac{13}{231}\approx 0,056$ alors $f \notin I$
+
+On peut donc affirmer, au risque de 5\% de se tromper, que l'estimation du fabricant est erronée.
+ 
+\end{solution}
+
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{Exercice 2 \hfill  5 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+Un fabricant doit réaliser un portail en bois plein sur mesure pour un particulier. L'ouverture du
+mur d'enceinte (non encore construit) ne peut excéder 4 mètres de large. Le portail est constitué
+de deux vantaux de largeur $a$ telle que $0 < a \leqslant 2$.
+
+\medskip
+
+\parbox{0.49\linewidth}{Dans le modèle choisi, le portail fermé a la forme
+illustrée par la figure ci-contre. Les côtés [AD] et
+[BC] sont perpendiculaires au seuil [CD] du portail.
+Entre les points A et B, le haut des vantaux a
+la forme d'une portion de courbe.} \hfill
+\parbox{0.49\linewidth}{\psset{unit=1cm}
+\begin{pspicture}(-4,-0.5)(4,2.5)
+\psline(-4,1.5)(-2,1.5)(-2,0)(-4,0)
+\psline(4,1.5)(2,1.5)(2,0)(4,0)
+\psline(-2,0)(2,0)
+\psplot[plotpoints=3000,linewidth=1.25pt]{-2}{2}{2.25 0.125 2.71828 x exp 2.71828 x neg exp add mul sub}
+\psline{<->}(0,0.2)(2,0.2) \uput[u](1,0.2){$a$}
+\rput(-1,0.8){1\up{er} vantail}\rput(1,0.8){2\up{e} vantail}
+\rput(-3,0.8){mur}\rput(3,0.8){mur}
+\uput[ul](-2,1.8){A}\uput[ur](2,1.8){B}
+\uput[ur](2,0){C}\uput[ul](-2,0){D}
+\uput[u](0,2){S}
+\psline(0,0)(0,2)
+\end{pspicture}
+}
+\medskip
+
+Cette portion de courbe est une partie de la représentation graphique de la fonction $f$ définie sur
+$[-2~;~2]$ par:
+
+\[f(x) = - \dfrac{b}{8}\left(\text{e}^{\frac{x}{b}} +  \text{e}^{-\frac{x}{b}}\right) + \dfrac{9}{4} \quad \text{ où } b > 0.\]
+
+\parbox{0.55\linewidth}{Le repère est choisi de façon que les points A, B, C
+et D aient pour coordonnées respectives $(-a~;~f( -a))$,
+$(a~;~f(a))$, $(a~;~0)$ et $(-a~;~0)$ et on note S le sommet de la
+courbe de $f$, comme illustré ci-contre.} \hfill 
+\parbox{0.45\linewidth}{\psset{unit=1cm}
+\begin{pspicture}(-2.5,-0.5)(2.5,2.5)
+%\psgrid
+\psaxes[linewidth=1.25pt]{->}(0,0)(-2.5,-0.5)(2.5,2.5)
+\psplot[plotpoints=3000,linewidth=1.25pt]{-2}{2}{2.25 0.125 2.71828 x exp 2.71828 x neg exp add mul sub}
+\uput[ul](-1.7,1.55){A}\uput[ur](1.7,1.55){B}\uput[d](1.7,0){C}\uput[d](-1.7,0){D}
+\uput[ur](0,2){S}
+\psline[linestyle=dashed](-1.7,0)(-1.7,1.55)\psline[linestyle=dashed](1.7,0)(1.7,1.55)
+\end{pspicture}}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+\begin{enumerate}
+\item Montrer que, pour tout réel $x$ appartenant à l'intervalle $[-2~;~2]$,\: $f(-x) = f(x)$. Que peut-on en déduire pour la courbe représentative de la fonction $f$ ?
+
+\begin{solution}
+$f(-x) = - \dfrac{b}{8}\left(\text{e}^{\frac{-x}{b}} +  \text{e}^{-\frac{-x}{b}}\right) + \dfrac{9}{4} = - \dfrac{b}{8}\left(\text{e}^{\frac{x}{b}} +  \text{e}^{-\frac{x}{b}}\right) + \dfrac{9}{4}=f(x)$
+
+On a donc bien pour tout $x$ de $[-2~;~2]$, $f(-x)=f(x)$.
+
+On en déduit que $f$ est paire et que sa courbe représentative est symétrique par rapport à l'axe des ordonnées.
+
+\end{solution}
+
+\item On appelle $f'$ la fonction dérivée de la fonction $f$. Montrer que, pour tout réel $x$ de l'intervalle $[-2~;~2]$ :
+
+\[f'(x) = - \dfrac{1}{8}\left(\text{e}^{\frac{x}{b}} - \text{e}^{-\frac{x}{b}}\right).\]
+
+\begin{solution}
+$f$ est une somme de fonctions dérivables sur $\R$ donc elle est dérivable sur $\R$.
+
+$f=- \dfrac{b}{8}\left(\text{e}^{u} +  \text{e}^{-u}\right) + \dfrac{9}{4}~\quad\Longrightarrow~ f'=- \dfrac{b}{8}\left(u'\text{e}^{u} -  u'\text{e}^{-u}\right)=- \dfrac{b}{8}\times u' \left(\text{e}^{u} -  \text{e}^{-u}\right)$
+
+avec $u(x)=\dfrac{x}{b}~\Longrightarrow~u'(x)=\dfrac{1}{b}$
+
+Finalement pour tout $x$ de $[-2~;~2]$, $f'(x)=- \dfrac{b}{8}\times \dfrac{1}{b} \left(\text{e}^{\frac{x}{b}} -  \text{e}^{-\frac{x}{b}}\right)=- \dfrac{1}{8}\left(\text{e}^{\frac{x}{b}} - \text{e}^{-\frac{x}{b}}\right)$.
+ 
+\end{solution}
+
+
+\item Dresser le tableau de variations de la fonction $f$ sur l'intervalle $[-2~;~2]$ et en déduire les coordonnées du point S en fonction de $b$.
+
+\begin{solution}
+$f'(x)$ est du signe de $\text{e}^{-\frac{x}{b}} - \text{e}^{\frac{x}{b}}$
+
+$\text{e}^{-\frac{x}{b}} - \text{e}^{\frac{x}{b}}\leqslant 0 \equi \text{e}^{\frac{x}{b}} \geqslant \text{e}^{-\frac{x}{b}} $
+
+
+
+$\hphantom{\text{e}^{-\frac{x}{b}} - \text{e}^{\frac{x}{b}}\leqslant 0 } \equi \dfrac{x}{b}\geqslant -\dfrac{x}{b}$
+
+$\hphantom{\text{e}^{-\frac{x}{b}} - \text{e}^{\frac{x}{b}}\leqslant 0 } \equi \dfrac{2x}{b}\geqslant 0$
+
+$\hphantom{\text{e}^{-\frac{x}{b}} - \text{e}^{\frac{x}{b}}\leqslant 0 } \equi x\geqslant 0$~car $b>0$
+
+On en déduit les variations de $f$ sur $[-2~;~2]$:
+
+\begin{center}
+		\psset{unit=1cm}
+		\begin{pspicture}(9,3)
+		\psframe(9,3)\psline(0,2)(9,2)\psline(0,2.5)(9,2.5)\psline(1,0)(1,3)
+		\uput[u](0.5,2.4){$x$} \uput[u](1.4,2.4){$-2$} \uput[u](5,2.4){$0$} \uput[u](8.5,2.4){$2$} 
+		\rput(0.5,2.25){$f'(x)$}\rput(2.5,2.25){+} \rput(5,2.25){0}\rput(7,2.25){$-$}
+		\uput[u](1.5,0){$f(-2) $}
+		\uput[u](5,1){$\dfrac{9-b}{4} $}
+		\uput[u](8.5,0){$f(2) $}
+		\rput(0.5,1){$f(x)$}
+		\psline{->}(2,0.3)(4.5,1.5)
+		\psline{->}(5.5,1.5)(8,0.3)
+		\end{pspicture}
+\end{center} 
+
+On en déduit les coordonnées du sommet : S$\left( 0~;~\dfrac{9-b}{4}\right) $.
+		
+\end{solution}
+
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+La hauteur du mur est de 1,5 m. On souhaite que le point S soit à 2 m du sol. On cherche alors les valeurs de $a$ et $b$.
+
+\medskip
+
+\begin{enumerate}
+\item Justifier que $b = 1$.
+
+\begin{solution}
+S est à 2 m du sol donc son ordonnée est 2 d'où $\dfrac{9-b}{4}=2 \equi b=1$.
+\end{solution}
+
+\item Montrer que l'équation $f(x) = 1,5$ admet une unique solution sur l'intervalle $[0~;~2]$ et en déduire une valeur approchée de $a$ au centième.
+
+\begin{solution}
+$f(0)=2$ et $f(2)=-\dfrac{1}{8}\left(\text{e}^{-2} +  \text{e}^{2}\right) + \dfrac{9}{4}\approx 1,31$
+
+Sur $[0~;~2], f$ est continue et strictement décroissante à valeurs dans $\left[f(2)~;~2 \right]$ or 1,5 $\in \left[f(2)~;~2 \right]$ donc d'après le théorème des valeurs intermédiaires, l'équation $f(x)=1,5$ admet une unique solution sur $[0~;~2] $
+
+Par balayage on obtient $1,762 < a < 1,763$ soit $a\approx 1,76$ 
+\end{solution}
+
+\item Dans cette question, on choisit $a = 1,8$ et $b = 1$. Le client décide d'automatiser son portail si la masse d'un vantail excède $60$~kg. La densité des planches de bois utilisées pour la fabrication des vantaux est égale à $20$~kg.m$^{-2}$. Que décide le client ?
+
+\begin{solution}
+L'aire d'un vantail est donné par \integ{0}{a}{f(x)}{x} car $f(x)\geqslant 0$ sur $[0~;~a]$ et l'unité d'aire est de 1 m$^2$.
+
+\integ{0}{1,8}{f(x)}{x}=\integ{0}{1,8}{\left( -\dfrac{1}{8}\left(\text{e}^{x}+\text{e}^{-x} \right)+\dfrac{9}{4}\right)  }{x}=$\left[-\dfrac{1}{8}\left(\text{e}^{x}-\text{e}^{-x} \right)+\dfrac{9}{4}x \right]_{_0}^{^{1,8}}=\left[-\dfrac{1}{8}\left(\text{e}^{1,8}-\text{e}^{-1,8} \right)+0,405 \right]-0\\
+\hspace*{1.5cm} \approx 3,314$
+  
+Donc un vantail pèse environ $20\times 3,3 = 66$ kg. Le client va donc décider de motoriser son portail.
+
+\end{solution}
+
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie C}
+
+\medskip
+
+On conserve les valeurs $a = 1,8$ et $b = 1$.
+
+Pour découper les vantaux, le fabricant prédécoupe des planches. Il a le choix entre deux formes de planches prédécoupées : soit un rectangle OCES, soit un trapèze OCHG comme dans les schémas ci-dessous. Dans la deuxième méthode, la droite (GH) est la tangente à la courbe représentative de la fonction $f$ au point F d'abscisse $1$.
+
+\begin{center}
+\begin{tabular}{c c}
+\psset{unit=1.25cm}
+\begin{pspicture}(-0.5,-0.5)(2.5,2.5)
+\psaxes[linewidth=1.25pt,Dx=3,Dy=3]{->}(0,0)(-0.5,-0.3)(2.5,2.5)
+\psframe(2,2)
+\psplot[plotpoints=3000,linewidth=1.25pt,linestyle=dashed]{0}{2}{2.25 0.125 2.71828 x exp 2.71828 x neg exp add mul sub}
+\uput[ul](0,0){O} \uput[ul](0,2){S} 
+\uput[ur](2,2){E} \uput[r](2,1.3){B} \uput[ur](2,0){C} 
+\rput(1,1){vantail}
+\end{pspicture}&\psset{unit=1.25cm}
+\begin{pspicture}(-0.5,-0.5)(2.5,2.5)
+\psaxes[linewidth=1.25pt,Dx=3,Dy=3]{->}(0,0)(-0.5,-0.3)(2.5,2.5)
+\psframe(2,2)
+\psplot[plotpoints=3000,linewidth=1.25pt,linestyle=dashed]{0}{2}{2.25 0.125 2.71828 x exp 2.71828 x neg exp add mul sub}
+\uput[ul](0,0){O} \uput[l](0,2){S} \uput[ul](0,2.2){G} 
+\uput[r](2,1.55){H} \uput[r](2,1.3){B} \uput[ur](2,0){C} 
+\rput(1,1){vantail}
+\psline(0,2.2)(2,1.55)
+\end{pspicture}\\
+Forme 1 : découpe dans un rectangle &Forme 2 : découpe dans un trapèze\\
+\end{tabular}
+\end{center}
+
+\smallskip
+
+La forme 1 est la plus simple, mais visuellement la forme 2 semble plus économique.
+
+Évaluer l'économie réalisée en termes de surface de bois en choisissant la forme 2 plutôt que la
+forme 1.
+
+\smallskip
+
+\emph{On rappelle la formule donnant l'aire d'un trapèze. En notant $b$ et $B$ respectivement les longueurs de la petite base et de la grande base du trapèze (côtés parallèles) et $h$ la hauteur du trapèze :}
+
+\[\text{Aire } = \dfrac{b+B}{2} \times  h.\]
+
+\begin{solution}
+L'aire du rectangle OCES est $\text{OS}\times \text{OC}=2a=3,6 \;\text{m}^2$
+
+La tangente au point d'abscisse 1 a pour équation $y=f'(1)(x-1)+f(1)$
+
+donc OG = $-f'(1)+f(1)\approx 2,158$ en remplaçant $x$ par 0 dans l'équation précédente.
+
+De même HC = $0,8f'(1)+f(1) \approx 1,629$ en remplaçant $x$ par $a=$1,8.
+
+\smallskip 
+
+L'aire du trapèze est donc $\dfrac{\text{HC}+\text{OG}}{2} \times  \text{OC}\approx  \dfrac{3,787}{2} \times  1,8=0,9\times 3,787\approx 3,41 \;\text{m}^2 $
+
+L'économie avec la formule 2 serait donc d'environ 0,2 m$^2$ par vantail soit 0,4 m$^2$ pour le portail.
+\end{solution}
+
+
+\vspace{0.5cm}
+
+\textbf{Exercice 3 \hfill  5 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+Le but de cet exercice est d'étudier les suites de termes positifs dont le premier terme $u_0$ est strictement supérieur à 1 et possédant la propriété suivante : pour tout entier naturel $n > 0$, la somme des $n$ premiers termes consécutifs est égale au produit des $n$ premiers termes consécutifs.
+
+On admet qu'une telle suite existe et on la note $\left(u_n\right)$. Elle vérifie donc trois propriétés :
+
+\setlength\parindent{8mm}
+\begin{itemize}
+\item[$\bullet~~$]$u_0 > 1$,
+\item[$\bullet~~$]pour tout $n \geqslant 0$,\: $u_n \geqslant 0$,
+\item[$\bullet~~$]pour tout $n > 0$, \:$u_0 + u_1 + \cdots + u_{n-1} = u_0 \times u_1 \times \cdots \times u_{n-1}$.
+\end{itemize}
+\setlength\parindent{0mm}
+
+\medskip
+
+\begin{enumerate}
+\item On choisit $u_0 = 3$. Déterminer $u_1$ et $u_2$.
+
+\begin{solution}
+$u_0 + u_1=u_0 \times u_1 \equi 3+u_1=3 u_1 \equi 2u_1=3 \equi u_1=\dfrac{3}{2}$
+
+$u_0 + u_1 + u_2=u_0 \times u_1 \times u_2 \equi \dfrac{9}{2}+u_2=\dfrac{9}{2} u_2 \equi \dfrac{7}{2}u_2=\dfrac{9}{2} \equi u_2=\dfrac{9}{7}$
+\end{solution}
+
+\item Pour tout entier $n > 0$, on note $s_n = u_0 + u_1 + \cdots + u_{n-1} = u_0 \times u_1 \times \cdots \times u_{n-1}$.
+
+On a en particulier $s_1 = u_0$·
+	\begin{enumerate}
+		\item Vérifier que pour tout entier $n > 0$, \:$s_{n+1} = s_n + u_n$ et $s_n > 1$.
+		
+		\begin{solution}
+		
+		$\forall n \in \N^*,~s_{n+1}=u_0 + u_1 + \cdots + u_{n-1}+u_n=s_n+u_n$
+		
+		$\forall n \in \N^*,~u_n \geqslant 0$ donc $u_1 + u_2 +  \cdots + u_{n-1}\geqslant 0$ d'où $s_n=u_0+u_1 + u_2 +  \cdots + u_{n-1}\geqslant u_0>1$
+		\end{solution}
+		
+		\item En déduire que pour tout entier $n > 0$,
+
+\[u_n = \dfrac{s_n}{s_n -1}.\]
+		
+		\begin{solution}
+		$\forall n \in \N^*,~s_{n+1}=u_0 \times u_1 \times \cdots \times u_{n-1} \times u_n=s_n \times u_n$
+		
+		or $s_{n+1}=s_n+u_n$ d'après la question précédente. 
+		
+		On a donc $\forall n \in \N^*, \;s_n \times u_n=s_n+u_n \equi u_n(s_n-1)=s_n \equi u_n = \dfrac{s_n}{s_n-1}$ car $s_n\neq 1$
+		
+		 
+		\end{solution}
+		
+		\item Montrer que pour tout $n \geqslant 0$,\: $u_n > 1$.
+		
+		\begin{solution}
+		$u_n$ est le quotient de deux réels strictement positifs car $s_n>1$ or le dénominateur est plus petit que le numérateur on en déduit donc que $\forall n \in \N,\; u_n>1$.
+		
+		\end{solution}
+		
+	\end{enumerate}
+
+
+\item~
+
+\parbox{0.48\linewidth}{
+ À l'aide de l'algorithme ci-contre, on veut calculer le terme $u_n$ pour une valeur de $n$ donnée.
+
+\vspace*{1.2cm}
+
+\textbf{a.} Recopier et compléter la partie traitement de l'algorithme ci-contre.
+}\hfill
+\parbox{0.48\linewidth}{
+\begin{tabularx}{\linewidth}{|r X|}\hline
+\textbf{Entrée }: 		&Saisir $n$\\
+						&Saisir $u$\\
+\textbf{Traitement }: 	&$s$ prend la valeur $u$\\
+						&Pour $i$ allant de $1$ à $n$ :\\
+						&\begin{tabular}{m{0.1cm}|l}
+						&$u$ prend la valeur \ldots\\
+						&$s$ prend la valeur \ldots\\
+										\end{tabular}\\
+						&Fin Pour\\
+\textbf{Sortie} : 		&Afficher $u$\\ \hline
+\end{tabularx}
+}
+
+%\parbox{0.48\linewidth}{
+\begin{solution}
+
+\begin{tabularx}{\linewidth}{r X}
+\textbf{Traitement }: 	&$s$ prend la valeur $u$\\
+						&Pour $i$ allant de $1$ à $n$ :\\
+						&\begin{tabular}{m{0.1cm}|l}
+						&$u$ prend la valeur $\red \dfrac{s}{s-1}$\\
+						&$s$ prend la valeur $\red s+u$\\
+										\end{tabular}\\
+						&Fin Pour\\
+\end{tabularx}
+
+\end{solution}
+% }
+
+\medskip	
+	
+\textbf{b.} Le tableau ci-dessous donne des valeurs arrondies au millième de $u_n $ pour différentes valeurs de l'entier $n$:
+	
+\begin{center}
+%\begin{\small}
+\begin{tabularx}{\linewidth}{|c|c|*{5}{>{\centering \arraybackslash}X|}}\hline
+$n$ &0& 5& 10 &20 &30 &40\\ \hline
+$u_n$& 3 &\small 1,140 &\small 1,079 &\small 1,043 &\small 1,030 &\small 1,023\\ \hline
+\end{tabularx}
+%\end{\small}
+\end{center}
+
+Quelle conjecture peut-on faire sur la convergence de la suite $\left(u_n\right)$ ? %%% \hfill
+
+\begin{solution}
+Il semblerait que la suite $\left( u_n\right)$ converge vers 1. 
+\end{solution}
+
+\item
+	\begin{enumerate}
+		\item Justifier que pour tout entier $n > 0$,\: $s_n > n$.
+		
+		\begin{solution}
+		$\forall n \in \N,~ u_n>1$ donc $s_n$ est la somme de $n$ nombres tous strictement supérieurs à 1, on a donc bien 
+		
+		$\forall n \in \N,~ s_n>n$.
+				
+		\end{solution}
+		
+		\item En déduire la limite de la suite $\left(s_n\right)$ puis celle de la suite $\left(u_n\right)$.
+		
+		\begin{solution}
+		Pour tout $n$, $s_n>n$ donc, par comparaison, \Lim{n}{+\infty}{s_n}=~$+\infty$.
+		
+		De plus, comme $s_n\neq0$ et que pour tout $n$,  $u_n = \dfrac{s_n}{s_n-1}$, on a: $u_n = \dfrac{s_n}{s_n\left ( 1-\dfrac{1}{s_n}\right )} = \dfrac{1}{1-\dfrac{1}{s_n}}$;
+		
+		donc, d'après les théorèmes sur les limites:  \Lim{n}{+\infty}{u_n}=~$1$.
+		\end{solution}
+		
+	\end{enumerate}
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{Exercice 4 \hfill  5 points}
+
+\textbf{Candidats n'ayant pas suivi l'enseignement de spécialité}
+
+\medskip
+
+Un particulier s'intéresse à l'ombre portée sur sa future véranda par le toit de sa maison quand
+le soleil est au zénith. Cette véranda est schématisée ci-dessous en perspective cavalière dans un
+repère orthonormé \Oijk. Le toit de la véranda est constitué de deux faces triangulaires
+SEF et SFG.
+
+\setlength\parindent{8mm}
+\begin{itemize}
+\item[$\bullet~~$]Les plans (SOA) et (SOC) sont perpendiculaires.
+\item[$\bullet~~$]Les plans (SOC) et (EAB) sont parallèles, de même que les plans (SOA) et (GCB).
+\item[$\bullet~~$]Les arêtes [UV) et [EF] des toits sont parallèles.
+\end{itemize}
+\setlength\parindent{0mm}
+
+Le point K appartient au segment [SE], le plan (UVK) sépare la véranda en deux zones, l'une
+éclairée et l'autre ombragée. Le plan (UVK) coupe la véranda selon la ligne polygonale KMNP
+qui est la limite ombre-soleil.
+
+\begin{center}
+\psset{unit=1cm}
+\begin{pspicture}(-3.5,-1.5)(5.5,5.5)
+%\psgrid
+\pspolygon[fillstyle=solid,fillcolor=lightgray](0,2.5)(-0.7,2.1)(0.15,1.95)(1.8,1)(1.2,-1)(2.6,-0.6)(2.6,1.3)%SGCPNMS
+\psline[linewidth=1.25pt]{->}(0,0)(-0.3,-0.1)
+\psline[linewidth=1.25pt]{->}(0,0)(0.4,-0.15)
+\psline[linewidth=1.25pt]{->}(0,0)(0,0.5)
+\psline[linewidth=1.25pt,linestyle=dashed](-0.3,-0.1)(-2.2,-0.5)
+\psline[linewidth=1.25pt,linestyle=dashed](0.4,-0.15)(2.6,-0.6)
+\psline[linewidth=1.25pt,linestyle=dashed](0,0.5)(0,2.5)
+\pspolygon(0,2.5)(2.6,1.3)(2.6,-0.6)(0.4,-1.2)(-2.2,-0.5)(-2.2,1.3)%SGCBAES
+\psline(-0.7,2.1)(0,4.35)%KU
+\psline(-2.2,1.3)(0.4,0.6)(2.6,1.3)%EFG
+\psline(0,2.5)(0,4.35)%SU
+\psline(1.7,5.5)(0,4.35)(5.5,3.2)%%--UV
+\psline(-0.7,2.1)(0.15,1.95)(1.8,1)(1.2,-1)%KMNP
+\pspolygon(0.8,3.4)(0.8,2.3)(1.8,2.1)(1.8,3.2)
+\psline(1,3.4)(1,2.3) \psline(1.5,3.25)(1.5,2.15)
+\psline(0.4,-1.2)(0.4,0.6)(0,2.5)%BFS
+\uput[ul](-2.2,-0.5){A} \uput[d](0.4,-1.2){B} \uput[ur](2.6,-0.6){C} 
+\uput[d](0,0){O} \uput[ul](-2.2,1.3){E} \uput[ur](0.4,0.6){F} 
+\uput[ur](2.6,1.3){G} \uput[ur](0,2.5){S} \uput[ul](-0.7,2.1){K} 
+\uput[ur](0.15,1.95){M} \uput[ul](0,4.35){U} \uput[u](5.5,3.2){V}
+\uput[dl](1.8,1){N} \uput[dr](1.2,-1){P}
+\uput[d](-0.3,0){$\vect{\imath}$} \uput[r](0.3,0){$\vect{\jmath}$} \uput[l](-0.1,0.3){$\vect{k}$}
+\psline(2.6,-0.6)(4.4,-1) 
+\psline(-2.2,-0.5)(-3.5,-0.8)
+\end{pspicture}
+\end{center}
+
+\begin{enumerate}
+\item Sans calcul, justifier que :
+	\begin{enumerate}
+		\item le segment [KM] est parallèle au segment [UV] ;
+		
+		\begin{solution}
+		Le plan (UVK) et le plan (SEF) contiennent deux  droites parallèles (EF) et (UV). 
+		
+		Ces deux plans se coupent suivant la droite (KM) donc d'après le théorème du toit on en déduit que (KM) et (UV) sont parallèles
+		\end{solution}
+		
+		\item le segment [NP] est parallèle au segment [UK].
+		
+		\begin{solution}
+		
+		Le plan (UVK) coupe le plan (SOA) suivant la droite (UK) et le plan (BCG) suivant la droite (NP).
+		
+		Les plans (SOA) et (BCG) sont verticaux donc parallèles (du moins on doit le supposer); on en déduit alors que les droites (UK) et (NP) sont parallèles. 
+		\end{solution}
+		
+	\end{enumerate}
+\item Dans la suite de l'exercice, on se place dans le repère orthonormé \Oijk. Les coordonnées
+des différents points sont les suivantes : A(4~;~0~;~0), B(4~;~5~;~0), C(0~;~5~;~0),
+
+E(4~;~0~;~2, 5), F(4~;~5~;~2,5), G(0~;~5~;~2,5), S(0~;~0~;~3,5), U(0~;~0~;~6) et V(0~;~8~;~6).
+	
+On souhaite déterminer de façon exacte la section des faces visibles de la véranda par le plan (UVK) qui sépare les zones ombragée et ensoleillée.
+	\begin{enumerate}
+		\item Au moment le plus ensoleillé, le point K a pour abscisse $1,2$. Vérifier que les coordonnées du point K sont (1,2~;~0~;~3,2).
+		
+		\begin{solution}
+		K $\in$ [SE] donc $\vect{\text{SE}}$ et $\vect{\text{SK}}$ sont colinéaires donc il existe un réel $\alpha$ non nul tel que $\vect{\text{SK}}=\alpha\vect{\text{SE}}$ 
+		
+		$\vect{\text{SE}} \begin{pmatrix}
+		4\\0\\-1
+		\end{pmatrix}$ or l'abscisse de $\vect{\text{SK}}$ est 1,2.
+		
+		On en déduit que $\alpha=0,3$ d'où $\vect{\text{SK}} \begin{pmatrix}
+				1,2\\0\\-0,3
+				\end{pmatrix}=\begin{pmatrix}
+								x_\text{K}-x_\text{S}\\y_\text{K}-y_\text{S}\\z_\text{K}-z_\text{S}
+								\end{pmatrix}$ soit K(1,2~;~0~;~3,2)
+		\end{solution}
+		
+		\item Montrer que le vecteur $\vect{n}$ de coordonnées (7~;~0~;~3) est un vecteur normal au plan (UVK) et en déduire une équation cartésienne du plan (UVK).
+		
+		\begin{solution}
+		$\vect{\text{UV}} \begin{pmatrix}
+				0\\8\\0
+				\end{pmatrix}$~et~$\vect{\text{UK}} \begin{pmatrix}
+								1,2\\0\\-2,8
+								\end{pmatrix}$
+								
+								On a $\vect{n} \cdot \vect{\text{UV}}=0+0+0=0$~et~$\vect{n} \cdot \vect{\text{UK}}=8,4+0-8,4=0$
+								
+		$\vect{n}$ est un vecteur normal au plan (UVK) puisqu'il est orthogonal à deux vecteurs non colinéaires du plan.
+		
+		On en déduit (UVK): $7x+3z+d=0$ or U(0~;~0~;~6) $\in$ (UVK).
+		
+		Finalement (UVK) a pour équation: $7x+3z-18=0$.
+		\end{solution}
+		
+		\item Déterminer les coordonnées du point N intersection du plan (UVK) avec la droite (FG).
+		
+		\begin{solution}
+		
+		\textbf{\underline{première méthode}: astucieuse}
+		
+		On remarque que la droite (FG) est l'ensemble des points de l'espace vérifiant $y=5$ et $z=2,5$
+		
+		Le point d'intersection entre (UVK) et (FG) vérifie donc~
+		$\begin{cases}
+		7x+3z-18=0\\y=5\\z=2,5
+		\end{cases} \equi \begin{cases}
+		x=1,5\\y=5\\z=2,5
+		\end{cases}$ 
+		
+		\textbf{\underline{deuxième méthode}: classique}
+		
+		Une représentation paramétrique de la droite (FG) est $\begin{cases}
+		x=4-4t\\y=5\\z=2,5
+		\end{cases}~(t \in \R)$ car $\vect{\text{FG}}\begin{pmatrix}
+		-4\\0\\0
+		\end{pmatrix}$
+		
+		On doit résoudre le système 
+		$\begin{cases}
+		x=4-4t\\y=5\\z=2,5\\7x+3z-18=0
+		\end{cases} \equi 
+		\begin{cases}
+		x=4-4t\\y=5\\z=2,5\\28t=17,5
+		\end{cases}\equi 
+		\begin{cases}
+		x=4-4t\\y=5\\z=2,5\\t=\dfrac{5}{8}
+		\end{cases}\equi 
+		\begin{cases}
+		x=1,5\\y=5\\z=2,5
+		\end{cases}$ 
+		
+		\vspace{0.5cm}
+		Finalement N(1,5~;~5~;~2,5)
+		\end{solution}
+		
+		\item Expliquer comment construire la ligne polygonale sur le schéma de la véranda.
+		
+		\begin{solution}
+		On place d'abord le point K sur [SE] en utilisant $\vect{\text{SK}}=0,3\,\vect{\text{SE}}$.
+		
+		On trace ensuite la parallèle à (UV) passant par K pour trouver M sur [SF].
+		
+		On place N sur [FG] en utilisant $\vect{\text{FN}}=\dfrac{5}{8}\vect{\text{FG}}$
+		
+		Puis on trace [MN] et la parallèle à (UK) passant par N pour trouver P
+		\end{solution}
+		
+	\end{enumerate}
+\item Afin de faciliter l'écoulement des eaux de pluie, l'angle du segment [SG] avec l'horizontale
+doit être supérieur à 7\degres. Cette condition est-elle remplie ?
+
+\begin{solution}
+$\vect{\text{GS}} \cdot \vect{\text{CO}}=\text{GS} \times \text{CO} \times \cos\left(\vect{\text{GS}}~,~\vect{\text{CO}} \right) $
+
+$\vect{\text{GS}} \begin{pmatrix}
+0\\-5\\1
+\end{pmatrix}~,~\vect{\text{CO}} \begin{pmatrix}
+0\\-5\\0
+\end{pmatrix}$ donc GS~=~$\sqrt{26}$~,~CO=5~et~$\vect{\text{GS}} \cdot \vect{\text{CO}}=25$
+
+On a alors $\cos\left(\vect{\text{GS}}~,~\vect{\text{CO}} \right)=\dfrac{25}{5\sqrt{26}}=\dfrac{5\sqrt{26}}{26}$.
+
+On en déduit $\left(\vect{\text{GS}}~,~\vect{\text{CO}} \right)\approx 11$°.
+
+La condition est donc remplie.
+\end{solution}
+
+\end{enumerate}
+
+\vspace{0.5cm}
+
+
+\textbf{Exercice 4 \hfill  5 points}
+
+\textbf{Candidats ayant  suivi l'enseignement de spécialité}
+
+\medskip
+
+\emph{Les parties {\rm A} et {\rm B} sont indépendantes}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+Une association gère des activités pour des enfants. Elle propose deux programmes d'activités, le programme A : cirque - éveil musical, et le programme B : théâtre - arts plastiques.
+
+À sa création en 2014, l'association compte $150$ enfants qui suivent tous le programme A.
+
+Pour chacune des années suivantes, le nombre d'enfants inscrits dans l'association reste égal à $150$.
+
+On dispose également des informations suivantes :
+
+Chaque enfant ne peut suivre qu'un seul programme: soit le programme A, soit le programme B.
+
+D'une année à l'autre, 20\,\% des inscrits au programme A choisissent à nouveau le programme A, alors que 40\,\% choisissent le programme B. Les autres quittent l'association.
+
+D'une année à l'autre, 60\,\% des inscrits au programme B choisissent à nouveau le programme B et les autres quittent l'association.
+
+Les nouveaux inscrits, qui compensent les départs, suivent obligatoirement le programme A.
+
+\smallskip
+
+On modélise le nombre d'inscrits au programme A et le nombre d'inscrits au programme B durant l'année $2014 + n$ respectivement par deux suites $\left(a_n\right)$ et $\left(b_n\right)$ et on note $U_n$ la matrice ligne
+$\begin{pmatrix}a_n& b_n\end{pmatrix}$. On a donc $U_0 = \begin{pmatrix}150& 0\end{pmatrix}$.
+
+\medskip
+
+\begin{enumerate}
+\item Montrer que, pour tout entier naturel $n$, on a $U_{n + 1} = U_n M$ où $M = \begin{pmatrix} 0,6&0,4\\0,4&0,6\end{pmatrix}$.
+
+\begin{solution}
+D'après l'énoncé le nombre de personnes quittant l'association à la fin de l'année $n$ est donné par $0,4a_n+0,4b_n$
+
+D'une année sur l'autre le programme A récupère 20\% des ses anciens inscrits et les nouveaux inscrits correspondants au nombre des personnes ayant quitté l'association à la fin de l'année précédente. 
+On a donc $a_{n+1}=0,2a_n+0,4a_n+0,4b_n=0,6a_n+0,4b_n$.
+
+De même $b_{n+1}=0,4a_n+0,6b_n$.
+
+La situation est donc résumée par le système $(S)~:~\begin{cases}
+a_{n+1}=0,6a_n+0,4b_n\\b_{n+1}=0,4a_n+0,6b_n
+\end{cases}$
+
+$(S)~\equi~U_{n+1}=U_nM$ avec $M = \begin{pmatrix} 0,6&0,4\\0,4&0,6\end{pmatrix}$
+\end{solution}
+
+\item Montrer que, pour tout entier naturel $n$,\: $U_n = \begin{pmatrix}75 + 75 \times  0,2^n &75 - 75 \times  0,2^n\end{pmatrix}$.
+
+\begin{solution}
+On démontre cette propriété par récurrence.
+
+\underline{Initialisation}: $U_0=(150~~0)$ et $\begin{pmatrix}75 + 75 \times  0,2^0 &75 - 75 \times  0,2^0\end{pmatrix}=(150~~0)$.
+
+La propriété est donc vérifiée au rang 0.
+
+\vspace{0.3cm}
+\underline{Hérédité}: soit un entier naturel $p \geqslant 0$ tel que $u_p=\begin{pmatrix}75 + 75 \times  0,2^p &75 - 75 \times  0,2^p\end{pmatrix}$.
+
+Alors 
+$U_{p+1}=U_pM$
+
+$\hphantom{U_{p+1}}=\left(\vphantom{\dfrac{}{}} 0,6\times \left(75 + 75 \times  0,2^p \right) +0,4\times \left(75 - 75 \times  0,2^p \right) \qquad 0,4\times \left(75 + 75 \times  0,2^p \right) +0,6\times \left(75 - 75 \times  0,2^p \right)\right) $
+
+$\hphantom{U_{p+1}}=\left(\vphantom{\dfrac{}{}} 75 + 0,2\times 75 \times  0,2^p  \qquad  75 -0,2\times 75 \times  0,2^p \right) $
+
+$\hphantom{U_{p+1}}=\left(\vphantom{\dfrac{}{}} 75 + 75 \times  0,2^{p+1}  \qquad  75 - 75 \times  0,2^{p+1} \right) $
+
+La propriété est donc héréditaire à partir du rang 0.
+
+\vspace{0.5cm}
+
+La propriété est donc héréditaire à partir du rang 0 et elle est vérifiée au rang 0.
+
+Finalement on a bien $\forall n \in \N,~U_n = \begin{pmatrix}75 + 75 \times  0,2^n &75 - 75 \times  0,2^n\end{pmatrix}$ 
+\end{solution}
+
+\item En déduire la répartition des effectifs à long terme entre les deux programmes.
+
+\begin{solution}
+\Lim{n}{+\infty}{0,2^n}=~0 car $-1<0,2<1$, on en déduit que \Lim{n}{+\infty}{U_n}=$\begin{pmatrix}75  &75 \end{pmatrix}$
+
+Donc à long terme les effectifs s'équilibreront entre les deux programmes.
+\end{solution}
+
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+L'association affecte à chaque enfant un  numéro à 6 chiffres $c_1c_2c_3c_4c_5k$. Les deux premiers chiffres représentent l'année de naissance de l'enfant les trois suivants sont attribués à l'enfant au moment de sa première inscription. Le dernier chiffre, appelé clé de contrôle, est calculé automatiquement de la façon suivante :
+
+\setlength\parindent{0,8mm}
+\begin{itemize}
+\item[$\bullet~~$] on effectue la somme $S = c_1 + c_3 + c_5 + a \times \left(c_2 + c_4\right)$ où $a$ est un entier compris entre $1$ et $9$ ;
+
+
+\item[$\bullet~~$]on effectue la division euclidienne de $S$ par 10, le reste obtenu est la clé $k$.
+
+
+\end{itemize}
+\setlength\parindent{0mm}
+
+Lorsqu'un employé saisit le numéro à 6 chiffres d'un enfant, on peut détecter une erreur de saisie lorsque le sixième chiffre n'est pas égal à la clé de contrôle calculée à partir des cinq premiers chiffres.
+
+\medskip
+
+\begin{enumerate}
+\item Dans cette question seulement, on choisit $a = 3$.
+	\begin{enumerate}
+		\item Le numéro 111383 peut-il être celui d'un enfant inscrit à l'association ?
+		
+		\begin{solution}
+		Pour ce numéro, $S=1+1+8+3\times(1+3)=22$ et $22=10\times 2+2$ donc la clé associée au cinq premiers chiffres est 2 et non 3.
+		
+		Le numéro indiqué ne peut donc pas avoir été attribué à un enfant de l'association.
+		\end{solution}
+		
+		\item L'employé, confondant un frère et une sœur, échange leurs années de naissance : 2008 et 2011. Ainsi, le numéro 08$c_3c_4c_5k$ est transformé en $11c_3c_4c_5k$. Cette erreur est-elle détectée grâce à la clé ?
+		
+		\begin{solution} Soit $S_1$ et $S_2$ les sommes associées à ces deux numéros.
+		
+		$S_1=c_3+c_5+3\times (8+c_4)=c_3+3c_4+c_5+24$ et $S_2=1+c_3+c_5+3\times (1+c_4)=c_3+3c_4+c_5+4=S_1+20$
+		
+		On a donc $S_2 \equiv S_1 (10)$ donc les clés associées à ces deux séries de cinq chiffres sont les mêmes. 
+		
+		L'erreur ne sera donc pas détectée.
+		
+		\end{solution}
+		
+	\end{enumerate}
+\item On note $c_1c_2c_3c_4c_5k$ le numéro d'un enfant. On cherche les valeurs de l'entier $a$ pour lesquelles la clé détecte systématiquement la faute de frappe lorsque les chiffres $c_3$ et $c_4$ sont intervertis. On suppose donc que les chiffres $c_3$ et $c_4$ sont distincts.
+	\begin{enumerate}
+		\item Montrer que la clé ne détecte pas l'erreur d'interversion des chiffres $c_3$ et $c_4$ si et seulement si 
+		
+		$(a -1)\left(c_4 - c_3\right)$ est congru à 0 modulo 10.
+		
+		\begin{solution}
+		Soit $S$ la somme avant l'inversion et $S_i$ la somme après l'inversion.
+		
+		$S = c_1 + c_3 + c_5 + a \times \left(c_2 + c_4\right)$ et $S_i=c_1 + c_4 + c_5 + a \times \left(c_2 + c_3\right)$
+		
+		La clé ne détecte pas l'erreur si et seulement si $S \equiv S_i ~[10]$.
+		
+		$S_i \equiv S~ (10) \equi S-S_i \equiv 0~ (10) $
+		
+		$\hphantom{S_i \equiv S ~(10)} \equi c_3-c_4+a\left(c_4 - c_3\right) \equiv 0 ~(10) $
+		
+		$\hphantom{S_i \equiv S ~(10)} \equi (a-1)\left(c_4 - c_3\right) \equiv 0 ~(10) $
+		\end{solution}
+		
+		\item Déterminer les entiers $n$ compris entre 0 et 9 pour lesquels il existe un entier $p$ compris entre 1 et 9 tel que $np \equiv  0 ~(10)$.
+		
+		\begin{solution}
+		Le tableau suivant donne les restes de la division de $np$ par 10, et donne ainsi tous les couples $(n~,~p)$ vérifiant $np\equiv 0~(10)$:
+		
+		\begin{center}
+		\begin{tabularx}{0.7\linewidth}{|c|*{10}{>{\centering \arraybackslash}X|}}
+\hline
+ $\hphantom{~~~~n}p~~~~n$~ &0& 1 & 2 &3 &4 &5 & 6 & 7 & 8 & 9\\ 
+ \hline
+1 & \textcolor{red}{0} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+ \hline
+2 & \textcolor{red}{0} & 2 & 4 & 6 & 8 & \textcolor{red}{0} & 2 & 4 & 6 & 8 \\
+\hline
+3 & \textcolor{red}{0} & 3 & 6 & 9 & 2 & 5 & 8 & 1 & 4 & 7 \\
+\hline
+4 & \textcolor{red}{0} & 4 & 8 & 2 & 6 & \textcolor{red}{0} & 4 & 8 & 2 & 6 \\
+\hline
+5 & \textcolor{red}{0} & 5 & \textcolor{red}{0} & 5 & \textcolor{red}{0} & 5 & \textcolor{red}{0} & 5 & \textcolor{red}{0} & 5\\
+\hline
+6 & \textcolor{red}{0} & 6 & 2 & 8 & 4 & \textcolor{red}{0} & 6 & 2 & 8 & 4 \\
+\hline
+7 & \textcolor{red}{0} & 7 & 4 & 1 & 8 & 5 & 2 & 9 & 6 & 3 \\
+\hline
+8 & \textcolor{red}{0} & 8 & 6 & 4 & 2 & \textcolor{red}{0} & 8 & 6 & 4 & 2 \\
+\hline
+9 & \textcolor{red}{0} & 9 & 8 & 7 & 6 & 5 & 4 & 3 & 2 & 1\\
+\hline
+\end{tabularx}
+		\end{center}
+				
+		Pour tout $n \in \left \lbrace 0~;~2~;~4~;~5~;~6~;~8 \rule{0pt}{9pt} \right \rbrace$, il existe au moins un entier $p$ compris entre 1 et 9 tel que\\ $np \equiv  0  \quad(10)$.
+		\end{solution}
+		
+		\item En déduire les valeurs de l'entier $a$ qui permettent, grâce à la clé, de détecter systématiquement l'interversion des chiffres $c_3$ et $c_4$.
+		
+		\begin{solution}
+		$1\leqslant a \leqslant9 \equi 0 \leqslant a-1 \leqslant 8$
+		
+		Les valeurs $a-1$ ne permettant pas la détection d'inversion entre $c_3$ et $c_4$ sont $\{0~;~2~;~4~;~5~;~6~;~8\}$.
+		
+		Donc celles permettant la détection systématique sont $\{1~;~3~;~7\}$.
+		
+		Les valeurs de $a$ permettant à coup sûr la détection de l'inversion entre $c_3$ et $c_4$ sont donc 2, 4 et 8.. 
+		\end{solution}
+		
+	\end{enumerate}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,855 @@
+\documentclass[11pt,a4paper,answers,fancyhdr]{exam} % remplacer answers par noanswers pour ne pas afficher les solutions
+%\documentclass[a4paper ,11pt]{article} 
+\usepackage{color}
+\renewcommand{\solutiontitle}{\noindent\textbf{\blue Solution : }\noindent}
+\shadedsolutions
+\definecolor{SolutionColor}{rgb}{0.95,0.9,1}
+\framedsolutions
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt} 
+\usepackage{amsmath,amssymb,makeidx} 
+\usepackage{fancybox}
+\usepackage{tabularx}
+\usepackage{graphicx} 
+\usepackage{colortbl} 
+\usepackage[normalem]{ulem} 
+\usepackage{pifont}
+\usepackage{array} 
+\usepackage{ulem} 
+\usepackage{textcomp}
+\usepackage{lscape} 
+\newcommand{\euro}{\eurologo{}} 
+\newcommand{\R}{\mathbb{R}} 
+\newcommand{\N}{\mathbb{N}} 
+\newcommand{\D}{\mathbb{D}} 
+\newcommand{\Z}{\mathbb{Z}} 
+\newcommand{\Q}{\mathbb{Q}} 
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=3cm, bottom=3cm]{geometry}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\newcommand{\barre}[1]{\overline{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}} 
+\renewcommand{\labelenumi}{\textbf{\theenumi.}} 
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}} 
+\renewcommand{\labelenumii}{\textbf{\theenumii.}} 
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$} 
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$} 
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$} 
+%\usepackage{fancyhdr} 
+\usepackage[frenchb]{babel} 
+\DecimalMathComma
+%\usepackage[np]{numprint}
+%** surlignage en jaune ***
+\newcommand{\sur}[1]{\fcolorbox{yellow}{yellow}{#1}}
+\usepackage{pstricks,pst-plot,pst-text,pst-tree,pst-eps,pst-fill,pst-node,pst-math,pst-eucl,pstricks-add}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\newcommand{\surj}[1]{\fcolorbox{yellow}{yellow}{#1}}
+\newcommand{\surr}[1]{\fcolorbox{red}{red}{#1}}
+\newcommand{\surv}[1]{\fcolorbox{green}{green}{#1}}
+\usepackage[np]{numprint}
+\usepackage{tabularx}
+\usepackage{fp}
+\usepackage{multido}
+
+\newcommand{\binomiale}[2]{\hookrightarrow \mathcal{B}\left(#1~;~#2 \right) }
+\newcommand{\expo}[1]{\hookrightarrow \mathcal{E}\left(#1 \right) }
+\newcommand{\normale}[2]{\hookrightarrow \mathcal{N}\left(#1~;~#2^2 \right) }
+\newcommand{\para}{$\slash{}\slash{}$}
+\newcommand{\Lim}[3]{$\displaystyle \lim_{#1 \to #2} #3~$}
+\newcommand{\Limg}[3]{$\displaystyle \lim_{\substack{#1 \to #2\\#1~<~#2}} #3~$}
+\newcommand{\Limd}[3]{$\displaystyle \lim_{\substack{#1 \to #2\\#1~>~#2}} #3~$}
+\newcounter{numexos}%Création d'un compteur qui s'appelle numexos
+\setcounter{numexos}{0}%initialisation du compteur
+\newcommand{\exercice}[2]{%Création d'une macro ayant un paramètre
+\vspace{0.5cm}
+\addtocounter{numexos}{1}%chaque fois que cette macro est appelée, elle ajoute 1 au compteur numexos
+{{\LARGE \textbf{Exercice\,\thenumexos}\,:}}\,{\large #1}\,\hfill {\LARGE #2}%Met en rouge Exercice et la valeur du compteur appelée par \thenumeexos
+\vspace{0.5cm}
+}
+\newcommand{\pg}{\geqslant}			%plus grand ou égal
+\newcommand{\pp}{\leqslant}			%plus petit ou égal
+\newcommand{\ssi}{\Leftrightarrow}	% équivalent
+\renewcommand{\d}{\,\text{d}} 		%le d de différentiation
+\newcommand{\e}{\,\text{e}}			%le e de l'exponentielle
+\renewcommand{\i}{\text{\,i}}		%le i des complexes
+\newcommand{\ds}{\displaystyle}		%displaystyle
+\newcommand{\cg}{\texttt{]}}		%crochet gauche
+\newcommand{\cd}{\texttt{[}}		%crochet droit
+\newcommand{\entetecor}[4]{%
+                  
+\rhead{#3}
+\chead{\shadowbox{\large \textbf{Corrigé du baccalauréat S  #1 du #2}}}
+\lfoot{Baccalauréat 2017}%Corrigé de #1 du #2}
+\rfoot{A. Detant}
+\setcounter{page}{1}
+\cfoot{page \thepage ~sur~ \pageref{LastPage}}
+           % \rfoot{#3}
+\newgeometry{left=3.5cm, right=3.5cm , top=3cm , bottom=3cm}             
+                  }
+
+\newcommand{\integ}[4]{$\displaystyle \int_{#1}^{#2}~#3~\text{d}#4~$}                  
+\newcommand{\equi}{\Longleftrightarrow}
+\newcommand{\imp}{\Longrightarrow}
+\begin{document}
+\setlength\parindent{0mm}
+%\SetWatermarkText{Lycée Henri IV}
+%\SetWatermarkScale{0.6}
+%\entete{9}{vendredi 13 mai 2016}{TS 2}{2 heures}{B}
+\entetecor{Liban}{5 juin 2017}{\textbf{A. P{}. M. E. P{}.}}{}
+
+\titlespacing*{\subsubsection}
+{0pt}%␣retrait␣à␣gauche
+{0ex plus 0ex minus 0ex}%␣espace␣avant
+{0ex plus 0ex}%␣espace␣après
+[0pt]%␣retrait␣à␣droite
+
+\textbf{Exercice 1 \hfill  6 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+\parbox{0.5\linewidth}{On considère un cube ABCDEFGH dont la représentation graphique en perspective cavalière est donnée ci-contre.
+	
+	Les arêtes sont de longueur 1.
+	
+	L'espace est rapporté au repère orthonormé $\left(\text{D}~;~\vect{\text{DA}},~\vect{\text{DC}},~\vect{\text{DH}}\right)$.}\hfill
+\parbox{0.48\linewidth}{\psset{unit=0.75cm}
+\begin{pspicture}(10,9)
+%\psgrid
+\psline(0.5,0.8)(6.3,0.3)(8.4,1.4)(8.4,7.7)(6.3,6.6)(6.3,0.3)%ABCGFB
+\psdots(0.5,0.8)(6.3,0.3)(8.4,1.4)(2.6,1.9)(8.4,7.7)(6.3,6.6)(0.5,7.1)(2.6,8.2)(4.3,4.05)
+\psline(6.3,6.6)(0.5,7.1)(0.5,0.8)%FEA
+\psline(8.4,7.7)(2.6,8.2)(0.5,7.1)%GHE
+\psline[linestyle=dashed](0.5,0.8)(2.6,1.9)(2.6,8.2)%ADH
+\psline[linestyle=dashed](2.6,1.9)(8.4,1.4)%DC
+\psline[linestyle=dashed](2.6,1.9)(6.3,6.6)%DMF
+\uput[l](0.5,0.8){A} \uput[d](6.3,0.3){B} \uput[r](8.4,1.4){C} 
+\uput[ul](2.6,1.9){D} \uput[ul](0.5,7.1){E} \uput[u](6.3,6.6){F} 
+\uput[ur](8.4,7.7){G} \uput[u](2.6,8.2){H} \uput[dr](4.3,4){$M$} 
+\end{pspicture}}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+\begin{enumerate}
+	\item Montrer que le vecteur $\vect{\text{DF}}$ est normal au plan (EBG).
+	
+\begin{solution}
+Dans le repère orthonormé $\left(\text{D}~;~\vect{\text{DA}},~\vect{\text{DC}},~\vect{\text{DH}}\right)$ on a
+	
+D(0~;~0~;~0)~~,~~F(1~;~1~;~1)~~,~~E(1~;~0~;~1)~~,~~B(1~;~1~;~0)~~et~~G(0~;~1~;~1)
+	
+donc $\vect{\text{DF}}\begin{pmatrix}
+1\\1\\1
+\end{pmatrix}$ , $\vect{\text{EB}}\begin{pmatrix}
+0\\1\\-1
+\end{pmatrix}$ et  , $\vect{\text{EG}}\begin{pmatrix}
+-1\\1\\0
+\end{pmatrix}$
+
+on a alors $\vect{\text{DF}}\cdot \vect{\text{EB}} =0+1-1=0$ et $\vect{\text{DF}}\cdot \vect{\text{EG}} =-1+1+0=0$
+
+$\vect{\text{DF}}$ est donc orthogonal à deux vecteurs non colinéaires du plan (EBG), il est bien normal à ce plan
+	
+\end{solution}
+
+\item Déterminer une équation cartésienne du plan (EBG).
+
+\begin{solution}
+$\vect{\text{DF}}\begin{pmatrix}
+1\\1\\1
+\end{pmatrix}$ est un vecteur normal au plan (EBG)	
+
+donc (EBG) : $x+y+z+d=0$ or E(1~;~0~;~1) $\in$ (EBG), d'où  $1 + 1 + d = 0 \iff d = - 2$ 
+
+finalement une équation de (EBG)  est : $x + y + z - 2=0$
+\end{solution}
+
+\item En déduire les coordonnées du point I intersection de la droite (DF) et du plan (EBG).
+
+\begin{solution}
+Une représentation paramétrique de (DF) est $\begin{cases}
+x=t\\y=t\\z=t
+\end{cases}	~~(t\in \R)$ 
+
+Les coordonnées de I doivent donc vérifier le système: $\begin{cases}
+x=t\\y=t\\z=t\\x+y+z-2=0
+\end{cases}$
+Il en résulte $3t - 2 = 0 \iff$
+
+$ t = \dfrac{2}{3}$.
+
+On a alors I$\left(\dfrac{2}{3}~;~\dfrac{2}{3}~;~ \dfrac{2}{3} \right)$ 
+\end{solution}
+
+On démontrerait de la même manière que le point J intersection de la droite (DF) et du plan (AHC) a pour coordonnées $\left(\dfrac{1}{3}~;~\dfrac{1}{3}~;~\dfrac{1}{3} \right)$.
+\end{enumerate}
+
+\bigskip
+
+\medskip
+
+\textbf{Partie B}
+
+\medskip
+
+À tout réel $x$ de l'intervalle [0~;~1], on associe le point $M$ du segment [DF] tel que 
+
+$\vect{\text{D}M} = x\vect{\text{DF}}$. 
+
+On s'intéresse à l'évolution de la mesure $\theta$ en radian de l'angle $\widehat{\text{EMB}}$ lorsque le point $M$ parcourt le
+segment [DF]. On a $0 \leqslant  \theta \leqslant \pi$.
+
+\medskip
+
+\begin{enumerate}
+	\item Que vaut $\theta$ si le point $M$ est confondu avec le point D ? avec le point F ?
+	
+	\begin{solution}
+	Si M est confondu avec D alors $\widehat{\text{EMB}}=\widehat{\text{EDB}}=\dfrac{\pi}{3}$ car EDB est un triangle équilatéral
+	
+	Si M est confondu avec F alors $\widehat{\text{EMB}}=\widehat{\text{EFB}}=\dfrac{\pi}{2}$ car EFB est un triangle rectangle en F	
+	\end{solution}
+	
+	\item
+	\begin{enumerate}
+		\item Justifier que les coordonnées du point $M$ sont $(x~;~x~;~x)$.
+		
+		\begin{solution}
+		$\vect{\text{D}M} = x\vect{\text{DF}}$ et $\vect{\text{DF}}\begin{pmatrix}
+		1\\1\\1
+		\end{pmatrix}$ donc $\vect{\text{D}M}\begin{pmatrix}
+		x\\x\\x
+		\end{pmatrix}$ or D(0~;~0~;~0)
+		
+		On a donc bien $M(x~;~x~;~x)$	
+		\end{solution}
+		
+		
+		\item Montrer que $\cos (\theta) = \dfrac{3x^2 - 4x + 1}{3x^2 - 4x + 2}$. On pourra pour cela s'intéresser au produit scalaire des
+		vecteurs $\vect{M\text{E}}$ et $\vect{M\text{B}}$.
+		
+		\begin{solution}
+		$\vect{M\text{E}}\begin{pmatrix}
+		1-x\\-x\\1-x
+		\end{pmatrix}$ et $\vect{M\text{B}}\begin{pmatrix}
+		1-x\\1-x\\-x
+		\end{pmatrix}$
+		
+		$\vect{M\text{E}}\cdot \vect{M\text{B}}=(1-x)^2-x(1-x)-x(1-x)=(1-x)(1-3x)=3x^2-4x+1$
+		
+		\vspace{0.3cm}
+		de plus $\vect{M\text{E}}\cdot \vect{M\text{B}}=M\text{E}\times M\text{B} \times \cos \left(\widehat{\text{EMB}} \right)$
+		
+		$\hphantom{\vect{M\text{E}}\cdot \vect{M\text{B}}}=\sqrt{(1-x)^2+(-x)^2+(1-x)^2}\sqrt{(1-x)^2+(1-x)^2+(-x)^2}\times \cos (\theta)$
+		
+		$\hphantom{\vect{M\text{E}}\cdot \vect{M\text{B}}}=\sqrt{3x^2-4x+2}\sqrt{3x^2-4x+2}\times \cos (\theta) $
+		
+		$\hphantom{\vect{M\text{E}}\cdot \vect{M\text{B}}}$
+		
+		$\hphantom{\vect{M\text{E}}\cdot \vect{M\text{B}}}=(3x^2-4x+2)\cos (\theta) $
+		
+		On a donc bien $\cos\left(\theta \right) =\dfrac{3x^2 - 4x + 1}{3x^2 - 4x + 2}$	
+		\end{solution}
+		
+	\end{enumerate}
+	\item On a construit ci-dessous le tableau de variations de la fonction 
+	
+	\[f \::\: x \longmapsto \dfrac{3x^2 - 4x + 1}{3x^2 - 4x + 2}.\]
+	
+	\begin{center}
+		\psset{unit=1cm}
+		\begin{pspicture}(9.5,3.6)
+		%\psgrid	
+		\psframe(9.5,3.6)	\psline(0,3)(9.5,3)\psline(2,0)(2,3.6)
+		\uput[u](1,2.9){$x$} \uput[u](2.1,2.9){$0$} \uput[u](4.5,2.9){$\frac{1}{3}$} \uput[u](7,2.9){$\frac{2}{3}$} \uput[u](9.4,2.9){$1$} 
+		\rput(1,1.75){Variations}
+		\rput(1,1.25){de $f$}
+		\uput[d](2.1,3){$\frac{1}{2}$}\rput(4.5,1.5){$0$}\uput[u](7,0){$- \frac{1}{2}$}\uput[d](9.4,3){$0$}
+		\psline{->}(2.4,2.6)(4.2,1.65)\psline{->}(4.8,1.3)(6.6,0.4)
+		\psline{->}(7.4,0.4)(9.2,2.65)
+		\end{pspicture}
+	\end{center}
+	
+	Pour quelles positions du point $M$ sur le segment [DF] :
+	\begin{enumerate}
+		\item le triangle $M$EB est-il rectangle en $M$ ?
+		
+		\begin{solution}
+		Le triangle est rectangle en $M$ si $\cos(\theta)=\cos\left( \widehat{\text{EMB}}\right) =0$
+		
+		Il y a donc deux positions du point $M$: 
+		
+		pour $x=\dfrac{1}{3}$ et pour $x=1$ c'est à dire pour $M$ en J ou pour $M$ en F	
+		\end{solution}
+		
+		\item l'angle $\theta$ est-il maximal ?
+		
+		\begin{solution}
+		
+		l'angle $\theta$ est maximal quand son cosinus est minimal c'est à dire quand $x=\dfrac{2}{3}$ autrement dit quand $M$ est confondu avec I.
+			
+		\end{solution}
+		
+	\end{enumerate} 
+\end{enumerate}
+
+\vspace{0,5cm}
+
+\textbf{Exercice 2 \hfill  6 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+Dans cet exercice, on étudie quelques grandeurs caractéristiques du fonctionnement des parkings d'une ville.
+
+Dans tout l'exercice, les probabilités seront données avec une précision de $10^{-4}$.
+
+\smallskip
+
+\emph{Les parties {\rm A}, {\rm B}, et {\rm C} sont indépendantes}
+
+\medskip
+
+\textbf{Partie A - Durée d'attente pour entrer dans un parking souterrain}
+
+\medskip
+
+On appelle durée d'attente le temps qui s'écoule entre le moment où la voiture se présente à l'entrée du parking et le moment où elle franchit la barrière d'entrée du parking. Le tableau suivant présente les observations faites sur une journée.
+
+\begin{center}
+	\begin{tabularx}{\linewidth}{|l|*{4}{>{\centering \arraybackslash}X|}}\hline
+		Durée d'attente en minute 	&[0~;~2[ 	&[2~;~4[ 	&[4~;~6[ 	&[6~;~8[\\ \hline
+		Nombre de voitures			& 75 		&19 		&10 		&5\\ \hline
+	\end{tabularx}
+\end{center}
+
+\begin{enumerate}
+	\item Proposer une estimation de la durée d'attente moyenne d'une voiture à l'entrée du parking.
+	
+\begin{solution}
+On assimile chaque intervalle à son centre pour effectuer la moyenne
+
+$\dfrac{75\times 1+19\times 3+10\times 5+5\times 7}{75+19+10+5}=\dfrac{217}{109}\approx 2$
+
+Donc la durée moyenne d'attente serait d'environ 2 minutes.	
+\end{solution}
+
+	\item  On décide de modéliser cette durée d'attente par une variable aléatoire $T$ suivant une loi exponentielle de paramètre $\lambda$.
+	
+	\begin{enumerate}
+		\item Justifier que l'on peut choisir $\lambda = 0,5$.
+		
+		\begin{solution}
+		On a $E(T)=\dfrac{1}{\lambda}=2$ donc $\lambda= 0,5$
+		
+		\end{solution}
+		
+		\item  Une voiture se présente à l'entrée du parking. Quelle est la probabilité qu'elle mette moins de deux minutes pour franchir la barrière ?
+		
+		\begin{solution}
+		On cherche $P(T\leqslant 2)$
+		
+		$P(T\leqslant 2)$
+		=\integ{0}{2}{0,5\text{e}^{-0,5t}}{t}
+		$ = \left[-\text{e}^{-0,5t} \right]_{_0}^{^2}=1-\text{e}^{-1}=1-\dfrac{1}{\text{e}}\approx \np{0,6321}$.
+			 
+		\end{solution}
+		
+		\item  Une voiture attend à l'entrée du parking depuis une minute. Quelle est la probabilité qu'elle franchisse la barrière dans la minute suivante ?
+		
+		\begin{solution}
+		On cherche $P_{T\geqslant 1}(T\leqslant 2)$
+			
+		$T$ suit une loi exponentielle donc une loi de durée de vie sans vieillissement donc 
+		
+		$\forall h > 0~,~P_{T\geqslant h}(T\geqslant t+h)=P(T\geqslant t)$
+		
+		donc par passage au complémentaire on a $\forall h > 0~,~P_{T\geqslant h}(T\leqslant t+h)=P(T\leqslant t)$
+		
+		\vspace{0.3cm}
+		on en déduit $P_{T\geqslant 1}(T\leqslant 2)=P_{T\geqslant 1}(T\leqslant 1+1)=P(T\leqslant 1)$
+		
+		
+		$P(T\leqslant 1)=$\integ{0}{1}{0,5\text{e}^{-0,5t}}{t}$ = \left[-\text{e}^{-0,5t} \right]_{_0}^{^1}=1-\text{e}^{-0,5}=1-\dfrac{1}{\sqrt{\text{e}}}\approx \np{0,3935}$
+			
+		\end{solution}
+		
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B - Durée et tarifs de stationnement dans ce parking souterrain}
+
+\medskip
+
+Une fois garée, la durée de stationnement d'une voiture est modélisée par une variable aléatoire $D$ qui suit la loi normale d'espérance $\mu = 70$~min et d'écart-type $\sigma = 30$~min.
+
+\medskip
+
+\begin{enumerate}
+	\item 
+	\begin{enumerate}
+		\item Quelle est la durée moyenne de stationnement d'une voiture ?
+		
+		\begin{solution}
+		La durée moyenne de stationnement est $\mu=70$~min	
+		\end{solution}
+		
+		\item Un automobiliste entre et se gare dans le parking. Quelle est la probabilité que sa durée de stationnement dépasse deux heures ?
+		
+		\begin{solution}
+		On cherche $P(D\geqslant 120)$
+		
+		$P(D\geqslant 120)\approx 0,0478$	
+		\end{solution}
+		
+		\item À la minute près, quel est le temps maximum de stationnement pour au moins 99\,\% des voitures ?
+		
+		\begin{solution}
+		On cherche le plus petit $t$ tel que $P(D\leqslant t)\geqslant 0,99$
+		
+		à l'aide de la calculatrice, $t\approx 139,8$ donc le temps maximum de stationnement pour au moins 99\% des véhicules est d'environ 2 heures et 20 minutes.	
+		\end{solution}
+		
+	\end{enumerate}
+	\item La durée de stationnement est limitée à trois heures. Le tableau donne le tarif de la première heure et chaque heure supplémentaire est facturée à un tarif unique. Toute heure commencée est due intégralement.
+	
+	\begin{center}
+		\begin{tabularx}{\linewidth}{|*{4}{>{\centering \arraybackslash}X|}}\hline	
+			Durée de stationnement& Inférieure à 15 min &Entre 15 min et 1 h &Heure supplémentaire\\ \hline
+			Tarif en euros &Gratuit &3,5 &$t$\\ \hline
+		\end{tabularx}
+	\end{center}
+	
+	Déterminer le tarif $t$ de l'heure supplémentaire que doit fixer le gestionnaire du parking pour que le prix moyen de stationnement d'une voiture soit de $5$~euros.
+	
+	\begin{solution}
+	Soit $X$ la variable aléatoire donnant le tarif de stationnement en euro, la loi de probabilité de $X$ est donnée par le tableau suivant:
+	
+	\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{4}{>{\centering \arraybackslash}X|}c|}\hline	
+		$x_i$& 0 &3,5 &$3,5+t$&$3,5+2t$&TOTAL\\ \hline
+		$\small P(X=x_i)$ &\small $P(D\leqslant 15)\approx \np{0,0334}$ &\small $P(15 \leqslant D\leqslant 60)\approx \np{0,3361} $  &\small $P(60\leqslant D\leqslant 120)\approx \np{0,5828}$&\small $P(120\leqslant D\leqslant 180)\approx \np{0,0477}$&1\\ \hline
+	\end{tabularx}
+	\end{center}	
+
+On a alors $E(X)=5 \equi 3,5 \times \np{0,3361}+ \np{0,5828}\times(3,5+t)+ \np{0,0477}\times(3,5 + 2t) = 5$
+
+$\hphantom{\text{On a alors }E(X)=5} \equi \np{3,3831}+ \np{0,6782}t=5$
+
+$\hphantom{\text{On a alors }E(X)=5} \equi t=\dfrac{\np{1,6169}}{\np{0,6782}}\approx 2,38$
+
+Le tarif doit être de 2~euros et 38 centimes par heure supplémentaire pour que le prix moyen soit de 5 euros. 
+	\end{solution}
+	
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie C - Temps d'attente pour se garer dans un parking de centre-ville}
+
+\medskip
+
+La durée de stationnement d'une voiture dans un parking de centre-ville est modélisée par une variable aléatoire $T'$ qui suit une loi normale d'espérance $\mu'$ et d'écart-type $\sigma'$. 
+
+On sait que la moyenne du temps de stationnement dans ce parking est égale à $30$~minutes et que 75\,\% des voitures ont un temps de stationnement inférieur à $37$~minutes.
+
+Le gestionnaire du parking vise l'objectif que 95\,\% des voitures aient un temps de stationnement entre $10$ et $50$~minutes. Cet objectif est-il atteint ?
+
+\begin{solution}
+On a $\mu'=30$ d'après l'énoncé
+
+$T'$ suit donc la loi normale d'espérance $\mu'= 30$ et d'écart type $\sigma'$.
+
+On a de plus, $P(T'\leqslant 37)=0,75$.	
+
+Soit $Z=\dfrac{T'-30}{\sigma'}$ alors $Z$ suit la loi normale centrée réduite.
+
+$T'\leqslant 37 \equi T' - 30\leqslant 37-30 \equi \dfrac{T'-30}{\sigma'} \leqslant \dfrac{7}{\sigma'} \equi Z \leqslant \dfrac{7}{\sigma'}$
+
+Donc $P(T'\leqslant 37)=0,75 \equi P\left(Z \leqslant \dfrac{7}{\sigma'} \right)=0,75 $
+
+D'après la calculatrice, $\dfrac{7}{\sigma'}\approx 0,6745$ soit $\sigma' \approx 10,4$; la variable aléatoire $T'$ suit donc la loi normale de paramètres $\mu'=30$ et d'écart-type $\sigma'=10,4$.
+
+On a alors: $P(10 \leqslant T' \leqslant 50)\approx 0,946$ ce qui veut dire qu'on peut estimer qu'il y aura environ $94,6$\,\% des voitures qui auront un temps de stationnement compris entre 10 et 50 minutes.
+
+On peut donc considérer que l'objectif de 95\,\% n'est pas atteint.
+
+\end{solution}
+
+\vspace{0,5cm}
+
+\textbf{Exercice 3 \hfill  3 points}
+
+\textbf{Commun à  tous les candidats}
+
+\medskip
+
+Soit $k$ un réel strictement positif. On considère les fonctions $f_k$ définies sur $\R$ par :
+
+\[f_k(x) = x + k\text{e}^{- x}.\]
+
+On note $\mathcal{C}_k$ la courbe représentative de la fonction $f_k$ dans un plan muni d'un repère orthonormé.
+
+On a représenté ci-dessous quelques courbes $\mathcal{C}_k$ pour différentes valeurs de $k$.
+
+\begin{center}
+	\psset{unit=0.8cm}
+	\begin{pspicture*}(-4,-1)(9,9)
+	\psaxes[linewidth=1.25pt]{->}(0,0)(-4,0)(9,9)
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  0.5 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  1 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  1.5 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  2 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  2.5 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  3 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  3.5 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  4 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  4.5 2.71828 x exp div add}
+	\psplot[plotpoints=3000,linewidth=1.25pt]{-4}{9}{x  5 2.71828 x exp div add}
+	\psdots(-0.693,0.307)(0,1)(0.405,1.405)(0.693,1.693)(0.916,1.916)(1.1,2.1)(1.25,2.25)(1.39,2.39)(1.5,2.5)(1.61,2.61)
+	\end{pspicture*}
+\end{center}
+
+Pour tout réel $k$ strictement positif, la fonction $f_k$ admet un minimum sur $\R$. La valeur en laquelle ce minimum est atteint est l'abscisse du point noté $A_k$ de la courbe $\mathcal{C}_k$. Il semblerait que, pour
+tout réel $k$ strictement positif, les points $A_k$ soient alignés.
+
+Est-ce le cas ?
+
+\begin{solution}
+Les fonctions $f_k$ sont dérivables sur $\R$
+
+$\forall x \in \R~,~f'_k(x)=1-k\text{e}^{-x}$
+
+$f'_k(x)=0 \equi \text{e}^{x}=k \equi x = \ln(k)$
+
+$f_k\left(\ln(k) \right)=\ln(k)+1$
+
+Donc $A_k\left(\vphantom{\dfrac{}{}}\ln(k)~;~\ln(k)+1 \right)$
+
+Les points $A_k$ sont donc bien alignés puisque leurs coordonnées vérifient l'équation $y=x+1$
+ 	
+\end{solution}
+
+
+\textbf{Exercice 4\hfill  5 points}
+
+\textbf{Candidats n'ayant pas suivi l'enseignement de spécialité}
+
+\medskip
+
+\begin{minipage}{0.9\linewidth}
+L'épicéa commun est une espèce d'arbre résineux qui peut mesurer jusqu'à 40 mètres de hauteur et vivre plus de $150$~ans.
+
+L'objectif de cet exercice est d'estimer l'âge et la hauteur d'un épicéa à partir du diamètre de son tronc mesuré à 1,30 m du sol.
+\end{minipage}
+
+\bigskip
+
+\textbf{Partie A - Modélisation de l'âge d'un épicéa}
+
+\medskip
+
+\begin{minipage}{0.9\linewidth}
+Pour un épicéa dont l'âge est compris entre $20$ et $120$~ans, on modélise la relation entre son âge (en années) et le diamètre de son tronc (en mètre) mesuré à $1,30$~m du sol par la fonction $f$ définie sur l'intervalle ]0~;~1[ par :
+
+\[f(x) = 30 \ln \left(\dfrac{20x}{1 - x}\right)\] 
+
+où $x$ désigne le diamètre exprimé en mètre et $f(x)$ l'âge en années.
+\end{minipage}
+
+\medskip
+
+\begin{enumerate}
+	\item Démontrer que la fonction $f$ est strictement croissante sur l'intervalle ]0~;~1[.
+	
+	\begin{solution}
+	$f=30\ln (u)$ avec $u$ définie, continue, dérivable et strictement positive sur $]0~;~1[$. $f$ est donc dérivable sur $]0~;~1[$.
+	
+	$f=30\ln (u) \Longrightarrow f'=30\times \dfrac{u'}{u}$ 
+	
+	$u=\dfrac{v}{w} \Longrightarrow u'=\dfrac{v'w-vw'}{w^2}$ avec $\begin{cases}
+	v(x)=20x\\w(x)=1-x
+	\end{cases}~\Longrightarrow~\begin{cases}
+	v'(x)=20\\w'(x)=-1
+	\end{cases}$~alors $u'(x)=\dfrac{20(1-x)+20x}{(1-x)^2}=\dfrac{20}{(1-x)^2}$
+		
+	$\forall x \in ]0~;~1[~,~f'(x)=30\times \dfrac{20}{(1-x)^2} \times \dfrac{1-x}{20x}=\dfrac{30}{x(1-x)}>0$
+	 	
+	 $f$ est donc strictement croissante sur $]0~;~1[$
+	 
+	\end{solution}
+	
+	\item Déterminer les valeurs du diamètre $x$ du tronc tel que l'âge calculé dans ce modèle reste conforme à ses conditions de validité, c'est-à-dire compris entre $20$ et $120$~ans.
+	
+	\begin{solution}
+	\textbf{Deux méthodes}:
+	
+	\underline{Par résolution d'équations}:
+	
+	$f(x)=20 \equi \ln\left(\dfrac{20x}{1 - x} \right)=\dfrac{2}{3} \equi \dfrac{20x}{1 - x}=\text{e}^{\frac{2}{3}}\equi x\left(20+\text{e}^{\frac{2}{3}} \right)=\text{e}^{\frac{2}{3}} \equi x=\dfrac{\text{e}^{\frac{2}{3}}}{20+\text{e}^{\frac{2}{3}}}=\alpha \approx 0,09 $
+	
+	$f(x)=120 \equi \ln\left(\dfrac{20x}{1 - x} \right)=4 \equi \dfrac{20x}{1 - x}=\text{e}^{4}\equi x\left(20+\text{e}^{4} \right)=\text{e}^{4} \equi x=\dfrac{\text{e}^{4}}{20+\text{e}^{4}}= \beta \approx 0,73 $
+	
+	$f$ étant strictement croissante , $f(x) \in [20~;~120] \equi x \in [\alpha~;~\beta]$
+	
+	\vspace{0.4cm}
+	\underline{Par balayage}:
+	
+	 \Limd{x}{0}{\dfrac{20x}{1 - x}}=~$0^+$ par quotient donc en posant $X=\dfrac{20x}{1 - x}$ on a \Limd{x}{0}{f(x)}=\Limd{X}{0}{\ln(X)}=~$-\infty$
+	
+	de même, \Limg{x}{1}{f(x)}=\Limg{X}{+\infty}{\ln(X)}~$+\infty$ car \Limg{x}{1}{\dfrac{20x}{1 - x}}=~$+\infty$ par quotient	
+	
+	$f$ est continue et strictement croissante sur $]0~;~1[$ à valeurs dans $]-\infty~;~+\infty[$ or 20 et 120 appartiennent à l'intervalle $]-\infty~;~+\infty[$ donc d'après le théorème des valeurs intermédiaires, les équations $f(x)=20 $ et $f(x)=120$ admettent chacune une solution unique
+	
+	$\alpha \approx 0,09$ et $\beta \approx 0,73 $
+	
+	\vspace{0.4cm}
+	Donc le diamètre d'un tronc est entre 9 et 73 cm 
+	 
+	\end{solution}
+	
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+\begin{minipage}{0.9\linewidth}
+On a relevé la hauteur moyenne des épicéas dans des échantillons représentatifs d'arbres âgés de $50$ à $150$~ans. Le tableau suivant, réalisé à l'aide d'un tableur regroupe ces résultats et permet de calculer la vitesse de croissance moyenne d'un épicéa.
+\end{minipage}
+
+\begin{center}
+	\begin{tabularx}{\linewidth}{|l|>{\scriptsize}m{2.5cm}|*{12}{>{\centering \arraybackslash \scriptsize}X|}}\hline
+		&A &B &C &D &E &F	&G &H &I&J&K &L&M\\ \hline
+		1&Âges (en années)&50 &70 &80 &85 &90 &95 &100 &105 &110 &120 &130 &150\\ \hline
+		2&Hauteurs (en mètres) &11,2 &15,6 &18,05 &19,3 &20,55 &21,8 &23 &24,2 &25,4 &27,6 &29,65 &33\\ \hline
+		3&Vitesse de croissance (en mètres par année)&\multicolumn{1}{>{\columncolor{lightgray}}c|}{\quad} &0,22 &0,245 &0,25&&&&&&&&\\ \hline
+	\end{tabularx}
+\end{center}
+
+\medskip
+
+\begin{enumerate}
+	\item 
+	\begin{enumerate}
+		\item Interpréter le nombre $0,245$ dans la cellule D3.
+		
+		\begin{solution}
+Il s'agit de la moyenne annuelle de croissance en mètres entre les âges de 70 et 80 ans : $\dfrac{18,05 - 15,6}{10} = \dfrac{2,45}{10} = 0,245$.	
+		\end{solution}
+		
+		\item Quelle formule doit-on entrer dans la cellule C3 afin de compléter la ligne 3 en recopiant la cellule C3 vers la droite ?
+		
+		\begin{solution}
+		\og =(C2$-$B2)$\div $(C1$-$B1) \fg
+		\end{solution}
+		
+	\end{enumerate}
+	\item  Déterminer la hauteur attendue d'un épicéa dont le diamètre du tronc mesuré à $1,30$~m du sol vaut $27$~cm.
+	
+	\begin{solution}
+	Il faut d'abord déterminer l'âge de l'épicéa.
+	
+	$f(0,27)=30\ln\left( \dfrac{5,4}{0,73}\right)\approx 60$
+	
+Un épicéa de 60 ans devrait mesurer 13,40~m  si on considère qu'entre 50 et 70 ans la croissance annuelle moyenne est de 0,22 m. 	
+	\end{solution}
+	
+	\item La qualité du bois est meilleure au moment où la vitesse de croissance est maximale.
+		
+	\begin{enumerate}
+		\item Déterminer un intervalle d'âges durant lequel la qualité du bois est la meilleure en expliquant la démarche.
+		
+		\begin{solution}
+On trouve en E3, F3 et G3  0,25 , puis 0,24 en H3, les valeurs suivantes étant elles aussi inférieures à 0,25. qui est la plus grande valeur.
+		
+Donc la vitesse de croissance moyenne annuelle est maximale entre 80 ans et 95 ans. Ceci nous donne donc l'intervalle d'âges sur lequel la qualité du bois est la meilleure. 	
+		\end{solution}
+		
+		\item Est-il cohérent de demander aux bûcherons de couper les arbres lorsque leur diamètre mesure environ $70$~cm ?
+		
+		\begin{solution}
+L'âge d'un épicéa de diamètre 70~cm est $f(0,7) = 30\ln\left(\dfrac{14}{0,3} \right)\approx 115$ ans
+		
+		Il n'est donc pas cohérent de demander aux bûcherons de couper des épicéa de diamètre 70 cm puisque la qualité du bois n'est plus la meilleure. 
+		\end{solution}
+		
+	\end{enumerate}
+\end{enumerate}
+
+\vspace{0,5cm}
+\vspace{0,5cm}
+
+\textbf{Exercice 4 \hfill  5 points}
+
+\textbf{Candidats ayant suivi l'enseignement de spécialité}
+
+\medskip
+
+\begin{minipage}{0.9\linewidth}
+Un numéro de carte bancaire est de la forme:
+
+\[a_{1}a_{2}a_{3}a_{4}a_{5}a_{6}a_{7}a_{8}a_{9}a_{10}a_{11}a_{12}a_{13}a_{14}a_{15}c\]
+
+où $a_{1},\:a_{2},\:\ldots,\:a_{15}$ et $c$ sont des chiffres compris entre $0$ et $9$.
+
+Les quinze premiers chiffres contiennent des informations sur le type de carte, la banque et le numéro de compte bancaire.
+
+$c$ est la clé de validation du numéro. Ce chiffre est calculé à partir des quinze autres.
+
+L'algorithme suivant permet de valider la conformité d'un numéro de carte donné.
+\end{minipage}
+
+\begin{center}
+	\begin{tabularx}{\linewidth}{r X}
+		\textbf{Initialisation} :& $I$ prend la valeur $0$\\
+		& $P$ prend la valeur $0$\\
+		& $R$ prend la valeur $0$\\
+		
+		\textbf{Traitement} : &Pour $k$ allant de $0$ à $7$ :\\
+		&\hspace{0,3cm}\begin{tabular}{|l}$R$ prend la valeur du reste de la division euclidienne de $2a_{2k+1}$ par 9\\
+		$I$ prend la valeur $I + R$\end{tabular}\\
+		&Fin Pour\\
+		&Pour $k$ allant de $1$ à $7$ :\\
+		&\hspace{0,3cm}\begin{tabular}{|l}
+			$P$ prend la valeur $P + a_{2k}$\\
+		\end{tabular}\\
+		&Fin Pour\\
+		&$S$ prend la valeur $I + P + c$\\
+		\textbf{Sortie} : &Si $S$ est un multiple de 10 alors :\\
+		&\hspace{0,3cm}\begin{tabular}{|l}
+			Afficher \og Le numéro de la carte est correct. \fg\\
+		\end{tabular}\\
+		&Sinon :\\
+		&\hspace{0,3cm}\begin{tabular}{|l}
+			Afficher \og Le numéro de la carte n'est pas correct. \fg\\
+		\end{tabular}\\
+		&Fin Si\\
+	\end{tabularx}
+\end{center}
+
+\begin{enumerate}
+	\item On considère le numéro de carte suivant: 5635\: 4002\:9561\:3411.
+	\begin{enumerate}
+		\item Compléter le tableau en annexe permettant d'obtenir la valeur finale de la variable $I$.
+		
+		\begin{solution}
+		
+		\medskip
+		
+		\begin{tabularx}{\linewidth}{|l|*{8}{>{\centering \arraybackslash}X|}}\hline
+			$k$&0&1&2&3&4&5&6&7\\ \hline
+			$a_{2k+1}$&{\red 5}&{\red 3}&{\red 4}&{\red 0}&{\red 9}&{\red 6}&{\red 3}&{\red 1}\\ \hline
+			$2a_{2k+1}$&{\red 10}&{\red 6}&{\red 8}&{\red 0}&{\red 18}&{\red 12}&{\red 6}&{\red 2}\\ \hline
+			$R$&{\red 1}&{\red 6}&{\red 8}&{\red 0}&{\red 0}&{\red 3}&{\red 6}&{\red 2}\\ \hline
+			$I$&{\red 1}&{\red 7}&{\red 15}&{\red 15}&{\red 15}&{\red 18}&{\red 24}&{\red 26}\\ \hline
+		\end{tabularx}
+		
+		\end{solution}
+		
+		\item Justifier que le numéro de la carte 5635\: 4002\:9561\:3411 est correct.
+		
+		\begin{solution}
+		$P$ est la somme des 7 premiers chiffres de rang pair $P=6+5+0+2+5+1+4=23$
+		
+		$S=I+P+c=26+23+1=50$ est un multiple de 10 donc le numéro de carte est correct.	
+		\end{solution}
+		
+		\item On modifie le numéro de cette carte en changeant les deux premiers chiffres. Le premier chiffre (initialement 5) est changé en 6. 
+		
+		Quel doit être le deuxième chiffre $a$ pour que le numéro de carte obtenu 
+		
+		6$a$35\:4002\:9561\:3411 reste correct ?
+		
+		\begin{solution}
+Le changement du premier chiffre change la valeur de $I$ qui devient 27
+		
+$P$ prendra la valeur $17+a$
+		
+$S=28+17+a+1=46+a$ qui sera un multiple de 10 si et seulement si $a=4$
+			
+		\end{solution}
+		
+	\end{enumerate}
+	\item On connaît les quinze premiers chiffres du numéro d'une carte bancaire.
+	
+	Montrer qu'il existe une clé $c$ rendant ce numéro de carte correct et que cette clé est unique.
+	
+	\begin{solution}
+	Soit $u$ le chiffre des unités de la somme $I+P$ 
+	
+	Si $u=0$ alors seul $c=0$ convient pour que $S$ soit multiple de 10
+	
+	Si $u>0$ alors seul $c=10-u$ convient pour que $S$ soit multiple de 10
+	
+	Finalement il existe bien une unique clé $c$ rendant le numéro de carte correct.
+	
+		
+	\end{solution}
+	
+	\item Un numéro de carte dont les chiffres sont tous égaux peut-il être correct ? Si oui, donner tous les numéros de carte possibles de ce type.
+	
+	\begin{solution}
+	Soit $a$ l'unique chiffre représenté alors les restes $R$ sont tous égaux à $2a$ si $a\leqslant 4$ 
+	
+	et égaux à $2a-9$ si $a \geqslant 5$
+	
+	on a $c=a$
+	
+	\begin{center}
+	\begin{tabularx}{0.6\linewidth}{|c|*{2}{>{\centering \arraybackslash}X|}}\hline
+		&$a\leqslant 4$&$a\geqslant 5$\\ \hline
+		$I$&$16a$&$16a-72$\\ \hline
+		$P$&$7a$&$7a$\\ \hline
+		$S=I+P+c$&$24a$&$24(a-3)$\\ \hline
+		$S \equiv 0 (10) \equi a=$&0&8\\ \hline
+	\end{tabularx}
+	\end{center}
+	
+		Les numéros de cartes possibles sont donc:
+		
+		0000 0000 0000 0000
+		
+		8888 8888 8888 8888
+	\end{solution}
+	
+	\item On effectue le test suivant : on intervertit deux chiffres consécutifs distincts dans un numéro de carte correct et on vérifie si le numéro obtenu reste correct.
+	
+	On a trouvé une situation où ce n'est pas le cas, l'un des deux chiffres permutés valant 1.
+	
+	Peut-on déterminer l'autre chiffre permuté ?
+	
+	\begin{solution}
+	Prenons deux numéros corrects:
+	
+	1300\: 0000\:0000\:0005~~~et~~~8100\: 0000\:0000\:0002.~~~Pour chacun de ces numéro, on a $S=10$
+	
+	Après l'inversion, ces numéros deviennent:
+	
+	3100\: 0000\:0000\:0005~~~et~~~1800\: 0000\:0000\:0002.~~~Pour chacun de ces nouveaux numéros, on a $S=12$
+	
+	On a la même évolution de $S$ avec deux chiffres $a$ différents, on voit donc que l'on ne peut pas déterminer le chiffre inconnu.
+	
+	
+		
+	\end{solution}
+	
+\end{enumerate}
+
+
+\end{document}
