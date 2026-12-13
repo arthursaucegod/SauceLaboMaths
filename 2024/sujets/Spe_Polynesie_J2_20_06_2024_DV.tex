@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Valérie Tamboise, François Kriegk et Denis Vergès
+%Relecture : François Hache
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.3cm, right=3.3cm, top=2cm, bottom=3cm]{geometry}
+\headheight15 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Polynésie Sujet 2 21 juin 2024},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\renewcommand\arraystretch{1.}
+%\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 2}
+\lfoot{\small{Polynésie}}
+\rfoot{\small{20 juin 2024}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Polynésie 20 juin 2024~\decofourright\\[7pt] Sujet 2\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\section*{Exercice 1\hfill{}4 points}
+
+\medskip
+
+Un sondage réalisé en France fournit les informations suivantes :
+
+\begin{itemize}[label=$\bullet~$]
+\item 60\,\% des plus de 15 ans ont l'intention de regarder les jeux Olympiques et Paralympiques (JOP) de Paris 2024 à la télévision ;
+\item parmi ceux qui ont l'intention de regarder les JOP, 8 personnes sur 9 déclarent pratiquer une activité sportive régulière.
+\end{itemize}
+
+On choisit au hasard une personne de plus de 15 ans. On considère les évènements suivants :
+
+\begin{itemize}[label=$\bullet~$]
+\item $J$ : \og la personne a l'intention de regarder les JOP Paris 2024 à la télévision \fg\ ;
+\item $S$ : \og la personne choisie déclare pratiquer une activité sportive régulière \fg.
+\end{itemize}
+
+On note $\overline{J}$ et $\overline{S}$ leurs évènements contraires.
+
+\smallskip
+
+\emph{Dans les questions $1$. et $2$., les probabilités seront données sous la forme d'une fraction irréductible.}
+
+\medskip
+
+\begin{enumerate}
+	\item Démontrer que la probabilité que la personne choisie ait l'intention de regarder les JOP de Paris 2024 à la télévision et déclare pratiquer une activité sportive régulière est de $\dfrac{8}{15}$.
+	
+\emph{On pourra s'appuyer sur un arbre pondéré.}
+\end{enumerate}
+
+Selon ce sondage, deux personnes sur trois parmi les plus de 15 ans déclarent pratiquer une activité sportive régulière.
+
+\begin{enumerate}[resume]
+\item 
+	\begin{enumerate}
+		\item Calculer la probabilité que la personne choisie n'ait pas l'intention de regarder les JOP de Paris 2024 à la télévision et déclare pratiquer une activité sportive régulière.
+		\item En déduire la probabilité de $S$ sachant $\overline{J}$ notée $P_{\overline{J}}(S)$.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\emph{Dans la suite de l'exercice, les résultats seront arrondis au millième.}
+
+\begin{enumerate}[resume]
+\item Dans le cadre d'une opération de promotion, $30$ personnes de plus de $15$~ans sont choisies au hasard.
+	
+On assimile ce choix à un tirage avec remise.
+	
+On note $X$ la variable aléatoire qui donne le nombre de personnes déclarant pratiquer une activité sportive régulière parmi les $30$ personnes.
+	\begin{enumerate}
+		\item Déterminer la nature et les paramètres de la loi de probabilité suivie par $X$.
+		\item Calculer la probabilité qu'exactement $16$~personnes déclarent pratiquer une activité sportive régulière parmi les $30$~personnes.
+		\item La fédération française de judo souhaite offrir une place pour la finale de l'épreuve par équipe mixte de judo à l'Arena Champ-de-Mars pour chaque personne déclarant pratiquer une activité sportive régulière parmi ces $30$~personnes.
+		
+Le prix d'une place s'élève à 380~\euro{} et on dispose d'un budget de \np{10000}~euros pour cette opération.
+		
+Quelle est la probabilité que ce budget soit insuffisant ?
+	\end{enumerate}
+\end{enumerate}
+
+\newpage
+
+\section*{Exercice 2\hfill{}5 points}
+
+\medskip
+
+\textit{Cet exercice est un questionnaire à choix multiples (QCM) qui comprend cinq questions. Les cinq questions sont indépendantes.\\
+Pour chacune des questions, \textbf{une seule des quatre réponses est exacte}. Le candidat indiquera sur sa copie le numéro de la question suivi de la lettre correspondant à la réponse exacte.\\
+Aucune justification n'est demandée.\\
+Une réponse fausse, une réponse multiple ou une absence de réponse ne rapporte, ni n'enlève aucun point.}
+
+\begin{enumerate}
+	\item La solution $f$ de l'équation différentielle $y'=-3y+7$ telle que $f(0)=1$ est la fonction définie sur $\R$ par :
+	
+	\smallskip
+	
+\begin{center}
+\renewcommand\arraystretch{1.9}
+\begin{tabularx}{\linewidth}{X X}
+\textbf{A. } $f(x) = \e^{-3x}$&\textbf{B. } $f(x) = - \dfrac43 \e^{-3x} + \dfrac73$\\
+\textbf{C. } $f(x) = \e^{-3x} + \dfrac73$&\textbf{D.~} $f(x) = - \dfrac{10}{3} \e^{-3x} - \dfrac73$
+\end{tabularx}
+\end{center}
+	\item La courbe d'une fonction $f$ définie sur $[0~;~+\infty[$ est donnée ci-dessous.
+	
+\begin{center}
+\psset{unit=1.4cm}
+\begin{pspicture}(-0.5,-0.25)(6.25,4.25)
+\psgrid[gridlabels=0pt,subgriddiv=1]
+\psaxes[linewidth=1.25pt,labelFontSize=\scriptstyle]{->}(0,0)(0,0)(6.25,4.25)
+\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{0}{6.25}{0.00196  x 5 exp mul 0.05764 x  4 exp mul sub 0.62643 x  3 exp mul add 3.00524 x dup mul mul sub 5.43449  x mul add}
+\end{pspicture}
+\end{center}
+
+Un encadrement de l'intégrale $I = \displaystyle\int_1^5 f(x) \:\text{d}x$ est :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{X X}
+\textbf{A. } $0 \leqslant I \leqslant 4$&\textbf{B. } $1 \leqslant I \leqslant 5$\\
+\textbf{C. } $5 \leqslant I \leqslant 10$&\textbf{D. } $10 \leqslant I \leqslant 15$
+\end{tabularx}
+\end{center}
+
+\item On considère la fonction $g$ définie sur $\R$ par $g(x) = x^2 \ln \left(x^2 + 4\right) $.
+
+Alors $\displaystyle\int_0^2 g'(x)\:\text{d}x$ vaut, à $10^{-1}$ près :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{X X}
+\textbf{A. } 4,9&\textbf{B. } $8,3$\\
+\textbf{C. } $1,7$&\textbf{D. } $7,5$
+\end{tabularx}
+\end{center}	
+	\smallskip
+	
+\item Une professeure enseigne la spécialité mathématiques dans une classe de $31$ élèves de terminale.
+	
+Elle veut former un groupe de 5 élèves. De combien de façons différentes peut-elle former 
+un tel groupe de 5 élèves ?
+
+\begin{center}
+\begin{tabularx}{\linewidth}{X X}
+\textbf{A. } $31^5$&\textbf{B. } $31\times30\times29\times28\times27$\\
+\textbf{C. } $31+30+29+28+27$&\textbf{D. } $\dbinom{31}{5}$
+\end{tabularx}
+\end{center}
+
+	\item La professeure s'intéresse maintenant à l'autre spécialité des 31 élèves de son groupe :
+	
+\begin{itemize}
+	\item 10 élèves ont choisi la spécialité physique-chimie ;
+	\item 20 élèves ont choisi la spécialité SES ;
+	\item 1 élève a choisi la spécialité LLCE espagnol.
+\end{itemize}
+	
+Elle veut former un groupe de 5 élèves comportant exactement 3 élèves ayant choisi la
+	spécialité SES. De combien de façons différentes peut-elle former un tel groupe ?
+	
+\begin{center}
+\renewcommand\arraystretch{1.9}
+\begin{tabularx}{\linewidth}{X X}
+\textbf{A. } $\displaystyle\binom{20}{3} \times \binom{11}{2}$&\textbf{B. } $\displaystyle\binom{20}{3} + \binom{11}{2}$\\
+\textbf{C. } $\displaystyle\binom{20}{3}$&\textbf{D. } $20^3 \times 11^2$
+\end{tabularx}
+\end{center}
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 3\hfill{}6 points} 
+
+\medskip
+
+On considère la suite $\left(u_n\right)$ définie par : 
+
+\begin{center} $u_0 = 8$ \:  et pour tout entier naturel \:\:$n,\:\:~u_{n+1} = u_n -\ln\left(\dfrac{u_n}{4}\right)$.\end{center}
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Donner les valeurs arrondies au centième de $u_1$ et $u_2$.
+		\item On considère la fonction \texttt{mystere} définie ci-dessous en \textsf{Python}. On admet que, pour tout réel strictement positif \texttt{a}, \texttt{log(a)} renvoie la valeur du logarithme népérien de \texttt{a}.
+
+\begin{center}
+\begin{tabular}{|l|}\hline
+def mystere(k) :\\
+\qquad u = 8\\
+\qquad S = 0\\
+\qquad for i in range(k) :\\
+\qquad \qquad S = S + u\\
+\qquad \qquad u = u $-$ log( u / 4 )\\
+\qquad return S\\ \hline
+\end{tabular}
+\end{center}
+	
+L'exécution de \texttt{mystere(10)} renvoie \texttt{58.44045206721732}. Que représente ce résultat ?
+		\item Modifier la fonction précédente afin qu'elle renvoie la moyenne des $k$ premiers termes de la suite $\left(u_n\right)$.
+	\end{enumerate}
+\item On considère la fonction $f$ définie et dérivable sur $]0~;~+\infty[$ par :
+
+\[ f(x) = x - \ln\left(\dfrac{x}{4}\right).\]
+
+On donne ci-dessous une représentation graphique $\mathcal{C}_f$ de la fonction $f$ pour les valeurs de $x$ comprises entre 0 et 6.
+	
+\begin{center}
+\psset{xunit=2cm,yunit=1.2cm,arrowsize=2pt 3}
+\begin{pspicture}(-0.5,-0.25)(6.1,6.1)
+\psgrid[gridlabels=0pt,subgriddiv=1,gridwidth=0.3pt]
+\psaxes[linewidth=1.25pt,labelFontSize=\scriptstyle]{->}(0,0)(0,0)(6.1,6.1)
+\psaxes[linewidth=1.25pt,labelFontSize=\scriptstyle](0,0)(0,0)(6.1,6.1)
+\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{0.01}{6}{x  x 4 div ln sub}
+\uput[u](5.5,5.2){\red $\mathcal{C}_f$}
+\end{pspicture}
+\end{center}
+
+Étudier les variations de $f$ sur $]0~;~+\infty[$ et dresser son tableau de variations.
+
+\emph{On précisera la valeur exacte du minimum de $f$ sur $]0~;~+\infty[$. Les limites ne sont pas demandées.}
+\end{enumerate}
+
+Dans la suite de l'exercice, on remarquera que pour tout entier naturel $n$,\: $u_{n+1} = f\left(u_n\right)$.
+
+\begin{enumerate}[resume]
+\item 
+	\begin{enumerate}
+		\item Démontrer, par récurrence, que pour tout entier naturel $n$, on a :
+
+		\[ 1 \leqslant u_{n+1} \leqslant u_n. \]
+		\item En déduire que la suite $\left(u_n\right)$ converge vers une limite réelle.
+
+On note $\ell$ la valeur de cette limite 
+		\item Résoudre l'équation $f(x) = x$.
+		\item En déduire la valeur de $\ell$.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\section*{Exercice 4\hfill5 points}
+
+\medskip
+
+Une commune décide de remplacer le traditionnel feu d'artifice du 14 juillet par un
+spectacle de drones lumineux.
+
+\smallskip
+
+Pour le pilotage des drones, l'espace est muni d'un repère orthonormé \Oijk{} dont l'unité est la centaine de mètres.
+
+\smallskip
+
+La position de chaque drone est modélisée par un point et chaque drone est envoyé d'un point de départ D de coordonnées $(2~;~5~;~1)$.
+
+\smallskip
+
+On souhaite former avec des drones des figures en les positionnant dans un même plan $\mathcal{P}$.
+
+\smallskip
+
+Trois drones sont positionnés aux points A$(-1~;~-1~;~17)$, B$(4~;~-2~;~4)$ et C$(1~;~-3~;~7)$.
+
+\begin{enumerate}
+	\item Justifier que les points A, B et C ne sont pas alignés.
+\end{enumerate}
+
+Dans la suite, on note $\mathcal{P}$ le plan (ABC) et on considère le vecteur $\vect{n} \begin{pmatrix}2\\-3\\1\end{pmatrix}$.
+
+\begin{enumerate}[resume]
+	\item 
+	\begin{enumerate}
+		\item Justifier que $\vect{n}$ est normal au plan (ABC).
+		\item Démontrer qu'une équation cartésienne du plan $\mathcal{P}$ est $2x - 3y + z - 18 = 0$.
+	\end{enumerate}
+	\item Le pilote des drones décide d'envoyer un quatrième drone en prenant comme trajectoire la droite $d$ dont une représentation paramétrique est donnée par 
+
+\[ d~:~\left\{\begin{array}{l c l}
+x&=&3t+2\\y&=&\phantom{3}t+5\\z&=&4t+1\end{array}\right.\text{, avec } t \in \R. \]
+	\begin{enumerate}
+		\item Déterminer un vecteur directeur de la droite $d$.
+		\item Afin que ce nouveau drone soit également placé dans le plan $\mathcal{P}$, déterminer par le calcul les coordonnées du point E, intersection de la droite $d$ avec le plan $\mathcal{P}$.
+	\end{enumerate}
+	\item Le pilote des drones décide d'envoyer un cinquième drone le long de la droite $\Delta$ qui passe par le point $D$ et qui est perpendiculaire au plan $\mathcal{P}$. Ce cinquième drone est placé lui aussi dans le plan $\mathcal{P}$, soit à l'intersection entre la droite $\Delta$ et le plan $\mathcal{P}$. On admet que le point F$(6~;~-1~;~3)$ correspond à cet emplacement.
+	
+Démontrer que la distance entre le point de départ D et le plan $\mathcal{P}$ vaut $2\sqrt{14}$ centaines de mètres.
+	\item L'organisatrice du spectacle demande au pilote d'envoyer un nouveau drone dans le plan (peu importe sa position dans le plan), toujours à partir du point D.
+	
+Sachant qu'il reste $40$~secondes avant le début du spectacle et que le drone vole en trajectoire rectiligne à 18,6~$\text{m.s}^{-1}$, le nouveau drone peut-il arriver à temps ?
+\end{enumerate}
+\end{document}

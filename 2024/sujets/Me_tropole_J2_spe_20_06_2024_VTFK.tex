@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Valérie Tamboise et François Kriegk
+%Relecture : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight5 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Métropole Sujet 2 20 juin 2024},
+allbordercolors = white,
+pdfstartview=FitH}
+%\geometry{margin=10mm,papersize={16cm,267mm}}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\renewcommand\arraystretch{1.}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 2}
+\lfoot{\small{Métropole}}
+\rfoot{\small{20 juin 2024}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+%\pagestyle{empty}
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Métropole 20 juin 2024~\decofourright\\[7pt]  Sujet 2\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+
+\medskip
+
+La directrice d'une école souhaite réaliser une étude auprès des étudiants qui ont passé l'examen de fin d'étude, pour analyser la façon dont ils pensent avoir réussi cet examen.
+
+\smallskip
+
+Pour cette étude, on demande aux étudiants à l'issue de l'examen de répondre individuellement à la question : \og Pensez-vous avoir réussi l'examen ?\fg.
+
+\smallskip
+
+Seules les réponses  \og oui\fg{} ou \og non \fg{} sont possibles, et on observe que $91,7\,\%$ des étudiants interrogés ont répondu \og oui\fg.
+
+Suite à la publication des résultats à l'examen, on découvre que :
+\begin{itemize}
+	\item $65\,\%$ des étudiants ayant échoué ont répondu \og non\fg{} ;
+	\item $98\,\%$ des étudiants ayant réussi ont répondu \og oui\fg.
+\end{itemize}
+
+On interroge au hasard un étudiant qui a passé l'examen.
+
+On note $R$ l'évènement \og l'étudiant a réussi l'examen \fg{} et $Q$ l'évènement \og l'étudiant a répondu \og oui\fg{}  à la question\fg{}.
+
+Pour un évènement $A$ quelconque, on note $P(A)$ sa probabilité et $\overline{A}$ son évènement contraire.
+
+\medskip
+
+\textbf{Dans tout l'exercice, les probabilités sont, si besoin, arrondies à \boldmath$10^{-3}$\unboldmath{} près.}
+\begin{enumerate}
+	\item Préciser les valeurs des probabilités $P(Q)$ et $P_{\overline{R}}\left(\overline{Q}\right)$.
+
+	\item On note $x$ la probabilité que l'étudiant interrogé ait réussi l'examen.
+	\begin{enumerate}
+		\item Recopier et compléter l'arbre pondéré ci-dessous.
+
+		\begin{center}
+			\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+				% Styles (MODIFIABLES)
+				\tikzstyle{fleche}=[-,>=latex,thick]
+				\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+				% Dimensions (MODIFIABLES)
+				\def\DistanceInterNiveaux{3}
+				\def\DistanceInterFeuilles{0.8}
+				% Dimensions calculées (NON MODIFIABLES)
+				\def\NiveauA{(0)*\DistanceInterNiveaux}
+				\def\NiveauB{(1)*\DistanceInterNiveaux}
+				\def\NiveauC{(2)*\DistanceInterNiveaux}
+				\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+				% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+				\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+				\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R$};
+				\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$Q$};
+				\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{Q}$};
+				\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R}$};
+				\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$Q$};
+				\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{Q}$};
+				% Arcs (MODIFIABLES : Styles)
+				\draw[fleche] (R.east)--(Ra.west)node[etiquette] {$x$};
+				\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$\ldots $};
+				\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$\ldots $};
+				\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$\ldots $};
+				\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$\ldots $};
+				\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$\ldots $};
+			\end{tikzpicture}
+		\end{center}
+
+		\item  Montrer que $x=0,9$.
+	\end{enumerate}
+
+	\item L'étudiant interrogé a répondu \og oui\fg{}  à la question.
+	
+Quelle est la probabilité qu'il ait réussi l'examen?
+
+	\item La note obtenue par un étudiant interrogé au hasard est un nombre entier entre 0 et 20 . On suppose qu'elle est modélisée par une variable aléatoire $N$ qui suit la loi binomiale de paramètres $(20 ~;~0,615)$.
+	
+	La directrice souhaite attribuer une récompense aux étudiants ayant
+obtenu les meilleurs résultats.
+
+À partir de quelle note doit-elle attribuer les récompenses pour que $65\,\%$ des étudiants soient récompensés?
+
+	\item On interroge au hasard dix étudiants.
+	
+Les variables aléatoires $N_{1}, N_{2}, \ldots, N_{10}$ modélisent la note sur 20 obtenue à l'examen par chacun d'entre eux. On admet que ces variables sont indépendantes et suivent la même loi binomiale de paramètres $(20 ~;~ 0,615)$.\\
+	Soit $S$ la variable définie par $S=N_{1}+N_{2}+\cdots+N_{10}$.\\
+	Calculer l'espérance $E(S)$ et la variance $V(S)$ de la variable aléatoire $S$.
+
+
+	\item On considère la variable aléatoire $M=\dfrac{S}{10}$.
+	\begin{enumerate}
+		\item Que modélise cette variable aléatoire $M$ dans le contexte de l'exercice ?
+		\item Justifier que $E(M)=12,3$ et $V(M)=\np{0,47355}$.
+		\item À l'aide de l'inégalité de Bienaymé-Tchebychev, justifier l'affirmation ci-dessous.
+
+\smallskip
+
+\og La probabilité que la moyenne des notes de dix étudiants pris au hasard soit strictement comprise entre 10,3 et 14,3 est d'au moins $80\,\%$ \fg.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 2} \hfill 5 points}
+
+\medskip
+
+\emph{Les parties {\rm A} et {\rm B} sont indépendantes}
+
+\medskip
+Alain possède une piscine qui contient $50\, \mathrm{~m}^{3}$ d'eau. On rappelle que $1\, \mathrm{~m}^{3}=\np{1000}\, \mathrm{~L}$.
+
+Pour désinfecter l'eau, il doit ajouter du chlore.
+
+Le taux de chlore dans l'eau, exprimé en $\mathrm{mg}\cdot \mathrm{L}^{-1}$, est défini comme la masse de chlore par unité de volume d'eau. Les piscinistes préconisent un taux de chlore compris entre $1$ et $3\, \mathrm{mg \cdot L}^{-1}$.
+
+Sous l'action du milieu ambiant, notamment des ultraviolets, le chlore se décompose et disparaît peu à peu.
+
+Alain réalise certains jours, à heure fixe, des mesures avec un appareil qui permet une précision à $0,01 \,\mathrm{mg \cdot L}^{-1}$. Le mercredi 19 juin, il mesure un taux de chlore de $0,70\,\mathrm{mg \cdot L}^{-1}$.
+
+\medskip
+
+\textbf{Partie A : étude d'un modèle discret.}
+
+\smallskip
+Pour maintenir le taux de chlore dans sa piscine, Alain décide, à partir du jeudi 20 juin, d'ajouter chaque jour une quantité de $15\, \mathrm{~g}$ de chlore. On admet que ce chlore se mélange uniformément dans l'eau de la piscine.
+
+\begin{enumerate}
+	\item Justifier que cet ajout de chlore fait augmenter le taux de $0,3\, \mathrm{mg \cdot L}^{-1}$.
+
+	\item Pour tout entier naturel $n$, on note $v_{n}$ le taux de chlore, en $\mathrm{mg \cdot L}^{-1}$, obtenu avec ce nouveau protocole $n$ jours après le mercredi 19 juin. Ainsi $v_{0}=0,7$.\\
+	On admet que pour tout entier naturel $n$, 
+	
+	\[v_{n+1}=0,92 v_{n}+ 0,3.\]
+	\begin{enumerate}
+		\item  Montrer par récurrence que pour tout entier naturel $n, \quad v_{n} \leqslant v_{n+1} \leqslant 4$.
+		\item Montrer que la suite $\left(v_{n}\right)$ est convergente et calculer sa limite.
+	\end{enumerate}
+
+	\item À long terme, le taux de chlore sera-t-il conforme à la préconisation des piscinistes ? Justifier la réponse.
+
+	\item Reproduire et compléter l'algorithme ci-après écrit en langage Python pour que la fonction {\begin{verb} | alerte_chlore|\end{verb}} renvoie, lorsqu'il existe, le plus petit entier $n$ tel que $v_{n}> s$.
+
+	\begin{center}
+	\begin{tabular}{|l|}\hline
+		\textbf{def} alerte\_chlore(s) :\\
+		\qquad n = 0\\
+		\qquad u = 0.7\\
+		\qquad \textbf{while} \ldots :\\
+		\qquad \qquad n = \ldots \\
+		\qquad \qquad u = \ldots\\
+		\qquad \textbf{return} n\\ \hline
+	\end{tabular}
+\end{center}
+
+	\item Quelle valeur obtient-on en saisissant l'instruction {\begin{verb} | alerte_chlore(3)|\end{verb}} ? Interpréter ce résultat dans le contexte de l'exercice.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B : étude d'un modèle continu.}
+
+\smallskip
+
+Alain décide de faire appel à un bureau d'études spécialisées. Celui-ci utilise un modèle continu pour décrire le taux de chlore dans la piscine.
+
+Dans ce modèle, pour une durée $x$ (en jours écoulés à compter du mercredi 19 juin), $f(x)$ représente le taux de chlore, en $  \mathrm{mg}\cdot \mathrm{L}^{-1}$, dans la piscine.
+
+On admet que la fonction $f$ est solution de l'équation différentielle $(E)$ : $y'=-0,08 y+\dfrac{q}{50}$, où $q$ est la quantité de chlore, en gramme, rajoutée dans la piscine chaque jour.
+
+\begin{enumerate}
+	\item Justifier que la fonction $f$ est de la forme $f(x)=C \e^{-0,08 x}+\dfrac{q}{4}$ où $C$ est une constante réelle.
+
+	\item \begin{enumerate}
+		\item  Exprimer en fonction de $q$ la limite de $f$ en $+\infty$.
+
+		\item  On rappelle que le taux de chlore observé le mercredi 19 juin est égal à $0,7\, \mathrm{mg \cdot L}^{-1}$.\\ On souhaite que le taux de chlore se stabilise à long terme autour de $2\, \mathrm{mg \cdot L}^{-1}$. Déterminer les valeurs de $C$ et $q$ afin que ces deux conditions soient respectées.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 3} \hfill 6 points}
+
+\medskip
+
+On considère une fonction $f$ définie et deux fois dérivable sur $]-2 ~;~+\infty[$. On note $\mathcal{C}_{f}$ sa courbe représentative dans un repère orthogonal du plan, $f'$ sa dérivée et $f''$ sa dérivée seconde.
+
+On a tracé ci-dessous la courbe $\mathcal{C}_{f}$ et sa tangente $T$ au point B d'abscisse $-1$.
+
+On précise que la droite $T$ passe par le point A$(0 ~;~ -1)$.
+
+\begin{center}
+		\begin{tikzpicture}[x =45mm,y = 21mm,> = stealth]
+			\draw [color = gray!75, line width = 0.75pt, xstep=0.2, ystep = 0.5,dashed] (-1.85,-3.3) grid (1.22,1.2);
+			\draw[->,line width=1pt] (-1.85,0) -- (1.22,0);
+			\foreach \x in {0.2,1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below, fill = white] {\footnotesize $\np{\x}$};
+			\draw[->,line width=1pt] (0,-3.4) -- (0,1.25);
+			\foreach \y in {0.5,1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left, fill = white] {\footnotesize $\np{\y}$};
+			\draw[color=black] (-2pt,-2pt) node[below left] {{\footnotesize  0}};
+			\clip (-1.85,-3.4) rectangle (1.22,1.25);
+			\draw[line width=1.25pt,color=red,smooth,samples=100,domain= -1.9:0.55 ] plot(\x,{\x*\x+2*\x-1+ln(\x+2)});
+			\fill(0,-1) circle (2pt) node[below right]{A};
+			\fill(-1,-2) circle (2pt) node[below right]{B};
+			\node at (0.32,0.8){\red $ \mathcal{C}_f $};
+			\draw[teal,line width=1pt] (-2,-3)--(1.5,0.5)node[pos=0.9,above]{$ T $};
+		\end{tikzpicture}
+\end{center}
+
+\medskip
+
+\textbf{Partie A : exploitation du graphique.}
+
+\medskip
+
+À l'aide du graphique, répondre aux questions ci-dessous.
+
+\begin{enumerate}
+	\item Préciser $f(-1)$ et $f'(-1)$.
+
+	\item La fonction $f$ est-elle convexe sur son ensemble de définition ? Justifier. %j'ai incorporé la rectification d'énoncé, le sujet de base disait la courbe C_f est elle convexe.
+
+	\item Conjecturer le nombre de solutions de l'équation $f(x) = 0$ et donner une valeur arrondie à $10^{-1}$ près d'une solution.
+
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B : étude de la fonction }\boldmath $f$ \unboldmath
+
+\medskip
+
+On considère que la fonction $f$ est définie sur $]-2 ~;~+\infty[$ par :
+
+\[f(x) = x^{2}+ 2x - 1 + \ln (x + 2),\]
+ où ln désigne la fonction logarithme népérien.
+
+\begin{enumerate}
+\item Déterminer par le calcul la limite de la fonction $f$ en $-2$. Interpréter graphiquement ce résultat.
+
+On admet que $\lim\limits_{x  \to +\infty} f(x)=+\infty$.
+
+\item Montrer que pour tout $x>-2, \quad f'(x)=\dfrac{2 x^{2}+6 x+5}{x+2}$.
+
+\item Étudier les variations de la fonction $f$ sur $]-2 ~;~+\infty[$ puis dresser son tableau de variations complet.
+
+\item Montrer que l'équation $f(x)=0$ admet une unique solution $\alpha$ sur $]-2 ~;~+\infty[$ et donner une valeur arrondie de $\alpha$ à $10^{-2}$ près.
+
+\item En déduire le signe de $f(x)$ sur $]-2~;~ +\infty[$.
+
+\item Montrer que $\mathcal{C}_{f}$ admet un unique point d'inflexion et déterminer son abscisse.
+
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie C : une distance minimale.}
+
+\medskip
+Soit $g$ la fonction définie sur $]-2 ~;~ +\infty[$ par \quad $g(x)=\ln (x+2)$.
+
+On note $\mathcal{C}_{g}$ sa courbe représentative dans un repère orthonormé $(\mathrm{0} ~;~  \mathrm{I}~,~ \mathrm{J})$, représentée ci-après.
+
+Soit $M$ un point de $\mathcal{C}_{g}$ d'abscisse $x$.
+
+Le but de cette partie est de déterminer pour quelle valeur de $x$ la distance $\mathrm{J}M$ est minimale.
+
+On considère la fonction $h$ définie sur $]-2 ~;~ +\infty[$ par \quad $h(x)=\mathrm{J}M^{2}$.
+
+\begin{center}
+		\begin{tikzpicture}[x =60mm,y = 60mm,> = stealth]
+			\draw [color = gray!75, line width = 0.5pt, xstep=0.2, ystep = 0.2,dashed] (-0.35,-0.1) grid (1.1,1.05);
+			\draw[->,line width=1pt] (-0.35,0) -- (1.1,0);
+			\foreach \x in {-0.2,0.2,0.4,0.6,0.8,1}
+			\draw[shift={(\x,0)},color=black] (0pt,2pt) -- (0pt,-2pt) node[below, fill = white] {\footnotesize $\np{\x}$};
+			\draw[->,line width=1pt] (0,-0.1) -- (0,1.05);
+			\foreach \y in {0.2,0.4,0.6,0.8,1}
+			\draw[shift={(0,\y)},color=black] (2pt,0pt) -- (-2pt,0pt) node[left, fill = white] {\footnotesize $\np{\y}$};
+			\draw[color=black] (-2pt,-2pt) node[below left] {O};
+			\draw[line width=1.2pt,color=red,smooth,samples=100,domain= -0.35:1.1 ] plot(\x,{ln(\x+2)});
+			\fill(1,0) circle (2pt) node[above right]{I};
+			\fill(0,1) circle (2pt) node[above right]{J};
+			\fill(0.3,0.833) circle (2pt) node[above]{$ M $};
+			\draw[dashed,line width=.9pt, teal] (0.3,0)node[below]{$ x $}--(0.3,0.833);
+			\draw[teal,line width=0.9pt](0.3,0.833)--(0,1);
+			\node at (-0.25,0.5){$ \mathcal{C}_g $};
+		\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Justifier que pour tout $x>-2$, on a : \quad $h(x)=x^{2}+[\ln (x+2)-1]^{2}$.
+
+\item On admet que la fonction $h$ est dérivable sur $]-2 ~;~ +\infty[$ et on note $h'$ sa fonction dérivée.
+
+On admet également que pour tout réel $x>-2$,
+
+$$h'(x)=\dfrac{2 f(x)}{x+2}$$
+
+où $f$ est la fonction étudiée en \textbf{partie B}.
+
+\begin{enumerate}
+	\item Dresser le tableau de variations de $h$ sur $]-2 ~;~ +\infty[$.
+
+	\emph{Les limites ne sont pas demandées.}
+
+	\item En déduire que la valeur de $x$ pour laquelle la distance $\mathrm{J}M$ est minimale est $\alpha$ où $\alpha$ est le nombre réel défini à la question \textbf{4.} de la \textbf{partie B}.
+\end{enumerate}
+
+\item On notera $M_{\alpha}$ le point de $\mathcal{C}_{g}$ d'abscisse $\alpha$.
+
+	\begin{enumerate}
+		\item Montrer que \quad $\ln (\alpha+2)=1-2 \alpha-\alpha^{2}$.
+
+		\item En déduire que la tangente à $\mathcal{C}_{g}$ au point $M_{\alpha}$ et la droite $\left(\mathrm{J}M_{\alpha}\right)$ sont perpendiculaires.
+
+On pourra utiliser le fait que, dans un repère orthonormé, deux droites sont perpendiculaires lorsque le produit de leurs coefficients directeurs est égal à $-1$.
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{\textsc{Exercice 4} \hfill 4 points}
+
+\medskip
+
+\emph{Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse. Chaque réponse doit être justifiée. Une réponse non justifiée ne rapporte aucun point.}
+
+\medskip
+
+Dans l'espace muni d'un repère orthonormé, on considère les points suivants :
+
+\begin{center}
+	A$(2~;~0 ~;~0)$,\qquad B$(0 ~;~4~;~3)$,\qquad C$(4 ~;~4 ~;~1)$,\qquad D$(0 ~;~0 ~;~4)$\quad et \quad H$(-1~;~1~;~2)$
+\end{center}
+
+\smallskip
+
+\textbf{Affirmation 1 :} les points A, C et D définissent un plan $\mathcal{P}$ d'équation $8 x- 5 y+ 4z - 16 = 0$.
+
+\medskip
+
+\textbf{Affirmation 2 :} les points A, B, C et D sont coplanaires.
+
+\medskip
+
+\textbf{Affirmation 3 :} les droites (AC) et (BH) sont sécantes.
+
+\bigskip
+
+On admet que le plan (ABC) a pour équation cartésienne $x - y + 2z - 2 = 0$.
+
+\smallskip
+
+\textbf{Affirmation 4 :} le point H est le projeté orthogonal du point D sur le plan (ABC).
+
+
+%{\huge {\red lignes 44 à 50 à décommenter, 51 et 65 à supprimer}}
+\end{document}

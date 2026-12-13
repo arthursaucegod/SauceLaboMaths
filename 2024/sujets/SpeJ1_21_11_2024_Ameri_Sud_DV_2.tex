@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{textcomp} 
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : Denis Vergès
+%Relecture : François Hache
+%Merci à Mickël Goyot, Johann Dolivet et Yvan Maugis
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl}
+\usepackage{pstricks-add}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight15 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\def\e{\text{\,e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+%\hypersetup{%
+%pdfauthor = {APMEP},
+%pdfsubject = {Baccalauréat spécialité},
+%pdftitle = {Amérique du Sud 21 novembre 2024},
+%allbordercolors = white,
+%pdfstartview=FitH} 
+\usepackage[french]{babel}
+\usepackage[np]{numprint}
+
+\begin{document}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité Jour 1}
+\lfoot{\small{Amérique du Sud}}
+\rfoot{\small{21 novembre 2024}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Amérique du Sud 21 novembre 2024~\decofourright\\[6pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ Jour 1}}
+\end{center}
+
+\vspace{0,5cm}
+
+\textbf{\Large Exercice 1 \hfill 5 points}
+
+\medskip
+
+\textbf{PARTIE A}
+
+\medskip
+
+On considère l'équation différentielle 
+\[(E) : \quad y' +\dfrac14y = 20\e^{-\frac14 x},\]
+d'inconnue $y$, fonction définie et dérivable sur l'intervalle $[0~;~ +\infty[$.
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer la valeur du réel $a$ tel que la fonction $g$ définie sur l'intervalle $[0~;~ +\infty[$ par $g(x) = ax\e^{-\frac14 x}$ soit une solution particulière de l'équation différentielle $(E)$.
+
+\item On considère l'équation différentielle 
+\[(E') : \quad y' +\dfrac14 y = 0,\]
+d'inconnue $y$, fonction définie et dérivable sur l'intervalle $[0~;~ +\infty[$.
+
+Déterminer les solutions de l'équation différentielle $(E')$.
+\item En déduire les solutions de l'équation différentielle $(E)$.
+\item Déterminer la solution $f$ de l'équation différentielle $(E)$ telle que $f(0) = 8$.
+\end{enumerate}
+
+\medskip
+
+\textbf{PARTIE B}
+
+\medskip
+
+On considère la fonction $f$ définie sur l'intervalle $[0~;~ +\infty[$ par 
+\[f(x) = (20x + 8)\e^{-\frac14 x}.\]
+
+On admet que la fonction $f$ est dérivable sur l'intervalle $[0~;~ +\infty[$ et on note $f'$ sa fonction dérivée sur l'intervalle $[0~;~ +\infty[$. De plus, on admet que $\displaystyle\lim_{x \to + \infty}f(x) = 0$.
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Justifier que, pour tout réel $x$ positif, 
+\[f'(x) = (18 - 5x)\e^{-\frac14 x}.\]
+
+		\item En déduire le tableau de variations de la fonction $f$. On précisera la valeur exacte du maximum de la fonction $f$ sur l'intervalle $[0~;~ +\infty[$.
+	\end{enumerate}
+\item Dans cette question on s'intéresse à l'équation $f(x) = 8$.
+	\begin{enumerate}
+		\item Justifier que l'équation $f(x) = 8$ admet une unique solution, notée $\alpha$, dans l'intervalle [14~;~15].
+		\item Recopier et compléter le tableau ci-dessous en faisant tourner étape par étape la fonction solution\_equation ci-contre, écrite en langage Python
+
+\begin{minipage}{0.61\linewidth}
+\begin{tabularx}{\linewidth}{|m{2.25cm}|c|*{4}{>{\centering \arraybackslash}X|}}\hline
+	$a$		&14&&&&\\ \hline
+	$b$		&15&&&&\\ \hline
+	$b - a$	&1&&&&\\ \hline
+	$m$		&14,5&&&&\cellcolor[gray]{0.2}\\ \hline
+Condition $f(m) > 8$	&FAUX	&	&	&	&\cellcolor[gray]{0.2}\\ \hline
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}
+{\footnotesize\begin{tabular}{|l|}\hline
+from math import exp \\
+def f(x):\\
+\qquad return (20*x+8)*exp(-1/4*x)\\
+~\\
+def solution\_equation():\\
+\qquad a,b = 14,15\\
+\qquad while b-a > 0.1 :\\
+\qquad\begin{tabular}{|l}
+\quad m = (a+b)/2\\
+\quad if f(m) > 8:\\
+\quad|\quad a = m\\
+\quad else:\\
+\quad |\quad  b = m\\
+\end{tabular}\\
+\qquad return a,b\\ \hline
+\end{tabular}}
+
+\end{minipage}
+		\item Quel est l'objectif de la fonction solution\_equation
+dans le contexte de la question ?
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{\Large Exercice 2 \hfill 6 points}
+
+\medskip
+
+On dispose de deux urnes opaques U$_1$ et U$_2$.
+
+L'urne U$_1$ contient 4 boules noires et 6 boules blanches.
+
+L'urne U$_2$ contient 1 boule noire et 3 boules blanches.
+
+On considère l'expérience aléatoire suivante :
+
+On pioche au hasard une boule dans U$_1$ que l'on place dans U$_2$, puis on pioche au hasard une boule dans U$_2$.
+
+On note:
+
+\begin{itemize}[label=$\bullet~$]
+\item $N_1$ l'évènement \og Piocher une boule noire dans l'urne U$_1$ \fg.
+\item $N_2$ l'évènement \og Piocher une boule noire dans l'urne U$_2$ \fg.
+\end{itemize}
+
+Pour tout évènement $A$, on note $\overline{A}$ son évènement contraire.
+
+\medskip
+
+\textbf{PARTIE A}
+
+\medskip
+
+\begin{minipage}{0.53\linewidth}
+
+\begin{enumerate}
+\item On considère l'arbre de probabilités ci-contre.
+	\begin{enumerate}
+		\item Justifier que la probabilité de piocher une boule noire dans l'urne U$_2$ sachant qu'on a pioché une boule blanche dans l'urne U$_1$ est $0,2$.
+		\item Recopier et compléter l'arbre de probabilités ci-contre, en faisant apparaître sur chaque branche les probabilités des évènements concernés, sous forme décimale.
+	\end{enumerate}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}
+\begin{center}
+\pstree[treemode=R,nodesepA=0pt,nodesepB=2.5pt,treesep = 1cm,levelsep=2.5cm]{\TR{}}
+{\pstree{\TR{$N_1$~}}
+	{\TR{$N_2$}
+	\TR{$\overline{N_2}$}	
+	}
+\pstree{\TR{$\overline{N_1}$~}}
+	{\TR{$N_2$}\ncput*{0,2}
+	\TR{$\overline{N_2}$}	
+	}
+}
+\end{center}
+\end{minipage}
+
+\begin{enumerate}[start=2]
+\item Calculer la probabilité de piocher une boule noire dans l'urne U$_1$ et une boule noire dans l'urne U$_2$.
+\item Justifier que la probabilité de piocher une boule noire dans l'urne U$_2$ est égale à 0,28.
+\item On a pioché une boule noire dans l'urne U$_2$
+
+Calculer la probabilité d'avoir pioché une boule
+blanche dans l'urne U$_1$ . On donnera le résultat sous forme décimale arrondie à $10^{-2}$.
+\end{enumerate}
+
+\medskip
+
+\textbf{PARTIE B}
+
+\medskip
+
+$n$ désigne un entier naturel non nul.
+
+L'expérience aléatoire précédente est répétée $n$ fois de façon identique et indépendante, c'est-à-dire que les urnes U$_1$ et U$_2$ sont remises dans leur configuration initiale, avec respectivement 4 boules noires et 6 boules blanches dans l'urne U$_1$ et 1 boule noire et 3 boules blanches dans l'urne U$_2$, entre chaque expérience.
+
+On note $X$ la variable aléatoire qui compte le nombre de fois où on pioche une boule noire dans l'urne U$_2$.
+
+On rappelle que la probabilité de piocher une boule noire dans l'urne U$_2$ est égale à 0,28 et celle de piocher une boule blanche dans l'urne U$_2$ est égale à 0,72.
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer la loi de probabilité suivie par $X$. Justifier votre réponse.
+\item Déterminer par le calcul le plus petit entier naturel n tel que: 
+\[1 - 0,72^n \geqslant 0,9.\]
+\item Interpréter le résultat précédent dans le contexte de l'expérience.
+\end{enumerate}
+
+\medskip
+
+\textbf{PARTIE C}
+
+\medskip
+
+Dans cette partie les urnes U$_1$ et U$_2$ sont remises dans leur configuration initiale, avec respectivement 4 boules noires et 6 boules blanches dans l'urne U$_1$ et 1 boule noire et 3 boules blanches dans l'urne U$_2$.
+
+\medskip
+
+On considère la nouvelle expérience aléatoire suivante :
+
+On pioche simultanément deux boules dans l'urne U$_1$ que l'on place dans l'urne U$_2$, puis on pioche au hasard une boule dans l'urne U$_2$.
+
+\medskip
+
+\begin{enumerate}
+\item Combien y a-t-il de tirages possibles de deux boules simultanément dans l'urne U$_1$ ?
+\item Combien y a-t-il de tirages possibles de deux boules simultanément dans l'urne U$_1$
+contenant exactement une boule blanche et une boule noire ?
+\item La probabilité de piocher une boule noire dans l'urne U$_2$ avec cette nouvelle expérience est- elle supérieure à la probabilité de tirer une boule noire dans l'urne U$_2$ avec l'expérience de la partie A ? Justifier votre réponse.
+
+\emph{On pourra s'aider d'un arbre pondéré modélisant cette expérience}.
+\end{enumerate}
+
+\bigskip
+
+\textbf{\Large Exercice 3 \hfill 4 points}
+
+\medskip
+
+Répondre par VRAI ou FAUX à chacune des affirmations suivantes et justifier votre réponse.\\ Toute réponse non justifiée ne sera pas prise en compte dans la notation.\\
+Toutes les questions de cet exercice sont indépendantes.
+
+\medskip
+
+\begin{enumerate}
+\item On considère la suite $(u_n)$ définie pour tout entier naturel non nul $n$ par 
+\[u_n = \dfrac{25 + (- 1)^n}{n}.\]
+
+\textbf{Affirmation 1 :} La suite $(u_n)$ est divergente.
+\item On considère la suite $(w_n)$ définie pour tout entier naturel $n$ par $\left\{\begin{array}{l c l}
+w_0&=&1\\w_{n+1}&=&\dfrac{w_n}{1 + w_n}
+\end{array}\right.$
+
+On admet que pour tout entier naturel $n,\; w_n > 0$.
+
+On considère la suite $(t_n)$ définie pour tout entier naturel $n$ par $t_n =\dfrac{k}{w_n}$ où $k$ est un nombre réel strictement positif.
+
+\textbf{Affirmation 2 :} La suite $(t_n)$ est une suite arithmétique strictement croissante.
+
+\item On considère la suite $(v_n)$ définie pour tout entier naturel $n$ par $\left\{\begin{array}{l c l}v_0&=&1\\
+v_{n+1}&=&\ln \left(1 +  v_n\right)
+\end{array}\right.$
+
+On admet que pour tout entier naturel $n,\, v_n > 0$.
+
+\textbf{Affirmation 3 :} La suite $(v_n)$ est décroissante.
+\item On considère la suite $(I_n)$ définie pour tout entier naturel $n$ par $I_n = \displaystyle\int_1^{\text{e}} [\ln (x)]^n\,\text{d}x$.
+
+\textbf{Affirmation 4 :} Pour tout entier naturel $n,\, I_{n+1} = \e - (n + 1) I_n$.
+\end{enumerate}
+
+\bigskip
+
+\textbf{\Large Exercice 4 \hfill 5 points}
+
+\medskip
+
+L'objectif de cet exercice est de déterminer la distance entre deux droites non coplanaires.
+
+Par définition, la distance entre deux droites non coplanaires de l'espace, $(d_1)$ et $(d_2)$ est la longueur du segment [EF], où E et F sont des points appartenant respectivement à $(d_1)$ et à $(d_2)$ tels que la droite (EF) est orthogonale à $(d_1)$ et $(d_2)$.
+
+L'espace est muni d'un repère orthonormé \Oijk.
+
+Soit $(d_1)$ la droite passant par A$(1~;~2~;~-1)$ de vecteur directeur $\vect{u_1}\begin{pmatrix}1\\2\\0\end{pmatrix}$ et $(d_2)$ la droite dont une représentation paramétrique est : 
+$\left\{\begin{array}{l c l}
+x&=&0\\y &=& 1 + t\\z &=& 2 + t\\
+\end{array}\right.,\: t  \in \R.$
+
+\medskip
+
+\begin{enumerate}
+\item Donner une représentation paramétrique de la droite $(d_1)$
+\item Démontrer que les droites $(d_1)$ et $(d_2)$ sont non coplanaires.
+\item Soit $\mathcal{P}$ le plan passant par A et dirigé par les vecteurs non colinéaires $\vect{u_1}$ et $\vect{w}\begin{pmatrix}2\\-1\\1\\\end{pmatrix}$.
+
+Justifier qu'une équation cartésienne du plan $\mathcal{P}$ est : $-2x +y +5z +5 = 0$.
+\item
+	\begin{enumerate}
+		\item Sans chercher à calculer les coordonnées du point d'intersection, justifier que la droite
+$(d_2)$ et le plan $\mathcal{P}$ sont sécants.
+		\item On note F le point d'intersection de la droite $(d_2)$ et du plan $\mathcal{P}$.
+		
+Vérifier que le point F a pour coordonnées $\left(0~;~- \dfrac53~;~- \dfrac23\right)$.
+\end{enumerate}
+\end{enumerate}
+		
+Soit $(\delta)$ la droite passant par F et de vecteur directeur $\vect{w}$. On admet que les droites $(\delta)$ et $(d_1)$ sont sécantes en un point E de coordonnées $\left( -\dfrac23~;~- \dfrac43~;~-1\right)$.
+
+	\begin{enumerate}[resume]
+\item 
+	\begin{enumerate}
+		\item Justifier que la distance EF est la distance entre les droites $(d_1)$ et $(d_2)$. 
+		\item Calculer la distance entre les droites $(d_1)$ et $(d_2)$.
+	\end{enumerate}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,580 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Corrigé : François Kriegk
+%Relecture :Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz,tkz-tab}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight5 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+%\usepackage[dvips]{hyperref}
+%\hypersetup{%
+%pdfauthor = {APMEP},
+%pdfsubject = {Baccalauréat Spécialité},
+%pdftitle = {Métropole Sujet 2 20 juin 2024},
+%allbordercolors = white,
+%pdfstartview=FitH}
+\geometry{margin=10mm,papersize={16cm,267mm}}
+\usepackage{babel}
+\usepackage[np]{numprint}
+%\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\renewcommand\arraystretch{1.}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 2}
+\lfoot{\small{Métropole}}
+\rfoot{\small{20 juin 2024}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+\pagestyle{empty}
+\begin{center}{\Large\textbf{\decofourleft~Corrigé du baccalauréat Métropole 20 juin 2024~\decofourright\\[7pt] Sujet 2\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+
+\medskip
+
+Puisque l'on interroge un étudiant au hasard, on est en situation d'équiprobabilité, et les proportions sont assimilables à des probabilités.
+
+\begin{enumerate}
+	\item Comme 91,7\,\% des étudiants ont répondu oui, on a donc $P(Q) = 0,917$.
+
+	Et $P_{\overline{R}}\big( \overline{Q}\big) = 0,65$, cela correspond à la probabilité que le candidat interrogé ait répondu \og non\fg{}, sachant qu'il a échoué à l'examen.
+
+	\item \begin{enumerate}
+		\item L'arbre pondéré complété est :
+
+		\begin{center}
+			\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+				% Styles (MODIFIABLES)
+				\tikzstyle{fleche}=[-,>=latex,thick]
+				\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+				% Dimensions (MODIFIABLES)
+				\def\DistanceInterNiveaux{3}
+				\def\DistanceInterFeuilles{0.8}
+				% Dimensions calculées (NON MODIFIABLES)
+				\def\NiveauA{(0)*\DistanceInterNiveaux}
+				\def\NiveauB{(1)*\DistanceInterNiveaux}
+				\def\NiveauC{(2)*\DistanceInterNiveaux}
+				\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+				% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+				\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+				\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R$};
+				\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$Q$};
+				\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{Q}$};
+				\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R}$};
+				\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$Q$};
+				\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{Q}$};
+				% Arcs (MODIFIABLES : Styles)
+				\draw[fleche] (R.east)--(Ra.west)node[etiquette] {$x$};
+				\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,98 $};
+				\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,02 $};
+				\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$1-x $};
+				\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$0,35 $};
+				\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$0,65 $};
+			\end{tikzpicture}
+		\end{center}
+
+		\item On sait que $P(Q)=0,917$, or, comme $R$ et $\overline{R}$ partitionnent l'univers, en vertu de la loi des probabilités totales, on a également :
+
+		$\aligned P(Q) &= P\big(Q \cap R\big) + P\left(Q \cap \overline{R}\right)\\
+		&= x\times 0,98 + (1 -x) \times 0,35\\
+		&= 0,98x + 0,35 - 0,35x\\
+		&= 0,63x + 0,35		\endaligned$
+
+		Puisque la probabilité de $Q$ est unique, on peut donc écrire, puis résoudre l'équation :
+		\quad
+		$\aligned[t] 0,63x + 0,35 = 0,917 &\iff 0,63x = 0,567\\
+		&\iff x = \dfrac{0,567}{0,63}\\
+		&\iff x = 0,9\endaligned$
+
+La solution de l'équation est donc 0,9 : la probabilité que l'étudiant ait réussi son examen est donc de 0,9 (ou bien : 90\,\% des étudiants ont réussi leur examen).
+	\end{enumerate}
+
+	\item Pour cette question, on doit calculer $P_Q(R)$.
+
+	On a :\quad $P_Q(R) = \dfrac{P(Q \cap R)}{P(Q)} = \dfrac{0,9 \times 0,98}{0,917}=\dfrac{0,882}{0,917}=\dfrac{126}{131}\approx  0,962$
+
+Si l'étudiant interrogé a répondu \og oui\fg{}  à la question, la probabilité qu'il ait réussi l'examen est d'environ 0,962 (à $10^{-3}$ près).
+
+C'est-à-dire qu'environ 96,2\,\% des étudiants ayant répondu \og oui\fg{} ont effectivement réussi l'examen.
+
+	\item Par exploration à la calculatrice, avec une loi binomiale de paramètres $(20~;~0,615)$, on a :\quad
+	$P(N\geqslant 11)\approx 0,797$, \quad et \quad $P(N \geqslant 12) \approx 0,649$.
+
+En choisissant de récompenser les candidats dont la note est supérieure ou égale à 11, la directrice récompensera environ 80\,\% d'eux.
+
+	\item Comme les dix variables aléatoires suivent la même loi binomiale de paramètres 20 et 0,615, chacune de ces variables aléatoires a
+
+	\begin{itemize}[label=\textbullet]
+		\item pour espérance : \quad $E(N_i) = n \times p = 20 \times 0,615 = 12,3$;
+		\item et pour variance : \quad $V(N_i) = n \times p \times (1-p) = 20 \times 0,615 \times 0,385 = 4,7355$.
+	\end{itemize}
+
+$S$ étant la somme de ces dix variables aléatoires, on a :
+
+	\begin{itemize}
+		\item $E(S) = E(N_1) + E(N_2) + \dots + E(N_{10}) = 12,3 + 12,3 + ... + 12,3 = 123$;
+		\item comme les variables aléatoires sont indépendantes,
+
+		$V(S) = V(N_1) + V(N_2) + \dots + V(N_{10}) = 10 \times 4,7355 = 47,355$.
+\end{itemize}
+
+	\item
+	\begin{enumerate}
+		\item  La variable aléatoire $M$ donne la moyenne des notes obtenues par un groupe (un échantillon) de 10 étudiants choisis au hasard.
+
+		\item On a bien
+\begin{itemize}
+	\item $E(M)= \dfrac{1}{10}\times E(S) = \dfrac{1}{10}\times 123 = 12,3$;
+	\item $V(M)=\left(\dfrac{1}{10}\right)^2\times V(S) = \dfrac{1}{100}\times 47,355 =  \np{0,47355}$.
+\end{itemize}
+		\item On remarque que l'intervalle de notes considéré : $]10,3~;~14,3[$ est un intervalle centré sur l'espérance de $M$, autrement dit, la probabilité qui nous intéresse est celle de l'évènement :
+		\quad $A = \big\{|M - E(M)| < 2\big\} $.
+
+		L'évènement contraire de cet évènement est : \quad $\overline{A} = \big\{|M - E(M)| \geqslant 2\big\} $.
+
+		L'inégalité de Bienaymé-Tchebychev affirme que :
+
+		$\aligned[t] P\big( |M - E(M)| \geqslant 2 \big) \leqslant \dfrac{V(M)}{2^2 } &\iff P\big( |M -12,3| \geqslant 2 \big) \leqslant \dfrac{0,47355}{4}\\
+		&\iff P\big( |M -12,3| \geqslant 2 \big) \leqslant 0,1183875 \\
+		&\iff P\big( |M -12,3| <  2 \big) \geqslant 1 - 0,1183875\\
+		&\iff P\big( |M -12,3| <  2 \big) \geqslant 0,8816125  \endaligned$
+
+		L'affirmation \og La probabilité que la moyenne des notes de dix étudiants pris au hasard soit strictement comprise entre 10,3 et 14,3 est d'au moins $80\,\%$ \fg{} est donc bien correcte, la probabilité que cet évènement soit réalisé étant supérieure à 0,88, elle est aussi supérieure à 0,8 qui correspond à 80\,\%.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 2} \hfill 5 points}
+
+\medskip
+
+\textbf{Partie A : étude d'un modèle discret.}
+
+\smallskip
+
+\begin{enumerate}
+	\item Ajouter 15 g, soit \np[mg]{15000}, de chlore, dans une piscine de \np[m^3]{50}, soit \np[L]{50000}, c'est donc faire augmenter la concentration de :\quad$\dfrac{15000}{50000} =\dfrac{15}{50}= \dfrac{3}{10} = \np[mg\cdot L^{-1}]{0,3}$.
+
+	\item \emph{Remarque :} la relation de récurrence peut s'interpréter, en disant que sous l'action du milieu ambiant, 8\,\% du chlore présent dans la piscine disparaît chaque jour (et donc 92\,\% du chlore présent une journée est encore présent le jour suivant).
+	\begin{enumerate}
+		\item \emph{Initialisation :} on a \quad $v_0 = 0,7$
+
+d'après la relation de récurrence :\quad $v_1 = 0,92v_0 + 0,3 = 0,944$.
+
+On a donc bien :\quad $v_0 \leqslant v_1 \leqslant 4$.
+
+L'inégalité souhaitée est donc vérifiée au rang 0.
+
+\smallskip
+
+\emph{Hérédité :} soit $n$ naturel donné, tel que l'inégalité est vraie au rang $n$, c'est-à-dire que :\quad $v_n \leqslant v_{n+1}\leqslant 4$.
+
+Par hypothèse de récurrence, on a :
+
+$\aligned[t] v_n \leqslant v_{n+1}\leqslant 4 &\implies 0,92 v_n \leqslant 0,92v_{n+1} \leqslant 0,92 \times 4\qquad\text{car } 0,92 >0\\
+		&\implies 0,92 v_n + 0,3 \leqslant 0,92v_{n+1}+ 0,3 \leqslant 3,68 + 0,3 \\
+		&\implies v_{n+1} \leqslant v_{n+2}  \leqslant 3,98 \\
+		&\implies v_{n+1} \leqslant v_{n+2}  \leqslant 4\\
+\endaligned$
+
+La véracité de l'inégalité est donc héréditaire.
+
+\emph{Conclusion :} L'encadrement est vrai au rang 0 et s'il est vrai au rang $n \in \N$, il l'est encore au rang $n + 1$, donc en vertu du principe de récurrence, pour tout entier $n$ naturel, on a :\quad $v_n \leqslant v_{n+1} \leqslant 4$.
+
+		\item De la question précédente, on retient :
+		\begin{itemize}
+			\item $\forall n \in \N,\quad v_n \leqslant v_{n+1}$\quad donc la suite $\left(v_n\right)$ est croissante;
+			\item $\forall n \in \N,\quad v_n \leqslant 4$ \quad donc la suite $\left(v_n\right)$ est majorée par 4.
+		\end{itemize}
+D'après le théorème de croissance monotone la suite $\left(v_n\right)$ est donc convergente, vers une limite $\ell$ inférieure ou égale à 4.
+
+		De plus, la suite $\left(v_n\right)$ est définie par récurrence, et la fonction de récurrence : \quad $x\longmapsto 0,92x + 0,3$ \quad est continue sur $\R$, puisque c'est une fonction affine, donc la suite ne peut converger que vers un point fixe de la fonction de récurrence
+
+$\ell$ est donc une solution de l'équation :\quad $\aligned[t] x = 0,92x + 0,3 &\iff 0,08x = 0,3\\&\iff x = \dfrac{0,3}{0,08}\\&\iff x = 3,75\endaligned$
+
+L'équation n'a qu'une solution, donc la suite $\left(v_n\right)$ converge vers $3,75$.
+	\end{enumerate}
+\item À long terme, le taux de chlore ne sera pas conforme à la préconisation des piscinistes, car si la limite est $3,75$  alors tout intervalle ouvert contenant $3,75$  contiendra tous les termes à partir d'un certain rang. Notamment l'intervalle $]3~;~5[$.
+
+Il existe donc un rang à partir duquel les termes de la suite seront dans l'intervalle $]3~;~5[$, et donc la concentration en chlore dépassera strictement la limite supérieure de \np[mg \cdot L^{-1}]{3} recommandée par les piscinistes.
+
+	\item C'est un algorithme de seuil classique, on va calculer les termes de la suite, les uns après les autres. Pour s'arrêter dès qu'un terme est strictement supérieur au seuil $s$, il faut continuer tant que (while) les termes ne sont pas strictement supérieurs, donc tant que les termes sont inférieurs ou égaux au seuil $s$.
+
+Le programme complété est donc :
+
+	\begin{center}
+	\begin{tabular}{|l|}\hline
+		\textbf{def} alerte\_chlore(s):\\
+		\qquad n = 0\\
+		\qquad u = 0.7\\
+		\qquad \textbf{while} u <= s:\\
+		\qquad \qquad n = n + 1 \\
+		\qquad \qquad u = 0.92*u + 0.3\\
+		\qquad \textbf{return} n\\ \hline
+	\end{tabular}
+\end{center}
+
+	\item En saisissant l'instruction {\begin{verb} | alerte_chlore(3)|\end{verb}}, le programme renvoie 17 (en effet, $v_{16}\approx 2,95 \leqslant 3$ et $v_{17} \approx 3,01 > 3$).
+
+Dans le contexte de l'exercice, cela veut dire que si Alain applique cette méthode, 17 jours après le 19 juin, le taux de chlore dans sa piscine serait trop élevé, par rapport aux recommandations des piscinistes.
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B : étude d'un modèle continu.}
+
+\smallskip
+
+\begin{enumerate}
+\item Les équations différentielles de la forme \quad $y' = ay + b$, où $a$ et $b$ sont des réels ($a$ non nul), ont pour solutions les équations de la forme \quad $x\longmapsto C\e^{ax} - \dfrac{b}{a}$, où $C$ est une constante réelle.
+
+Ici, avec $a = -0,08$ et $b = \dfrac{q}{50}$, cela conduit à :
+
+$x\longmapsto C\e^{-0,08x} - \dfrac{\dfrac{q}{50}}{-0,08} = C\e^{-0,08x} + \dfrac{q}{50\times 0,08}$.
+
+On arrive donc bien à une solution $f$ de la forme $f(x)=C \e^{-0,08 x}+\dfrac{q}{4}$ où $C$ est une constante réelle.
+
+\item
+	\begin{enumerate}
+		\item Puisque $-0,08<0$, on a :\quad $\lim\limits_{x \to +\infty}-0,08x = -\infty$
+
+donc, par composition :\quad $\lim\limits_{x \to +\infty}\e^{-0,08x} = \lim\limits_{y \to -\infty} \e^y = 0$
+
+puis, par limite du produit :\quad $ \lim\limits_{x \to +\infty}C\e^{-0,08x} = 0$
+
+enfin, par limite de la somme :\quad $\lim\limits_{x \to +\infty}f(x) = \dfrac{q}{4}$.
+
+		\item Si on veut que le taux de chlore se stabilise autour de \np[mg \cdot L^{-1}]{2}, il faut que la limite de la fonction $f$ soit 2, donc on veut :
+
+$\dfrac{q}{4} = 2 \iff q = 8$.
+
+Pour cet objectif à long terme, Alain devra donc ajouter 8 grammes de chlore par jour dans sa piscine.
+
+À l'instant $t = 0$, on avait donc un	taux de \np[mg \cdot L^{-1}]{0,7}, donc $f(0) = 0,7$.
+
+$\aligned[t] f(0) = 0,7 &\iff C\e^{-0,08\times 0} + \dfrac{8}{4} =0,7\\
+&\iff C + 2 = 0,7\\
+&\iff C = -1,3\endaligned$
+
+La fonction $f$ donnant l'évolution du taux de chlore dans la piscine d'Alain est donc :
+\quad$f :x \longmapsto -1,3\e^{-0,08x} + 2$.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 3} \hfill 6 points}
+
+\medskip
+
+\textbf{Partie A : exploitation du graphique.}
+
+\medskip
+
+\begin{enumerate}
+	\item On lit que B a pour coordonnées $(-1~;~-2)$, or la courbe $\mathcal{C}_f$ passe par B, donc $f(-1) = f(x_\mathrm{B}) = y_\mathrm{B} = -2$.
+
+	On nous dit que la tangente $T$, tangente à $\mathcal{C}_f$ en B, d'abscisse $-1$, est aussi la droite (AB), dont le coefficient directeur est 1, donc $f'(-1) = 1$.
+
+	\item La fonction $f$ n'est manifestement pas convexe sur son ensemble de définition, car la courbe $\mathcal{C}_f$ passe en dessous de sa tangente $T$ pour les valeurs $x$ inférieures à $- 1,7$, environ. Si la fonction était convexe sur tout son ensemble de définition, elle serait au-dessus de n'importe quelle tangente, sur tout son ensemble de définition.
+
+Ici, on a l'impression que la fonction est d'abord concave, puis convexe, avec un point d'inflexion dont l'abscisse est aux alentours de $-1,4$.
+
+	\item De ce que l'on peut voir de $\mathcal{C}_f$, on ne voit qu'une seule solution à l'équation, qui est environ 0,1 (à $10^{-1}$ près).
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B : étude de la fonction $f$.}
+
+\medskip
+
+\begin{enumerate}
+\item On a :\quad $\lim\limits_{x \to -2} x^2 + 2x - 1 = (-2)^2 + 2\times (-2) - 1 = -1$, \quad car $x\longmapsto x^2 + 2x - 1$ est une fonction polynôme, continue sur $\R$ et donc notamment continue en $-2$.
+
+de plus :\quad $\lim\limits_{x \to -2} (x + 2) = 0$
+
+et donc, par composition :\quad $\lim\limits_{x \to -2}\ln(x+2) = \lim\limits_{y \to 0} \ln(y) = -\infty$
+
+finalement, par limite de la somme :\quad $\lim\limits_{x \to -2}f(x) = -\infty$.
+
+Graphiquement, cela signifie que la courbe $\mathcal{C}_f$ admet une asymptote verticale, d'équation $x = -2$.
+
+\item \emph{Remarque :} la justification de la dérivabilité de $f$, donnée ci-après, n'est généralement pas attendue.
+
+\smallskip
+
+La fonction $x \longmapsto \ln(x+2)$ est dérivable sur $]-2~;~+\infty[$, en tant que composée de $x \longmapsto x+2$ définie et dérivable sur $]-2~;~+\infty[$ et à valeurs dans $\R^{*+}$, où la fonction ln est définie et dérivable.
+
+$f$ est dérivable sur $]-2~;~+\infty[$, en tant que somme de deux fonctions dérivables sur cet intervalle (une fonction polynôme et une fonction composée).
+
+$\aligned \forall x \in ]-2~;~+\infty[,\quad f'(x)&=2x + 2 + 0 + \dfrac{1}{x+2}\\
+&=\dfrac{(2x + 2)(x+2) + 1}{x+2}\\
+&=\dfrac{2x^2 + 4x + 2x + 4 + 1}{x+2}\\
+&=\dfrac{2 x^{2} + 6x + 5}{x + 2}.\endaligned$
+
+On arrive bien à l'expression attendue pour la fonction dérivée $f'$.
+\item Pour tout $x$ réel strictement supérieur à $-2$, $x + 2$ est strictement positif, donc le signe de $f'(x)$ est le signe de son numérateur. Ledit numérateur étant une expression polynomiale de degré 2 ayant un coefficient dominant (2) positif, cela signifie que les images seront positives, sauf entre d'éventuelles racines.
+
+Déterminons le discriminant du numérateur: \quad $\Delta = 6^2 - 4\times 2 \times 5 = 36 - 40 = -4 <0$.
+
+Le trinôme n'a donc pas de racines réelles, et a donc des images strictement positives pour tout $x$ réel.
+
+$f'$ est donc une fonction à valeurs strictement positives sur $]-2~;~+\infty[$, et $f$ est donc strictement croissante sur $]-2~;~+\infty[$.
+
+On peut donc établir le tableau de variations suivant :
+
+	\hfill~\begin{tikzpicture}
+		\tkzTabInit[lgt=3,espcl=3.5]{$x$/0.7, signe de $f'(x)$/0.7, variations de $f$/1.5}{$-2$,$+\infty$}
+		\tkzTabLine{d,+,}
+		\tkzTabVar{D-/$-\infty$,+/$+\infty$}
+	\end{tikzpicture}\hfill~
+
+\item La fonction $f$ est continue (car dérivable) sur $]-2~;~+\infty[$, de plus, elle est strictement croissante sur cet intervalle et enfin, 0 est une valeur intermédiaire entre $\lim\limits_{-2}f = -\infty$ ~~et~~ $\lim\limits_{+\infty}f = + \infty$.
+
+D'après le corollaire du théorème des valeurs intermédiaires appliqué aux fonctions strictement monotones, l'équation $f(x) = 0$ admet une unique solution sur $]- 2~;~+\infty[$, que l'on notera $\alpha$.
+
+Avec une exploration à la calculatrice (éclairée par notre lecture graphique de la partie A), on trouve $0,115 < \alpha < 0,12$, donc une valeur approchée à $10^{-2}$ de $\alpha$ est $0,12$.
+
+\item Puisque $f$ est strictement croissante sur $]-2~;~+\infty[$, on a :
+
+$\aligned -2 < x <\alpha &\implies f(x) < f(\alpha)\\
+&\implies f(x) < 0\endaligned$ \hfill
+$\aligned \alpha <x  &\implies  f(\alpha) < f(x)\\
+&\implies 0< f(x) \endaligned$\hfill~
+
+$f$ est donc à valeurs strictement négatives sur $]-2~;~\alpha[$, nulle pour $x = \alpha$ et à valeurs strictement positives sur $]\alpha~;~+\infty[$.
+
+\item Pour étudier la présence d'un point d'inflexion, on va étudier le signe de la dérivée seconde de $f$, notée $f''$.
+
+$f$ est deux fois dérivable sur $]-2~;~+\infty[$, car sa dérivée première est une fraction rationnelle, et donc $f'$ est dérivable partout où elle est définie.
+
+$\aligned \forall x \in ]-2~;~+\infty[,\quad f''(x) &= \dfrac{(4x + 6)\times (x+2) - (2x^2 + 6x + 5)\times 1}{(x+2)^2}\\
+&=\dfrac{4x^2+8x+6x+12-2x^2-6x-5}{(x+2)^2}\\
+&=\dfrac{2x^2 +8x +7}{(x+2)^2}
+\endaligned$
+
+Pour tout $x$ réel strictement supérieur à $-2$, $(x+2)^2$ est une quantité strictement positive, donc le signe de $f''(x)$ est le signe de son numérateur, un polynôme de degré 2, dont le coefficient dominant est strictement positif, dont les images sont strictement positives, sauf entre ses deux éventuelles racines.
+
+Le discriminant est :\quad $\Delta = 8^2 - 4\times 2 \times 7 = 8\times 8- 8\times 7 = 8>0$.
+
+Le trinôme a exactement deux racines réelles distinctes, et donc s'annule en changeant de signe deux fois, pour :
+
+$x_1 = \dfrac{-8 - \sqrt{8}}{2\times 2} = \dfrac{-8 - 2\sqrt{2}}{4} = -2 - \dfrac{\sqrt{2}}{2}$.
+
+$x_2 = \dfrac{-8 + \sqrt{8}}{2\times 2} = \dfrac{-8 + 2\sqrt{2}}{4} = -2 + \dfrac{\sqrt{2}}{2}$.
+
+La valeur $x_1$ est manifestement strictement inférieure à $-2$, et donc :
+
+Sur $ \left]-2~;~-2 + \dfrac{\sqrt{2}}{2}\right[ $, $f''$ est à valeurs strictement négatives, on a $f''\left(-2 + \dfrac{\sqrt{2}}{2}\right) =0$ et sur $\left]-2 + \dfrac{\sqrt{2}}{2}~;~+\infty\right[$, $f''$ est à valeurs strictement positives.
+
+Ainsi, $f$ est concave sur $\left]-2~;~-2 + \dfrac{\sqrt{2}}{2}\right[$ et convexe sur $\left]-2 + \dfrac{\sqrt{2}}{2}~;~+\infty\right[$ et donc son unique point d'inflexion est le point d'abscisse $-2 + \dfrac{\sqrt{2}}{2}$.
+
+\emph{Remarque :} On a :\quad$ -2 + \dfrac{\sqrt{2}}{2}\approx-1,29$, ce qui n'est pas incohérent avec l'estimation graphique formulée en partie A dans ce corrigé.
+
+\end{enumerate}
+
+\newpage
+
+\textbf{Partie C : une distance minimale.}
+
+\medskip
+
+\begin{enumerate}
+\item Le point J a pour coordonnées $(0~;~1)$ et $M$ a pour coordonnées $\big(x~;~g(x)\big)$.
+
+Comme on est dans un repère orthonormé, on a :\quad $\mathrm{J}M = \sqrt{(x_M - x_\mathrm{J})^2 + (y_M - y_\mathrm{J})^2}$
+
+Donc, \quad $\aligned[t] \forall x \in ]-2~;~+\infty[,\quad h(x)&=\mathrm{J}M^2\\
+	&=(x_{M} - x_{\mathrm{J}})^2 + (y_{M} - y_{\mathrm{J}})^2\\
+	&=(x - 0)^2 + \big(g(x) - 1\big)^2\\
+	&=x^{2}+\big[\ln (x+2)-1\big]^{2}.\endaligned$
+
+On arrive bien à l'expression attendue.
+
+\item \begin{enumerate}
+	\item La fonction racine carrée est strictement croissante sur $\R^+$, et la distance $\mathrm{J}M$ est nécessairement positive, en tant que distance.
+
+Donc $\mathrm{J}M_{x_1} \leqslant \mathrm{J}M_{x_2} \iff \mathrm{J}M_{x_1}^2 \leqslant \mathrm{J}M_{x_2}^2$.
+
+La distance $\mathrm{J}M$ sera donc minimale pour la valeur $x$ qui rend minimale le carré de cette distance, c'est-à-dire $h(x)$.
+	
+On sait que, pour tout $x$ dans $]-2~;~+\infty[$, $\dfrac{2}{x+2}$ est strictement positif, donc $h'(x)$ est du signe de $f(x)$.
+
+On peut donc établir le tableau suivant :
+
+	\hfill~\begin{tikzpicture}
+			\tkzTabInit[lgt=3,espcl=3]{$x$/0.7, signe de $f(x)$/0.7,signe de $h'(x)$/0.7, variations de $h$/1.5}{$-2$,$\alpha$,$+\infty$}
+			\tkzTabLine{d,-,z,+,}
+			\tkzTabLine{d,-,z,+,}
+			\tkzTabVar{D+/~,-/$h(\alpha)$,+/~}
+	\end{tikzpicture}\hfill~
+
+	\item Comme $h$ est décroissante sur $]-2~;~\alpha[$ et croissante sur $]\alpha~;~+\infty[$, la valeur de $x$ pour laquelle la distance $\mathrm{J}M$ est minimale est donc bien le nombre $\alpha$, solution de l'équation $f(x) = 0$, défini à la question \textbf{4.} de la \textbf{partie B}.
+\end{enumerate}
+
+\item \begin{enumerate}
+	\item On sait que $\alpha$ est la solution de l'équation $f(x) = 0$.
+
+	$\aligned f(x) = 0 &\iff x^2 + 2x - 1 + \ln(x+2) = 0\\
+	&\iff \ln(x+2) = 1 - 2x -x^2 \endaligned$
+
+	Comme $\alpha$ est solution de cette équation, on en déduit bien :
+
+	$\ln (\alpha+2)=1-2 \alpha-\alpha^{2}$.
+
+	\item La tangente à $\mathcal{C}_g$ au point $M_\alpha$ a pour coefficient directeur :\quad $g'(\alpha) = \dfrac{1}{\alpha + 2}$.
+
+	La droite (J$M_\alpha$) a pour coefficient directeur :
+
+	$\dfrac{y_{M_\alpha} - y_\mathrm{J}}{x_{M_\alpha} - x_\mathrm{J}} = \dfrac{g(\alpha) - 1}{\alpha - 0} = \dfrac{\ln(\alpha + 2)-1}{\alpha} = \dfrac{1 - 2\alpha - \alpha^2 - 1}{\alpha} = \dfrac{\alpha (-2 - \alpha)}{\alpha } = -2 - \alpha$.
+
+	Le produit de ces deux coefficients directeurs est donc : \quad $\dfrac{1}{\alpha + 2}\times (-2-\alpha)~=~-1$.
+
+	On en déduit dont que la tangente à $\mathcal{C}_{g}$ au point $M_{\alpha}$ et la droite $\left(\mathrm{J}M_{\alpha}\right)$ sont perpendiculaires.
+
+	\emph{Remarque :} on aurait aussi pu mobiliser des connaissances du programme de première et utiliser des vecteurs normaux ou des vecteurs directeurs de ces deux droites, et en calculer le produit scalaire (entre les deux vecteurs directeurs, ou entre les deux vecteurs normaux) ou vérifier la colinéarité (entre le vecteur directeur de l'une et le vecteur normal de l'autre), pour arriver à la même conclusion.
+\end{enumerate}
+\end{enumerate}
+
+\newpage
+
+\textbf{\textsc{Exercice 4} \hfill 4 points}
+
+\medskip
+
+\textbf{Affirmation 1 : Vraie}
+
+Ici, il y a deux éléments à justifier : d'une part A, C et D définissent un plan et d'autre part, ce plan a bien l'équation annoncée.
+\begin{itemize}[label=\textbullet]
+	\item On a :\quad $\vect{\mathrm{AC}}\begin{pmatrix} 4 - 2\\4 - 0\\1-0 \end{pmatrix} = \begin{pmatrix} 2\\4\\1 \end{pmatrix}$\quad et \quad $\vect{\mathrm{AD}}\begin{pmatrix} -2\\0\\4\end{pmatrix}$.
+
+	Avec $x_{\vect{\mathrm{AD}}} = -x_{\vect{\mathrm{AC}}}$ mais $y_{\vect{\mathrm{AD}} }\neq -y_{\vect{\mathrm{AC}}}$, il est évident que les vecteurs $\vect{\mathrm{AC}}$ et $\vect{\mathrm{AD}}$ ne sont pas colinéaires, donc que les points A, C et D ne sont pas alignés, et donc :
+
+	A, C et D définissent un plan;
+
+	\item le plan d'équation $8x-5y+4z-16=0$ admet pour vecteur normal $\vect{n_1}$, de coordonnées $\begin{pmatrix}8\\-5\\4\end{pmatrix}$.
+
+	On a : \quad $\vect{n_1}\cdot\vect{\mathrm{AC}} = 8\times 2 - 5 \times 4 + 4 \times 1 = 16 - 20 + 4 = 0$
+
+	 et \quad $\vect{n_1}\cdot\vect{\mathrm{AD}} = 8\times (-2) - 5 \times 0 + 4 \times 4 = -16 - 0 + 16 = 0$
+
+	 $\vect{n_1}$ est donc bien orthogonal à deux vecteurs non colinéaires du plan (ACD), donc $\vect{n_1}$ est orthogonal au plan (ACD).
+
+	 Le plan dont on a l'équation partage un vecteur normal avec (ACD) : ces deux plans sont parallèles.
+
+	 Comme, de plus, \quad $8x_\mathrm{A}-5y_\mathrm{A}+4z_\mathrm{A}-16 = 8\times 2 - 5 \times 0 +4\times 0 - 16 = 16 - 16 = 0$
+
+	 on en déduit que les coordonnées de A vérifient l'équation donnée, et donc que A est dans le plan dont on a l'équation, ce plan est donc confondu avec (ACD).
+\end{itemize}
+
+Finalement, on a bien confirmé que les points A, C et D définissent un plan $\mathcal{P}$ d'équation $8 x - 5y + 4z - 16 = 0$.
+
+\emph{Remarque :} pour le deuxième point de cette question, on pouvait aussi vérifier que A, C et D avaient des coordonnées vérifiant l'équation donnée, cela revenait au même.
+
+\medskip
+
+\textbf{Affirmation 2 : Fausse}
+
+Puisque l'on sait que A, C et D définissent le plan $\mathcal{P}$ d'équation $8x-5y+4z-16 = 0$, alors on a :
+les points A, B, C et D sont coplanaires $\aligned[t] &\iff \mathrm{B} \in \mathcal{P}\\
+&\iff 8x_\mathrm{B}-5y_\mathrm{B}+4z_\mathrm{B}-16 =0\\
+&\iff 8\times 0 - 5\times 4 + 4\times 3 - 16 = 0\\
+&\iff 0 - 20 + 12 - 16 = 0\\
+&\iff -24 = 0\endaligned$
+
+Comme $-24\neq 0$, on en déduit que B n'appartient pas à $\mathcal{P}$, et donc que les points A, B, C et D ne sont pas coplanaires.
+
+\medskip
+
+\textbf{Affirmation 3 : Vraie}
+
+les droites (AC) et (BH) sont dirigées par $\vect{\mathrm{AC}}  \begin{pmatrix} 2\\4\\1 \end{pmatrix}$ et $\vect{\mathrm{BH}} \begin{pmatrix} -1\\-3\\-1 \end{pmatrix}$ respectivement. Comme ces vecteurs sont visiblement non colinéaires, les droites sont soit sécantes, soit non coplanaires.
+
+Pour chercher un éventuel point d'intersection, on a donné des représentations paramétriques des deux droites :
+
+$(\mathrm{AC}) \begin{cases} x = 2+2s\\y = 4s\\z = s \end{cases}$ où $s\in \R$\qquad $(\mathrm{BH})\begin{cases} x =  - t\\y = 4 - 3t\\z=3 - t\end{cases}$ où $t\in \R$.
+
+Si on considère $M_s$ le point de paramètre $s$ sur la droite (AC) et $N_t$ le point de paramètre $t$ sur (BH), alors :
+
+$\aligned M_s = N_t &\iff \begin{cases} 2+2s =  - t\\4s = 4 - 3t\\s=3 - t\end{cases}\\
+&\iff \begin{cases} 2+2(3-t) =  - t\\4(3-t) = 4 - 3t\\s=3 - t\end{cases}\\
+&\iff \begin{cases} 2+6-2t =  - t\\12-4t = 4 - 3t\\s=3 - t\end{cases}\\
+&\iff \begin{cases} 8 =  -t+2t\\12-4 =  - 3t+4t\\s=3 - t\end{cases}\\
+&\iff \begin{cases} t=8\\t=8\\s=3 - 8\end{cases}\\
+&\iff \begin{cases} t=8\\t=8\\s=-5\end{cases}\\
+\endaligned$
+
+Le système a une unique solution, donc les deux droites ont un unique point commun, c'est $M_{-5}$, qui est confondu avec $N_8$, autrement dit, le point de coordonnées : $(-8~;~ -20~;~-5)$.
+
+Les droites sont bien sécantes.
+\medskip
+
+%On admet que le plan (ABC) a pour équation cartésienne $x-y+2 z-2=0$.
+
+%\medskip
+
+\textbf{Affirmation 4 : Vraie}
+
+Il y a deux éléments à vérifier ici pour répondre positivement : le point H est-il un point du plan (ABC), et le vecteur $\vect{\mathrm{DH}}$ est-il normal au plan  ?
+
+\begin{itemize}
+	\item On a :\quad $x_\mathrm{H} - y_{\mathrm{H}} +2z_{\mathrm{H}} - 2 = -1 - 1 + 2\times 2 - 2 = -2 + 4 - 2 = 0$
+
+	Les coordonnées de H vérifient l'équation donnée pour (ABC), donc H est bien un point du plan (ABC);
+
+	\item On a :\quad $\vect{\mathrm{DH}}\begin{pmatrix} -1\\1\\-2	\end{pmatrix}$.
+	\qquad
+	D'après l'équation donnée pour (ABC), un vecteur normal à (ABC) est :
+	\quad
+	$\vect{n_2} \begin{pmatrix} 1\\-1\\2	\end{pmatrix}$.
+
+Comme on a :\quad $\vect{n_2} = -\vect{\mathrm{DH}}$, \quad on en déduit que les vecteurs sont colinéaires, donc que $\vect{\mathrm{DH}}$ est normal au plan (ABC).
+\end{itemize}
+
+En conclusion, H est un point de (ABC) tel que (DH) est orthogonale à (ABC) : H est bien le projeté orthogonal de D sur (ABC).
+%{\huge {\red lignes 44 à 50 à décommenter, 51 et 65 à supprimer}}
+\end{document}

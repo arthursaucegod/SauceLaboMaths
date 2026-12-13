@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled = 0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,amstext}
+\usepackage{fancybox}
+\usepackage{tabularx}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage[euler]{textgreek}
+\usepackage{textcomp,enumitem,mathcomp}
+\usepackage[table]{xcolor}
+\usepackage{lscape}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\newcommand{\euro}{\eurologo{}}
+\usepackage{pst-tree,pst-plot,pst-text,pst-func,pst-math,pst-bspline,pstricks-add}
+\usepackage{tikz,pgfplots,tkz-tab}
+%Tapuscrit : Valérie Tamboise et François Kriegk (avec le site https://mathpix.com/pdf-to-latex)
+%Relecture : Denis Vergès
+\pgfplotsset{compat = 1.8}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left = 3.5cm, right = 3.5cm, top = 2cm, bottom = 2.cm]{geometry}
+\usepackage{esvect}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O},~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O},~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O},~\vect{u},~\vect{v}\right)$}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {Baccalauréat Général},
+	pdftitle = {épreuve de spécialité - session 2024},
+	allbordercolors = white,
+	pdfstartview = FitH}
+\usepackage[np]{numprint}
+\renewcommand\arraystretch{1.4}
+\newcommand{\e}{\text{e}}
+\usepackage[french]{babel}
+\frenchbsetup{StandardLists = true}
+\sloppy
+\setlength\parindent{0mm}
+\setlength\headheight{14pt}
+\begin{document}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat Général Épreuve d'enseignement de spécialité }
+\lfoot{\small{Centres étrangers groupe 1 - J1}}
+\rfoot{\small{session 2024}}
+
+%-dALLOWPSTRANSPARENCY
+\pagestyle{fancy}
+\thispagestyle{empty}
+\setlength\parindent{0mm}
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Centres étrangers (groupe 1) - 5 juin 2024~\decofourright\\[7pt]  Jour 1\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\bigskip
+
+\textbf{\Large{\textsc{Exercice 1} \hfill 5 points}}
+
+\medskip
+
+\textbf{Partie A}
+
+\smallskip
+
+\begin{enumerate}
+	\item $f$ est dérivable sur son ensemble de définition, en tant que fraction rationnelle.
+
+$\aligned[t] \forall x \in [0~;~1],\quad f'(x) &= \dfrac{0,96 \times (0,93 x + 0,03) - (0,96x \times 0,93)}{(0,93x + 0,03)^2}\\
+&=\dfrac{0,8928 x + 0,0288 - 0,8928 x}{(0,93x + 0,03)^2}\\
+&=\dfrac{0,0288}{(0,93x + 0,03)^2}\endaligned$
+
+On arrive donc bien à l'expression demandée.
+
+	\item On a une fonction dérivée qui est le quotient d'un numérateur strictement positif par un dénominateur qui est le carré d'un réel non nul, donc strictement positif également, donc pour tout $x$ dans $ [0~;~1] $, $f'(x)$ est strictement positif.
+
+On en déduit que la fonction $f$ est strictement croissante sur $ [0~;~1] $.
+	\end{enumerate}
+
+	\bigskip
+
+	\textbf{Partie B}
+
+	\smallskip
+
+	\begin{enumerate}
+		\item On a l'arbre suivant :
+
+		\begin{center}
+			\hfill~\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+				% Styles (MODIFIABLES)
+				\tikzstyle{fleche}=[->,>=latex,thick]
+				\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+				\tikzstyle{etiquette}=[pos=0.6,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+				% Dimensions (MODIFIABLES)
+				\def\DistanceInterNiveaux{3}
+				\def\DistanceInterFeuilles{1}
+				% Dimensions calculées (NON MODIFIABLES)
+				\def\NiveauA{(0)*\DistanceInterNiveaux}
+				\def\NiveauB{(1)*\DistanceInterNiveaux}
+				\def\NiveauC{(2)*\DistanceInterNiveaux}
+				\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+				% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+				\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+				\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles})            {$D$};
+				\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles})           {$T$};
+				\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{T}$};
+				\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles})  {$\overline{D}$};
+				\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles})           {$T$};
+				\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{T}$};
+				% Arcs (MODIFIABLES : Styles)
+				\draw[fleche] (R.east)--(Ra.west) node[etiquette]   {$x$};
+				\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,96$};
+				\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {$0,04$};
+				\draw[fleche] (R.east)--(Rb.west) node[etiquette]   {$1 - x$};
+				\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {$0,03$};
+				\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {$0,97$};
+			\end{tikzpicture} \hfill~	\end{center}
+
+		\item Ici, on nous demande de déterminer :\quad $P(D \cap T)$
+
+		$P(\mathrm{D} \cap \mathrm{T}) = P(D)\times P_D(T) = x \times 0,96 = 0,96x$.
+
+		\item Les évènements $D$ et $\overline{D}$ partitionnent l'univers, donc, d'après la loi des probabilités totales, on a :
+
+$\aligned P(T) &= P(D \cap T) + P(\overline{D} \cap T)\\
+&= 0,96x + (1 - x) \times 0,03\\
+&= 0,96x + 0,03 - 0,03x\\
+&= 0,93x + 0,03\endaligned$
+
+On arrive bien à la probabilité annoncée.
+
+		\item Dans cette question, on veut calculer $P_T(D)$.
+
+Par définition des probabilités conditionnelles, on a :\quad $P_T(D) = \dfrac{P(D \cap T)}{P(T)}$.
+
+D'après les questions précédentes, cela donne :\quad $P_T(D) = \dfrac{0,96x}{0,93x + 0,03} = f(x)$.
+
+On est, dans cette question, avec 50 sportifs dopés sur les \np{1000} testés, donc en choisissant un sportif au hasard, on est en situation d'équiprobabilité et donc la probabilité qu'un sportif soit dopé est, pour cette question $x = \dfrac{50}{\np{1000}} = 0,05$.
+
+La probabilité demandée est donc bien $f(0,05) = \dfrac{0,96 \times 0,05}{0,93\times 0,05 + 0,03} = \dfrac{32}{51}\approx 0,627$ soit environ 0,63 au centième près.
+
+		\item \begin{enumerate}
+			\item La valeur prédictive positive du test est donc la probabilité $P_T(D)$. D'après la question \textbf{4. a.}, pour toute probabilité $x$ dans $ [0~;~1] $, on a :\quad $P_T(D)= f(x)$.
+
+On veut donc résoudre, dans $ [0~;~1] $, l'inéquation :\quad $f(x) \geqslant 0,9$.
+
+$\aligned f(x) \geqslant 0,9&\iff \dfrac{0,96x}{0,93x + 0,03 } \geqslant 0,9\\
+&\iff 0,96x \geqslant 0,9 (0,93x+0,03) \quad \text{car sur } [0~;~1],\quad 0,93x + 0,03 >0\\
+&\iff (0,96 - 0,9\times 0,93)x \geqslant 0,9\times 0,03\\
+&\iff 0,123x \geqslant 0,027\\
+&\iff x \geqslant \dfrac{27}{123}	=\dfrac{9}{41 }	\endaligned $
+
+C'est donc pour $x$ supérieur à $ \dfrac{9}{41} \approx 0,22$ que la valeur prédictive positive du test sera supérieure ou égale à 0,9.
+
+\item Si on accepte comme vraie l'affirmation \og les sportifs les plus performants [sont les] plus fréquemment dopés\fg{}, alors le fait de restreindre la population testée aux sportifs les plus performants doit avoir pour conséquence de faire augmenter $x$, la proportion de sportifs dopés dans la population testée.
+
+Comme la valeur prédictive positive est donnée par $f(x)$ et que la fonction $f$ est strictement croissante sur $ [0~;~1] $, plus $x$ augmente, plus $f(x)$ augmente et donc plus on teste une population où la proportion de dopés est élevée (ce qui est le cas si on ne teste que les sportifs les plus performants), meilleure est la valeur prédictive positive du test.
+		\end{enumerate}
+	\end{enumerate}
+
+\vspace{5mm}
+
+\textbf{\Large{\textsc{Exercice 2} \hfill 5 points}}
+
+\medskip
+
+	\begin{enumerate}
+		\item \begin{enumerate}
+	\item Résolvons, dans $[0~;~1]$, l'équation demandée :
+
+$ \aligned[t]  f(x) = x &\iff 2x \e^{-x} = x\\
+&\iff 2x \e^{-x} - x = 0\\
+&\iff x(2\e^{-x}-1) = 0\\
+&\iff x = 0 \quad \text{ ou } \quad 2\e^{-x} - 1 = 0\\
+&\iff x = 0 \quad \text{ ou } \quad 2\e^{-x} = 1\\
+&\iff x = 0 \quad \text{ ou } \quad \e^{-x} = \dfrac{1}{2}\\
+&\iff x = 0 \quad \text{ ou } \quad -x = \ln\left(\dfrac{1}{2}\right) \\
+&\iff x = 0 \quad \text{ ou } \quad x = \ln(2)
+\endaligned$
+
+Or, 0 et ln(2) sont deux réels dans [0~;~1] (en effet, la stricte croissance de ln sur $\R^{*+}$ donne: \quad $1 < 2 < \e \implies 0 < \ln(2) < 1$).
+
+L'équation a donc deux solutions dans $ [0~;~1] $ : 0 et ln(2).
+
+	\item $f$ est dérivable sur $ [0~;~1] $, en tant que composée et produit de fonctions qui pourraient être définies et dérivables sur $\R$ :
+
+$\forall x \in [0 ; 1],\quad f'(x) = 2 \times \e^{-x} + (2x) \times (-\e^{-x})
+ = (2 - 2x)\e^{-x} = 2(1 -x)\e^{-x}$.
+
+On arrive donc à l'expression demandée.
+
+		\item On sait que la fonction exponentielle est à valeurs strictement positives sur $\R$. On a :\quad $f(0) = 2\times 0 \e^{-0} = 0$ \quad et \quad $f(1) = 2\times 1\e^{-1} = 2\e^{-1}$.
+
+On peut donc établir le tableau de variations de la fonction :
+
+\begin{center}
+	\begin{tikzpicture}
+		\tkzTabInit[lgt=3]{$x$/0.8,signe de 2/0.8,signe de $(1-x)$/0.8,signe de $\e^{-x}$/0.8,signe de $f'(x)$/0.8,variations de $f$/2}{0,1}
+	\tkzTabLine{t,+,t}
+		\tkzTabLine{t,+,z}
+		\tkzTabLine{t,+,t}
+		\tkzTabLine{t,+,z}
+		\tkzTabVar{-/0,+/$2\e^{-1}$}
+	\end{tikzpicture}
+			\end{center}
+		\end{enumerate}
+
+		\item 
+		\begin{enumerate}
+			\item \emph{Initialisation :} Calculons $u_1$. $u_1 = f(u_0) = f(0,1) = 2\times 0,1\e^{-0,1} \approx 0,18$.
+
+On constate que l'inégalité est vraie pour $n = 0$, on a bien : \quad $ 0\leqslant u_0 < u_1 \leqslant 1$.
+
+\smallskip
+
+\emph{Hérédité :} Pour un entier naturel $k$ donné, on suppose que l'inégalité \quad $ 0\leqslant u_k < u_{k+1} \leqslant 1$\quad est vraie.
+
+Montrons que l'inégalité sera vraie au rang suivant :
+
+Par hypothèse de récurrence on a :
+
+$ \aligned[t] 0\leqslant u_k < u_{k+1} \leqslant 1
+&\implies f(0) \leqslant f(u_k) < f(u_{k+1}) \leqslant f(1)\\
+&\hphantom{\implies}\quad \text{car $f$ est strictement croissante sur }[0 ; 1]\\
+&\implies 0 \leqslant u_{k+1 } < u_{k+2} \leqslant 2\e^{-1}\\
+&\hphantom{\implies}\quad \text{car $f$ est la fonction de récurrence de la suite  } (u_n)\\
+&\implies 0 \leqslant u_{k+1 } < u_{k+2} \leqslant 1\\
+&\hphantom{\implies}\quad \text{car } 2\e^{-1} \approx 0,74 < 1\\		\endaligned$
+
+
+Ainsi, la véracité de l'inégalité est héréditaire.
+
+\smallskip
+
+\emph{Conclusion :} L'inégalité est vraie au rang 0, et sa véracité est héréditaire pour tout entier naturel, donc, en vertu du principe de récurrence, on a :
+
+$\forall n \in \N,\quad 0 \leqslant u_{n} < u_{n+1} \leqslant 1$.
+
+		\item On a notamment :
+\begin{itemize}
+\item $\forall n \in \N,\quad u_{n} < u_{n+1}$. \quad La suite $(u_n)$ est donc (strictement) croissante.
+\item $\forall n \in \N,\quad 0 \leqslant u_{n}\leqslant 1$. \quad La suite $(u_n)$ est donc bornée par 0 et 1.
+\end{itemize}
+
+La suite étant croissante et majorée, on en déduit qu'elle est donc convergente, vers une limite $\ell$ vérifiant $0 \leqslant \ell \leqslant 1$.
+		\end{enumerate}
+
+		\item La suite $(u_n)$ est une suite convergente, définie par récurrence par la relation $u_{n+1} = f(u_n)$, où la fonction $f$ est continue (car dérivable) sur $ [0 ; 1] $, intervalle qui contient la limite $\ell$ de la suite.
+
+D'après le théorème \og du point fixe \fg{}, on en déduit que la limite ne peut être qu'une solution de l'équation $f(x) = x$ dans l'intervalle $ [0~;~1] $.
+
+D'après la question \textbf{1. a.}, cette équation n'a que deux solutions dans $ [0 ; 1] $ : 0 et ln(2), or la suite est (strictement) croissante, donc minorée par son premier terme : $u_0 = 0,1$, donc la limite ne saurait être inférieure à 0,1 : la possibilité d'avoir $\ell = 0$ est donc écartée, et finalement, l'unique valeur possible pour $\ell$ est donc $\ln(2)$.
+
+La suite $(u_n)$ converge donc vers ln(2).
+
+	\item \begin{enumerate}
+		\item La suite $\left(u_n\right) $ est croissante et converge vers ln(2), donc elle est majorée par $ln (2)$.
+
+On a donc :\quad $\forall n \in \N, \quad u_n \leqslant \ln(2) \implies \ln(2) - u_n \geqslant 0$.
+
+Pour tout entier naturel $n$, la différence $\ln(2) - u_n$ est bien positive.
+
+		\item Un terme de la suite $(u_n)$ sera donc toujours une valeur approchée par défaut de $\ln(2)$. Si on veut que la valeur approchée soit à $ 10^{-4} $ près, cela signifie que la différence entre $u_n$, la valeur approchée, et $\ln(2)$ doit être inférieure ou égale à $ 10^{-4} $.
+
+On va donc explorer les termes consécutifs de la suite $(u_n)$ tant que 
+
+$\ln(2) - u_n > 0,0001$, de sorte que la boucle s'interrompra dès que la différence deviendra inférieure ou égale à $ 10^{-4} = 0,0001 $.
+
+Le script ci-dessous convient (à condition d'avoir importé les fonctions \texttt{exp} et \texttt{log} qui est la fonction logarithme népérien,  de la librairie \texttt{math}, au préalable).
+
+On a dans ce corrigé ajouté les deux lignes qui rendent le programme exécutable
+
+	\begin{center}
+		\ttfamily
+		\begin{tabularx}{10cm}{|X|}\hline
+			from math import exp\\
+			from math import log as ln\\
+			def seuil():\\
+			\quad n=0\\
+			\quad u=0.1\\
+			\quad while ln(2) - u {\red >} 0.0001:\\
+			\quad \quad n=n+1\\
+			\quad \quad u={\red 2*u*exp(-u)}\\
+			\quad return(u,n)\\ \hline
+		\end{tabularx}
+	\end{center}
+
+\emph{Remarque :} on peut aussi importer la constante d'Euler de la librairie maths et utiliser une variante :
+			\texttt{from math import e } en lieu et place de la première ligne et
+			\texttt{u={\red 2*u*e**(-u)}} ou \texttt{u={\red 2*u/(e**u)}} pour l'avant dernière.
+			\item $n = 11$	
+		\end{enumerate}
+	\end{enumerate}
+
+	\textbf{\Large{\textsc{Exercice 3} \hfill 5 points}}
+
+		\medskip
+
+		\begin{enumerate}
+			\item Soit $f(x)=k$ une fonction constante définie sur $\R$ solution de $\left( E_0\right)$.
+
+On a donc $f'=f$ soit $0=k$.
+
+L'unique fonction constante solution de l'équation différentielle $\left(E_{0}\right)$ est donc la fonction nulle.
+
+			\item Les solutions de l'équation différentielle $\left(E_{0}\right)$ sont les fonctions de la forme 
+
+$f(x)=C\e^x$ avec $C \in \R$.
+
+
+
+		\item
+
+
+Pour tout réel $x$ on a : \quad $h'(x) =-2\sin(x) +\cos(x)$.
+
+D'autre part : \quad $h(x)-\cos (x)-3 \sin (x)= 2 \cos (x)+\sin (x)- \cos (x)-3 \sin (x) =$
+
+$ \cos(x)-2\sin(x)$
+
+d'où pour tout réel $x$,  \quad$h'(x) = h(x) -\cos (x)-3 \sin (x)$,  c'est à dire, $h$ est solution de l'équation différentielle $(E)$.
+
+			\item Supposons que  $f$ soit une solution de $(E)$.
+
+Pour tout réel $x$ on a :
+
+$\aligned[t] (f-h)'(x)=f'(x)-h'(x) &\implies (f-h)'(x)= f(x) -\cos (x)-3 \sin (x) - \left( h(x) -\cos (x)-3 \sin (x) \right)\\
+&\qquad \text{  car $f$ et $h$ sont solutions de $(E)$}\\
+&  \Longrightarrow (f-h)'(x)= f(x) -\cos (x)-3 \sin (x) - h(x) +\cos (x)+3 \sin (x) \\
+&  \Longrightarrow (f-h)'(x)= f(x)  - h(x)   = (f-h)(x)\endaligned$
+
+Donc $f-h$ est solution de $\left(E_{0}\right)$
+\smallskip
+
+Réciproquement : supposons que $f-h$ soit solution de $\left(E_{0}\right)$
+
+On a donc $(f-h)'(x) = f(x)  - h(x)  $ soit $f'(x) -h'(x)= f(x) -h(x)$
+
+D'où : $f'(x) = f(x) -h(x) +h'(x) = f(x) -h(x) + h(x) -\cos (x)-3 \sin (x)$ car $h$ est solution de $(E)$
+
+Donc : $f'(x) =  f(x) -\cos (x)-3 \sin (x)$ c'est à dire $f$ est solution de $(E)$.
+
+\emph{Conclusion :} $f$ est solution de $(E)$ si et seulement si $f-h$ est solution de $(E_0)$.
+		\item
+
+On a donc $f(x)-h(x)= C\e^x$ avec $C \in \R$
+
+Toutes les solutions de l'équation différentielle $(E)$ sont donc les fonctions
+
+$f(x)=C\e^x +2\cos(x)+\sin(x)$ avec $C \in \R$
+
+\item $g$ est solution de l'équation différentielle $(E)$  donc il existe un réel $C$ tel que
+
+$g(x)=C\e^x +2\cos(x)+\sin(x)$.
+
+De plus  $g(0)=0$ donc $g(0)=C\e^0 +2\cos(0)+\sin(0)=0$.
+
+D'où $C\times 1 +2\times 1 + 0 =0 \Longleftrightarrow C=-2$
+
+On a donc :\quad $g(x)=-2\e^x +2\cos(x)+\sin(x)$.
+
+		\item
+Calculons : \quad$\displaystyle
+I = \int_{0}^{\frac{\pi}{2}}\left(-2 \e^{x}+\sin (x)+2 \cos (x)\right)\,  \mathrm{d} x = \int_{0}^{\frac{\pi}{2}} g(x)\,  \mathrm{d} x $
+
+
+$\displaystyle
+I = 	\int_{0}^{\frac{\pi}{2}}\left(-2 \e^{x}+\sin (x)+2 \cos (x)\right)\,  \mathrm{d} x = \Big[ -2\e^{x} -\cos(x) +2\sin(x) \Big]_0^ {\frac{\pi}{2}}$
+
+$I= -2\e^{\frac{\pi}{2}} -\cos\left(  {\dfrac{\pi}{2}}\right) +2\sin\left(  {\dfrac{\pi}{2}}\right)  - \left(  -2\e^{0} -\cos(0) +2\sin(0)  \right) $
+
+$I= -2\e^{\frac{\pi}{2}} -0+2\times 1 - \left( -2 -1+2\times 0\right) =  -2\e^{\frac{\pi}{2}}+ 2 +3  = -2\e^{\frac{\pi}{2}}+ 5  $
+
+		\end{enumerate}
+
+\medskip
+
+\textbf{\Large{\textsc{Exercice 4} \hfill 5 points}}
+
+	\medskip
+
+\begin{enumerate}
+	\item
+
+On a $ \vect{\mathrm{AB}}  \begin{pmatrix}	-1 - (-2)\\ 3-0 \\ 0-2 \end{pmatrix} = \begin{pmatrix}	1\\ 3 \\ -2 \end{pmatrix}$
+	et $ \vect{\mathrm{AC}}  \begin{pmatrix}	1 - (-2)\\ -1-0 \\ 2-2 \end{pmatrix} = \begin{pmatrix}	3\\ -1 \\ 0 \end{pmatrix}$
+
+$\dfrac{3}{1}\neq \dfrac{-1}{3}$ donc les vecteurs  $ \vect{\mathrm{AB}} $ et  $ \vect{\mathrm{AC}} $ ne sont pas colinéaires donc les points A, B et C ne sont pas alignés
+		\item
+		\begin{enumerate}
+			\item
+$\vect{n} \cdot \vect{\mathrm{AB}}= 1 \times 1 + 3 \times 3 + 5 \times -2 = 1 +9 -10=0$
+
+$\vect{n} \cdot \vect{\mathrm{AC}}= 1 \times 3 + 3 \times -1 + 5 \times 0 =3-3+0=0$
+
+Le vecteur $\vect{n}\begin{pmatrix}1 \\ 3 \\ 5\end{pmatrix}$ est donc orthogonal à deux vecteurs non colinéaires du plan (ABC) donc $\vect{n}$ est orthogonal au plan (ABC).
+
+		\item  Le vecteur $\vect{n}$ est orthogonal au plan (ABC), c'est donc un vecteur normal du plan (ABC).
+
+Une équation cartésienne du plan (ABC) est donc de la forme :
+
+$x+3y+5z+d=0$ avec $d\in\R$
+
+De plus, le point A appartient au plan (ABC) donc ses coordonnées verifient l'équation du plan. On a donc :
+
+$-2 +3\times 0 + 5\times 2 +d=0 \Longleftrightarrow -2+10+d=0 \Longleftrightarrow d=-8$
+
+Une équation cartésienne du plan (ABC) est donc	$x+3 y+5 z-8=0$.
+
+		\item  $x_D+3 y_D+5 z_D-8=0+3\times 0 +5\times 3 -8=15-8=7\neq 0 $
+
+Donc le point D n'appartient pas au plan (ABC) d'où  les points A, B, C et D ne sont pas coplanaires.
+		\end{enumerate}
+
+	\item
+
+		\begin{enumerate}
+			\item  Une équation paramétrique de $\mathcal{D}_{1}$ est :  $\begin{cases} x=t \\ y=3 t \\ z=3+5 t  \end{cases} $ avec $t \in \R$
+
+D'une part : pour $t=0$, on a $\begin{cases} x=0 \\ y=3 \times0 =0  \\ z=3+5 \times 0 =3  \end{cases} $.
+
+			On reconnait les coordonnées du point D, donc D appartient à la droite $\mathcal{D}_{1}$.
+
+D'autre part : un vecteur directeur de $\mathcal{D}_{1}$ est donc le vecteur $\begin{pmatrix}	1\\ 3 \\ 5 \end{pmatrix}$ c'est à dire le vecteur $\vect{n}$ qui est orthogonal au plan(ABC).
+
+Donc la droite $\mathcal{D}_{1}$ est orthogonal au plan (ABC).
+
+
+Donc  la droite $\mathcal{D}_{1}$ est bien la hauteur du tétraèdre ABCD issue de D.
+
+		\item  Pour déterminer les points éventuels d'intersection des droites $\mathcal{D}_{1}$ et $\mathcal{D}_{2}$  résolvons le système (S) :  $\begin{cases} t=1+3s \\ 3 t=-1-5s \\ 3+5 t=2-6s  \end{cases} $
+
+(S) $\Longleftrightarrow \begin{cases} t =1+3s \\ 3  \times (1+3s)=-1-5s \\ 3+5 \times ( 1+3s)=2-6s  \end{cases}  \Longleftrightarrow  \begin{cases} t =1+3s \\ 3+9s=-1-5s \\ 3+5+15s=2-6s  \end{cases}$
+
+(S) $\Longleftrightarrow  \begin{cases} t =1+3s \\ 14s=-4\\ 21s=-6  \end{cases} \Longleftrightarrow  \begin{cases} t =1+3s = 1 + 3\times \dfrac{-2}{7}= \dfrac{1}{7} \\ s=-\dfrac{4}{14}=-\dfrac{2}{7}\\ s=-\dfrac{6}{21} =-\dfrac{2}{7} \end{cases} $
+
+Le système admet une unique solution donc les droites $\mathcal{D}_{1}$ et $\mathcal{D}_{2}$   sont sécantes.
+
+
+Remplaçons $t$ par $\dfrac{1}{7}$ dans l'équation paramétrique de $\mathcal{D}_{1}$
+
+			  $\begin{cases} x= \dfrac{1}{7}\\ y=3 \times \dfrac{1}{7} = \dfrac{3}{7} \\ z=3+5 \times \dfrac{1}{7}  = \dfrac{26}{7} \end{cases} $
+
+Les droites $\mathcal{D}_{1}$ et $\mathcal{D}_{2}$ sont donc sécantes et  les coordonnées de leur point d'intersection sont $\left( \dfrac{1}{7}~;~\dfrac{3}{7}~;~\dfrac{26}{7}\right)$.
+\end{enumerate}
+	\item
+		\begin{enumerate}
+		\item  Soit H le projeté orthogonal  du point D sur le plan (ABC).
+
+H est donc l'intersection du plan (ABC) et de la hauteur issue de D dans le tétraèdre ABCD c'est à dire la droite $\mathcal{D}_{1}$.
+
+Les coordonnées de H vérifient donc l'équation cartésienne du plan (ABC) et l'équation paramétrique de la droite  $\mathcal{D}_{1}$.
+
+$t+3 \times (3t) +5 \times (3+5t) -8=0 \Longleftrightarrow t+9t+15+25t-8=0 \Longleftrightarrow 35t = -7 \Longleftrightarrow t= -\dfrac{7}{35} = -\dfrac{1}{5}$
+
+Remplaçons $t$ par $-\dfrac{1}{5}$ dans l'équation paramétrique de $\mathcal{D}_{1}$
+
+$\begin{cases} x=- \dfrac{1}{5}\\ y=3 \times \dfrac{-1}{5} = -\dfrac{3}{5} \\ z=3+5 \times \dfrac{-1}{5}  = \dfrac{10}{5}=2 \end{cases} $
+
+Le projeté orthogonal  du point D sur le plan (ABC) est le point H de coordonnées H$\left( - \dfrac{1}{5}~;~- \dfrac{3}{5}~;~2\right)$.
+
+	\item La distance du point D au plan (ABC) est égale à la longueur DH car H est le projeté orthogonal  du point D sur le plan (ABC).
+
+$\mathrm{DH}^2 = {  { \left( - \dfrac{1}{5} - 0  \right) } ^2  + { \left( - \dfrac{3}{5} - 0  \right) } ^2  + (2-3)^2 }= {  \dfrac{1}{25}  +  \dfrac{9}{25}  + 1} ={ \dfrac{35}{25}}$
+
+DH$=\sqrt{ \dfrac{35}{25}}= \sqrt{ \dfrac{7}{5}} = \sqrt{\dfrac{14}{10}} = \sqrt{1,4}$ ou $\dfrac{\sqrt{35}}{5} \approx 1,183$ soit 1,18 au centième près.
+	\end{enumerate}
+\end{enumerate}
+\end{document}

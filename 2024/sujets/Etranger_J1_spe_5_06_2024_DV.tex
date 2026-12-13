@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Merci à Juan Navarro et Christine Ladeira
+%Tapuscrit : Denis Vergès
+%Relecture : 
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight5 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+pdfauthor = {APMEP},
+pdfsubject = {Baccalauréat Spécialité},
+pdftitle = {Centres étrangers (Europe) Sujet 1 21 mars 2023},
+allbordercolors = white,
+pdfstartview=FitH}
+\usepackage{babel}
+\usepackage[np]{numprint}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\renewcommand\arraystretch{1.}
+\frenchsetup{StandardLists=true}
+\begin{document}
+\setlength\parindent{0mm}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Centres étrangers}}
+\rfoot{\small{5 juin 2024}}
+\pagestyle{fancy}
+\thispagestyle{empty}
+
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Centres étrangers\footnote{Europe} 5 juin 2024~\decofourright\\[7pt]  Sujet 1\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\textbf{\textsc{Exercice 1} \hfill 5 points}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+On définit la fonction $f$ sur l'intervalle [0~;~1] par :
+\[f(x) = \dfrac{0,96x}{0,93x + 0,03}.\]
+
+\smallskip
+
+\begin{enumerate}
+\item Démontrer que, pour tout $x$ appartenant à l'intervalle [0~;~1], 
+\[f'(x) = \dfrac{\np{0,0288}}{(0,93x + 0,03)^2}.\]
+
+\item Déterminer le sens de variation de la fonction $f$ sur l'intervalle [0~;~1].
+\end{enumerate}
+
+\medskip
+
+\textbf{Partie B}
+
+La lutte contre le dopage passe notamment par la réalisation de contrôles antidopage qui visent à déterminer si un sportif a fait usage de substances interdites.
+
+Lors d'une compétition rassemblant \np{1000} sportifs, une équipe médicale teste tous les concurrents. On propose d'étudier la fiabilité de ce test.
+
+On appelle $x$ le réel compris entre 0 et 1 qui désigne la proportion de sportifs dopés.
+
+Lors de l'élaboration de ce test, on a pu déterminer que :
+
+\begin{itemize}[label=$\bullet~$]
+\item la probabilité qu'un sportif soit déclaré positif sachant qu'il est dopé est égale
+à 0,96 ;
+\item  la probabilité qu'un sportif soit déclaré positif sachant qu'il n'est pas dopé est égale à 0,03.
+\end{itemize}
+
+On note :
+
+\begin{itemize}[label=$\bullet~$]
+\item $D$ l'évènement : \og le sportif est dopé \fg.
+\item $T$ l'évènement : \og le test est positif \fg.
+\end{itemize}
+
+\medskip
+
+\begin{enumerate}
+\item Recopier et compléter l'arbre de probabilité ci-dessous :
+
+\begin{center}
+\pstree[treemode=R,levelsep=3cm]{\TR{}}
+{\pstree{\TR{$D~$}\taput{$x$}}
+	{\TR{$T$} \taput{\ldots}
+	\TR{$\overline{T}$} \tbput{\ldots}
+	}
+\pstree{\TR{$\overline{D}~$}\tbput{$1 - x$}}
+	{\TR{$T$} \taput{\ldots}
+	\TR{$\overline{T}$} \tbput{\ldots}
+	}
+}
+\end{center}
+
+\item Déterminer, en fonction de $x$, la probabilité qu'un sportif soit dopé et ait un test positif.
+\item Démontrer que la probabilité de l'évènement $T$ est égale à $0,93x + 0,03$.
+\item Pour cette question uniquement, on suppose qu'il y a $50$ sportifs dopés parmi les \np{1000} testés.
+
+La fonction $f$ désigne la fonction définie à la partie A.
+
+Démontrer que la probabilité qu'un sportif soit dopé sachant que son test est positif est égale à $f(0,05)$. \emph{En donner une valeur arrondie au centième}.
+\end{enumerate}
+\newpage
+\begin{enumerate}[resume]
+\item On appelle valeur prédictive positive d'un test la probabilité que le sportif soit réellement dopé lorsque le résultat du test est positif.
+	\begin{enumerate}
+		\item Déterminer à partir de quelle valeur de $x$ la valeur prédictive positive du test étudié sera supérieure ou égale à $0,9$. Arrondir le résultat au centième.
+		\item Un responsable de la compétition décide de ne plus tester l'ensemble des sportifs, mais de cibler les sportifs les plus performants supposés être plus fréquemment dopés.
+
+Quelle est la conséquence de cette décision sur la valeur prédictive positive du test ?
+
+\emph{Argumenter en utilisant un résultat de la partie }A.
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 2} \hfill 5 points}
+
+\medskip
+
+On considère la fonction $f$ définie sur l'intervalle [0~;~1] par 
+\[f(x) = 2x\e^{-x}.\]
+
+On admet que la fonction $f$ est dérivable sur l'intervalle [0~;~1]. 
+
+\medskip
+
+\begin{enumerate}
+\item 
+	\begin{enumerate}
+		\item Résoudre sur l'intervalle [0~;~1] l'équation $f(x) = x$.
+		\item Démontrer que, pour tout $x$ appartenant à l'intervalle [0~;~1], 
+		\[f'(x) = 2(1 - x)\e^{-x}.\]
+		
+		\item Donner le tableau de variations de la fonction $f$ sur l'intervalle [0~;~1].
+		
+On considère la suite $\left(u_n\right)$ définie par $u_0 = 0,1$ et pour tout entier naturel $n$,
+\[u_{n+1} = f\left(u_n\right).\]
+	\end{enumerate}
+\item 
+	\begin{enumerate}
+		\item Démontrer par récurrence que, pour tout $n$ entier naturel,
+		\[0 \leqslant u_n < u_{n+1} \leqslant 1.\]
+		
+		\item En déduire que la suite $\left(u_n\right)$ est convergente.
+	\end{enumerate}
+\item Démontrer que la limite de la suite $\left(u_n\right)$ est $\ln (2)$.
+\item 
+	\begin{enumerate}
+		\item Justifier que pour tout entier naturel $n,\: \ln (2) - u_n$ est positif.
+		\item On souhaite écrire un script Python qui renvoie une valeur approchée de $\ln(2)$ par défaut à $10^{-4}$ près, ainsi que le nombre d'étapes pour y parvenir.
+		
+Recopier et compléter le script ci-dessous afin qu'il réponde au problème posé.
+
+\begin{center}
+\begin{tabular}{|l|}\hline
+\textbf{def} seuil() :\\
+\qquad n = 0\\
+\qquad u = 0.1\\
+\qquad \textbf{while} ln (2) $-$ u \ldots 0.0001 :\\
+\qquad \qquad n=n+1\\
+\qquad \qquad u= \ldots\\
+\qquad \textbf{return} (u,~n)\\ \hline
+\end{tabular}
+\end{center}
+
+		\item Donner la valeur de la variable $n$ renvoyée par la fonction seuil ().
+	\end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 3} \hfill 5 points}
+
+\medskip
+
+On considère l'équation différentielle 
+\[\left(E_0\right) :\quad  y' = y\]
+où $y$ est une fonction dérivable de la variable réelle $x$.
+
+\medskip
+
+\begin{enumerate}
+\item Démontrer que l'unique fonction constante solution de l'équation différentielle 
+$\left(E_0\right)$ est la fonction nulle.
+\item Déterminer toutes les solutions de l'équation différentielle $\left(E_0\right)$.
+
+On considère l'équation différentielle 
+\[(E) :\quad  y' = y - \cos (x) - 3\sin (x)\]
+où $y$ est une fonction dérivable de la variable réelle $x$.
+
+\item La fonction $h$ est définie sur $\R$ par $h(x) = 2 \cos (x) + \sin (x)$.
+
+On admet qu'elle est dérivable sur $\R$.
+
+Démontrer que la fonction $h$ est solution de l'équation différentielle $(E)$.
+\item On considère une fonction $f$ définie et dérivable sur $\R$.
+
+Démontrer que : \og $f$ est solution de $(E)$ \fg{} est équivalent à \og $f - h$ est solution de $\left(E_0\right)$ \fg.
+\item En déduire toutes les solutions de l'équation différentielle $(E)$.
+\item Déterminer l'unique solution $g$ de l'équation différentielle $(E)$ telle que $g(0) = 0$.
+\item Calculer:
+\[\displaystyle\int_0^{\frac{\pi}{2}} \left[-2\e^x + \sin (x) + 2\cos (x)\right]\:\text{d}x.\]
+\end{enumerate}
+
+\medskip
+
+\textbf{\textsc{Exercice 4} \hfill 5 points}
+
+\medskip
+
+L'espace est muni d'un repère orthonormé \Oijk.
+
+On considère :
+
+\begin{itemize}[label=$\bullet~$]
+\item les points A$(-2~;~0~;~2)$,\: B$(-1~;~3~;~0)$,\: C$(1~;~-1~;~2)$ et D(0~;~0~;~3).
+\item la droite $\mathcal{D}_1$ dont une représentation paramétrique est $\left\{\begin{array}{l c l}
+x&=&t\\
+y &=& 3t\\
+z &=& 3 + 5t
+\end{array}\right.$ avec $t \in \R$.
+\item la droite $\mathcal{D}_2$ dont une représentation paramétrique est $\left\{\begin{array}{l c l}
+x&=&1 + 3s\\ y &=& -1 - 5s\\z &=& 2 - 6s
+\end{array}\right.$ avec $s \in~\R$.
+\end{itemize}
+
+\medskip
+
+\begin{enumerate}
+\item Démontrer que les points A, B et C ne sont pas alignés.
+\item 
+	\begin{enumerate}
+		\item Démontrer que le vecteur $\vect{n}\begin{pmatrix}1\\3\\5\end{pmatrix}$ est orthogonal au plan (ABC).
+		\item  Justifier qu'une équation cartésienne du plan (ABC) est :
+\[x + 3y + 5z - 8 = 0.\]
+
+		\item En déduire que les points A, B, C et D ne sont pas coplanaires.
+	\end{enumerate}
+\item 
+	\begin{enumerate}
+		\item Justifier que la droite $\mathcal{D}_1$ est la hauteur du tétraèdre ABCD issue de D.
+
+On admet que la droite $\mathcal{D}_2$ est la hauteur du tétraèdre ABCD issue de C.
+		\item Démontrer que les droites $\mathcal{D}_1$ et $\mathcal{D}_2$ sont sécantes et déterminer les coordonnées de leur point d'intersection.
+	\end{enumerate}
+\item 
+	\begin{enumerate}
+		\item Déterminer les coordonnées du projeté orthogonal H du point D sur le plan (ABC). 
+		\item Calculer la distance du point D au plan (ABC). 
+
+\emph{Arrondir le résultat au centième}.
+	\end{enumerate}
+\end{enumerate}
+\end{document}

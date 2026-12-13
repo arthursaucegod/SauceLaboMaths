@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{graphics,graphicx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : François Kriegk
+%Relecture : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{pgfplots,tikz,tkz-tab}
+\pgfplotsset{compat=1.18}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.3cm, right=3.3cm, top=2cm, bottom=2cm]{geometry}
+\setlength{\headheight}{13.59999pt}
+\addtolength{\topmargin}{-1.59999pt}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+\hypersetup{%
+	pdfauthor = {APMEP},
+	pdfsubject = {Baccalauréat Spécialité},
+	pdftitle = {Centres étrangers groupe 1 Sujet 1bis ?? juin 2024},
+	allbordercolors = white,
+	pdfstartview=FitH}
+\usepackage{babel}
+\DecimalMathComma
+\usepackage[np]{numprint}
+\newcommand{\vectt}[1]{\overrightarrow{\,\mathstrut\text{#1}\,}}
+\renewcommand{\d}{\mathrm{\,d}}%   le d de différentiation
+\newcommand{\e}{\mathrm{\,e\,}}%   le e de l'exponentielle
+\renewcommand{\i}{\mathrm{\,i\,}}%  le i des complexes
+\newcommand{\ds}{\displaystyle}
+\newcommand{\ts}{\textstyle}
+\setlength\parindent{0mm}
+\setlength\parskip{5pt}
+
+\begin{document}
+	\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+	\rhead{\textbf{A. P{}. M. E. P{}.}}
+	\lhead{\small Baccalauréat spécialité sujet 1bis}
+	\lfoot{\small Centres étrangers}
+	\rfoot{\small 7 juin 2024}
+	\pagestyle{fancy}
+	\thispagestyle{empty}
+\begin{center}
+	{\Large
+\textbf{\decofourleft~Corrigé du  Baccalauréat Centres Étrangers J1 bis~\decofourright\\[7pt]
+	7 juin 2024\\[7pt]
+	ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\medskip
+
+\section*{Exercice 1 \hfill 4 points}
+
+\textbf{Affirmation 1 : Fausse.}\quad
+En effet :
+
+Dérivons la fonction $f$ (qui est dérivable sur $\R$, en tant que somme d'une fonction polynôme, définie et dérivable sur $\R$, et d'une fonction composée d'une fonction linéaire suivie de la fonction exponentielle, toutes deux définies et dérivables sur $\R$).
+
+$\forall x \in \R,\quad f'(x) = 2\e^{2x} - 6$.
+
+Donc :\quad $\aligned[t] \forall x\in \R,\quad f'(x) - 2f(x)
+	&	= \big(2\e^{2x} - 6\big) - 2\big(\e^{2x} - 6x + 1\big)\\
+	&	= 2\e^{2x} - 6 - 2\e^{2x} + 12x -2 \quad\text{en distribuant le }- 2\\
+	&	= 12x -8\\	\endaligned$
+
+Ainsi, on a \quad $f' - 2f$\quad qui est la fonction \quad $x \longmapsto 12x - 8$,\quad qui est différente de la fonction \quad $x \longmapsto -6x + 1$,\quad donc $f$ n'est pas une solution de l'équation différentielle (E).
+
+\medskip
+
+\textbf{Affirmation 2 : Fausse}\quad 	En effet :
+
+En posant la suite $\left(v_n\right)$, suite géométrique de premier terme $v_0 = 1$ et de raison $q = \dfrac{3}{4}$, on a donc :\quad
+	$\forall n \in \N, \quad v_n = 1\times \left(\dfrac{3}{4}\right)^n = \left(\dfrac{3}{4}\right)^n$
+
+Et donc  : \quad $\forall n \in \N,\quad u_n = v_0 + v_1 + v_2 + \dots +v_n$.
+
+En utilisant la formule connue pour déterminer la somme des $(n+1)$ premiers termes d'une suite géométrique, on a :
+
+$\forall n \in \N,\quad u_n = v_0 \times \dfrac{1 - q^{n+1}}{1 - q} = 1\times \dfrac{1 - \left(\dfrac{3}{4}\right)^{n+1}}{1 - \dfrac{3}{4}} = \dfrac{1 - \left(\dfrac{3}{4}\right)^{n+1}}{\dfrac{1}{4}} = 4\left(1 - \left(\dfrac{3}{4}\right)^{n+1}\right)$.
+
+Comme on a :\quad $0< \dfrac{3}{4} < 1$, \quad on en déduit : \quad$\lim\limits_{n \to +\infty} \left(\dfrac{3}{4}\right)^{n+1} = 0$.
+
+Puis, par limite de la somme, on a : \quad$\lim\limits_{n \to +\infty} 1 - \left(\dfrac{3}{4}\right)^{n+1} = 1$.
+
+Et, enfin, par limite du produit :\quad$\lim\limits_{n \to +\infty} 4\left( 1-\left(\dfrac{3}{4}\right)^{n+1}\right) = 4$.
+
+La limite de la suite est donc finie (et vaut 4).
+
+\medskip
+
+\textbf{Affirmation 3 : Fausse}.\quad En effet :
+
+La fonction \texttt{suite()} part d'une variable \texttt{S} qui prend une valeur égale à 0, puis effectue une boucle \texttt{for}, qui va ajouter à ce 0 des puissances de $\dfrac{3}{4}$ (l'instruction \texttt{a**b} signifie $a^b$).
+
+Il y a ici deux problèmes dans cette fonction pour que \texttt{suite(50)} renvoie la valeur $u_{50}$.
+
+\begin{itemize}[label=$\bullet$]
+	\item La première erreur, est qu'au lieu d'ajouter des puissances successives de $\dfrac{3}{4}$, on ajoute toujours la même puissance de $\dfrac{3}{4}$. L'appel \texttt{suite(50)} ajoute $\left(\dfrac{3}{4}\right)^{50}$ à chaque exécution de la boucle \texttt{for}, au lieu d'ajouter $\left(\dfrac{3}{4}\right)^{0}$, puis $\left(\dfrac{3}{4}\right)^{1}$, puis $\left(\dfrac{3}{4}\right)^{2}$ et ainsi de suite jusqu'à $\left(\dfrac{3}{4}\right)^{50}$.
+	\item 	La seconde erreur est que le nombre $u_{50}$ est la somme des 51 premières puissances de $\dfrac{3}{4}$ (de la puissance 0 à la puissance 50), et la boucle \texttt{for} ici s'exécutera 50 fois seulement, et pas 51 fois.
+	\end{itemize}
+
+Pour que l'appel \texttt{suite(50)} renvoie $u_{50}$, il faudrait une fonction comme celle-ci :
+
+\begin{center}
+\begin{ttfamily}
+\begin{tabularx}{8cm}{c|X|}\cline{2-2}
+	1&def suite(k):\\
+	2&\quad S=0\\
+	3&\quad for i in range({\red{k+1}}):\\
+	4&\qquad S=S+(3/4)**{\red i}\\
+	5&\quad return S\\ \cline{2-2}
+\end{tabularx}
+\end{ttfamily}
+\end{center}
+
+La ligne 3 modifiée permet d'exécuter la boucle \texttt{for} 51 fois (la variable \texttt{i} commencera à la valeur 0, puis augmentera d'unité en unité jusqu'à atteindre la valeur strictement inférieure à \texttt{k+1}, donc d'atteindre la valeur \texttt{k}).
+
+La ligne 4 modifiée fait qu'à chaque exécution de la boucle for, on va ajouter une puissance différente de la raison, avec un exposant de plus en plus élevé.
+
+\emph{Remarques :} l'instruction \texttt{range(k+1)} a exactement le même effet que \texttt{range(0,k+1)}.
+
+On peut aussi trouver d'autres fonctions, avec un code différent qui auront le même effet. Il n'est pas nécessaire pour répondre à la question de donner une fonction correcte : pointer l'une des deux erreurs commises suffit à montrer que l'appel \texttt{suite(50)} ne produit pas l'effet escompté.
+
+\medskip
+
+\textbf{Affirmation 4 : Vraie.} \quad En effet :
+
+Quel que soit le réel $a$, la fonction $f$ est définie et dérivable sur $]0~;~+\infty[ $, en tant que somme d'une fonction linéaire et du produit de la fonction ln par un réel, toutes fonctions définies et dérivables sur l'intervalle considéré.
+
+Soit $a$ un réel :
+
+On a :\quad $\forall x \in ]0 ; +\infty[, \quad f'(x) = a\times \dfrac{1}{x} - 2 = \dfrac{a}{x} - 2$.
+
+Notamment, pour $x = 1 $\quad $f'(1) = \dfrac{a}{1} - 2 = a-2$.
+
+La tangente à $C$ au point d'abscisse 1 est parallèle à l'axe des abscisses si et seulement si $f'(1) = 0$, c'est-à-dire si et seulement si $a = 2$.
+
+Il existe donc une (unique) valeur de $a$ telle que la tangente à $C$ au point d'abscisse 1 est parallèle à l'axe des abscisses.
+
+\section*{Exercice 2 \hfill 5 points}
+
+\subsection*{Partie A}
+
+\begin{enumerate}
+\item \begin{minipage}[t]{0.4\linewidth}
+La situation peut être représentée par l'arbre pondéré ci-contre :
+\end{minipage}
+\hfill
+\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+		% Styles (MODIFIABLES)
+		\tikzstyle{fleche}=[->,>=latex,thick]
+		\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+		\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+		\tikzstyle{etiquette}=[pos=0.5,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+		% Dimensions (MODIFIABLES)
+		\def\DistanceInterNiveaux{3.5}
+		\def\DistanceInterFeuilles{0.8}
+		% Dimensions calculées (NON MODIFIABLES)
+		\def\NiveauA{(0)*\DistanceInterNiveaux}
+		\def\NiveauB{(1)*\DistanceInterNiveaux}
+		\def\NiveauC{(2)*\DistanceInterNiveaux}
+		\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+		% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+		\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+		\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R_1$};
+		\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$R_2$};
+		\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{R_2}$};
+		\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R_1}$};
+		\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$R_2$};
+		\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{R_2}$};
+		% Arcs (MODIFIABLES : Styles)
+		\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$0,85$};
+		\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,6$};
+		\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {{\red {\scriptsize 1 - 0,6 = }0,4}};
+		\draw[fleche] (R.east)--(Rb.west) node[etiquette] {{\red {\scriptsize 1 - 0,85 = }0,15}};
+		\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {{\red {\scriptsize 1 - 0,6 = }0,4}};
+		\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {0,6};
+\end{tikzpicture}
+
+	\item Les évènement $R_1$ et $\overline{R_1}$ partitionnent l'univers, donc, d'après la loi des probabilités totales, on a :
+
+$P(R_2) = P\big(R_2 \cap R_1\big) + P\big(R_2 \cap \overline{R_1}\big) = 0,85 \times 0,6 + 0,15 \times 0,4 = 0,57$.
+
+Ceci confirme que la probabilité de l'évènement $R_{2}$ est égale à 0,57.
+
+	\item Sachant que le joueur a réussi le deuxième service, la probabilité qu'il ait raté le premier est la probabilité conditionnelle : \quad $P_{R_2} \big(\overline{R_1}\big)$.
+
+D'après la définition :\quad $P_{R_2} \big(\overline{R_1}\big) = \dfrac{P\big(R_2 \cap \overline{R_1}\big)}{P(R_2)} = \dfrac{0,15 \times 0,4}{0,57} = \dfrac{0,06}{0,57} = \dfrac{6}{57} = \dfrac{2}{19}$.
+
+(puisqu'il n'y a pas de consigne d'arrondi dans l'énoncé, \emph{a priori}, c'est la valeur exacte, fractionnaire, qui est attendue).
+
+	\item \begin{enumerate}
+		\item Voici le tableau donnant  la loi de probabilité de $Z$.
+
+		\begin{tabularx}{\linewidth}{|c|*{3}{>{\centering \arraybackslash}X|}} \hline
+			$z_i$ & 0&1&2\\ \hline
+			évènement & $\overline{R_1} \cap \overline{R_2}$& \Big($\overline{R_1} \cap R_2\Big) \cup \Big(R_1 \cap \overline{R_2}\Big)$& $R_1 \cap R_2$\\ \hline
+			$P(Z = z_i)$& {\scriptsize $0,15 \times 0,6 =$} 0,09&{\scriptsize $0,15 \times 0,4 +0,85 \times 0,4=$} {\scriptsize $0,06 +0,34 =$} 0,4&{\scriptsize $0,85 \times 0,6 = $} 0,51 \\ \hline
+		\end{tabularx}
+
+		\item L'espérance mathématique $\mathrm{E}(Z)$ est donc :
+
+		$E(Z) = 0,09 \times 0 + 0,4 \times 1 + 0,51 \times 2 = 1,42$.
+
+Ce résultat, dans le contexte de l'exercice, signifie que, dans ces conditions, le nombre moyen de services réussis sur les deux premiers services de la séance d'entraînement est de 1,42.
+
+(Ici, le nombre 1,42 n'a pas a être arrondi à l'entier, car il ne représente pas un nombre réel ou réaliste de services réussis, mais une \emph{moyenne} théorique, établie sur les deux premiers services d'un grand nombre d'entraînements réalisés dans les mêmes conditions).
+	\end{enumerate}
+\end{enumerate}
+
+\subsection*{Partie B}
+
+\begin{enumerate}
+	\item \begin{enumerate}
+		\item D'après l'énoncé, on a les probabilités conditionnelles suivantes :
+
+		\begin{itemize}[label=$\bullet$]
+			\item $P_{R_{n}}(R_{n + 1}) = 0,6$ : c'est la situation \og si le joueur réussit un service (ici, le service $n$) alors la probabilité qu'il réussisse le suivant (ici, le service $(n+1)$) est égale à 0,6\fg{}.
+			\item  $P_{\overline{R_{n}}}(\overline{R_{n + 1}}) = 0,6$. Là, c'est la situation \og si le joueur ne réussit pas un service (ici, le service $n$) alors la probabilité qu'il ne réussisse pas le suivant (ici, le service $(n + 1)$) est égale à 0,6\fg.
+		\end{itemize}
+
+		\item \begin{minipage}[t]{0.4\linewidth}
+		On peut visualiser la situation par l'arbre pondéré ci-contre : \end{minipage}
+	\hfill
+\begin{tikzpicture}[xscale=1,yscale=1,baseline={(R.base)}]
+% Styles (MODIFIABLES)
+\tikzstyle{fleche}=[->,>=latex,thick]
+\tikzstyle{noeud}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{feuille}=[fill=white,circle,inner sep=2pt]
+\tikzstyle{etiquette}=[pos=0.5,fill=white, inner xsep=3pt, inner ysep=1.5pt]
+% Dimensions (MODIFIABLES)
+\def\DistanceInterNiveaux{3.25}
+\def\DistanceInterFeuilles{0.8}
+% Dimensions calculées (NON MODIFIABLES)
+\def\NiveauA{(0)*\DistanceInterNiveaux}
+\def\NiveauB{(1)*\DistanceInterNiveaux}
+\def\NiveauC{(2)*\DistanceInterNiveaux}
+\def\InterFeuilles{(-1)*\DistanceInterFeuilles}
+% Noeuds (MODIFIABLES : Styles et Coefficients d'InterFeuilles)
+\node[noeud] (R) at ({\NiveauA},{(1.5)*\InterFeuilles}) {};
+\node[noeud] (Ra) at ({\NiveauB},{(0.5)*\InterFeuilles}) {$R_n$};
+\node[feuille] (Raa) at ({\NiveauC},{(0)*\InterFeuilles}) {$R_{n+1}$};
+\node[feuille] (Rab) at ({\NiveauC},{(1)*\InterFeuilles}) {$\overline{R_{n+1}}$};
+\node[noeud] (Rb) at ({\NiveauB},{(2.5)*\InterFeuilles}) {$\overline{R_n}$};
+\node[feuille] (Rba) at ({\NiveauC},{(2)*\InterFeuilles}) {$R_{n+1}$};
+\node[feuille] (Rbb) at ({\NiveauC},{(3)*\InterFeuilles}) {$\overline{R_{n+1}}$};
+% Arcs (MODIFIABLES : Styles)
+\draw[fleche] (R.east)--(Ra.west) node[etiquette] {$x_n$};
+\draw[fleche] (Ra.east)--(Raa.west) node[etiquette] {$0,6$};
+\draw[fleche] (Ra.east)--(Rab.west) node[etiquette] {0,4};
+\draw[fleche] (R.east)--(Rb.west) node[etiquette] {$1 - x_n$};
+\draw[fleche] (Rb.east)--(Rba.west) node[etiquette] {0,4};
+\draw[fleche] (Rb.east)--(Rbb.west) node[etiquette] {0,6};
+\end{tikzpicture}
+
+$R_n$ et $\overline{R_n}$ partitionnant l'univers, d'après la loi des probabilités totales, on a :
+
+$\aligned[t] x_{n+1} &= P(R_{n+1}) \\
+&= P\big(R_{n+1} \cap R_n\big) + P\big(R_{n+1} \cap \overline{R_n}\big)\\
+&= x_n \times 0,6 + (1 - x_n)\times 0,4 \\
+&= 0,6 x_n + 0,4 - 0,4x_n \\
+&= 0,2x_n + 0,4.\endaligned$
+
+On a bien établi la relation de récurrence attendue pour la suite $(x_n)$.
+	\end{enumerate}
+
+\item 
+	\begin{enumerate}
+		\item Puisque l'on a, pour tout entier naturel non nul $u_n = x_n - 0,5$, il est équivalent de dire que l'on a $u_n + 0,5 = x_n$.
+
+Cherchons à établir la relation de récurrence de la suite $(u_n)$. Soit $n$ un entier naturel non nul :
+
+$\aligned[t] u_{n+1} &= x_{n+1} - 0,5 &\text{d'après la définition de la suite }(u_n)\\
+&=\big(0,2 x_n + 0,4\big) -0,5&\text{d'après la relation de récurrence de }(x_n) \\
+&&\text{ (voir \textbf{B 1. b.})}\\
+&=0,2 \big(u_n + 0,5\big) + 0,4 - 0,5&\text{d'après la définition de la suite }(u_n)\\
+&=0,2u_n + 0,2\times 0,5 - 0,1\\
+&=0,2u_n + 0,1 - 0,1\\
+&=0,2u_n\\ \endaligned$
+
+Cette relation de récurrence est celle d'une suite géométrique, de raison $q = 0,2$ et de premier terme $u_1 = x_1 - 0,5 = 0,85 - 0,5 = 0,35$.
+
+	\item Puisque l'on sait que $(u_n)$ est géométrique, on a :
+
+$\forall n \in \N^*,\quad u_n = u_1 \times q^{n-1} = 0,35 \times 0,2^{n-1}$.
+
+Et comme, pour tout $n$ naturel non nul $u_n + 0,5 = x_n$ :\quad $x_n = 0,5 + 0,35 \times 0,2^{n-1}$
+
+Comme on a $0 < 0,2 < 1$, on en déduit :\quad$\lim\limits_{n \to +\infty} u_n = 0$,
+
+	et donc, par limite de la somme :\quad $\lim\limits_{n \to +\infty} x_n = 0,5$.
+	\item Dans le contexte de l'exercice, cela signifie qu'au bout d'un grand nombre de services, la probabilité de réussir un service tend à se stabiliser aux alentours de 0,5, ou bien encore qu'au bout d'un grand nombre de services, le joueur aura tendance à réussir un service sur 2.
+	\end{enumerate}
+\end{enumerate}
+
+\section*{Exercice 3 \hfill 7 points}
+
+\subsection*{Partie 1 : appareil de la marque A}
+
+\begin{center}
+	\begin{tikzpicture}[> = stealth]%compiler avec pgfplots
+	
+		\begin{axis}[/pgf/number format/.cd, use comma,/pgf/number format/set thousands separator={\,}, x={0.096mm}, y={0.172mm}, xmin=0, xmax=1170, ymin = 0, ymax=410, xtick distance=100, ytick distance =50,
+		xlabel={Temps (en min)},ylabel={Température (en \degres C)},
+		tick label style={font=\footnotesize}, minor tick num = 1, grid=both, axis lines =center]
+		\draw[teal,<->,line width=1pt] (106.1,365)--(337.5,365);
+		\draw[teal,,line width=1pt](106.1,300)--(106.1,375) (337.5,300)--(337.5,375) ;
+
+		\draw[green] (0,0) rectangle (50,25) node[pos=0.5]{1};
+		\draw[cyan] (50,150) rectangle (100,175) node[pos=0.5]{1};
+		\draw[cyan] (100,150) rectangle (350,300) node[pos=0.5]{30};
+		\draw[cyan] (350,300)--(600,150) (450,175)node{15} ;
+		\draw[cyan] (0,25)--(50,175) (25,50)node{3} ;
+		\draw[cyan] (50,175)--(100,300) (75,200)node[rotate=90]{2,5} ;
+		\draw[cyan] (100,300)--(200,350)--(200,300) (175,312)node{2} ;
+		\draw[cyan] (200,350)--(350,300) (240,312)node{3} ;
+				\draw[green] (50,0) rectangle (600,150) node[pos=0.5]{66};
+		\addplot[color=blue,fill=cyan,fill opacity=0.2,  domain=0:600,samples=100] {20+330*x*exp(-0.005*x)/73.58} \closedcycle;
+		\addplot [line width=1.2pt,color=red,smooth,samples=100,domain= 0:1170, ]{20+330*x*exp(-0.005*x)/73.58};
+		\node[below left] at (axis cs: 0,0) {{\footnotesize 0}};
+		\draw[teal,dashed, line width = 1.5pt] (0,300)--(1170,300) ;
+	\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+	\item Le point le plus haut de la courbe est à $(200~;~350)$, c'est donc au bout de 200 minutes (soit 3 h 20 min) que la température maximale (de 350~\degres C) est atteinte.
+
+	\item (voir les tracés en vert pour la justification).
+
+On mesure environ 2 cm de large sur lesquels la courbe est au dessus de la droite d'équation $y = 300$, donc, avec \np{1000} minutes représentées par 9,5 cm, on en déduit que la durée pendant laquelle la température à l'intérieur du foyer dépasse $300~\degres C$ est d'environ : $\dfrac{2,2\times \np{1000}}{9,5} \approx 232$ minutes.
+
+(Ici, la précision de la lecture pouvait donner des résultats assez variables, une différence d'un millimètre dans la lecture donnant environ 11 minutes d'écart).
+
+	\item Si $f$ est la fonction représentée sur le graphique, manifestement à valeurs positives sur l'intervalle $[0~;~600]$, alors $\displaystyle \int_{0}^{600} f(t) \d t$ est la mesure de la surface de la zone colorée sur le graphique, délimitée par l'axe des abscisses, la courbe représentant $f$, et les droites verticales d'équation $x = 0$ et $x = 600$, exprimée en unités d'aires.
+
+On peut donc compter les carreaux colorés, ce sera une estimation, bien sûr, en délimitant des zones, pour ne pas compter individuellement les carreaux. Avec le découpage proposé en bleu, on compte $123,5$ carreaux colorés, et donc, un carreau représentant une largeur de 50 unités pour une hauteur de 25 unités, chaque carreau correspond à \np{1250} unités d'aire.
+
+Une estimation de l'intégrale est donc de : \quad $\np{1250}\times 123,5 = \np{154375}$ unités d'aire.
+
+On a donc :\quad  $\displaystyle\dfrac{1}{600} \int_{0}^{600} f(t) \d t \approx \dfrac{1}{600}\times \np{154375} \approx 257,3 $.
+
+Le quotient de l'intégrale de 0 à 600 de la fonction par 600 (qui est l'amplitude de l'intervalle de 0 à 600) fait que la valeur demandée est exactement la définition de la \emph{valeur moyenne} de la fonction $f$ sur l'intervalle $[0~;~600]$.
+
+On peut donc interpréter notre estimation en disant que, au cours des 10 premières heures (de 0 à 600 minutes, donc), la température moyenne de l'intérieur du foyer est donc de 257~\degres C, environ.
+\end{enumerate}
+
+\subsection*{Partie 2 : étude d'une fonction}
+
+\begin{enumerate}
+\item Pour tout $t$ réel strictement positif, on a :
+
+$g(t) = 10 \times (-100) \times (-0,01t)\e^{-0,01t} + 20=-1000 \times (-0,01t)\e^{-0,01t} + 20$
+
+Comme $-0,01 < 0$, \quad$\lim\limits_{t \to +\infty} -0,01t = -\infty$.
+
+Par composition (en posant $y = -0,01t$) :\quad $\lim\limits_{t \to +\infty} -0,01t \e^{-0,01t} = \lim\limits_{y \to -\infty} y\e^{y} = 0$.
+
+La limite $\lim\limits_{y \to -\infty} y\e^{y} = 0$ est connue par la propriété des croissances comparées.
+
+Finalement, par limite du produit et de la somme, on a :
+
+$\lim\limits_{t \to +\infty} g(t) = \np{- 1000} \times 0 + 20 = 20$.
+
+	\item \begin{enumerate}
+		\item Pour tout $t$ réel positif, on pose :\quad $u(t) = 10t$ \quad et \quad $v(t) = \e^{-0,01t}$,
+
+donc on a, pout $t$ réel positif :\quad $u'(t) = 10$ \quad et \quad $v'(t) = -0,01 \times \e^{-0,01t}$.
+
+$g = u\times v + 20$,\quad donc\quad $g' = u'v+v'u + 0$
+
+On a donc, pour $t$ réel positif : \quad $  \aligned[t] g'(t) &= 10 \times \e^{-0,01t} + \big(-0,01\e^{-0,01t}\big)\times 10t\\
+		&= \big(10 - 0,01\times 10t\big)\e^{-0,01t}\\
+		&= \big(-0,1 t + 10\big) \e^{-0,01 t}.\endaligned$
+
+		\item La fonction exponentielle étant à valeurs strictement positives, on en déduit que, pour tout réel $t$ positif, on a :\quad $\e^{-0,01t} >0$ \quad et donc $g'(x)$ a le signe de \quad $(-0,1t+ 10)$.
+
+$\aligned[t] -0,1t + 10 > 0 &\iff -0,1t > -10\\
+&\iff t < 100,\quad \text{car }  -0,1 < 0\endaligned$
+
+La fonction $g$ est donc strictement croissante sur l'intervalle $[0 ; 100]$, puis strictement décroissante sur $[100~;~+\infty[$.
+
+On calcule $g(0) = 10\times 0 \times \e^{0}+20 = 20$ et $g(100) = 10 \times 100 \times \e^{-1} + 20 = 1000\e^{-1} + 20$ (avec $g(100)\approx 388$).
+
+On peut donc établir le tableau de variations suivant :
+
+\hfill~\begin{tikzpicture}
+\tkzTabInit[lgt=3]{$x$/0.7, signe de $g'(x)$/0.7, variations de $g$/1.5}{0,100,$+\infty$}
+			\tkzTabLine{,+,z,-,}
+			\tkzTabVar{-/20,+/{\footnotesize $1000\e^{-1} + 20$},-/20}
+	\end{tikzpicture}\hfill~
+\end{enumerate}
+
+	\item \begin{itemize}[label=$\bullet~$]
+		\item Sur $[0~;~100]$, la fonction $g$ est continue (car dérivable), strictement croissante et 300 est une valeur intermédiaire entre $g(0) = 20$ et $g(100)\approx 388$, donc en appliquant le corollaire au théorème des valeurs intermédiaires appliqué aux fonctions strictement monotones, on en déduit que 300 admet un unique antécédent par $g$ dans l'intervalle $[0;100]$ (et cet antécédent n'est pas 100, dont l'image n'est pas 300).
+		\item De même, sur $[100;+\infty[$, $g$ reste continue, est cette fois strictement décroissante, et 300 est une valeur strictement intermédiaire entre $g(100)\approx 388$ et \linebreak $\lim\limits_{t\to +\infty}g(t) = 20$, donc d'après le même corollaire, $300$ admet un unique antécédent par $g$ sur $[100~;~+\infty[$.
+	\end{itemize}
+
+Ainsi, l'équation $g(t) = 300$ admet exactement deux solutions distinctes sur [ $0~;~+ \infty[$ : une strictement inférieure à 100, l'autre strictement supérieure à 100.
+
+Avec la calculatrice, on a des valeurs approchées qui sont : 43 et 193.
+
+	\item $\aligned[t] \displaystyle \int_{0}^{600} g(t) \d t
+	&= \int_{0}^{600} \big(10t\e^{-0,01t} + 20\big) \d t \\
+	&= 10 \int_{0}^{600} \big(t\e^{-0,01t}\big) \d t  + \int_{0}^{600} 20 \d t \quad\text{par linéarité de l'intégrale}\\
+	&= 10 \int_{0}^{600} \big(t\e^{-0,01t}\big) \d t  + 20\times 600\\
+	&= \np{12000} + 10 \int_{0}^{600} \big(t\e^{-0,01t}\big) \d t\\
+	\endaligned$
+
+Ensuite, on pose, pour tout réel positif $t$ :\quad $u(t) = t$ \quad et \quad $v'(t) = \e^{-0,01t}$.
+
+On a alors : \quad $u'(t) = 1$\quad et, par exemple, \quad $v(t) = -100\e^{-0,01t}$.
+
+Avec ces fonctions $u$ et $v$ ainsi introduites, on a :
+
+$\displaystyle \int_{0}^{600} \big(t\e^{-0,01t}\big) \d t = \int_{0}^{600} u(t)\times v'(t) \d t$.
+
+D'après la propriété d'intégration par parties, on en déduit :
+
+	$\aligned[t] \displaystyle \int_{0}^{600} \big(t\e^{-0,01t}\big) \d t
+	&= \Big[u(t)\times v(t) \Big]_0^{600} - \int_{0}^{600} u'(t)\times v(t) \d t\\
+	&= \Big[t\times (-100)\e^{-0,01t} \Big]_0^{600} - \int_{0}^{600} 1\times( -100)\times \e^{-0,01t} \d t\\
+	&= -100 \Big[t\e^{-0,01t} \Big]_0^{600} +100 \int_{0}^{600} \e^{-0,01t} \d t\\
+	&= -100 \Big(600\e^{-6} - 0\e^{0}\Big) + 100 \Big[-100\e^{-0,01t}\Big]_{0}^{600}\\
+	&= -\np{60000}\e^{-6} - \np{10000} \Big(\e^{-6} - \e^{0}\Big)\\
+	&= -\np{60000}\e^{-6} - \np{10000} \Big(\e^{-6} - 1\Big)\\
+	&= \np{10000}-\np{70000}\e^{-6}\\
+	\endaligned$
+
+Ainsi, en reprenant le calcul de départ, et en y intégrant ce dernier résultat :
+
+$\aligned[t] \displaystyle \int_{0}^{600} g(t) \d t
+&= \np{12000} + 10 \int_{0}^{600} \big(t\e^{-0,01t}\big) \d t\\
+&= \np{12000} + 10\Big(\np{10000}-\np{70000}\e^{-6}\Big)\\
+&=\np{112000} - \np{700000}\e^{-6}	\endaligned$
+
+(On a une valeur approchée pour cette intégrale de \np{110265}, à l'unité près.)
+\end{enumerate}
+
+\subsection*{Partie 3 : évaluation}
+
+Reprenons les résultats de la partie A (pour l'appareil A) et de la partie B (pour l'appareil B) afin de voir quels critères sont satisfaits :
+
+\begin{itemize}
+\item Critère 1 : la température maximale est supérieure à $320~\degres$C.
+
+	Validé pour les deux appareils (on a une température maximale d'environ $350~\degres$ C pour l'appareil A, environ $388~\degres$ C pour l'appareil B).
+
+\item Critère 2 : la température maximale est atteinte en moins de 2 heures.
+
+Validé pour l'appareil B, qui atteint sa température maximale pour $t = 100$ minutes après l'allumage, soit 1~h~40~min après l'allumage. L'appareil A, lui, n'atteint sa température maximale qu'au bout de 200 minutes, soit 3~h~20~min.
+\item Critère 3 : la température moyenne durant les 10 premières heures après l'allumage dépasse $250~\degres$ C.
+
+Validé pour l'appareil A, on a une température moyenne sur les 10 premières heures d'environ $250~\degres$ C.
+
+Pour l'appareil B, déterminons la température moyenne :
+
+$\mu = \dfrac{1}{600} \displaystyle \int_{0}^{600}g(t) \d t = \dfrac{\np{112000} - \np{700000}\e^{-6}}{600} \approx 184$. L'appareil B ne valide pas ce critère, sa température moyenne pour les dix premières heures après l'allumage n'est que d'environ 184 °C.
+
+\item Critère 4 : la température à l'intérieur du foyer ne doit pas dépasser $300\degres \mathrm{C}$ pendant plus de 5 heures.
+
+Ce critère est validé pour l'appareil A, on avait trouvé une durée totale au dessus de $300~\degres$ C d'environ 233 minutes, soit 3~h 53.
+
+Pour l'appareil B, entre les variations de la fonction $g$ et les antécédants de 300 approchés, on a une durée au-dessus de $300\degres$ C de $193 - 43 = 150$ minutes, soit 2~h~30 min : le critère est vérifié également.
+\end{itemize}
+
+Les deux appareils obtiennent bien exactement trois étoiles : tous les critères sauf le n\up{o} 2 sont validés par l'appareil A, et pour l'appareil B, ce sont tous les critères, sauf le n\up{o} 3.
+
+\section*{Exercice 4 \hfill 4 points}
+
+\begin{enumerate}
+\item L'avion n\up{o} 1 parcourt la distance AO.
+
+Comme le repère est orthonormé, d'unité graphique 1 mètre, on a :
+
+$\mathrm{AO} = \sqrt{(x_\mathrm{A} - x_{\mathrm{O}})^2+(y_\mathrm{A} - y_{\mathrm{O}})^2+(z_\mathrm{A} - z_{\mathrm{O}})^2} = \sqrt{0^2 +200^2 + 0^2 } = 200$ m.
+
+On a par ailleurs : \quad $\mathrm{BC} = \sqrt{(87 - (-33))^2 + (75 - 75)^2 + (-116 - 44)^2}$
+
+$\mathrm{BC}  = \sqrt{120^2 + 0^2 + (-160)^2}= \sqrt{\np{40000}} = 200$ m.
+
+Les deux avions parcourent donc la même distance (200 m), ils le font à la même vitesse (\np[m/s]{200}), et donc ils vont mettre le même temps à le faire (1 s).
+
+\item Donnons une représentation paramétrique des segments [OA] et [BC]
+
+On a :\quad O$(0~;~0~;~0)$ et $\vect{\mathrm{OA}} \begin{pmatrix} 0\\200\\0\end{pmatrix}$,
+
+donc une représentation paramétrique de [OA] est :
+\quad
+$\begin{cases} x = 0\\y = 200t \\z = 0\end{cases} \quad t \in [0~;~1]$
+
+Par ailleurs :\quad B$(-33~;~75~;~44)$ et $\vect{\mathrm{BC}} \begin{pmatrix} 120\\0\\-160\end{pmatrix}$,
+
+donc une représentation paramétrique de [BC] est :
+\quad
+$\begin{cases} x = -33 + 120s\\y = 75 \\z = 44 -160s\end{cases} \quad s \in [0 ; 1]$
+
+Les segments ont un point commun si le système :\quad $\begin{cases}
+0 = -33 + 120s\\200t = 75\\0 = 44 - 160s\end{cases}$\quad a une solution.
+
+$\aligned \begin{cases}	0 = -33 + 120s\\200t = 75\\0 = 44 - 160s\end{cases}
+&\iff \begin{cases}	120s = 33\\t = \dfrac{75}{200}\\160s = 44\end{cases}\\
+&\iff \begin{cases}	s = \dfrac{33}{120}\\t = \dfrac{3}{8}\\s = \dfrac{44}{160}\end{cases} \\
+&\iff \begin{cases}	s = \dfrac{11}{40}\\t = \dfrac{3}{8}\\s = \dfrac{11}{40}\end{cases} \\ \endaligned$
+
+Le système a effectivement une unique solution, les deux trajectoires ont donc bien un point commun, qui est le point de paramètre $t = \dfrac{3}{8}$ sur [0A], qui est aussi le point de paramètre $s = \dfrac{11}{40}$ sur [BC], c'est le point de coordonnées $(0~;~75~;~0)$.
+
+
+\item Les représentations paramétriques choisies sont aussi les équations horaires des deux avions (pour $t = 0$, on obtient le point de coordonnées $(50~;~0~;~0)$ sur le segment [OA], c'est le point O, donc le départ de l'avion 1. Pour $t = 1$, on obtient le point de coordonnées $(0~;~200~;~0)$, c'est-à-dire A, auquel l'avion arrive après 1 seconde.
+
+De même pour $s = 0$, l'avion \no 2 est en B, et pour $s=1$, l'avion arrive en C, là aussi après une seconde.
+
+Les deux avions n'arriveront pas au point commun de leurs trajectoires au même moment : l'avion \no 1 y arrive au bout de $\dfrac{3}{8}$ s, quand l'avion \no 2 y arrive au bout de $\dfrac{11}{40}$ s, soit $\dfrac{1}{10}$ de seconde après, en effet $\dfrac{3}{8} - \dfrac{11}{40} = \dfrac{15}{40} - \dfrac{11}{40} = \dfrac{4}{40} = \dfrac{1}{10}$.
+
+En un dixième de seconde, l'avion \no 1 sera donc déjà 20 m plus loin, il est donc raisonnable de penser que les avions ne se percuteront pas (les avions de voltige aérienne ne sont pas de gros avions, généralement), mais ils passeront très proches l'un de l'autre (ce qui est le principe des démonstrations de voltige aérienne).
+\end{enumerate}
+\end{document}

@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper,french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{fourier}
+\usepackage[scaled=0.875]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{makeidx}
+\usepackage{amsmath,amssymb}
+\usepackage{fancybox}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\newcommand{\euro}{\eurologo{}}
+%Tapuscrit : François Kriegk (avec le site https://mathpix.com/pdf-to-latex)
+%Sujet fourni par : Frank Madigou, Jennifer Faber et Amélie Daniel,
+%Relecture : Denis Vergès
+\usepackage{pst-plot,pst-tree,pstricks,pst-node,pst-text}
+\usepackage{pst-eucl,pst-3dplot,pstricks-add}
+\usepackage{tikz}
+\usepackage{esvect}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[left=3.5cm, right=3.5cm, top=2cm, bottom=3cm]{geometry}
+\headheight15 mm
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+\newcommand{\e}{\text{e}}
+\usepackage{fancyhdr}
+\usepackage[dvips]{hyperref}
+%\hypersetup{%
+%	pdfauthor = {APMEP},
+%	pdfsubject = {Baccalauréat Spécialité},
+%	pdftitle = {Amérique du Nord Sujet 1 21 mai 2024},
+%	allbordercolors = white,
+%	pdfstartview=FitH}
+
+%\frenchsetup{StandardLists=true}
+\rhead{\textbf{A. P{}. M. E. P{}.}}
+\lhead{\small Baccalauréat spécialité sujet 1}
+\lfoot{\small{Amérique du Nord}}
+\rfoot{\small{21 mai 2024}}
+
+\usepackage{babel}
+\usepackage[np]{numprint}
+\marginpar{\rotatebox{90}{\textbf{A. P{}. M. E. P{}.}}}
+\begin{document}
+%-dALLOWPSTRANSPARENCY
+\pagestyle{fancy}
+\thispagestyle{empty}
+\setlength\parindent{0mm}
+\begin{center}{\Large\textbf{\decofourleft~Baccalauréat Amérique du Nord 21 mai 2024~\decofourright\\[7pt]  Jour 1\\[7pt] ÉPREUVE D'ENSEIGNEMENT DE SPÉCIALITÉ}}
+\end{center}
+
+\bigskip
+
+\textbf{\large \textsc{Exercice 1} \hfill 5 points}
+
+\medskip
+
+Un jeu vidéo récompense par un objet tiré au sort les joueurs ayant remporté un défi. L'objet tiré peut être \og commun \fg{} ou \og rare \fg. Deux types d'objets communs ou rares sont disponibles, des épées et des boucliers.
+
+Les concepteurs du jeu vidéo ont prévu que :
+
+\begin{itemize}
+\item la probabilité de tirer un objet rare est de 7\,\% ;
+\item si on tire un objet rare, la probabilité que ce soit une épée est de 80\,\% ;
+\item si on tire un objet commun, la probabilité que ce soit une épée est de 40\,\%.
+\end{itemize}
+
+\emph{Les parties \textbf{\rm A} et \textbf{\rm B} sont indépendantes.}
+
+\bigskip
+
+\textbf{Partie A}
+
+\medskip
+
+Un joueur vient de remporter un défi et tire au sort un objet. On note :
+
+\begin{itemize}[label=$\bullet~$]
+\item $R$ l'évènement \og le joueur tire un objet rare\fg{} ;
+\item $E$ l'évènement \og le joueur tire une épée \fg{} ;
+\item $\overline{R}$ et $\overline{E}$ les évènements contraires des évènements $R$ et $E$.
+\end{itemize}
+
+\medskip
+
+\begin{enumerate}
+\item Dresser un arbre pondéré modélisant la situation, puis calculer $P(R \cap E)$.
+\item Calculer la probabilité de tirer une épée.
+\item Le joueur a tiré une épée. Déterminer la probabilité que ce soit un objet rare. Arrondir
+le résultat au millième.
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+Un joueur remporte $30$ défis.
+
+On note $X$ la variable aléatoire correspondant au nombre d'objets rares que le joueur obtient après avoir remporté $30$ défis. Les tirages successifs sont considérés comme indépendants.
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer, en justifiant, la loi de probabilité suivie par la variable aléatoire $X$. Préciser ses paramètres, ainsi que son espérance.
+\item Déterminer $P(X < 6)$. Arrondir le résultat au millième.
+\item Déterminer la plus grande valeur de $k$ telle que $P(X \geqslant k) \geqslant 0,5$. Interpréter le résultat dans le contexte de l'exercice.
+\item Les développeurs du jeu vidéo veulent proposer aux joueurs d'acheter un \og ticket
+d'or \fg{} qui permet de tirer $N$ objets. La probabilité de tirer un objet rare reste de 7\,\%.
+
+Les développeurs aimeraient qu'en achetant un ticket d'or, la probabilité qu'un joueur obtienne au moins un objet rare lors de ces $N$ tirages soit supérieure ou égale à $0,95$.
+
+Déterminer le nombre minimum d'objets à tirer pour atteindre cet objectif. On veillera à détailler la démarche mise en œuvre.
+\end{enumerate}
+
+\newpage
+
+\textbf{\large \textsc{Exercice 2} \hfill 4 points}
+
+\medskip
+
+\emph{Cet exercice est un questionnaire à choix multiple.\\
+Pour chaque question, une seule des quatre réponses proposées est exacte.\\
+Le candidat indiquera sur sa copie le numéro de la question et la réponse choisie.\\
+Aucune justification n'est demandée. \\
+Une réponse fausse, une réponse multiple ou l'absence de réponse à une question ne rapporte ni n'enlève de point.}
+
+\emph{Les quatre questions sont indépendantes.}
+
+\medskip
+
+L'espace est rapporté à un repère orthonormé \Oijk.
+
+\medskip
+
+\begin{enumerate}
+\item On considère les points A(1~;~0~;~3) et B(4~;~1~;~0).
+
+Une représentation paramétrique de la droite (AB) est:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{2}{X}}
+\textbf{a.~}$\left\{\begin{array}{l c l}
+x &=& \phantom{-}3 + t \\
+y &=& \phantom{-}1\\
+z &=& - 3 +3t
+\end{array}\right.$ avec $t \in \R$&\textbf{b.~}$\left\{\begin{array}{l c l}
+x &=& 1+4t\\
+y &=&\phantom{1 + 4}t\\
+z &=& 3\end{array}\right.$ avec $t \in \R$\\
+\textbf{c.~}$\left\{\begin{array}{l c l}
+x &=& 1 + 3t\\
+y &=&\phantom{1 + 3}t\\
+z&=&3 - 3t
+\end{array}\right.$ avec $t \in \R$&\textbf{d.~}$\left\{\begin{array}{l c l}
+x&=&4 + t\\
+y&=&1\\
+z&=&3 - 3t
+\end{array}\right.$ avec $t \in \R$
+\end{tabularx}
+\end{center}
+
+On considère la droite $(d)$ de représentation paramétrique 
+
+$\left\{\begin{array}{l c l}
+x&=&3 + 4t\\
+y&=&\phantom{3 + }6t\\
+z&=&4 - 2t
+\end{array}\right.$ avec $t \in \R$
+
+\item Parmi les points suivants, lequel appartient à la droite $(d)$ ?
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.~} M(7~;~6~;~6) &\textbf{b.~} N(3~;~6~;~4) &\textbf{c.~}P$(4~;~6~;~-2)$&\textbf{d.~} R$(-3~;~-9~;~7)$
+\end{tabularx}
+\end{center}
+\item On considère la droite $(d')$ de représentation paramétrique 
+
+$\left\{\begin{array}{l c l}
+x&=&- 2 + 3k\\y&=&- 1 - 2k\\
+z&=&\phantom{-}1 + k
+\end{array}\right.$ avec $k \in \R$
+
+Les droites $(d)$ et $(d')$ sont:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.~} sécantes &\textbf{b.~} non coplanaires&\textbf{c.~}  parallèles&\textbf{d.~} confondues
+\end{tabularx}
+\end{center}
+\item On considère le plan $(P)$ passant par le point I(2~;~1~;~0) et perpendiculaire à la droite $(d)$.
+
+Une équation du plan $(P)$ est:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{*{4}{X}}
+\textbf{a.~} $2x + 3y - z - 7=0$	&\textbf{b.~} $- x + y - 4z + 1 = 0$\\
+\textbf{c.~} $4x + 6y - 2z + 9 = 0$	&\textbf{d.~} $2x + y + 1 = 0$
+\end{tabularx}
+\end{center}
+
+\end{enumerate}
+
+\bigskip
+
+\textbf{\large \textsc{Exercice 3} \hfill 5 points}
+
+\medskip
+
+Le but de cet exercice est d'étudier la fonction $f$ définie sur l'intervalle $]0~;~+\infty[$ par : 
+
+\[f(x) = x\ln \left(x^2\right) -\dfrac 1x.\]
+
+\smallskip
+
+\textbf{Partie A : lectures graphiques}
+
+\medskip
+
+On a tracé ci-dessous la courbe représentative $(\mathcal{C}_f)$ de la fonction $f$, ainsi que la droite $(T)$, tangente à la courbe $(\mathcal{C}_f)$ au point A de coordonnées $(1~;~-1)$.
+
+Cette tangente passe également par le point B$(0~;~-4)$.
+
+\begin{center}
+\psset{xunit=1.5cm,yunit=0.6cm,arrowsize=2pt 3}
+\begin{pspicture*}(-0.4,-7.2)(4,7.1)
+\multido{\n=1+1}{4}{\psline[linewidth=0.2pt](\n,-7)(\n,7)}
+\multido{\n=-7+1}{15}{\psline[linewidth=0.2pt](0,\n,)(4,\n)}
+\psaxes[linewidth=1.25pt,labelFontSize=\scriptstyle,showorigin=false]{->}(0,0)(-0.4,-7)(4,7)
+\psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{0.1}{4}{x dup mul ln x mul 1 x div sub}
+\psplotTangent{1}{3}{x dup mul ln x mul 1 x div sub}
+\uput[l](3,6){\red $\mathcal{C}_f$}\uput[dr](3,5){$T$}
+\uput[dr](1,-1){A}\uput[dr](0,-4){B}
+\end{pspicture*}
+\end{center}
+
+\begin{enumerate}
+\item Lire graphiquement $f'(1)$ et donner l'équation réduite de la tangente $(T)$.
+\item Donner les intervalles sur lesquels la fonction $f$ semble convexe ou concave.
+
+Que semble représenter le point A pour la courbe $(\mathcal{C}_f)$ ?
+\end{enumerate}
+
+\bigskip
+
+\textbf{Partie B : étude analytique}
+
+\medskip
+
+\begin{enumerate}
+\item Déterminer, en justifiant, la limite de $f$ en $+\infty$, puis sa limite en $0$.
+\item On admet que la fonction $f$ est deux fois dérivable sur l'intervalle $]0~;~+\infty[$.
+	\begin{enumerate}
+		\item Déterminer $f'(x)$ pour $x$ appartenant à l'intervalle $]0~;~+\infty[$.
+		\item Montrer que pour tout $x$ appartenant à l'intervalle $]0~;~+\infty[$,
+
+\[f''(x) = \dfrac{2(x + 1)(x - 1)}{x^3}.\]
+	\end{enumerate}
+\item 
+	\begin{enumerate}
+		\item Étudier la convexité de la fonction $f$ sur l'intervalle $]0~;~+\infty[$.
+		\item Étudier les variations de la fonction $f'$, puis le signe de $f'(x)$ pour $x$ appartenant à l'intervalle $]0~;~+\infty[$.
+		
+En déduire le sens de variation de la fonction $f$ sur l'intervalle $]0~;~+\infty[$.
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item Montrer que l'équation $f(x) = 0$ admet une unique solution $\alpha$ sur l'intervalle $]0~;~+\infty[$.
+		\item Donner la valeur arrondie au centième de $\alpha$ et montrer que $\alpha$ vérifie :
+		
+\[\alpha^2 = \text{exp} \left(\dfrac{1}{\alpha^2}\right).\]
+	\end{enumerate}
+\end{enumerate}
+
+\bigskip
+
+\textbf{\large \textsc{Exercice 4} \hfill 6 points}
+
+\medskip
+
+Pour tout entier naturel $n$, on considère les intégrales suivantes :
+
+\[I_n = \displaystyle\int_0^{\pi} \text{e}^{- nx}\sin (x)\:\text{d}x, \quad  J_n = \displaystyle\int_0^{\pi} \text{e}^{-nx}\cos (x)\:\text{d}x.\]
+
+\medskip
+
+\begin{enumerate}
+\item Calculer $I_0$.
+\item 
+	\begin{enumerate}
+		\item Justifier que, pour tout entier naturel $n$ , on a $I_n \geqslant 0$.
+		\item Montrer que, pour tout entier naturel $n$ , on a $I_{n+1} - I_n \leqslant 0$.
+		\item Déduire des deux questions précédentes que la suite $\left(I_n\right)$ converge.
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item Montrer que, pour tout entier naturel $n$ , on a : 
+		\[I_n \leqslant \displaystyle\int_0^{\pi} \text{e}^{- nx}\:\text{d}x.\]
+		
+
+		\item Montrer que, pour tout entier naturel $n \geqslant 1$, on a : 
+		\[\displaystyle\int_0^{\pi} \text{e}^{- nx}\:\text{d}x = \dfrac{1 - \e^{-n \pi}}{n}.\]
+		
+		\item Déduire des deux questions précédentes la limite de la suite $\left(I_n\right)$.
+	\end{enumerate}
+\item
+	\begin{enumerate}
+		\item En intégrant par parties l'intégrale $I_n$ de deux façons différentes, établir les deux relations suivantes, pour tout entier naturel $n \geqslant 1$ :
+
+\begin{center}$I_n = 1 + \e^{-n\pi} - nJ_n$ \quad et\quad  $I_n = \dfrac 1n J_n$\end{center}
+
+		\item En déduire que, pour tout entier naturel $n \geqslant 1$, on a 
+		\[I_n = \dfrac{1 + \e^{-n \pi}}{n^2 + 1}\]
+	\end{enumerate}
+\item On souhaite obtenir le rang $n$ à partir duquel la suite $\left(I_n\right)$ devient inférieure à 0,1.
+
+Recopier et compléter la cinquième ligne du script Python ci-dessous avec la
+commande appropriée.
+\begin{center}
+\begin{tabular}{|l l|}\hline
+1 &\textbf{from} math \textbf{import *}\\
+2 &def seuil() :\\
+3 &\quad n = 0\\
+4 &\quad I = 2\\
+5 &\quad \ldots\\
+6 &\quad \qquad n=n+1\\
+7 &\quad \qquad I=(1+exp(-n*pi))/(n*n+1)\\
+8 & \textbf{return} n\\ \hline
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+\end{document}
